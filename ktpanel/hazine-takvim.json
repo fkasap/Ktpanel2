@@ -1,104 +1,50 @@
 {
  "kaynak": "HMB İç Borçlanma Stratejisi (26 May 2026)",
- "donem": "Ocak–Kasım 2026",
- "guncelleme": "2026-10-30",
- "sonraki_aciklama": "Ocak sonu (Şub–Nis stratejisi · aylık kayan)",
+ "donem": "Şubat–Aralık 2026",
+ "guncelleme": "2026-12-01",
+ "sonraki_aciklama": "Şubat sonu (Mar–May stratejisi · aylık kayan)",
  "finansman": [
   {
-   "ay": "Kasım",
-   "itfa": 122.7,
-   "borclanma": 123.4
-  },
-  {
    "ay": "Aralık",
-   "itfa": 117.3,
-   "borclanma": 117.5
+   "itfa": 117.6,
+   "borclanma": 105.9
   },
   {
    "ay": "Ocak",
-   "itfa": 706.9,
+   "itfa": 706.7,
    "borclanma": 671.5
+  },
+  {
+   "ay": "Şubat",
+   "itfa": 719.2,
+   "borclanma": 681.8
   }
  ],
  "ihraclar": [
   {
-   "t": "2026-11-09",
-   "valor": "2026-11-11",
-   "itfa": "2028-09-13",
-   "ad": "Sabit Kuponlu Devlet Tahvili",
-   "vade": "2 Yıl",
-   "yontem": "İhale / Yeniden ihraç",
-   "katilim": false
-  },
-  {
-   "t": "2026-11-09",
-   "valor": "2026-11-11",
-   "itfa": "2031-04-16",
-   "ad": "Sabit Kuponlu Devlet Tahvili",
-   "vade": "4 Yıl",
-   "yontem": "İhale / Yeniden ihraç",
-   "katilim": false
-  },
-  {
-   "t": "2026-11-10",
-   "valor": "2026-11-11",
-   "itfa": "2031-11-05",
-   "ad": "Kira Sertifikası",
-   "vade": "5 Yıl",
-   "yontem": "Doğrudan Satış",
-   "katilim": true
-  },
-  {
-   "t": "2026-11-10",
-   "valor": "2026-11-11",
-   "itfa": "2034-09-27",
-   "ad": "Sabit Kuponlu Devlet Tahvili",
-   "vade": "8 Yıl",
-   "yontem": "İhale / Yeniden ihraç",
-   "katilim": false
-  },
-  {
    "t": "2026-12-07",
    "valor": "2026-12-09",
-   "itfa": "2028-02-09",
-   "ad": "Kuponsuz Devlet Tahvili",
-   "vade": "14 Ay",
+   "itfa": "2030-12-04",
+   "ad": "TLREF'e Endeksli Devlet Tahvili",
+   "vade": "4 Yıl",
    "yontem": "İhale / İlk ihraç",
    "katilim": false
   },
   {
-   "t": "2026-12-07",
+   "t": "2026-12-08",
    "valor": "2026-12-09",
-   "itfa": "2031-04-16",
-   "ad": "Sabit Kuponlu Devlet Tahvili",
-   "vade": "4 Yıl",
-   "yontem": "İhale / Yeniden ihraç",
+   "itfa": "2027-10-06",
+   "ad": "Hazine Bonosu",
+   "vade": "10 Ay",
+   "yontem": "İhale / İlk ihraç",
    "katilim": false
   },
   {
    "t": "2026-12-08",
    "valor": "2026-12-09",
-   "itfa": "2030-09-11",
-   "ad": "TLREF'e Endeksli Devlet Tahvili",
-   "vade": "4 Yıl",
-   "yontem": "İhale / Yeniden ihraç",
-   "katilim": false
-  },
-  {
-   "t": "2026-12-08",
-   "valor": "2026-12-09",
-   "itfa": "2034-09-27",
+   "itfa": "2028-11-08",
    "ad": "Sabit Kuponlu Devlet Tahvili",
-   "vade": "8 Yıl",
-   "yontem": "İhale / Yeniden ihraç",
-   "katilim": false
-  },
-  {
-   "t": "2027-01-04",
-   "valor": "2027-01-06",
-   "itfa": "2028-02-09",
-   "ad": "Kuponsuz Devlet Tahvili",
-   "vade": "13 Ay",
+   "vade": "2 Yıl",
    "yontem": "İhale / Yeniden ihraç",
    "katilim": false
   },
@@ -114,11 +60,11 @@
   {
    "t": "2027-01-05",
    "valor": "2027-01-06",
-   "itfa": "2029-01-03",
-   "ad": "Kira Sertifikası",
-   "vade": "2 Yıl",
-   "yontem": "Doğrudan Satış",
-   "katilim": true
+   "itfa": "2027-10-06",
+   "ad": "Hazine Bonosu",
+   "vade": "9 Ay",
+   "yontem": "İhale / Yeniden ihraç",
+   "katilim": false
   },
   {
    "t": "2027-01-05",
@@ -130,18 +76,9 @@
    "katilim": false
   },
   {
-   "t": "2027-01-05",
-   "valor": "2027-01-06",
-   "itfa": "2031-04-16",
-   "ad": "Sabit Kuponlu Devlet Tahvili",
-   "vade": "4 Yıl",
-   "yontem": "İhale / Yeniden ihraç",
-   "katilim": false
-  },
-  {
-   "t": "2027-01-12",
+   "t": "2027-01-11",
    "valor": "2027-01-13",
-   "itfa": "2030-09-11",
+   "itfa": "2030-12-04",
    "ad": "TLREF'e Endeksli Devlet Tahvili",
    "vade": "4 Yıl",
    "yontem": "İhale / Yeniden ihraç",
@@ -150,9 +87,18 @@
   {
    "t": "2027-01-12",
    "valor": "2027-01-13",
-   "itfa": "2034-09-27",
+   "itfa": "2031-01-08",
+   "ad": "TLREFK'ye Endeksli Kira Sertifikası",
+   "vade": "4 Yıl",
+   "yontem": "Doğrudan Satış",
+   "katilim": true
+  },
+  {
+   "t": "2027-01-12",
+   "valor": "2027-01-13",
+   "itfa": "2031-04-16",
    "ad": "Sabit Kuponlu Devlet Tahvili",
-   "vade": "8 Yıl",
+   "vade": "4 Yıl",
    "yontem": "İhale / Yeniden ihraç",
    "katilim": false
   },
@@ -173,10 +119,100 @@
    "vade": "2 Yıl",
    "yontem": "Doğrudan Satış",
    "katilim": true
+  },
+  {
+   "t": "2027-02-02",
+   "valor": "2027-02-03",
+   "itfa": "2028-08-02",
+   "ad": "ABD Doları Cinsi Devlet Tahvili 1,",
+   "vade": "5 Yıl",
+   "yontem": "Doğrudan Satış",
+   "katilim": false
+  },
+  {
+   "t": "2027-02-02",
+   "valor": "2027-02-03",
+   "itfa": "2028-08-02",
+   "ad": "ABD Doları Cinsi Kira Sertifikası 1,",
+   "vade": "5 Yıl",
+   "yontem": "Doğrudan Satış",
+   "katilim": true
+  },
+  {
+   "t": "2027-02-08",
+   "valor": "2027-02-10",
+   "itfa": "2032-02-04",
+   "ad": "Sabit Kuponlu Devlet Tahvili",
+   "vade": "5 Yıl",
+   "yontem": "İhale / İlk ihraç",
+   "katilim": false
+  },
+  {
+   "t": "2027-02-09",
+   "valor": "2027-02-10",
+   "itfa": "2027-10-06",
+   "ad": "Hazine Bonosu",
+   "vade": "8 Ay",
+   "yontem": "İhale / Yeniden ihraç",
+   "katilim": false
+  },
+  {
+   "t": "2027-02-09",
+   "valor": "2027-02-10",
+   "itfa": "2029-02-07",
+   "ad": "Kira Sertifikası",
+   "vade": "2 Yıl",
+   "yontem": "Doğrudan Satış",
+   "katilim": true
+  },
+  {
+   "t": "2027-02-09",
+   "valor": "2027-02-10",
+   "itfa": "2030-12-04",
+   "ad": "TLREF'e Endeksli Devlet Tahvili",
+   "vade": "4 Yıl",
+   "yontem": "İhale / Yeniden ihraç",
+   "katilim": false
+  },
+  {
+   "t": "2027-02-15",
+   "valor": "2027-02-17",
+   "itfa": "2028-09-13",
+   "ad": "Sabit Kuponlu Devlet Tahvili",
+   "vade": "2 Yıl",
+   "yontem": "İhale / Yeniden ihraç",
+   "katilim": false
+  },
+  {
+   "t": "2027-02-15",
+   "valor": "2027-02-17",
+   "itfa": "2032-03-10",
+   "ad": "Değişken Faizli Devlet Tahvili",
+   "vade": "5 Yıl",
+   "yontem": "İhale / Yeniden ihraç",
+   "katilim": false
+  },
+  {
+   "t": "2027-02-16",
+   "valor": "2027-02-17",
+   "itfa": "2031-02-12",
+   "ad": "TÜFE'ye Endeksli Devlet Tahvili",
+   "vade": "4 Yıl",
+   "yontem": "İhale / İlk ihraç",
+   "katilim": false
+  },
+  {
+   "t": "2027-02-16",
+   "valor": "2027-02-17",
+   "itfa": "2035-09-05",
+   "ad": "Sabit Kuponlu Devlet Tahvili",
+   "vade": "9 Yıl",
+   "yontem": "İhale / Yeniden ihraç",
+   "katilim": false
   }
  ],
- "_kaynak_slug": "kasim-2026-ocak-2027-ic-borclanma-stratejisi",
- "_kaynak_pdf": "https://ms.hmb.gov.tr/uploads/2026/10/Tr11-Kasim-2026-Ocak-2027-Ic-Borclanma-Stratejisi-14f1e8a35cf73f7b.pdf",
+ "_kaynak_slug": "aralik-2026-subat-2027-ic-borclanma-stratejisi",
+ "_kaynak_pdf": "https://ms.hmb.gov.tr/uploads/2026/11/Tr12-Aralik-2026-Subat-2027-Ic-Borclanma-Stratejisi-7f5b2f606669197c.pdf",
  "_ayristirici": "v5",
  "_459": "12 Eki: \"~25 Ocak\" notu yanlıştı — HMB üç aylık strateji AYLIK KAYAN (31 Ağu Eyl–Kas, 30 Eyl Eki–Ara). Sıradaki yayın Ekim sonu. tazele.mjs §459g aynı kuralı uygular."
 }
