@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-01",
+ "tarih": "2026-12-02",
  "kodlar": [
   "ACSEL",
   "AHGAZ",
@@ -174,6 +174,7 @@
   "SARKY",
   "SDTTR",
   "SEGMN",
+  "SEKUR",
   "SELEC",
   "SELVA",
   "SILVR",
@@ -194,6 +195,7 @@
   "TKFEN",
   "TKNKA",
   "TMPOL",
+  "TUCLK",
   "TUREX",
   "TURGG",
   "UCAYM",
@@ -208,7 +210,7 @@
   "YUNSA",
   "ZEDUR"
  ],
- "sayi": 206,
+ "sayi": 208,
  "ilk_gorulme": {
   "AKHAN": "2026-08-18",
   "AKYHO": "2026-08-18",
@@ -1141,7 +1143,6 @@
   "SASA",
   "SEGYO",
   "SEKFK",
-  "SEKUR",
   "SERNT",
   "SEYKM",
   "SHTRP",
@@ -1181,7 +1182,6 @@
   "TSPOR",
   "TTKOM",
   "TTRAK",
-  "TUCLK",
   "TUKAS",
   "UFUK",
   "ULAS",
@@ -1217,8 +1217,8 @@
   "ZOREN",
   "ZRGYO"
  ],
- "evren_disi_sayi": 399,
- "pencere_sayi": 1,
+ "evren_disi_sayi": 397,
+ "pencere_sayi": 0,
  "dusen_son": [],
- "guncelleme": "2026-12-01 05:43 UTC — otomatik (KAP FR · kümülatif §299)"
+ "guncelleme": "2026-12-02 13:04 UTC — otomatik (KAP FR · kümülatif §299)"
 }

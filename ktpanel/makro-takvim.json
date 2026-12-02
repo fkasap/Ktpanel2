@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-01 05:44 UTC — otomatik (§319)",
+ "guncelleme": "2026-12-02 13:04 UTC — otomatik (§319)",
  "kaynak": "ForexFactory/FairEconomy haftalık takvim JSON",
  "olaylar": [
   {
@@ -159,7 +159,7 @@
    "ulke": "USD",
    "olay": "Non-Farm Employment Change",
    "etki": "High",
-   "beklenti": "94K",
+   "beklenti": "92K",
    "onceki": "165K"
   },
   {
