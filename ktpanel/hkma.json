@@ -1,29 +1,29 @@
 {
- "guncelleme": "2026-12-02",
- "alinma": "2026-12-02T13:03:53.168Z",
+ "guncelleme": "2026-12-03",
+ "alinma": "2026-12-03T17:13:22.382Z",
  "kaynak": "HKMA Monthly Statistical Bulletin (Actions yedeği · §516)",
  "veri": {
-  "ay": "2026-10",
+  "ay": "2026-11",
   "hkdUsd": {
-   "deger": 7.8455,
-   "fark": -0.002,
-   "bandKonum": 96
+   "deger": 7.831,
+   "fark": -0.014,
+   "bandKonum": 81
   },
   "aggrBalance": {
-   "deger": 53999,
-   "fark": -109
+   "deger": 54114,
+   "fark": 115
   },
   "hiborON": {
-   "deger": 2.77464,
-   "fark": -1.313
+   "deger": 4.20214,
+   "fark": 1.427
   },
   "hibor3M": {
-   "deger": 3.21256,
-   "fark": -0.029
+   "deger": 3.5,
+   "fark": 0.287
   },
   "y10": {
-   "deger": 3.838,
-   "fark": -0.149
+   "deger": 3.85,
+   "fark": 0.012
   },
   "bazFaiz": {
    "deger": 4.25
