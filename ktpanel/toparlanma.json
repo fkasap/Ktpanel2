@@ -1195,19 +1195,19 @@
    "dipten": 8.3,
    "beta": 1.44,
    "kalite": 0.43,
-   "skor": 3.81,
+   "skor": 3.82,
    "baski": false
   },
   {
    "k": "EUPWR",
    "s": "Industrials",
-   "w": 0.44,
+   "w": 0.43,
    "r3": -57.3,
    "dd": -69.7,
    "dipten": 7.5,
    "beta": 1.38,
    "kalite": 0.01,
-   "skor": 3.15,
+   "skor": 3.16,
    "baski": false
   },
   {
@@ -1225,37 +1225,25 @@
   {
    "k": "GESAN",
    "s": "Industrials",
-   "w": 0.3,
+   "w": 0.29,
    "r3": -52.9,
    "dd": -66.2,
    "dipten": 6.6,
    "beta": 1.24,
    "kalite": -0.2,
-   "skor": 2.39,
+   "skor": 2.4,
    "baski": true
   },
   {
    "k": "ARDYZ",
    "s": "Information Technology",
-   "w": 0.3,
+   "w": 0.29,
    "r3": -46.7,
    "dd": -54.1,
    "dipten": 0.5,
    "beta": 1.26,
    "kalite": 1.16,
    "skor": 2.22,
-   "baski": false
-  },
-  {
-   "k": "ONCSM",
-   "s": "Health Care",
-   "w": 0.05,
-   "r3": -47.4,
-   "dd": -67.3,
-   "dipten": 4.9,
-   "beta": 1.25,
-   "kalite": 1.59,
-   "skor": 2.2,
    "baski": false
   },
   {
@@ -1273,7 +1261,7 @@
   {
    "k": "GUBRF",
    "s": "Materials",
-   "w": 1.11,
+   "w": 1.08,
    "r3": -40,
    "dd": -44.9,
    "dipten": 7.1,
@@ -1291,7 +1279,7 @@
    "dipten": 0,
    "beta": 0.85,
    "kalite": -0.05,
-   "skor": 2.09,
+   "skor": 2.1,
    "baski": true
   },
   {
@@ -1309,7 +1297,7 @@
   {
    "k": "GENIL",
    "s": "Health Care",
-   "w": 0.26,
+   "w": 0.25,
    "r3": -60.6,
    "dd": -65.5,
    "dipten": 5.2,
@@ -1321,13 +1309,25 @@
   {
    "k": "CWENE",
    "s": "Industrials",
-   "w": 0.32,
+   "w": 0.31,
    "r3": -34.6,
    "dd": -57,
    "dipten": 31.5,
    "beta": 1.3,
    "kalite": -0.04,
-   "skor": 1.8,
+   "skor": 1.81,
+   "baski": false
+  },
+  {
+   "k": "EMPAE",
+   "s": "Consumer Discretionary",
+   "w": 0.06,
+   "r3": -56.8,
+   "dd": -74.8,
+   "dipten": 0.8,
+   "beta": 0.97,
+   "kalite": 0.79,
+   "skor": 1.57,
    "baski": false
   }
  ],
