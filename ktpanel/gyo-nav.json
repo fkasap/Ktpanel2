@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-04T08:03:16Z",
+ "guncelleme": "2026-12-04T13:56:16Z",
  "donem": "202606",
  "donem_etiket": "2026/06",
  "kaynak": "TSPB · tspbnad.matriksdata.com (resmî NAD tablosu)",
@@ -25,9 +25,9 @@
    "payNad": 38.41216716137884,
    "iskonto": 42.012294622227905,
    "borcluluk": 11.7,
-   "fiyat": 46.2,
+   "fiyat": 46.42,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": 20.3
+   "guncelIskonto": 20.8
   },
   "AHSGY": {
    "ad": "AHES GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -40,9 +40,9 @@
    "payNad": 7.0329626209009,
    "iskonto": 184.2329908109101,
    "borcluluk": 38.14,
-   "fiyat": 7.12,
+   "fiyat": 7.14,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": 1.2
+   "guncelIskonto": 1.5
   },
   "AKFGY": {
    "ad": "AKFEN GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -55,9 +55,9 @@
    "payNad": 9.15797686587311,
    "iskonto": -69.97153366648281,
    "borcluluk": 21.54,
-   "fiyat": 1.99,
+   "fiyat": 1.98,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -78.3
+   "guncelIskonto": -78.4
   },
   "AKMGY": {
    "ad": "AKMERKEZ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -70,9 +70,9 @@
    "payNad": 298.70777873784033,
    "iskonto": -20.045604098710733,
    "borcluluk": 18.98,
-   "fiyat": 177.7,
+   "fiyat": 178,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -40.5
+   "guncelIskonto": -40.4
   },
   "AKSGY": {
    "ad": "AKİŞ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -85,9 +85,9 @@
    "payNad": 18.043853830227743,
    "iskonto": -47.90469880523657,
    "borcluluk": 19.55,
-   "fiyat": 8.27,
+   "fiyat": 8.25,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -54.2
+   "guncelIskonto": -54.3
   },
   "ALGYO": {
    "ad": "ALARKO GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -100,9 +100,9 @@
    "payNad": 9.401238205659075,
    "iskonto": -57.239675114495434,
    "borcluluk": 39.2,
-   "fiyat": 2.54,
+   "fiyat": 2.55,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -73
+   "guncelIskonto": -72.9
   },
   "ASGYO": {
    "ad": "ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -115,9 +115,9 @@
    "payNad": 36.48243456752655,
    "iskonto": -66.1480925097228,
    "borcluluk": 0,
-   "fiyat": 8.53,
+   "fiyat": 8.66,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -76.6
+   "guncelIskonto": -76.3
   },
   "ATAGY": {
    "ad": "ATA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -130,9 +130,9 @@
    "payNad": 16.394682189473684,
    "iskonto": -27.720465312780686,
    "borcluluk": 20.85,
-   "fiyat": 6.46,
+   "fiyat": 6.28,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -60.6
+   "guncelIskonto": -61.7
   },
   "AGYO": {
    "ad": "ATAKULE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -145,9 +145,9 @@
    "payNad": 25.434338911673123,
    "iskonto": -68.9789460327633,
    "borcluluk": 15.43,
-   "fiyat": 5.51,
+   "fiyat": 5.54,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -78.3
+   "guncelIskonto": -78.2
   },
   "AVGYO": {
    "ad": "AVRASYA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -160,9 +160,9 @@
    "payNad": 48.176743548387094,
    "iskonto": -70.06854565519349,
    "borcluluk": 9.03,
-   "fiyat": 15.04,
+   "fiyat": 14.79,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -68.8
+   "guncelIskonto": -69.3
   },
   "AVPGY": {
    "ad": "AVRUPAKENT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -175,9 +175,9 @@
    "payNad": 114.7457640825,
    "iskonto": -51.196455531258586,
    "borcluluk": 20.37,
-   "fiyat": 47.32,
+   "fiyat": 48.2,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -58.8
+   "guncelIskonto": -58
   },
   "AAGYO": {
    "ad": "AĞAOĞLU AVRASYA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -190,9 +190,9 @@
    "payNad": 30.32208020256776,
    "iskonto": -47.82679851014866,
    "borcluluk": 14.95,
-   "fiyat": 6.94,
+   "fiyat": 6.84,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -77.1
+   "guncelIskonto": -77.4
   },
   "BEGYO": {
    "ad": "BATI EGE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -205,9 +205,9 @@
    "payNad": 7.093512898159509,
    "iskonto": -41.63681578595326,
    "borcluluk": 3.46,
-   "fiyat": 2.55,
+   "fiyat": 2.54,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -64.1
+   "guncelIskonto": -64.2
   },
   "DZGYO": {
    "ad": "DENİZ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -220,9 +220,9 @@
    "payNad": 16.6170514875,
    "iskonto": -49.32915742402402,
    "borcluluk": 22.08,
-   "fiyat": 7.32,
+   "fiyat": 7.48,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -55.9
+   "guncelIskonto": -55
   },
   "DGGYO": {
    "ad": "DOĞUŞ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -235,9 +235,9 @@
    "payNad": 49.24429597563719,
    "iskonto": -18.12249682694691,
    "borcluluk": 30.03,
-   "fiyat": 20.86,
+   "fiyat": 21.32,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -57.6
+   "guncelIskonto": -56.7
   },
   "EGEGY": {
    "ad": "EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -250,9 +250,9 @@
    "payNad": 37.739844545,
    "iskonto": -23.158136050557488,
    "borcluluk": 38.64,
-   "fiyat": 17.96,
+   "fiyat": 18.24,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -52.4
+   "guncelIskonto": -51.7
   },
   "EKGYO": {
    "ad": "EMLAK KONUT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -265,9 +265,9 @@
    "payNad": 56.353627253157896,
    "iskonto": -63.303160758225815,
    "borcluluk": 54.82,
-   "fiyat": 15.19,
+   "fiyat": 15.34,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -73
+   "guncelIskonto": -72.8
   },
   "EYGYO": {
    "ad": "EYG GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -280,9 +280,9 @@
    "payNad": 4.328668996889024,
    "iskonto": -45.24875887476502,
    "borcluluk": 34.83,
-   "fiyat": 1.72,
+   "fiyat": 1.71,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -60.3
+   "guncelIskonto": -60.5
   },
   "FZLGY": {
    "ad": "FUZUL GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -295,9 +295,9 @@
    "payNad": 3.3933171656,
    "iskonto": 304.91352058953555,
    "borcluluk": 64.1,
-   "fiyat": 6.78,
+   "fiyat": 6.88,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": 99.8
+   "guncelIskonto": 102.8
   },
   "HLGYO": {
    "ad": "HALK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -310,7 +310,7 @@
    "payNad": 17.46765511953125,
    "iskonto": -66.5667775094204,
    "borcluluk": 34.67,
-   "fiyat": 3.2,
+   "fiyat": 3.19,
    "fiyat_tarih": "2026-12-04",
    "guncelIskonto": -81.7
   },
@@ -325,9 +325,9 @@
    "payNad": 4.00687147685515,
    "iskonto": -36.85846889240116,
    "borcluluk": 49.74,
-   "fiyat": 1.05,
+   "fiyat": 1.06,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -73.8
+   "guncelIskonto": -73.5
   },
   "KGYO": {
    "ad": "KORAY GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -340,9 +340,9 @@
    "payNad": 8.5653193826962,
    "iskonto": 37.998356767395734,
    "borcluluk": 50.43,
-   "fiyat": 6.54,
+   "fiyat": 6.41,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -23.6
+   "guncelIskonto": -25.2
   },
   "KZGYO": {
    "ad": "KUZUGRUP GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -355,9 +355,9 @@
    "payNad": 68.40726609,
    "iskonto": -66.84562723181911,
    "borcluluk": 26.85,
-   "fiyat": 14.43,
+   "fiyat": 15.51,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -78.9
+   "guncelIskonto": -77.3
   },
   "KRGYO": {
    "ad": "KÖRFEZ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -370,9 +370,9 @@
    "payNad": 3.6350357737373735,
    "iskonto": -27.09837908210202,
    "borcluluk": 12.75,
-   "fiyat": 3.3,
+   "fiyat": 3.27,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -9.2
+   "guncelIskonto": -10
   },
   "KLGYO": {
    "ad": "KİLER GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -385,9 +385,9 @@
    "payNad": 28.973195313612695,
    "iskonto": -82.36300848184621,
    "borcluluk": 23.38,
-   "fiyat": 3.22,
+   "fiyat": 3.27,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -88.9
+   "guncelIskonto": -88.7
   },
   "LXGYO": {
    "ad": "LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -400,9 +400,9 @@
    "payNad": 12.13854489090909,
    "iskonto": 26.868583824520087,
    "borcluluk": 60.61,
-   "fiyat": 4.8,
+   "fiyat": 4.52,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -60.5
+   "guncelIskonto": -62.8
   },
   "MRGYO": {
    "ad": "MARTI GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -430,9 +430,9 @@
    "payNad": 6.9461545815462165,
    "iskonto": -63.28904043145598,
    "borcluluk": 22.58,
-   "fiyat": 1.99,
+   "fiyat": 2.17,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -71.4
+   "guncelIskonto": -68.8
   },
   "MSGYO": {
    "ad": "MİSTRAL GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -445,9 +445,9 @@
    "payNad": 7.782619320425373,
    "iskonto": -20.977761511996185,
    "borcluluk": 22.89,
-   "fiyat": 3.96,
+   "fiyat": 3.98,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -49.1
+   "guncelIskonto": -48.9
   },
   "NUGYO": {
    "ad": "NUROL GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -460,9 +460,9 @@
    "payNad": 22.604686197621575,
    "iskonto": -57.97331616574455,
    "borcluluk": 2.26,
-   "fiyat": 5.83,
+   "fiyat": 5.82,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -74.2
+   "guncelIskonto": -74.3
   },
   "PAGYO": {
    "ad": "PANORA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -475,9 +475,9 @@
    "payNad": 171.32464826436782,
    "iskonto": -12.038342686419723,
    "borcluluk": 10.66,
-   "fiyat": 102.7,
+   "fiyat": 102.9,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -40.1
+   "guncelIskonto": -39.9
   },
   "PSGYO": {
    "ad": "PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -520,9 +520,9 @@
    "payNad": 57.0447428655,
    "iskonto": -47.58500345860411,
    "borcluluk": 4.25,
-   "fiyat": 40.14,
+   "fiyat": 40.2,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -29.6
+   "guncelIskonto": -29.5
   },
   "SRVGY": {
    "ad": "SERVET GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -550,9 +550,9 @@
    "payNad": 287.67050747462685,
    "iskonto": -75.66660530670697,
    "borcluluk": 8.78,
-   "fiyat": 14.03,
+   "fiyat": 13.71,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -95.1
+   "guncelIskonto": -95.2
   },
   "SNGYO": {
    "ad": "SİNPAŞ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -580,9 +580,9 @@
    "payNad": 157.92192671,
    "iskonto": -36.67757094704459,
    "borcluluk": 21.66,
-   "fiyat": 80.5,
+   "fiyat": 80.75,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -49
+   "guncelIskonto": -48.9
   },
   "TDGYO": {
    "ad": "TREND GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -595,9 +595,9 @@
    "payNad": 2.871637782608696,
    "iskonto": 456.47686824496407,
    "borcluluk": 1.4,
-   "fiyat": 4.87,
+   "fiyat": 4.85,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": 69.6
+   "guncelIskonto": 68.9
   },
   "TSGYO": {
    "ad": "TSKB GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -610,9 +610,9 @@
    "payNad": 11.389767152307693,
    "iskonto": -42.492239635707584,
    "borcluluk": 11.88,
-   "fiyat": 4.07,
+   "fiyat": 4.06,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -64.3
+   "guncelIskonto": -64.4
   },
   "VKGYO": {
    "ad": "VAKIF GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -625,9 +625,9 @@
    "payNad": 8.92833944803577,
    "iskonto": -76.03137725155825,
    "borcluluk": 21.38,
-   "fiyat": 1.41,
+   "fiyat": 1.42,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -84.2
+   "guncelIskonto": -84.1
   },
   "VRGYO": {
    "ad": "VERA KONSEPT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -640,9 +640,9 @@
    "payNad": 1.9024163085365853,
    "iskonto": 9.334638830972764,
    "borcluluk": 74.81,
-   "fiyat": 0.79,
+   "fiyat": 0.8,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -58.5
+   "guncelIskonto": -57.9
   },
   "YGGYO": {
    "ad": "YENİ GİMAT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -655,9 +655,9 @@
    "payNad": 116.57939417162699,
    "iskonto": 102.43714738520877,
    "borcluluk": 5.14,
-   "fiyat": 183,
+   "fiyat": 188.4,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": 57
+   "guncelIskonto": 61.6
   },
   "ZERGY": {
    "ad": "ZERAY GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -670,9 +670,9 @@
    "payNad": 49.25310869169329,
    "iskonto": -76.44818711319967,
    "borcluluk": 20.87,
-   "fiyat": 3.88,
+   "fiyat": 3.78,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -92.1
+   "guncelIskonto": -92.3
   },
   "ZRGYO": {
    "ad": "ZİRAAT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -685,9 +685,9 @@
    "payNad": 19.951482668191467,
    "iskonto": -9.530533142897646,
    "borcluluk": 16.58,
-   "fiyat": 18.09,
+   "fiyat": 18.06,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -9.3
+   "guncelIskonto": -9.5
   },
   "OZKGY": {
    "ad": "ÖZAK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -700,9 +700,9 @@
    "payNad": 50.47327065763037,
    "iskonto": -69.2312390347301,
    "borcluluk": 22.1,
-   "fiyat": 10.92,
+   "fiyat": 10.98,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -78.4
+   "guncelIskonto": -78.2
   },
   "OZGYO": {
    "ad": "ÖZDERİCİ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -715,9 +715,9 @@
    "payNad": 14.566686241,
    "iskonto": -85.44624381327745,
    "borcluluk": 3.32,
-   "fiyat": 1.35,
+   "fiyat": 1.39,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -90.7
+   "guncelIskonto": -90.5
   },
   "IDGYO": {
    "ad": "İDEALİST GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -730,9 +730,9 @@
    "payNad": 3.6576978133333333,
    "iskonto": 40.525550833184184,
    "borcluluk": 45.01,
-   "fiyat": 2.33,
+   "fiyat": 2.15,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -36.3
+   "guncelIskonto": -41.2
   },
   "ISGYO": {
    "ad": "İŞ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
@@ -760,9 +760,9 @@
    "payNad": 6.854855771368643,
    "iskonto": -33.040166663002466,
    "borcluluk": 13.5,
-   "fiyat": 2.5,
+   "fiyat": 2.47,
    "fiyat_tarih": "2026-12-04",
-   "guncelIskonto": -63.5
+   "guncelIskonto": -64
   }
  }
 }
