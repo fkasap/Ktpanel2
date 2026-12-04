@@ -111,7 +111,9 @@ async function katmanSeriler(appSrc) {
 /* ── 2 · DOSYALAR ────────────────────────────────────────────────────────────────────────────── */
 async function katmanDosyalar() {
   const t = Date.now();
-  const atla = new Set(['saglik.json', 'package.json', 'package-lock.json', 'vercel.json']);
+  const atla = new Set(['saglik.json', 'package.json', 'package-lock.json', 'vercel.json', 'nabiz.json']);
+  /* §582: nabız — katman çalıştı ama içerik değişmediği için commit yoksa "durmuş" SAYILMAZ */
+  let NABIZ = {}; try { NABIZ = JSON.parse(await fs.readFile(path.join(DIZIN, 'nabiz.json'), 'utf8')).dosyalar || {}; } catch (e) {}
   const dosyalar = (await fs.readdir(DIZIN)).filter(f => /\.(json|csv)$/.test(f) && !atla.has(f)).sort();
   const onek = DIZIN === '.' ? '' : DIZIN + '/';
   const oto = [], borc = []; let hata = 0, sonHata = '';
@@ -130,7 +132,10 @@ async function katmanDosyalar() {
       const limit = Math.max(3, Math.ceil(m * 3));
       const kayit = { dosya: f, son: sonBot.toISOString().slice(0, 10), isGunu: yas, ritim: m, limit };
       oto.push(kayit);
-      if (yas > limit) ekle(yas > limit * 3 ? 'kritik' : 'uyari', 'dosyalar', f, f + ' otomasyonu durmuş görünüyor — bot son ' + kayit.son + ' yazdı (' + yas + ' iş günü; ritmi ~' + m + ' iş günü, eşik ' + limit + ')', 'Ritim bot commit geçmişinden öğrenildi. Katman tazele.mjs içinde atlanıyor, hata veriyor ya da veri değişmediği için commit edilmiyor olabilir — rapor/son-tazeleme.md\'ye bak.');
+      const nb = NABIZ[f] ? isGunuFark(new Date(NABIZ[f] + 'T12:00:00Z'), simdi) : null;
+      if (nb != null) kayit.nabiz = NABIZ[f];
+      if (yas > limit && nb != null && nb <= limit) { kayit.degismedi = true; }   /* çalışıyor, veri değişmiyor */
+      else if (yas > limit) ekle(yas > limit * 3 ? 'kritik' : 'uyari', 'dosyalar', f, f + ' otomasyonu durmuş görünüyor — bot son ' + kayit.son + ' yazdı (' + yas + ' iş günü; ritmi ~' + m + ' iş günü, eşik ' + limit + ')', 'Ritim bot commit geçmişinden öğrenildi. Katman tazele.mjs içinde atlanıyor, hata veriyor ya da veri değişmediği için commit edilmiyor olabilir — rapor/son-tazeleme.md\'ye bak.');
     } catch (e) { hata++; sonHata = String(e.message || e).slice(0, 60); }
   });
   if (hata) ekle(hata > dosyalar.length / 2 ? 'kritik' : 'uyari', 'dosyalar', 'github-api', 'Dosya geçmişi okunamadı: ' + hata + '/' + dosyalar.length + ' dosya', sonHata);

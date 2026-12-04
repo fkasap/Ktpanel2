@@ -49,7 +49,12 @@ const degisenler = [];
 let denetimDustu = false;
 
 const oku = async p => JSON.parse(await fs.readFile(path.join(KOK, p), 'utf8'));
-const yaz = async (p, d) => fs.writeFile(path.join(KOK, p), JSON.stringify(d, null, 1), 'utf8');
+/* §582 (4 Ara) NABIZ. Bekçi "otomasyon durdu mu"yu bot COMMIT geçmişinden okuyordu; ama içerik değişmeyince commit olmaz:
+   bist-takvim.json (sezon bitti, yeni açıklama yok) 10 iş günü, sec-tickers.json 6 iş günü "durmuş" göründü — ikisi de her tur ✓ çalışıyordu.
+   Artık her katman çalıştığını nabiz.json'a yazar (dosya → son başarılı tur günü); bekçi commit yaşı eşiği aşınca önce buraya bakar. */
+const NABIZ = {};
+const nabiz = (p) => { NABIZ[String(p).split('/').pop()] = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); };
+const yaz = async (p, d) => { nabiz(p); return fs.writeFile(path.join(KOK, p), JSON.stringify(d, null, 1), 'utf8'); };
 const varMi = async p => fs.access(path.join(KOK, p)).then(() => true, () => false);
 
 /* ── YAHOO: toplu kapanış fiyatı ────────────────────────────────────────────
@@ -1539,6 +1544,7 @@ async function bilancoTakvimIsle(tetikItems) {
     raporlar.push('### BIST bilanço takvimi (§459) — ✓ ' + yeni + ' şirket açıkladı (' + Object.keys(bu).filter(k => evren.has(k)).slice(0, 12).join(', ') + ') · beklenen ' + d.adet + ' · gerçekleşen ' + Object.keys(d.gerceklesen).length); }
   else if (d.donem === S.donem) raporlar.push('### BIST bilanço takvimi (§459) — ✓ ' + S.donem + ' · beklenen ' + Object.keys(d.beklenen).length + ' · gerçekleşen ' + Object.keys(d.gerceklesen).length + ' · bugün yeni açıklama yok');
   if (degisti) { await yaz(dosya, d); degisenler.push('bilanço takvimi (' + S.donem + ')'); }
+  else nabiz(dosya);   /* §582: değişiklik yok ama katman çalıştı */
 }
 
 async function bilancoTetik() {
@@ -7785,6 +7791,8 @@ async function bultenKesif() {
       (butceAsildi ? '\n- ⚠ TOPLAM BÜTÇE AŞILDI (11 dk) — kalan katmanlar ATLANDI. İş yeşil bitti; eksikler yukarıda listeli. Sonraki koşu kaldığı yerden tamamlar.' : '') +
       '\n- toplam: ' + Math.round((Date.now() - SURE_BASLA) / 1000) + ' sn');
   }
+  try { let eskiN = {}; try { eskiN = JSON.parse(await fs.readFile(path.join(KOK, 'nabiz.json'), 'utf8')).dosyalar || {}; } catch (e) {}
+    await fs.writeFile(path.join(KOK, 'nabiz.json'), JSON.stringify({ guncelleme: new Date().toISOString(), _aciklama: 'dosya → katmanının son BAŞARILI çalıştığı gün (TSİ). İçerik değişmese de yazılır; bekçi (saglik.mjs) "otomasyon durdu" kararında kullanır (§582).', dosyalar: Object.assign(eskiN, NABIZ) }, null, 1), 'utf8'); } catch (e) {}
   await fs.writeFile(path.join(process.cwd(), 'rapor/son-tazeleme.md'), raporlar.join('\n\n'), 'utf8');
 
   const cikti = process.env.GITHUB_OUTPUT;
