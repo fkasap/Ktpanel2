@@ -1,13 +1,13 @@
 {
- "guncelleme": "2026-11-26",
+ "guncelleme": "2026-12-04",
  "kaynak": "TCMB haftalık basın açıklaması (web) — swap stoku bileşeni EVDS'de yok (yurt dışı ikili swap, ağırlıkla Katar)",
- "swapStoku": 12.85,
+ "swapStoku": 27.22,
  "webDogrulama": {
-  "tarih": "13-11-2026",
-  "brut": 158.95,
-  "net": 41.26,
-  "swapHaricNet": 28.41,
-  "not": "swapStoku = net − swapHaricNet = 41,26 − 28,41 = 12,85. Kaynak: TCMB haftalık verisi (19 Kas yayını), Forbes TR aktarımı (brüt 161,06→158,95 · altın 104,04→99,70 · döviz 57,02→59,25 · net 41,18→41,26 · swap hariç 27,44→28,41). EVDS analitik net aynı gün 36,40 → tanım farkı 4,86 (6 Kas'ta 4,76). 20 Kas haftası bülteni 26 Kas 14:30'da yayımlanır — bu tur ÖNCESİ işlendi; analitik bilanço 17→24 Kas'ta net rezervde ~20 mlr $ düşüş gösteriyor (35,38 → 15,65)."
+  "tarih": "27-11-2026",
+  "brut": 136.66,
+  "net": 27.11,
+  "swapHaricNet": -0.11,
+  "not": "swapStoku = net − swapHaricNet = 27,11 − (−0,112) = 27,22. Kaynak: TCMB haftalık verisi (3 Ara yayını), Forbes TR aktarımı (brüt 141,97→136,66 · altın 91,6→86,33 · döviz 50,38→50,32 · net 24,19→27,11 · swap hariç 11,6→−0,112); Bloomberg HT aynı rakamlar. Swap hariç net EKSİYE döndü; net'in artması (+2,9) swap borçlanmasından: swap stoku bir haftada 12,6 → 27,2 (+14,6 mlr $)."
  },
  "aciklama": "Swap stoku yavaş değişen bir kalemdir (yurt dışı MB ikili anlaşmaları, ağırlıkla Katar ~15 mlr limit). Haftalık net rezerv hareketi ağırlıkla kur+bilançodan gelir. Bu dosya 'rezervleri güncelle' komutuyla web'den tazelenir; ara zamanlarda swap hariç net = canlı net − swapStoku olarak hesaplanır (net EVDS'den canlı).",
  "seri": [
@@ -49,6 +49,22 @@
    "swapHaric": 28.41,
    "swap": 12.85,
    "not": "Forbes TR 19 Kas; altın değerlemesi −4,3 mlr, döviz +2,2 mlr; swap stoku 13,74 → 12,85"
+  },
+  {
+   "h": "20 Kas",
+   "brut": 141.97,
+   "net": 24.19,
+   "swapHaric": 11.6,
+   "swap": 12.59,
+   "not": "Forbes TR 3 Ara (önceki hafta sütunu); haftada swap hariç net 28,41 → 11,6 (−16,8)"
+  },
+  {
+   "h": "27 Kas",
+   "brut": 136.66,
+   "net": 27.11,
+   "swapHaric": -0.11,
+   "swap": 27.22,
+   "not": "Forbes TR / Bloomberg HT 3 Ara; swap hariç net eksi · brüt 2,5 yılın dibi · swap stoku +14,6 mlr $"
   }
  ],
  "_553": "5 Kas: iki hafta (16 ve 23 Eki) gecikmeyle işlendi. EVDS bie_swaptektarf yalnız yurt içi swapı (alım 0 · satım 30 Eki 2,8 → 4 Kas 3,4 mlr $) verir; buradaki swapStoku yurt dışı ikili swap dahil toplam (net − swap hariç net), makine-okunur kaynağı yok → borç sınıfı c."

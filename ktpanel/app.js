@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261126f';
+const KTP_SURUM = '20261204a';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -777,7 +777,7 @@ async function abdSekme(){
           rh+=rSatir('JTSQUR','İstifa oranı — işçi güveni','%',true,false);
           /* §572: bu iki seri canlıda HİÇ gelmedi (FRED yanıtı null — EIA kodları FRED'de seri değil) ve rSatir boş satırı
              SESSİZCE atladığı için eksik görünmüyordu. Boşluk artık yazılır; kaynak borcu (EIA API anahtarı gerekir). */
-          const rEksik=(id,ad)=>S[id]?'':'<div class="kv"><span class="k">'+ad+'</span><span class="thin" style="color:var(--muted)">veri yok — FRED bu seriyi vermiyor (EIA kaynağı bağlı değil)</span></div>';
+          const rEksik=(id,ad)=>S[id]?'':'<div class="kv"><span class="k">'+ad+'</span><span class="thin" style="color:var(--muted)">EIA kaynağına bu turda ulaşılamadı</span></div>';
           rh+=rSatir('WCESTUS1','Ham petrol stoku (EIA, haftalık · varil)','mnK',true,false)||rEksik('WCESTUS1','Ham petrol stoku (EIA, haftalık)');
           rh+=rSatir('WPULEUS3','Rafineri kapasite kullanımı','%',true,false)||rEksik('WPULEUS3','Rafineri kapasite kullanımı');
           rh+=rSatir('DCOILWTICO','WTI spot','puan1',true,false);
@@ -2220,6 +2220,88 @@ async function stresInit(){
     ' Zincir genelde şu sırayla işler: <b>rezerv</b> (döviz talebi karşılanır) → <b>likidite</b> (TCMB TL\'yi kısar, TLREF yükselir) → <b>risk primi</b> ve <b>hisse</b> (yabancı ve yerli fiyatlar) → <b>fon akışı</b> (yerli yatırımcı çıkar) → <b>kredi kalitesi</b> (aylar sonra takip). İlk ikisi yanıyorsa sorun kaynakta, son ikisi yanıyorsa etki reel tarafa ulaşmıştır.'+
     '<br><span class="thin">Durum eşikten gelir; "kendi geçmişinde" sütunu yalnız bağlamdır ve göstergeye göre 25 gün ile 1 yıl arasında değişen kısa pencerelere bakar. Ağırlıklı skor yoktur. Her satırın ayrıntısı altında yazan sekmededir.</span></div>';
   el.classList.remove('thin'); el.innerHTML=h;
+  window.STRES_SON={G,duzey,ts:Date.now()};
+  try{ await stresPortfoy(G); }catch(e){}
+  try{ degisimKart(G,duzey,top); }catch(e){}
+}
+/* ═══ §581 STRES → PORTFÖY ÇEVİRİSİ ═══ Termometrede yanan (gergin/stres) her gösterge bir AKTARIM KANALI açar; kanal açıksa o kanala duyarlı
+   pozisyon bayrak alır. Kanal kapalıyken bayrak verilmez — kart "her zaman riskli" hisseleri değil, BU rejimde kırılgan olanları gösterir.
+     piyasa  (Hisse/Genişlik yanıyor)  → beta ≥ 1,10 (risk.json; XKTUM'a göre)
+     faiz    (Likidite yanıyor)        → sektör faiz duyarlılığı ≤ −0,35 (stres testinin SEKTOR_BETA sabiti) YA DA kalite z < −0,5
+     kur     (Rezerv yanıyor)          → sektör USD/TRY duyarlılığı ≤ −0,15 (girdisi ithal, geliri TL)
+     satış   (Fon akışı yanıyor)       → fon satış baskısı ≥ 0,5 günlük hacim YA DA çıkış süresi > 5 gün
+     kredi   (Kredi kalitesi yanıyor)  → Finans sektörü
+   Sektör duyarlılıkları ölçüm değil YARGIdır (stres testiyle aynı sabit); kartta böyle yazılır. */
+async function stresPortfoy(G){
+  const el=$('stresPoz'); if(!el) return;
+  const P=(typeof poz!=='undefined'?poz:[]).filter(p=>p.tip!=='nakit'&&p.kod&&p.adet*p.fiyat>0);
+  if(!P.length){ el.innerHTML=''; return; }
+  const yanik=ad=>{ const g=G.find(x=>x.ad===ad); return g?g.durum:0; };
+  const KAN={ piyasa:Math.max(yanik('Hisse'),yanik('Genişlik')), faiz:yanik('Likidite'), kur:yanik('Rezerv'), satis:yanik('Fon akışı'), kredi:yanik('Kredi kalitesi') };
+  const acik=Object.keys(KAN).filter(k=>KAN[k]>0);
+  if(!acik.length){ el.innerHTML='<div class="note" style="font-size:10.5px"><b>Portföyüne çevirisi:</b> hiçbir aktarım kanalı açık değil — bu rejimde pozisyon bazında bayrak yok.</div>'; return; }
+  const al=async u=>{ try{ return await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(20000)}).then(r=>r.json()); }catch(e){ return null; } };
+  let fm=(typeof FM!=='undefined'&&FM)?FM:await al('/fm.json');
+  const R={}, Hc={}; if(typeof MRISK!=='undefined'&&Object.keys(MRISK).length){ Object.assign(R,MRISK); } else { const rr=await al('/risk.json'); ((rr&&rr.hisseler)||[]).forEach(h=>R[h.k]={vol:h.vol,beta:h.beta}); }
+  if(typeof MHACIM!=='undefined'&&Object.keys(MHACIM).length){ Object.assign(Hc,MHACIM); } else { const mj=await al('/multiple.json'); ((mj&&mj.hisseler)||[]).forEach(h=>Hc[h.k]=h.hacim); }
+  const fp=await al('/fon-portfoy.json'); const BS={}; ((((fp||{}).tasfiye||{}).baski||{}).liste||[]).forEach(x=>{ BS[x.kod]=+x.deger||0; });
+  const top=P.reduce((a,p)=>a+p.adet*p.fiyat,0);
+  const AD={piyasa:'piyasa',faiz:'faiz',kur:'kur',satis:'satış',kredi:'kredi'};
+  const S=P.map(p=>{ const kod=String(p.kod).toUpperCase(), deg=p.adet*p.fiyat, d=fm&&fm.data?fm.data.find(x=>x.t===kod):null, sb=d?SEKTOR_BETA[d.s]:null, r=R[kod], hac=Hc[kod];
+    const B=[], ac=[];
+    if(KAN.piyasa&&r&&r.beta>=1.10){ B.push('piyasa'); ac.push('beta '+trN(r.beta,2)); }
+    if(KAN.faiz&&((sb&&sb[1]<=-0.35)||(d&&d.f&&d.f[2]!=null&&d.f[2]<-0.5))){ B.push('faiz'); ac.push(sb&&sb[1]<=-0.35?'sektör faiz duyarlı':'kalite '+trN(d.f[2],2)+'σ'); }
+    if(KAN.kur&&sb&&sb[0]<=-0.15){ B.push('kur'); ac.push('sektör kur duyarlı'); }
+    const cikis=hac?(deg/1e6)/(hac*0.20):null, bgun=(BS[kod]&&hac)?(BS[kod]/1e6)/hac:null;
+    if(KAN.satis&&((bgun!=null&&bgun>=0.5)||(cikis!=null&&cikis>5))){ B.push('satis'); ac.push(bgun!=null&&bgun>=0.5?'fon baskısı '+trN(bgun,1)+' gün':'çıkış '+trN(cikis,1)+' gün'); }
+    if(KAN.kredi&&d&&d.s==='Financials'){ B.push('kredi'); ac.push('banka'); }
+    if(!d) ac.push('faktör evreni dışı — faiz/kur/kredi kanalı ölçülemedi');
+    return { kod, w:top?deg/top*100:0, s:d?(SEKTOR_TR[d.s]||d.s):'evren dışı', beta:r?r.beta:null, B, ac, olculemedi:!d&&!r, kismi:!d };
+  }).sort((a,b)=>(b.B.length-a.B.length)||(b.w-a.w));
+  const iki=S.filter(x=>x.B.length>=2).reduce((a,x)=>a+x.w,0), bir=S.filter(x=>x.B.length>=1).reduce((a,x)=>a+x.w,0);
+  const cip=k=>'<span style="display:inline-block;padding:0 6px;margin-right:3px;border-radius:8px;font-size:9px;border:1px solid '+(KAN[k]===2?'var(--down)':'#E8933B')+';color:'+(KAN[k]===2?'var(--down)':'#E8933B')+'">'+AD[k]+'</span>';
+  el.innerHTML='<div class="lbl" style="margin-bottom:4px">PORTFÖYÜNE ÇEVİRİSİ <span class="thin">(açık kanallar: '+acik.map(k=>AD[k]).join(' · ')+')</span></div>'+
+    '<div style="overflow-x:auto"><table aria-label="Pozisyon kırılganlığı"><thead><tr><th>Pozisyon</th><th class="num">Ağırlık</th><th>Sektör</th><th class="num">Beta</th><th>Bu rejimde kırılgan olduğu kanallar</th><th>Dayanak</th></tr></thead><tbody>'+
+    S.map(x=>'<tr><td><b>'+esc(x.kod)+'</b></td><td class="num">%'+trN(x.w,1)+'</td><td class="thin">'+esc(x.s)+'</td><td class="num">'+(x.beta!=null?trN(x.beta,2):'—')+'</td><td>'+(x.B.length?x.B.map(cip).join(''):'<span class="thin">'+(x.olculemedi?'ölçülemedi':x.kismi?'yalnız piyasa/satış ölçüldü':'bayrak yok')+'</span>')+'</td><td class="thin" style="font-size:9.5px">'+esc(x.ac.join(' · '))+'</td></tr>').join('')+'</tbody></table></div>'+
+    '<div class="note" style="margin-top:6px;font-size:10.5px"><b>Okuma:</b> portföyün <b>%'+trN(bir,0)+'</b>\'i en az bir, <b>%'+trN(iki,0)+'</b>\'i iki ve üstü açık kanala duyarlı. Bayrak "sat" demek değildir; "bu pozisyonun tezini bugünkü rejimde yeniden oku" demektir. Aynı kanala yığılma asıl risktir: beş pozisyonun hepsi piyasa kanalından bayrak alıyorsa çeşitlendirme kâğıt üstündedir. '+
+    '<span class="thin">Beta ve kalite ölçümdür (risk.json, faktör modeli); sektör faiz/kur duyarlılıkları şok senaryosu kartındaki yargı katsayılarıdır. Kanal kapalıyken bayrak verilmez.</span></div>';
+}
+/* ═══ §580 SON ZİYARETTEN BERİ NE DEĞİŞTİ ═══ Her ziyarette bir anlık kayıt (tarayıcıda, gün başına bir tane, son 14 gün). Karşılaştırma tabanı:
+   BUGÜNDEN ÖNCEKİ en yakın kayıt. Satır üç kaynaktan: (1) termometre durum geçişleri, (2) toparlanma aşaması, (3) canlı seri kayıt
+   defterindeki (ESIK.seri) değerlerin kendi eşiğini aşan hareketleri. Eşikler "gürültü değil" ölçüsüdür, alarm değil. */
+function degisimKart(G,duzey,top){
+  const kart=$('degisimKart'), el=$('degisimBody'); if(!kart||!el) return;
+  let gizli=false; try{ gizli=localStorage.getItem('ktp_degisim_gizli')==='1'; }catch(e){}
+  const gz=$('degisimGizle'); if(gz&&!gz.__b){ gz.__b=1; gz.addEventListener('click',ev=>{ ev.preventDefault(); let g=false; try{ g=localStorage.getItem('ktp_degisim_gizli')==='1'; localStorage.setItem('ktp_degisim_gizli',g?'0':'1'); }catch(e){} el.style.display=g?'':'none'; gz.textContent=g?'gizle':'göster'; }); }
+  if(gizli){ el.style.display='none'; if(gz) gz.textContent='göster'; }
+  const ESK={cds:[10,'m'],vix:[3,'m'],politika:[0.01,'m'],aofm:[0.25,'m'],tufe:[0.05,'m'],pka12:[0.05,'m'],exante:[0.5,'m'],rek:[1,'m'],us10y:[0.10,'m'],usdtry:[1,'y'],brent:[4,'y'],altin:[3,'y'],dxy:[1,'y'],sp500:[2,'y'],xu100:[2.5,'y'],xktum:[2.5,'y']};
+  const AD=['NORMAL','GERGİN','STRES'], RK=['var(--up)','#E8933B','var(--down)'];
+  const bugun=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
+  const simdi={gun:bugun,ts:Date.now(),v:{},st:{},sd:{},dz:duzey,asama:(top&&top.asama!=null)?top.asama:null};
+  try{ Object.keys(ESK).forEach(k=>{ const s=window.ESIK&&ESIK.seri[k]; if(!s) return; let v=null; try{ v=s.oku(); }catch(e){} if(v!=null&&isFinite(v)) simdi.v[k]=+v; }); }catch(e){}
+  G.forEach(x=>{ simdi.st[x.ad]=x.durum; simdi.sd[x.ad]=x.deger; });
+  let L=[]; try{ L=JSON.parse(localStorage.getItem('ktp_anlik_v1')||'[]'); if(!Array.isArray(L)) L=[]; }catch(e){ L=[]; }
+  const taban=L.filter(x=>x.gun<bugun).sort((a,b)=>a.gun<b.gun?1:-1)[0]||null;
+  /* kaydet: aynı günün kaydı güncellenir; boş gelen değer eskisini silmez */
+  try{ const ay=L.find(x=>x.gun===bugun); if(ay){ Object.assign(ay.v,simdi.v); ay.st=simdi.st; ay.sd=simdi.sd; ay.dz=simdi.dz; ay.asama=simdi.asama; ay.ts=simdi.ts; } else L.push(simdi);
+    L=L.sort((a,b)=>a.gun<b.gun?-1:1).slice(-14); localStorage.setItem('ktp_anlik_v1',JSON.stringify(L)); }catch(e){}
+  const satir=(renk,ok,metin,alt)=>'<div style="display:flex;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--line)"><span style="color:'+renk+';font-weight:700;min-width:12px">'+ok+'</span><span style="flex:1">'+metin+(alt?' <span class="thin" style="font-size:9.5px">'+alt+'</span>':'')+'</span></div>';
+  const yanan=G.filter(x=>x.durum>0).sort((a,b)=>b.durum-a.durum);
+  const suAn='<div class="thin" style="font-size:9.5px;margin-top:6px">Şu an: '+(yanan.length?yanan.map(x=>'<span style="color:'+RK[x.durum]+'">'+esc(x.ad)+' '+x.deger+'</span>').join(' · '):'yanan gösterge yok')+'</div>';
+  if(!taban){ if($('degisimTag')) $('degisimTag').textContent='ilk kayıt alındı';
+    el.innerHTML='<div>Bu tarayıcıda karşılaştırılacak önceki gün kaydı yok. Bugünkü durum kaydedildi; bir sonraki gün açtığında değişenler burada listelenir.</div>'+suAn; return; }
+  const H=[];
+  if(taban.dz!=null&&taban.dz!==duzey) H.push([999,satir(RK[duzey],duzey>taban.dz?'▲':'▼','<b>Stres termometresi: '+AD[taban.dz]+' → '+AD[duzey]+'</b>','')]);
+  G.forEach(x=>{ const e=taban.st?taban.st[x.ad]:null; if(e!=null&&e!==x.durum) H.push([2+Math.abs(x.durum-e)*0.1,satir(RK[x.durum],x.durum>e?'▲':'▼','<b>'+esc(x.ad)+'</b>: '+AD[e]+' → '+AD[x.durum],(taban.sd&&taban.sd[x.ad]?esc(taban.sd[x.ad])+' → ':'')+x.deger+' · '+esc(x.sekme))]); });
+  if(taban.asama!=null&&simdi.asama!=null&&taban.asama!==simdi.asama) H.push([2.5,satir(simdi.asama>taban.asama?'var(--up)':'var(--down)',simdi.asama>taban.asama?'▲':'▼','<b>Toparlanma monitörü</b>: aşama '+taban.asama+' → '+simdi.asama,'Piyasa › Toparlanma')]);
+  Object.keys(ESK).forEach(k=>{ const a=taban.v?taban.v[k]:null, b=simdi.v[k]; if(a==null||b==null) return; const [es,tip]=ESK[k]; const fark=tip==='y'?(b/a-1)*100:(b-a); if(Math.abs(fark)<es) return;
+    const s=ESIK.seri[k]; const kotuYukari=/^(cds|vix|usdtry|brent|dxy|us10y|tufe|pka12)$/.test(k); const kotu=kotuYukari?fark>0:fark<0;
+    H.push([Math.abs(fark)/es,satir(kotu?'var(--down)':'var(--up)',fark>0?'▲':'▼','<b>'+esc(s.ad)+'</b>: '+ESIK.bicim(k,a)+' → '+ESIK.bicim(k,b),'('+(fark>0?'+':'−')+(tip==='y'?'%'+trN(Math.abs(fark),1):trN(Math.abs(fark),k==='cds'?0:2)+(s.birim==='bp'?' bp':s.birim==='%'?' puan':''))+')')]); });
+  H.sort((a,b)=>b[0]-a[0]);
+  const kacGun=Math.round((Date.parse(bugun)-Date.parse(taban.gun))/864e5);
+  if($('degisimTag')) $('degisimTag').textContent=(H.length?H.length+' değişiklik':'değişiklik yok')+' · taban '+fmkTar(taban.gun)+' ('+kacGun+' gün önce)';
+  el.innerHTML=(H.length?H.slice(0,12).map(x=>x[1]).join(''):'<div>'+fmkTar(taban.gun)+' tarihli ziyaretinden beri eşiğini aşan bir değişiklik yok.</div>')+suAn+
+    '<div class="thin" style="font-size:9px;margin-top:4px">Kayıt bu tarayıcıda tutulur (son 14 gün, günde bir). Seriler kendi "gürültü değil" eşiğini aşınca listelenir: CDS ±10 bp · VIX ±3 · kur ±%1 · endeks ±%2,5 · Brent ±%4 · faiz ve enflasyon verisinde her değişiklik.</div>';
 }
 async function toparlanmaInit(){
   const el=$('tpBody'); if(!el) return;
@@ -6340,7 +6422,7 @@ let HALKAARZ=null;
    iki tanımın sabit farkı birbirini götürür. Bülten günü seride yoksa eski hesap (köprüsüz) döner. */
 function rezervSwapHaricKopru(net, rj){
   const eski={ v:+((net.degerUSD)-(rj.swapStoku||0)).toFixed(1), kopru:false };
-  try{ const wd=rj.webDogrulama||{}; const S=net.seri||[]; if(!(wd.swapHaricNet>0)||!wd.tarih||!S.length) return eski;
+  try{ const wd=rj.webDogrulama||{}; const S=net.seri||[]; if(!isFinite(+wd.swapHaricNet)||wd.swapHaricNet===null||!wd.tarih||!S.length) return eski;   /* §582: bülten değeri EKSİ olabilir (27 Kas: −0,11) — '>0' koşulu köprüyü kapatıyordu */
     const iso=t=>{ const p=String(t).split('-'); return p[0].length===4?t:(p[2]+'-'+p[1]+'-'+p[0]); };
     const hedef=iso(wd.tarih); let baz=null; S.forEach(x=>{ if(iso(x.t)<=hedef) baz=x; });
     if(!baz||(Date.parse(hedef)-Date.parse(iso(baz.t)))/864e5>4) return eski;
