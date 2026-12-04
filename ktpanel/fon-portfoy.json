@@ -2338,7 +2338,7 @@
    }
   },
   "PKD": {
-   "ad": "PKD-PUSULA PORTFÖY İKİNCİ DENGE KATILIM SERBEST FON",
+   "ad": "PKD-PUSULA PORTFÖY İKİNCİ KATILIM HİSSE SENEDİ SERBEST FON (HİSSE SENEDİ YOĞUN",
    "donemler": {
     "2026-04": {
      "baslik": {
@@ -2593,10 +2593,10 @@
     "2026-08": {
      "baslik": {
       "kod": "PKD",
-      "ad": "PKD-PUSULA PORTFÖY İKİNCİ KATILIM HİSSE SENEDİ SERBEST FON (HİSSE SENEDİ",
+      "ad": "PKD-PUSULA PORTFÖY İKİNCİ KATILIM HİSSE SENEDİ SERBEST FON (HİSSE SENEDİ YOĞUN",
       "donem": "2026-08",
-      "fonToplamDegeri": 20843658.9,
-      "paySayisi": 22181851,
+      "fonToplamDegeri": 26460198.14,
+      "paySayisi": 26953095,
       "payFiyati": null,
       "aylikGetiri": null,
       "hisseOrtYuzde": 100,
@@ -2605,100 +2605,100 @@
      "hisse": [
       {
        "kod": "BIMAS",
-       "agirlik": 4.98,
-       "deger": 1039375,
-       "nominal": 2500
+       "agirlik": 12.56,
+       "deger": 3324000,
+       "nominal": 8000
       },
       {
        "kod": "TUPRS",
-       "agirlik": 4.66,
-       "deger": 971250,
-       "nominal": 2500
-      },
-      {
-       "kod": "ATATP",
-       "agirlik": 1.86,
-       "deger": 388750,
-       "nominal": 1250
+       "agirlik": 11.97,
+       "deger": 3168000,
+       "nominal": 8000
       },
       {
        "kod": "FADE",
-       "agirlik": 1.83,
-       "deger": 380160,
-       "nominal": 24000
-      },
-      {
-       "kod": "ORGE",
-       "agirlik": 1.82,
-       "deger": 379780,
-       "nominal": 17000
-      },
-      {
-       "kod": "FONET",
-       "agirlik": 1.8,
-       "deger": 375200,
-       "nominal": 80000
+       "agirlik": 4.12,
+       "deger": 1091430,
+       "nominal": 67000
       },
       {
        "kod": "EGGUB",
-       "agirlik": 1.79,
-       "deger": 371700,
-       "nominal": 3500
+       "agirlik": 4.03,
+       "deger": 1064850,
+       "nominal": 9300
+      },
+      {
+       "kod": "ORGE",
+       "agirlik": 3.92,
+       "deger": 1035440,
+       "nominal": 43000
       },
       {
        "kod": "GRSEL",
-       "agirlik": 1.79,
-       "deger": 372500,
-       "nominal": 1250
-      },
-      {
-       "kod": "LMKDC",
-       "agirlik": 1.79,
-       "deger": 372980,
-       "nominal": 17000
-      },
-      {
-       "kod": "NTGAZ",
-       "agirlik": 1.79,
-       "deger": 372900,
-       "nominal": 33000
-      },
-      {
-       "kod": "TUREX",
-       "agirlik": 1.78,
-       "deger": 370760,
-       "nominal": 62000
-      },
-      {
-       "kod": "ASELS",
-       "agirlik": 1.77,
-       "deger": 368837.5,
-       "nominal": 950
+       "agirlik": 3.88,
+       "deger": 1025375,
+       "nominal": 3250
       },
       {
        "kod": "RGYAS",
-       "agirlik": 1.76,
-       "deger": 367200,
-       "nominal": 1800
+       "agirlik": 3.86,
+       "deger": 1020000,
+       "nominal": 4800
       },
       {
-       "kod": "ARASE",
-       "agirlik": 1.72,
-       "deger": 359100,
-       "nominal": 3000
+       "kod": "ASELS",
+       "agirlik": 3.82,
+       "deger": 1010000,
+       "nominal": 2500
       },
       {
        "kod": "NETCD",
-       "agirlik": 1.69,
-       "deger": 352200,
-       "nominal": 3000
+       "agirlik": 3.79,
+       "deger": 1003860,
+       "nominal": 7800
+      },
+      {
+       "kod": "NTGAZ",
+       "agirlik": 3.78,
+       "deger": 999075,
+       "nominal": 86500
+      },
+      {
+       "kod": "ATATP",
+       "agirlik": 3.75,
+       "deger": 993002.5,
+       "nominal": 3170
+      },
+      {
+       "kod": "ARASE",
+       "agirlik": 3.73,
+       "deger": 986580,
+       "nominal": 8100
+      },
+      {
+       "kod": "LMKDC",
+       "agirlik": 3.73,
+       "deger": 987390,
+       "nominal": 40500
+      },
+      {
+       "kod": "TUREX",
+       "agirlik": 3.72,
+       "deger": 985500,
+       "nominal": 150000
+      },
+      {
+       "kod": "FONET",
+       "agirlik": 3.63,
+       "deger": 960890,
+       "nominal": 185500
       }
      ],
      "hisseToplam": {
-      "deger": 6842692.5,
+      "deger": 19655392.5,
       "grup": 100,
       "fpd": 100,
-      "ftd": 32.83,
+      "ftd": 74.29,
       "adet": 1
      },
      "islem": {
@@ -2706,22 +2706,22 @@
       "satis": {}
      },
      "varlik": {
-      "hisse": 32.83,
-      "nakit": 67.17,
-      "_portfoyDegeriYuzde": 32.83,
-      "_hazirDeger": 5.75,
-      "_alacak": 64.16,
-      "_borc": -2.73,
-      "_toplam": 100
+      "hisse": 74.29,
+      "nakit": 25.72,
+      "_portfoyDegeriYuzde": 74.28,
+      "_hazirDeger": 12.75,
+      "_alacak": 42.64,
+      "_borc": -29.67,
+      "_toplam": 100.01
      },
      "diger": [],
      "kaynak": {
-      "index": 1660368,
-      "objId": "4028328c9f52dc4001a0818bdcc54a45",
+      "index": 1660367,
+      "objId": "4028328c9f52dc4001a0818bdc064a3b",
       "yayin": "08.09.2026 18:04:28",
-      "islendi": "2026-11-30",
+      "islendi": "2026-12-04",
       "ek": 1,
-      "metinUz": 21654,
+      "metinUz": 21751,
       "islemIz": {
        "satisBolum": false,
        "alisBolum": false,
@@ -4190,182 +4190,6 @@
       }
      }
     },
-    "2026-05": {
-     "baslik": {
-      "kod": "VII",
-      "ad": "IVF-İSTANBULPORTFÖY KATILIM HİSSESENEDİ (TL) FONU(HSYF)",
-      "donem": "2026-05",
-      "fonToplamDegeri": 195450893.71,
-      "paySayisi": 31180654,
-      "payFiyati": 6.268338,
-      "aylikGetiri": -1.63,
-      "hisseOrtYuzde": 91.18,
-      "hisseDevirHizi": 0.28
-     },
-     "hisse": [
-      {
-       "kod": "EREGL",
-       "agirlik": 9.33,
-       "deger": 18235782.48,
-       "nominal": 465436
-      },
-      {
-       "kod": "ASELS",
-       "agirlik": 8.31,
-       "deger": 16249983.75,
-       "nominal": 42735
-      },
-      {
-       "kod": "BIMAS",
-       "agirlik": 7.17,
-       "deger": 14019578,
-       "nominal": 37586
-      },
-      {
-       "kod": "TUPRS",
-       "agirlik": 6.69,
-       "deger": 13081700.8,
-       "nominal": 55384
-      },
-      {
-       "kod": "MPARK",
-       "agirlik": 6.63,
-       "deger": 12952629,
-       "nominal": 28593
-      },
-      {
-       "kod": "MAVI",
-       "agirlik": 4.84,
-       "deger": 9452982.6,
-       "nominal": 229330
-      },
-      {
-       "kod": "ENJSA",
-       "agirlik": 4.75,
-       "deger": 9279088.2,
-       "nominal": 84509
-      },
-      {
-       "kod": "CIMSA",
-       "agirlik": 4.67,
-       "deger": 9135588.55,
-       "nominal": 180367
-      },
-      {
-       "kod": "EKGYO",
-       "agirlik": 4.53,
-       "deger": 8844407.8,
-       "nominal": 463058
-      },
-      {
-       "kod": "LOGO",
-       "agirlik": 3.93,
-       "deger": 7685039.6,
-       "nominal": 48578
-      },
-      {
-       "kod": "EBEBK",
-       "agirlik": 3.23,
-       "deger": 6320488.25,
-       "nominal": 77695
-      },
-      {
-       "kod": "KTLEV",
-       "agirlik": 3.19,
-       "deger": 6235226.5,
-       "nominal": 49407.5
-      },
-      {
-       "kod": "NTGAZ",
-       "agirlik": 3,
-       "deger": 5868151.84,
-       "nominal": 462788
-      },
-      {
-       "kod": "ARDYZ",
-       "agirlik": 2.99,
-       "deger": 5844489.4,
-       "nominal": 98558
-      },
-      {
-       "kod": "GRSEL",
-       "agirlik": 2.96,
-       "deger": 5785303.5,
-       "nominal": 18279
-      },
-      {
-       "kod": "LMKDC",
-       "agirlik": 2.94,
-       "deger": 5749275.2,
-       "nominal": 156656
-      },
-      {
-       "kod": "FONET",
-       "agirlik": 2.85,
-       "deger": 5577245.31,
-       "nominal": 1027117
-      },
-      {
-       "kod": "GUBRF",
-       "agirlik": 2.74,
-       "deger": 5350400,
-       "nominal": 9728
-      },
-      {
-       "kod": "ALBRK",
-       "agirlik": 2.57,
-       "deger": 5022335.84,
-       "nominal": 632536
-      },
-      {
-       "kod": "GRTHO",
-       "agirlik": 2.53,
-       "deger": 4947558.4,
-       "nominal": 24064
-      },
-      {
-       "kod": "GLRMK",
-       "agirlik": 2.5,
-       "deger": 4881189.6,
-       "nominal": 28696
-      }
-     ],
-     "hisseToplam": {
-      "deger": 180518444.62,
-      "grup": 100,
-      "fpd": 91.59,
-      "ftd": 92.35,
-      "adet": 1
-     },
-     "islem": {
-      "alis": {},
-      "satis": {}
-     },
-     "varlik": {
-      "hisse": 92.35,
-      "nakit": -0.84,
-      "_portfoyDegeriYuzde": 100.84,
-      "_hazirDeger": 0.07,
-      "_alacak": 0.01,
-      "_borc": -0.92,
-      "_toplam": 91.51
-     },
-     "diger": [],
-     "kaynak": {
-      "index": 1612637,
-      "objId": "4028328d9e2771a0019e8dca6db93b97",
-      "yayin": "03.06.2026 17:05:32",
-      "islendi": "2026-09-10",
-      "ek": 2,
-      "metinUz": 45039,
-      "islemIz": {
-       "satisBolum": true,
-       "alisBolum": true,
-       "satisUz": 10491,
-       "alisUz": 12225
-      }
-     }
-    },
     "2026-06": {
      "baslik": {
       "kod": "VII",
@@ -4891,6 +4715,188 @@
        "alisBolum": true,
        "satisUz": 8272,
        "alisUz": 2877
+      }
+     }
+    },
+    "2026-11": {
+     "baslik": {
+      "kod": "IVF",
+      "ad": "IVF-İSTANBULPORTFÖY KATILIM HİSSESENEDİ (TL) FONU(HSYF)",
+      "donem": "2026-11",
+      "fonToplamDegeri": 45656834.07,
+      "paySayisi": 8865388,
+      "payFiyati": 5.15001,
+      "aylikGetiri": -0.32,
+      "hisseOrtYuzde": 93.77,
+      "hisseDevirHizi": 0.15
+     },
+     "hisse": [
+      {
+       "kod": "ASELS",
+       "agirlik": 9.01,
+       "deger": 4114725,
+       "nominal": 12450
+      },
+      {
+       "kod": "TUPRS",
+       "agirlik": 8.69,
+       "deger": 3967400,
+       "nominal": 11950
+      },
+      {
+       "kod": "BIMAS",
+       "agirlik": 8.45,
+       "deger": 3855800,
+       "nominal": 10400
+      },
+      {
+       "kod": "EREGL",
+       "agirlik": 7.23,
+       "deger": 3298660,
+       "nominal": 101000
+      },
+      {
+       "kod": "ENJSA",
+       "agirlik": 5.37,
+       "deger": 2452655.6,
+       "nominal": 23182
+      },
+      {
+       "kod": "EKGYO",
+       "agirlik": 4.83,
+       "deger": 2204330,
+       "nominal": 137000
+      },
+      {
+       "kod": "MPARK",
+       "agirlik": 4.57,
+       "deger": 2088648.5,
+       "nominal": 5042
+      },
+      {
+       "kod": "LOGO",
+       "agirlik": 4.4,
+       "deger": 2010194.1,
+       "nominal": 17587
+      },
+      {
+       "kod": "GRSEL",
+       "agirlik": 4.2,
+       "deger": 1918910.7,
+       "nominal": 8211
+      },
+      {
+       "kod": "GUBRF",
+       "agirlik": 4.16,
+       "deger": 1899450,
+       "nominal": 6700
+      },
+      {
+       "kod": "EBEBK",
+       "agirlik": 4.1,
+       "deger": 1870400,
+       "nominal": 28000
+      },
+      {
+       "kod": "ALBRK",
+       "agirlik": 4.03,
+       "deger": 1840800,
+       "nominal": 240000
+      },
+      {
+       "kod": "ARDYZ",
+       "agirlik": 4.01,
+       "deger": 1830150,
+       "nominal": 41500
+      },
+      {
+       "kod": "MAVI",
+       "agirlik": 3.39,
+       "deger": 1550000,
+       "nominal": 50000
+      },
+      {
+       "kod": "ORGE",
+       "agirlik": 3.02,
+       "deger": 1378980,
+       "nominal": 81500
+      },
+      {
+       "kod": "CIMSA",
+       "agirlik": 3,
+       "deger": 1368000,
+       "nominal": 36000
+      },
+      {
+       "kod": "NTGAZ",
+       "agirlik": 3,
+       "deger": 1371809.52,
+       "nominal": 163896
+      },
+      {
+       "kod": "GLRMK",
+       "agirlik": 2.9,
+       "deger": 1322500,
+       "nominal": 11500
+      },
+      {
+       "kod": "TCKRC",
+       "agirlik": 2.72,
+       "deger": 1243263.8,
+       "nominal": 10474
+      },
+      {
+       "kod": "FONET",
+       "agirlik": 2.68,
+       "deger": 1222200,
+       "nominal": 315000
+      },
+      {
+       "kod": "ENERY",
+       "agirlik": 2.04,
+       "deger": 932480,
+       "nominal": 64000
+      },
+      {
+       "kod": "KTLEV",
+       "agirlik": 0,
+       "deger": 5.25,
+       "nominal": 0.71
+      }
+     ],
+     "hisseToplam": {
+      "deger": 43741362.47,
+      "grup": 100,
+      "fpd": 94.49,
+      "ftd": 95.8,
+      "adet": 1
+     },
+     "islem": {
+      "alis": {},
+      "satis": {}
+     },
+     "varlik": {
+      "hisse": 95.8,
+      "nakit": -1.4,
+      "_portfoyDegeriYuzde": 101.4,
+      "_hazirDeger": 0.26,
+      "_alacak": 0.89,
+      "_borc": -2.54,
+      "_toplam": 94.4
+     },
+     "diger": [],
+     "kaynak": {
+      "index": 1705053,
+      "objId": "4028328ca1fcb99401a235ca2def35e1",
+      "yayin": "02.12.2026 11:17:01",
+      "islendi": "2026-12-04",
+      "ek": 2,
+      "metinUz": 35608,
+      "islemIz": {
+       "satisBolum": true,
+       "alisBolum": true,
+       "satisUz": 6791,
+       "alisUz": 3279
       }
      }
     }
@@ -7593,7 +7599,7 @@
     },
     "2026-09": {
      "baslik": {
-      "kod": "KLH",
+      "kod": null,
       "ad": null,
       "donem": "2026-09",
       "fonToplamDegeri": null,
@@ -7605,52 +7611,82 @@
      },
      "hisse": [
       {
-       "kod": "YUNSA",
-       "agirlik": 32.51,
-       "deger": 35950361.6,
-       "nominal": 4884560
+       "kod": "EKSUN",
+       "agirlik": 28.19,
+       "deger": 30359887.5,
+       "nominal": 5470250
       },
       {
-       "kod": "EKSUN",
-       "agirlik": 30.32,
-       "deger": 33530074.92,
-       "nominal": 6008974
+       "kod": "YUNSA",
+       "agirlik": 27.44,
+       "deger": 29550251,
+       "nominal": 3898450
       },
       {
        "kod": "GUBRF",
-       "agirlik": 8.66,
-       "deger": 9575000,
-       "nominal": 20000
+       "agirlik": 5.6,
+       "deger": 6030000,
+       "nominal": 12000
       },
       {
        "kod": "MEGMT",
-       "agirlik": 4.18,
-       "deger": 4620000,
-       "nominal": 100000
-      },
-      {
-       "kod": "MPARK",
-       "agirlik": 2.89,
-       "deger": 3200625,
-       "nominal": 7500
+       "agirlik": 5.01,
+       "deger": 5391200,
+       "nominal": 115000
       },
       {
        "kod": "GLRMK",
-       "agirlik": 2.15,
-       "deger": 2374500,
-       "nominal": 15000
+       "agirlik": 4.11,
+       "deger": 4425000,
+       "nominal": 25000
       },
       {
-       "kod": "KVR",
-       "agirlik": 1.93,
-       "deger": 2131083.74,
-       "nominal": 1623135
+       "kod": "MPARK",
+       "agirlik": 4.11,
+       "deger": 4430000,
+       "nominal": 10000
+      },
+      {
+       "kod": "SARKY",
+       "agirlik": 3.38,
+       "deger": 3642000,
+       "nominal": 150000
+      },
+      {
+       "kod": "LMKDC",
+       "agirlik": 3.14,
+       "deger": 3384000,
+       "nominal": 150000
       },
       {
        "kod": "CIMSA",
-       "agirlik": 1.58,
-       "deger": 1751200,
-       "nominal": 40000
+       "agirlik": 2.97,
+       "deger": 3196200,
+       "nominal": 70000
+      },
+      {
+       "kod": "MAVI",
+       "agirlik": 2.61,
+       "deger": 2812500,
+       "nominal": 75000
+      },
+      {
+       "kod": "ALBRK",
+       "agirlik": 2.55,
+       "deger": 2745000,
+       "nominal": 300000
+      },
+      {
+       "kod": "KVR",
+       "agirlik": 2.35,
+       "deger": 2525820.61,
+       "nominal": 1909300
+      },
+      {
+       "kod": "EREGL",
+       "agirlik": 1.83,
+       "deger": 1970000,
+       "nominal": 50000
       }
      ],
      "hisseToplam": null,
@@ -7661,12 +7697,12 @@
      "varlik": null,
      "diger": [],
      "kaynak": {
-      "index": 1661042,
-      "objId": "4028328c9f52dc3f01a0864fd57673a8",
-      "yayin": "09.09.2026 16:55:38",
-      "islendi": "2026-11-30",
+      "index": 1664217,
+      "objId": "4028328da09bf08e01a0aac5405101b3",
+      "yayin": "16.09.2026 18:17:35",
+      "islendi": "2026-12-04",
       "ek": 1,
-      "metinUz": 71731,
+      "metinUz": 70814,
       "islemIz": {
        "satisBolum": false,
        "alisBolum": false,
@@ -8127,7 +8163,7 @@
       "index": 1658600,
       "objId": "4028328d9f52dddd01a0679523c365c5",
       "yayin": "03.09.2026 18:18:10",
-      "islendi": "2026-11-30",
+      "islendi": "2026-12-04",
       "ek": 1,
       "metinUz": 23960,
       "islemIz": {
@@ -8642,273 +8678,6 @@
       }
      }
     },
-    "2026-05": {
-     "baslik": {
-      "kod": "KHC",
-      "ad": "KHC-PARDUS PYŞ KATILIM HİSSE SENEDİ (TL) FONU (HSYF)",
-      "donem": "2026-05",
-      "fonToplamDegeri": 126481517.92,
-      "paySayisi": 57835870,
-      "payFiyati": 2.186904,
-      "aylikGetiri": 2.18,
-      "hisseOrtYuzde": 84.73,
-      "hisseDevirHizi": 0.57
-     },
-     "hisse": [
-      {
-       "kod": "ALBRK",
-       "agirlik": 5.65,
-       "deger": 7146000,
-       "nominal": 900000
-      },
-      {
-       "kod": "ASELS",
-       "agirlik": 5.11,
-       "deger": 6464250,
-       "nominal": 17000
-      },
-      {
-       "kod": "KTLEV",
-       "agirlik": 4.99,
-       "deger": 6310000,
-       "nominal": 50000
-      },
-      {
-       "kod": "GLRMK",
-       "agirlik": 4.71,
-       "deger": 5953500,
-       "nominal": 35000
-      },
-      {
-       "kod": "EKGYO",
-       "agirlik": 4.53,
-       "deger": 5730000,
-       "nominal": 300000
-      },
-      {
-       "kod": "ORGE",
-       "agirlik": 4.03,
-       "deger": 5100000,
-       "nominal": 50000
-      },
-      {
-       "kod": "KRDMD",
-       "agirlik": 3.93,
-       "deger": 4967500,
-       "nominal": 125000
-      },
-      {
-       "kod": "EGEPO",
-       "agirlik": 3.85,
-       "deger": 4865000,
-       "nominal": 250000
-      },
-      {
-       "kod": "BIMAS",
-       "agirlik": 3.83,
-       "deger": 4849000,
-       "nominal": 13000
-      },
-      {
-       "kod": "KGYO",
-       "agirlik": 3.51,
-       "deger": 4434500,
-       "nominal": 350000
-      },
-      {
-       "kod": "OBAMS",
-       "agirlik": 3.46,
-       "deger": 4378000,
-       "nominal": 550000
-      },
-      {
-       "kod": "GUBRF",
-       "agirlik": 3.04,
-       "deger": 3850000,
-       "nominal": 7000
-      },
-      {
-       "kod": "GOKNR",
-       "agirlik": 2.91,
-       "deger": 3684000,
-       "nominal": 150000
-      },
-      {
-       "kod": "ALKIM",
-       "agirlik": 2.79,
-       "deger": 3530000,
-       "nominal": 200000
-      },
-      {
-       "kod": "KATMR",
-       "agirlik": 2.71,
-       "deger": 3425000,
-       "nominal": 1250000
-      },
-      {
-       "kod": "KARSN",
-       "agirlik": 2.53,
-       "deger": 3197500,
-       "nominal": 250000
-      },
-      {
-       "kod": "CANTE",
-       "agirlik": 2.4,
-       "deger": 3040000,
-       "nominal": 2000000
-      },
-      {
-       "kod": "GRSEL",
-       "agirlik": 2,
-       "deger": 2532000,
-       "nominal": 8000
-      },
-      {
-       "kod": "AHGAZ",
-       "agirlik": 1.95,
-       "deger": 2469000,
-       "nominal": 75000
-      },
-      {
-       "kod": "BRLSM",
-       "agirlik": 1.93,
-       "deger": 2440100,
-       "nominal": 130000
-      },
-      {
-       "kod": "AKHAN",
-       "agirlik": 1.85,
-       "deger": 2339200,
-       "nominal": 80000
-      },
-      {
-       "kod": "BSOKE",
-       "agirlik": 1.82,
-       "deger": 2307600,
-       "nominal": 60000
-      },
-      {
-       "kod": "EUPWR",
-       "agirlik": 1.81,
-       "deger": 2283000,
-       "nominal": 30000
-      },
-      {
-       "kod": "IZFAS",
-       "agirlik": 1.57,
-       "deger": 1980000,
-       "nominal": 30000
-      },
-      {
-       "kod": "KCAER",
-       "agirlik": 1.54,
-       "deger": 1951507.29,
-       "nominal": 150000.56
-      },
-      {
-       "kod": "PNSUT",
-       "agirlik": 1.38,
-       "deger": 1743750,
-       "nominal": 125000
-      },
-      {
-       "kod": "PASEU",
-       "agirlik": 1.37,
-       "deger": 1737000,
-       "nominal": 15000
-      },
-      {
-       "kod": "KBORU",
-       "agirlik": 1.36,
-       "deger": 1716720,
-       "nominal": 69000
-      },
-      {
-       "kod": "RUBNS",
-       "agirlik": 1.24,
-       "deger": 1569000,
-       "nominal": 50000
-      },
-      {
-       "kod": "CIMSA",
-       "agirlik": 1,
-       "deger": 1266250,
-       "nominal": 25000
-      },
-      {
-       "kod": "MAVI",
-       "agirlik": 0.98,
-       "deger": 1236600,
-       "nominal": 30000
-      },
-      {
-       "kod": "SUWEN",
-       "agirlik": 0.72,
-       "deger": 916800,
-       "nominal": 120000
-      },
-      {
-       "kod": "MERKO",
-       "agirlik": 0.04,
-       "deger": 44751.48,
-       "nominal": 21937
-      },
-      {
-       "kod": "DAPGM",
-       "agirlik": 0,
-       "deger": 1.81,
-       "nominal": 0.19
-      },
-      {
-       "kod": "EKSUN",
-       "agirlik": 0,
-       "deger": 3.39,
-       "nominal": 0.43
-      },
-      {
-       "kod": "TNZTP",
-       "agirlik": 0,
-       "deger": 22.19,
-       "nominal": 0.88
-      }
-     ],
-     "hisseToplam": {
-      "deger": 109457556.16,
-      "grup": 100,
-      "fpd": 87.19,
-      "ftd": 86.54,
-      "adet": 1
-     },
-     "islem": {
-      "alis": {},
-      "satis": {}
-     },
-     "varlik": {
-      "hisse": 86.54,
-      "fon": 4.77,
-      "nakit": 0.72,
-      "_portfoyDegeriYuzde": 99.28,
-      "_hazirDeger": 3.51,
-      "_alacak": 1.28,
-      "_borc": -4.07,
-      "_toplam": 92.03
-     },
-     "diger": [],
-     "kaynak": {
-      "index": 1612130,
-      "objId": "4028328c9e276fa9019e882bd6e400f3",
-      "yayin": "02.06.2026 18:13:28",
-      "islendi": "2026-09-10",
-      "ek": 1,
-      "metinUz": 29987,
-      "islemIz": {
-       "satisBolum": false,
-       "alisBolum": false,
-       "satisUz": 0,
-       "alisUz": 0
-      }
-     }
-    },
     "2026-09": {
      "baslik": {
       "kod": "KHC",
@@ -9320,6 +9089,212 @@
        "alisUz": 0
       }
      }
+    },
+    "2026-11": {
+     "baslik": {
+      "kod": "KHC",
+      "ad": "KHC-PARDUS PYŞ KATILIM HİSSE SENEDİ (TL) FONU (HSYF)",
+      "donem": "2026-11",
+      "fonToplamDegeri": 28453635.59,
+      "paySayisi": 19647143,
+      "payFiyati": 1.448233,
+      "aylikGetiri": 1.96,
+      "hisseOrtYuzde": 100,
+      "hisseDevirHizi": 0.13
+     },
+     "hisse": [
+      {
+       "kod": "BIMAS",
+       "agirlik": 7.82,
+       "deger": 2224500,
+       "nominal": 6000
+      },
+      {
+       "kod": "ASELS",
+       "agirlik": 7.55,
+       "deger": 2148250,
+       "nominal": 6500
+      },
+      {
+       "kod": "TUPRS",
+       "agirlik": 6.42,
+       "deger": 1826000,
+       "nominal": 5500
+      },
+      {
+       "kod": "EKGYO",
+       "agirlik": 5.94,
+       "deger": 1689450,
+       "nominal": 105000
+      },
+      {
+       "kod": "ENJSA",
+       "agirlik": 5.02,
+       "deger": 1428300,
+       "nominal": 13500
+      },
+      {
+       "kod": "EREGL",
+       "agirlik": 4.1,
+       "deger": 1167595,
+       "nominal": 35750
+      },
+      {
+       "kod": "KRDMD",
+       "agirlik": 3.88,
+       "deger": 1105320,
+       "nominal": 30500
+      },
+      {
+       "kod": "ALKIM",
+       "agirlik": 3.6,
+       "deger": 1024725,
+       "nominal": 97500
+      },
+      {
+       "kod": "CIMSA",
+       "agirlik": 3.44,
+       "deger": 978500,
+       "nominal": 25750
+      },
+      {
+       "kod": "MPARK",
+       "agirlik": 3.28,
+       "deger": 932062.5,
+       "nominal": 2250
+      },
+      {
+       "kod": "CWENE",
+       "agirlik": 3.24,
+       "deger": 921015,
+       "nominal": 48500
+      },
+      {
+       "kod": "GUBRF",
+       "agirlik": 2.99,
+       "deger": 850500,
+       "nominal": 3000
+      },
+      {
+       "kod": "ALTNY",
+       "agirlik": 2.81,
+       "deger": 798400,
+       "nominal": 80000
+      },
+      {
+       "kod": "AYDEM",
+       "agirlik": 2.64,
+       "deger": 751640,
+       "nominal": 43000
+      },
+      {
+       "kod": "KCAER",
+       "agirlik": 2.59,
+       "deger": 735880.68,
+       "nominal": 72500.56
+      },
+      {
+       "kod": "EBEBK",
+       "agirlik": 2.58,
+       "deger": 734800,
+       "nominal": 11000
+      },
+      {
+       "kod": "YEOTK",
+       "agirlik": 2.53,
+       "deger": 718770,
+       "nominal": 28500
+      },
+      {
+       "kod": "GENIL",
+       "agirlik": 2.49,
+       "deger": 708750,
+       "nominal": 175000
+      },
+      {
+       "kod": "LMKDC",
+       "agirlik": 2.39,
+       "deger": 678710,
+       "nominal": 33500
+      },
+      {
+       "kod": "TKFEN",
+       "agirlik": 2.3,
+       "deger": 654500,
+       "nominal": 3500
+      },
+      {
+       "kod": "ORGE",
+       "agirlik": 2.26,
+       "deger": 642960,
+       "nominal": 38000
+      },
+      {
+       "kod": "KMPUR",
+       "agirlik": 2.12,
+       "deger": 603000,
+       "nominal": 60000
+      },
+      {
+       "kod": "RALYH",
+       "agirlik": 0.12,
+       "deger": 34480,
+       "nominal": 8000
+      },
+      {
+       "kod": "EKSUN",
+       "agirlik": 0,
+       "deger": 1.63,
+       "nominal": 0.43
+      },
+      {
+       "kod": "KTLEV",
+       "agirlik": 0,
+       "deger": 5.71,
+       "nominal": 0.77
+      },
+      {
+       "kod": "TNZTP",
+       "agirlik": 0,
+       "deger": 18.25,
+       "nominal": 0.88
+      }
+     ],
+     "hisseToplam": {
+      "deger": 23358134.21,
+      "grup": 100,
+      "fpd": 100,
+      "ftd": 82.11,
+      "adet": 1
+     },
+     "islem": {
+      "alis": {},
+      "satis": {}
+     },
+     "varlik": {
+      "hisse": 82.11,
+      "nakit": 17.91,
+      "_portfoyDegeriYuzde": 82.09,
+      "_hazirDeger": 18.86,
+      "_alacak": 0,
+      "_borc": -0.95,
+      "_toplam": 100.02
+     },
+     "diger": [],
+     "kaynak": {
+      "index": 1704805,
+      "objId": "4028328da1fcbb9e01a23227aa4a0e97",
+      "yayin": "01.12.2026 18:12:17",
+      "islendi": "2026-12-04",
+      "ek": 1,
+      "metinUz": 22404,
+      "islemIz": {
+       "satisBolum": false,
+       "alisBolum": false,
+       "satisUz": 0,
+       "alisUz": 0
+      }
+     }
     }
    }
   },
@@ -9519,208 +9494,6 @@
        "alisBolum": true,
        "satisUz": 6960,
        "alisUz": 5444
-      }
-     }
-    },
-    "2026-05": {
-     "baslik": {
-      "kod": "PHK",
-      "ad": "PHK-PHİLLİP PORTFÖY KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ",
-      "donem": "2026-05",
-      "fonToplamDegeri": 80928041.09,
-      "paySayisi": 52148316,
-      "payFiyati": 1.551882,
-      "aylikGetiri": 3.85,
-      "hisseOrtYuzde": 83.88,
-      "hisseDevirHizi": 1.1
-     },
-     "hisse": [
-      {
-       "kod": "TUPRS",
-       "agirlik": 8.76,
-       "deger": 7086000,
-       "nominal": 30000
-      },
-      {
-       "kod": "LOGO",
-       "agirlik": 7.69,
-       "deger": 6225802.8,
-       "nominal": 39354
-      },
-      {
-       "kod": "BIMAS",
-       "agirlik": 6.92,
-       "deger": 5595000,
-       "nominal": 15000
-      },
-      {
-       "kod": "KARSN",
-       "agirlik": 5.02,
-       "deger": 4058919.29,
-       "nominal": 317351
-      },
-      {
-       "kod": "AKFYE",
-       "agirlik": 4.89,
-       "deger": 3959000,
-       "nominal": 185000
-      },
-      {
-       "kod": "EREGL",
-       "agirlik": 4.84,
-       "deger": 3918000,
-       "nominal": 100000
-      },
-      {
-       "kod": "RGYAS",
-       "agirlik": 4.75,
-       "deger": 3844000,
-       "nominal": 20000
-      },
-      {
-       "kod": "GESAN",
-       "agirlik": 4.66,
-       "deger": 3775000,
-       "nominal": 50000
-      },
-      {
-       "kod": "AVPGY",
-       "agirlik": 4.25,
-       "deger": 3443000,
-       "nominal": 55000
-      },
-      {
-       "kod": "ENJSA",
-       "agirlik": 4.21,
-       "deger": 3403800,
-       "nominal": 31000
-      },
-      {
-       "kod": "MAVI",
-       "agirlik": 4.13,
-       "deger": 3338820,
-       "nominal": 81000
-      },
-      {
-       "kod": "ALBRK",
-       "agirlik": 3.93,
-       "deger": 3176000,
-       "nominal": 400000
-      },
-      {
-       "kod": "TUKAS",
-       "agirlik": 3.78,
-       "deger": 3060700,
-       "nominal": 1270000
-      },
-      {
-       "kod": "EKGYO",
-       "agirlik": 3.54,
-       "deger": 2865000,
-       "nominal": 150000
-      },
-      {
-       "kod": "GOLTS",
-       "agirlik": 3.39,
-       "deger": 2744000,
-       "nominal": 8000
-      },
-      {
-       "kod": "YIGIT",
-       "agirlik": 3,
-       "deger": 2428000,
-       "nominal": 100000
-      },
-      {
-       "kod": "ASELS",
-       "agirlik": 2.35,
-       "deger": 1901250,
-       "nominal": 5000
-      },
-      {
-       "kod": "CIMSA",
-       "agirlik": 1.88,
-       "deger": 1519500,
-       "nominal": 30000
-      },
-      {
-       "kod": "PETKM",
-       "agirlik": 1.37,
-       "deger": 1105000,
-       "nominal": 50000
-      },
-      {
-       "kod": "ALTNY",
-       "agirlik": 0.97,
-       "deger": 783552,
-       "nominal": 46200
-      }
-     ],
-     "hisseToplam": {
-      "deger": 68230344.09,
-      "grup": 100,
-      "fpd": 83.38,
-      "ftd": 84.33,
-      "adet": 1
-     },
-     "islem": {
-      "alis": {},
-      "satis": {}
-     },
-     "varlik": {
-      "hisse": 84.33,
-      "fon": 16.79,
-      "nakit": -1.1,
-      "_portfoyDegeriYuzde": 101.1,
-      "_hazirDeger": 0.02,
-      "_alacak": 11.35,
-      "_borc": -12.47,
-      "_toplam": 100.02
-     },
-     "diger": [
-      {
-       "kod": "PPK",
-       "kategori": "fon",
-       "agirlik": 3.97,
-       "deger": 3212874
-      },
-      {
-       "kod": "KLU",
-       "kategori": "fon",
-       "agirlik": 3.88,
-       "deger": 3139117
-      },
-      {
-       "kod": "AIS",
-       "kategori": "fon",
-       "agirlik": 3.87,
-       "deger": 3131930
-      },
-      {
-       "kod": "GPN",
-       "kategori": "fon",
-       "agirlik": 3.87,
-       "deger": 3131206
-      },
-      {
-       "kod": "KPI",
-       "kategori": "fon",
-       "agirlik": 1.2,
-       "deger": 974317
-      }
-     ],
-     "kaynak": {
-      "index": 1612201,
-      "objId": "4028328d9e2771a0019e88f382991f00",
-      "yayin": "02.06.2026 19:30:32",
-      "islendi": "2026-09-10",
-      "ek": 2,
-      "metinUz": 43091,
-      "islemIz": {
-       "satisBolum": true,
-       "alisBolum": true,
-       "satisUz": 7481,
-       "alisUz": 6794
       }
      }
     },
@@ -10417,163 +10190,116 @@
        "alisUz": 6374
       }
      }
-    }
-   }
-  },
-  "KST": {
-   "ad": "KST-ALLPYŞ KATILIM HİSSE SENEDİ (TL)FON (HİSSE SEN",
-   "donemler": {
-    "2026-05": {
+    },
+    "2026-11": {
      "baslik": {
-      "kod": "KST",
-      "ad": "KST-ALLPYŞ KATILIM HİSSE SENEDİ (TL)FON (HİSSE SEN",
-      "donem": "2026-05",
-      "fonToplamDegeri": 12141899.9,
-      "paySayisi": 6056472,
-      "payFiyati": 2.004781,
-      "aylikGetiri": 0.9,
-      "hisseOrtYuzde": 87.66,
-      "hisseDevirHizi": 0.11
+      "kod": "PHK",
+      "ad": "PHK-PHİLLİP PORTFÖY KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ",
+      "donem": "2026-11",
+      "fonToplamDegeri": 31114296.68,
+      "paySayisi": 22826849,
+      "payFiyati": 1.363057,
+      "aylikGetiri": 0.41,
+      "hisseOrtYuzde": 83.93,
+      "hisseDevirHizi": 0.16
      },
      "hisse": [
       {
-       "kod": "ASELS",
-       "agirlik": 7.05,
-       "deger": 855562.5,
-       "nominal": 2250
-      },
-      {
-       "kod": "GUBRF",
-       "agirlik": 5.89,
-       "deger": 715000,
-       "nominal": 1300
-      },
-      {
-       "kod": "KRDMD",
-       "agirlik": 5.89,
-       "deger": 715320,
-       "nominal": 18000
-      },
-      {
-       "kod": "LOGO",
-       "agirlik": 5.21,
-       "deger": 632800,
-       "nominal": 4000
-      },
-      {
-       "kod": "ALTNY",
-       "agirlik": 4.89,
-       "deger": 593600,
-       "nominal": 35000
-      },
-      {
-       "kod": "EREGL",
-       "agirlik": 4.84,
-       "deger": 587700,
-       "nominal": 15000
-      },
-      {
-       "kod": "EBEBK",
-       "agirlik": 4.69,
-       "deger": 569450,
-       "nominal": 7000
-      },
-      {
-       "kod": "LMKDC",
-       "agirlik": 4.53,
-       "deger": 550500,
-       "nominal": 15000
-      },
-      {
-       "kod": "ENJSA",
-       "agirlik": 4.52,
-       "deger": 549000,
-       "nominal": 5000
-      },
-      {
-       "kod": "AKHAN",
-       "agirlik": 4.33,
-       "deger": 526320,
-       "nominal": 18000
+       "kod": "TUPRS",
+       "agirlik": 9.6,
+       "deger": 2988000,
+       "nominal": 9000
       },
       {
        "kod": "BIMAS",
-       "agirlik": 4.3,
-       "deger": 522200,
-       "nominal": 1400
+       "agirlik": 9.53,
+       "deger": 2966000,
+       "nominal": 8000
       },
       {
-       "kod": "LKMNH",
-       "agirlik": 4.13,
-       "deger": 501300,
-       "nominal": 30000
-      },
-      {
-       "kod": "MAVI",
-       "agirlik": 4.07,
-       "deger": 494640,
-       "nominal": 12000
-      },
-      {
-       "kod": "TUKAS",
-       "agirlik": 3.97,
-       "deger": 482000,
-       "nominal": 200000
-      },
-      {
-       "kod": "NETCD",
-       "agirlik": 3.92,
-       "deger": 475500,
-       "nominal": 3000
-      },
-      {
-       "kod": "GRSEL",
-       "agirlik": 3.91,
-       "deger": 474750,
-       "nominal": 1500
-      },
-      {
-       "kod": "PASEU",
-       "agirlik": 3.81,
-       "deger": 463200,
-       "nominal": 4000
+       "kod": "ASELS",
+       "agirlik": 9.24,
+       "deger": 2875350,
+       "nominal": 8700
       },
       {
        "kod": "ALBRK",
-       "agirlik": 3.2,
-       "deger": 389060,
-       "nominal": 49000
+       "agirlik": 9,
+       "deger": 2799550,
+       "nominal": 365000
       },
       {
-       "kod": "RGYAS",
-       "agirlik": 3.01,
-       "deger": 365180,
-       "nominal": 1900
+       "kod": "ENERY",
+       "agirlik": 4.73,
+       "deger": 1471570,
+       "nominal": 101000
       },
       {
-       "kod": "AVPGY",
-       "agirlik": 2.06,
-       "deger": 250400,
-       "nominal": 4000
+       "kod": "EREGL",
+       "agirlik": 4.72,
+       "deger": 1469700,
+       "nominal": 45000
       },
       {
-       "kod": "AAGYO",
-       "agirlik": 0.73,
-       "deger": 88350,
-       "nominal": 5000
+       "kod": "FONET",
+       "agirlik": 4.61,
+       "deger": 1435600,
+       "nominal": 370000
       },
       {
-       "kod": "CWENE",
-       "agirlik": 0,
-       "deger": 31.54,
-       "nominal": 0.8
+       "kod": "KRDMD",
+       "agirlik": 4.54,
+       "deger": 1413360,
+       "nominal": 39000
+      },
+      {
+       "kod": "MPARK",
+       "agirlik": 4.53,
+       "deger": 1408450,
+       "nominal": 3400
+      },
+      {
+       "kod": "ORGE",
+       "agirlik": 4.35,
+       "deger": 1353600,
+       "nominal": 80000
+      },
+      {
+       "kod": "AKFYE",
+       "agirlik": 4.31,
+       "deger": 1340000,
+       "nominal": 500000
+      },
+      {
+       "kod": "ENJSA",
+       "agirlik": 4.25,
+       "deger": 1322500,
+       "nominal": 12500
+      },
+      {
+       "kod": "EKGYO",
+       "agirlik": 3.88,
+       "deger": 1206750,
+       "nominal": 75000
+      },
+      {
+       "kod": "LOGO",
+       "agirlik": 3.86,
+       "deger": 1200150,
+       "nominal": 10500
+      },
+      {
+       "kod": "KARSN",
+       "agirlik": 3.37,
+       "deger": 1048500,
+       "nominal": 150000
       }
      ],
      "hisseToplam": {
-      "deger": 10801864.04,
+      "deger": 26299080,
       "grup": 100,
-      "fpd": 86.99,
-      "ftd": 88.95,
+      "fpd": 84.31,
+      "ftd": 84.52,
       "adet": 1
      },
      "islem": {
@@ -10581,44 +10307,49 @@
       "satis": {}
      },
      "varlik": {
-      "hisse": 88.95,
-      "fon": 21.94,
-      "nakit": -2.27,
-      "_portfoyDegeriYuzde": 102.27,
-      "_hazirDeger": 0.12,
-      "_alacak": 0,
-      "_borc": -2.4,
-      "_toplam": 108.62
+      "hisse": 84.52,
+      "fon": 11.81,
+      "nakit": -0.25,
+      "_portfoyDegeriYuzde": 100.25,
+      "_hazirDeger": 0.08,
+      "_alacak": 0.54,
+      "_borc": -0.86,
+      "_toplam": 96.08
      },
      "diger": [
       {
-       "kod": "KKL",
+       "kod": "KSV",
        "kategori": "fon",
-       "agirlik": 7.42,
-       "deger": 900742
+       "agirlik": 6.69,
+       "deger": 2082490
       },
       {
-       "kod": "OPK30",
+       "kod": "VKV",
        "kategori": "fon",
-       "agirlik": 3.55,
-       "deger": 431100
+       "agirlik": 5.12,
+       "deger": 1592955
       }
      ],
      "kaynak": {
-      "index": 1612933,
-      "objId": "4028328c9e276fa9019e87ee7c811844",
-      "yayin": "04.06.2026 10:06:40",
-      "islendi": "2026-09-10",
-      "ek": 1,
-      "metinUz": 23992,
+      "index": 1705391,
+      "objId": "4028328ca1fcb99401a2362b937f3ce4",
+      "yayin": "02.12.2026 16:34:56",
+      "islendi": "2026-12-04",
+      "ek": 2,
+      "metinUz": 29400,
       "islemIz": {
-       "satisBolum": false,
-       "alisBolum": false,
-       "satisUz": 0,
-       "alisUz": 0
+       "satisBolum": true,
+       "alisBolum": true,
+       "satisUz": 4676,
+       "alisUz": 1462
       }
      }
-    },
+    }
+   }
+  },
+  "KST": {
+   "ad": "KST-ALLPYŞ KATILIM HİSSE SENEDİ (TL)FON (HİSSE SEN",
+   "donemler": {
     "2026-06": {
      "baslik": {
       "kod": "KST",
@@ -10811,7 +10542,7 @@
       "index": 1626282,
       "objId": "4028328c9f0a085a019f21c9b3ca1983",
       "yayin": "07.07.2026 15:26:07",
-      "islendi": "2026-11-30",
+      "islendi": "2026-12-04",
       "ek": 1,
       "metinUz": 23171,
       "islemIz": {
@@ -11602,6 +11333,197 @@
       "islendi": "2026-11-11",
       "ek": 1,
       "metinUz": 21895,
+      "islemIz": {
+       "satisBolum": false,
+       "alisBolum": false,
+       "satisUz": 0,
+       "alisUz": 0
+      }
+     }
+    },
+    "2026-11": {
+     "baslik": {
+      "kod": "KST",
+      "ad": "KST-ALLPYŞ KATILIM HİSSE SENEDİ (TL)FON (HİSSE SEN",
+      "donem": "2026-11",
+      "fonToplamDegeri": 4992166.98,
+      "paySayisi": 3260918,
+      "payFiyati": 1.530908,
+      "aylikGetiri": 0.05,
+      "hisseOrtYuzde": 88.42,
+      "hisseDevirHizi": 0
+     },
+     "hisse": [
+      {
+       "kod": "MPARK",
+       "agirlik": 8.3,
+       "deger": 414250,
+       "nominal": 1000
+      },
+      {
+       "kod": "ALBRK",
+       "agirlik": 7.53,
+       "deger": 375830,
+       "nominal": 49000
+      },
+      {
+       "kod": "BIMAS",
+       "agirlik": 7.43,
+       "deger": 370750,
+       "nominal": 1000
+      },
+      {
+       "kod": "ASELS",
+       "agirlik": 6.62,
+       "deger": 330500,
+       "nominal": 1000
+      },
+      {
+       "kod": "ENJSA",
+       "agirlik": 5.72,
+       "deger": 285660,
+       "nominal": 2700
+      },
+      {
+       "kod": "EREGL",
+       "agirlik": 4.91,
+       "deger": 244950,
+       "nominal": 7500
+      },
+      {
+       "kod": "OPK30",
+       "agirlik": 4.53,
+       "deger": 226240,
+       "nominal": 4000
+      },
+      {
+       "kod": "GLRMK",
+       "agirlik": 4.38,
+       "deger": 218500,
+       "nominal": 1900
+      },
+      {
+       "kod": "EBEBK",
+       "agirlik": 4.01,
+       "deger": 200400,
+       "nominal": 3000
+      },
+      {
+       "kod": "ALTNY",
+       "agirlik": 4,
+       "deger": 199600,
+       "nominal": 20000
+      },
+      {
+       "kod": "TUPRS",
+       "agirlik": 3.99,
+       "deger": 199200,
+       "nominal": 600
+      },
+      {
+       "kod": "LOGO",
+       "agirlik": 3.89,
+       "deger": 194310,
+       "nominal": 1700
+      },
+      {
+       "kod": "EKGYO",
+       "agirlik": 3.87,
+       "deger": 193080,
+       "nominal": 12000
+      },
+      {
+       "kod": "CIMSA",
+       "agirlik": 3.81,
+       "deger": 190000,
+       "nominal": 5000
+      },
+      {
+       "kod": "CWENE",
+       "agirlik": 3.8,
+       "deger": 189915.19,
+       "nominal": 10000.8
+      },
+      {
+       "kod": "MAVI",
+       "agirlik": 3.73,
+       "deger": 186000,
+       "nominal": 6000
+      },
+      {
+       "kod": "SNGYO",
+       "agirlik": 3.64,
+       "deger": 181600,
+       "nominal": 80000
+      },
+      {
+       "kod": "TCKRC",
+       "agirlik": 3.57,
+       "deger": 178050,
+       "nominal": 1500
+      },
+      {
+       "kod": "GRSEL",
+       "agirlik": 3.28,
+       "deger": 163590,
+       "nominal": 700
+      },
+      {
+       "kod": "YATAS",
+       "agirlik": 2.9,
+       "deger": 144960,
+       "nominal": 8000
+      },
+      {
+       "kod": "ORGE",
+       "agirlik": 1.69,
+       "deger": 84600,
+       "nominal": 5000
+      }
+     ],
+     "hisseToplam": {
+      "deger": 4771985.19,
+      "grup": 141.89,
+      "fpd": 93.83,
+      "ftd": 95.6,
+      "adet": 2
+     },
+     "islem": {
+      "alis": {},
+      "satis": {}
+     },
+     "varlik": {
+      "hisse": 95.6,
+      "fon": 21.64,
+      "nakit": -1.88,
+      "_portfoyDegeriYuzde": 101.88,
+      "_hazirDeger": 0.15,
+      "_alacak": 0,
+      "_borc": -2.03,
+      "_toplam": 115.36,
+      "_tutarsiz": true
+     },
+     "diger": [
+      {
+       "kod": "KKL",
+       "kategori": "fon",
+       "agirlik": 6.29,
+       "deger": 313904
+      },
+      {
+       "kod": "OPK30",
+       "kategori": "fon",
+       "agirlik": 4.53,
+       "deger": 226240
+      }
+     ],
+     "kaynak": {
+      "index": 1705514,
+      "objId": "4028328da1fcbb9e01a236f475e43b77",
+      "yayin": "02.12.2026 17:16:23",
+      "islendi": "2026-12-04",
+      "ek": 1,
+      "metinUz": 21769,
       "islemIz": {
        "satisBolum": false,
        "alisBolum": false,
@@ -14232,182 +14154,6 @@
   "KH1": {
    "ad": "KH1-AK PORTFÖY KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ",
    "donemler": {
-    "2026-05": {
-     "baslik": {
-      "kod": "KH1",
-      "ad": "KH1-AK PORTFÖY KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ",
-      "donem": "2026-05",
-      "fonToplamDegeri": 94047871.96,
-      "paySayisi": 74505573,
-      "payFiyati": 1.262293,
-      "aylikGetiri": -1.87,
-      "hisseOrtYuzde": 87.13,
-      "hisseDevirHizi": 0.17
-     },
-     "hisse": [
-      {
-       "kod": "EREGL",
-       "agirlik": 9.92,
-       "deger": 9326289.66,
-       "nominal": 238037
-      },
-      {
-       "kod": "BIMAS",
-       "agirlik": 9.16,
-       "deger": 8606602,
-       "nominal": 23074
-      },
-      {
-       "kod": "ASELS",
-       "agirlik": 9.04,
-       "deger": 8505051.75,
-       "nominal": 22367
-      },
-      {
-       "kod": "TUPRS",
-       "agirlik": 8.49,
-       "deger": 7986394.4,
-       "nominal": 33812
-      },
-      {
-       "kod": "GUBRF",
-       "agirlik": 4.83,
-       "deger": 4541900,
-       "nominal": 8258
-      },
-      {
-       "kod": "KRDMD",
-       "agirlik": 4.82,
-       "deger": 4533300.76,
-       "nominal": 114074
-      },
-      {
-       "kod": "MPARK",
-       "agirlik": 4.78,
-       "deger": 4498290,
-       "nominal": 9930
-      },
-      {
-       "kod": "PETKM",
-       "agirlik": 4.61,
-       "deger": 4338230,
-       "nominal": 196300
-      },
-      {
-       "kod": "CIMSA",
-       "agirlik": 4.38,
-       "deger": 4115920.3,
-       "nominal": 81262
-      },
-      {
-       "kod": "ENJSA",
-       "agirlik": 4.23,
-       "deger": 3973771.8,
-       "nominal": 36191
-      },
-      {
-       "kod": "ALBRK",
-       "agirlik": 3.66,
-       "deger": 3445062.78,
-       "nominal": 433887
-      },
-      {
-       "kod": "GRSEL",
-       "agirlik": 3.47,
-       "deger": 3264697.5,
-       "nominal": 10315
-      },
-      {
-       "kod": "EKGYO",
-       "agirlik": 3.46,
-       "deger": 3254640,
-       "nominal": 170400
-      },
-      {
-       "kod": "MAVI",
-       "agirlik": 3.45,
-       "deger": 3246816.96,
-       "nominal": 78768
-      },
-      {
-       "kod": "LMKDC",
-       "agirlik": 3.04,
-       "deger": 2862636.7,
-       "nominal": 78001
-      },
-      {
-       "kod": "ARDYZ",
-       "agirlik": 2.57,
-       "deger": 2419440,
-       "nominal": 40800
-      },
-      {
-       "kod": "VAKKO",
-       "agirlik": 1.82,
-       "deger": 1710000,
-       "nominal": 22800
-      },
-      {
-       "kod": "CWENE",
-       "agirlik": 1.79,
-       "deger": 1687176,
-       "nominal": 42800
-      },
-      {
-       "kod": "SELEC",
-       "agirlik": 1.17,
-       "deger": 1096040,
-       "nominal": 10600
-      },
-      {
-       "kod": "ALTNY",
-       "agirlik": 1.07,
-       "deger": 1007424,
-       "nominal": 59400
-      },
-      {
-       "kod": "TKNSA",
-       "agirlik": 0.03,
-       "deger": 28896,
-       "nominal": 1400
-      }
-     ],
-     "hisseToplam": {
-      "deger": 84448580.61,
-      "grup": 100,
-      "fpd": 92.3,
-      "ftd": 89.79,
-      "adet": 1
-     },
-     "islem": {
-      "alis": {},
-      "satis": {}
-     },
-     "varlik": {
-      "hisse": 89.79,
-      "nakit": 2.72,
-      "_portfoyDegeriYuzde": 97.28,
-      "_hazirDeger": 0.4,
-      "_alacak": 3.11,
-      "_borc": -0.79,
-      "_toplam": 92.51
-     },
-     "diger": [],
-     "kaynak": {
-      "index": 1612396,
-      "objId": "4028328d9e2771a0019e8cad3bfb2584",
-      "yayin": "03.06.2026 12:07:04",
-      "islendi": "2026-09-10",
-      "ek": 1,
-      "metinUz": 20436,
-      "islemIz": {
-       "satisBolum": false,
-       "alisBolum": false,
-       "satisUz": 0,
-       "alisUz": 0
-      }
-     }
-    },
     "2026-06": {
      "baslik": {
       "kod": "KH1",
@@ -15693,6 +15439,206 @@
        "alisBolum": true,
        "satisUz": 12837,
        "alisUz": 1800
+      }
+     }
+    },
+    "2026-11": {
+     "baslik": {
+      "kod": "KH1",
+      "ad": "KH1-AK PORTFÖY KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ",
+      "donem": "2026-11",
+      "fonToplamDegeri": 74207973.71,
+      "paySayisi": 65688673,
+      "payFiyati": 1.129692,
+      "aylikGetiri": 1.91,
+      "hisseOrtYuzde": 82.23,
+      "hisseDevirHizi": 0.07
+     },
+     "hisse": [
+      {
+       "kod": "ASELS",
+       "agirlik": 9.67,
+       "deger": 7177468.5,
+       "nominal": 21717
+      },
+      {
+       "kod": "TUPRS",
+       "agirlik": 9.62,
+       "deger": 7138000,
+       "nominal": 21500
+      },
+      {
+       "kod": "BIMAS",
+       "agirlik": 9.49,
+       "deger": 7044250,
+       "nominal": 19000
+      },
+      {
+       "kod": "EREGL",
+       "agirlik": 8.61,
+       "deger": 6389504.42,
+       "nominal": 195637
+      },
+      {
+       "kod": "CIMSA",
+       "agirlik": 4.41,
+       "deger": 3274156,
+       "nominal": 86162
+      },
+      {
+       "kod": "EKGYO",
+       "agirlik": 4.34,
+       "deger": 3218000,
+       "nominal": 200000
+      },
+      {
+       "kod": "ENJSA",
+       "agirlik": 4.32,
+       "deger": 3204787.8,
+       "nominal": 30291
+      },
+      {
+       "kod": "KRDMD",
+       "agirlik": 4.31,
+       "deger": 3195425.76,
+       "nominal": 88174
+      },
+      {
+       "kod": "ALBRK",
+       "agirlik": 4.28,
+       "deger": 3173746.29,
+       "nominal": 413787
+      },
+      {
+       "kod": "MPARK",
+       "agirlik": 4.09,
+       "deger": 3036452.5,
+       "nominal": 7330
+      },
+      {
+       "kod": "GUBRF",
+       "agirlik": 3.35,
+       "deger": 2482893,
+       "nominal": 8758
+      },
+      {
+       "kod": "MAVI",
+       "agirlik": 3.34,
+       "deger": 2482108,
+       "nominal": 80068
+      },
+      {
+       "kod": "MEGMT",
+       "agirlik": 2.21,
+       "deger": 1639680,
+       "nominal": 488000
+      },
+      {
+       "kod": "LMKDC",
+       "agirlik": 2.17,
+       "deger": 1606638.26,
+       "nominal": 79301
+      },
+      {
+       "kod": "KCAER",
+       "agirlik": 2.05,
+       "deger": 1522500,
+       "nominal": 150000
+      },
+      {
+       "kod": "GRSEL",
+       "agirlik": 1.74,
+       "deger": 1288855.5,
+       "nominal": 5515
+      },
+      {
+       "kod": "PETKM",
+       "agirlik": 1.46,
+       "deger": 1085040,
+       "nominal": 72000
+      },
+      {
+       "kod": "FONET",
+       "agirlik": 1.05,
+       "deger": 776000,
+       "nominal": 200000
+      },
+      {
+       "kod": "ALTNY",
+       "agirlik": 1.02,
+       "deger": 755486,
+       "nominal": 75700
+      },
+      {
+       "kod": "TKNSA",
+       "agirlik": 0.02,
+       "deger": 16212,
+       "nominal": 1400
+      },
+      {
+       "kod": "KTLEV",
+       "agirlik": 0,
+       "deger": 3.64,
+       "nominal": 0.49
+      }
+     ],
+     "hisseToplam": {
+      "deger": 60507207.67,
+      "grup": 100,
+      "fpd": 81.33,
+      "ftd": 81.55,
+      "adet": 1
+     },
+     "islem": {
+      "alis": {
+       "TUPRS": {
+        "deger": 332500
+       },
+       "ASELS": {
+        "deger": 674000
+       },
+       "MPARK": {
+        "deger": 1313914
+       }
+      },
+      "satis": {
+       "ORGE": {
+        "deger": 1516193
+       },
+       "VAKKO": {
+        "deger": 1101110
+       },
+       "BIMAS": {
+        "deger": 394750
+       },
+       "ASELS": {
+        "deger": 188925
+       }
+      }
+     },
+     "varlik": {
+      "hisse": 81.55,
+      "nakit": -0.25,
+      "_portfoyDegeriYuzde": 100.25,
+      "_hazirDeger": 0.03,
+      "_alacak": 0.12,
+      "_borc": -0.4,
+      "_toplam": 81.3,
+      "_tutarsiz": true
+     },
+     "diger": [],
+     "kaynak": {
+      "index": 1705453,
+      "objId": "4028328da1fcbb9e01a2370fabf340dc",
+      "yayin": "02.12.2026 17:03:35",
+      "islendi": "2026-12-04",
+      "ek": 1,
+      "metinUz": 39732,
+      "islemIz": {
+       "satisBolum": true,
+       "alisBolum": true,
+       "satisUz": 16678,
+       "alisUz": 1999
       }
      }
     }
@@ -20084,128 +20030,128 @@
       "kod": "KTS",
       "ad": "KTS-KUVEYT TÜRK PORTFÖY KATILIM HİSSE SENEDİ SERBEST FON",
       "donem": "2026-08",
-      "fonToplamDegeri": 129438611.82,
-      "paySayisi": 8396708,
-      "payFiyati": 15.4154,
-      "aylikGetiri": 8.43,
-      "hisseOrtYuzde": 87.43,
-      "hisseDevirHizi": 0.63
+      "fonToplamDegeri": 134995677.3,
+      "paySayisi": 8855994,
+      "payFiyati": null,
+      "aylikGetiri": null,
+      "hisseOrtYuzde": 82.9,
+      "hisseDevirHizi": null
      },
      "hisse": [
       {
        "kod": "BIMAS",
-       "agirlik": 13.68,
-       "deger": 17702913.5,
+       "agirlik": 13.45,
+       "deger": 18150397.75,
        "nominal": 43657
       },
       {
        "kod": "TUPRS",
-       "agirlik": 8.71,
-       "deger": 11271840.5,
+       "agirlik": 8.1,
+       "deger": 10940937,
        "nominal": 28162
       },
       {
        "kod": "ASELS",
-       "agirlik": 7.79,
-       "deger": 10090008.75,
+       "agirlik": 7.51,
+       "deger": 10142254.75,
        "nominal": 26123
       },
       {
        "kod": "ALBRK",
-       "agirlik": 7.38,
-       "deger": 9548000,
+       "agirlik": 7.08,
+       "deger": 9559000,
        "nominal": 1100000
       },
       {
        "kod": "RGYAS",
-       "agirlik": 7.24,
-       "deger": 9372269.4,
+       "agirlik": 6.58,
+       "deger": 8876244,
        "nominal": 43511
       },
       {
        "kod": "MPARK",
-       "agirlik": 6.69,
-       "deger": 8657444,
+       "agirlik": 6.5,
+       "deger": 8775687,
        "nominal": 20564
       },
       {
        "kod": "GUBRF",
-       "agirlik": 5.6,
-       "deger": 7253709.75,
+       "agirlik": 5.34,
+       "deger": 7208538.75,
        "nominal": 15057
       },
       {
-       "kod": "SNGYO",
-       "agirlik": 5.15,
-       "deger": 6661531.6,
-       "nominal": 1959274
-      },
-      {
        "kod": "GRSEL",
-       "agirlik": 5.05,
-       "deger": 6540600,
+       "agirlik": 4.81,
+       "deger": 6496996,
        "nominal": 21802
       },
       {
-       "kod": "EGGUB",
-       "agirlik": 4.48,
-       "deger": 5794768,
-       "nominal": 51739
+       "kod": "SNGYO",
+       "agirlik": 4.7,
+       "deger": 6348047.76,
+       "nominal": 1959274
       },
       {
        "kod": "EKGYO",
-       "agirlik": 4.46,
-       "deger": 5768980,
+       "agirlik": 4.15,
+       "deger": 5607448.56,
        "nominal": 288449
       },
       {
+       "kod": "EGGUB",
+       "agirlik": 4.07,
+       "deger": 5494681.8,
+       "nominal": 51739
+      },
+      {
        "kod": "KRDMD",
-       "agirlik": 3.31,
-       "deger": 4289311.4,
+       "agirlik": 2.92,
+       "deger": 3939865.6,
        "nominal": 90530
       },
       {
        "kod": "LOGO",
-       "agirlik": 2.11,
-       "deger": 2741004,
+       "agirlik": 2.02,
+       "deger": 2730784,
        "nominal": 20440
       },
       {
-       "kod": "FONET",
-       "agirlik": 1.68,
-       "deger": 2177905,
-       "nominal": 435581
+       "kod": "EBEBK",
+       "agirlik": 1.51,
+       "deger": 2043750,
+       "nominal": 25000
       },
       {
-       "kod": "EBEBK",
-       "agirlik": 1.64,
-       "deger": 2120000,
-       "nominal": 25000
+       "kod": "FONET",
+       "agirlik": 1.51,
+       "deger": 2042874.89,
+       "nominal": 435581
       },
       {
        "kod": "AHGAZ",
        "agirlik": 1.49,
-       "deger": 1929535.92,
+       "deger": 2016918.8,
        "nominal": 50804
       },
       {
        "kod": "KCAER",
        "agirlik": 0,
-       "deger": 7.63,
+       "deger": 6.67,
        "nominal": 0.48
       },
       {
        "kod": "KTLEV",
        "agirlik": 0,
-       "deger": 26.69,
+       "deger": 18.14,
        "nominal": 0.42
       }
      ],
      "hisseToplam": {
-      "deger": 111919856.14,
+      "deger": 110374451.47,
       "grup": 100,
-      "fpd": 85.1,
-      "ftd": 86.46,
+      "fpd": 81.64,
+      "ftd": 81.74,
       "adet": 1
      },
      "islem": {
@@ -20213,30 +20159,30 @@
       "satis": {}
      },
      "varlik": {
-      "hisse": 86.46,
-      "fon": 9.57,
-      "nakit": -1.6,
-      "_portfoyDegeriYuzde": 101.6,
+      "hisse": 81.74,
+      "fon": 9.14,
+      "nakit": -0.15,
+      "_portfoyDegeriYuzde": 100.15,
       "_hazirDeger": 0.04,
-      "_alacak": 1.06,
-      "_borc": -2.7,
-      "_toplam": 94.43
+      "_alacak": 0,
+      "_borc": -0.19,
+      "_toplam": 90.73
      },
      "diger": [
       {
        "kod": "KPR",
        "kategori": "fon",
-       "agirlik": 9.57,
-       "deger": 12383466
+       "agirlik": 9.14,
+       "deger": 12332095
       }
      ],
      "kaynak": {
-      "index": 1657564,
-      "objId": "4028328c9f52dc3f01a062a90d9a124b",
-      "yayin": "02.09.2026 18:24:00",
-      "islendi": "2026-11-30",
+      "index": 1660919,
+      "objId": "4028328c9f52dc4001a085e340085e20",
+      "yayin": "09.09.2026 15:12:46",
+      "islendi": "2026-12-04",
       "ek": 1,
-      "metinUz": 22088,
+      "metinUz": 21086,
       "islemIz": {
        "satisBolum": false,
        "alisBolum": false,
@@ -20250,190 +20196,214 @@
       "kod": "KTS",
       "ad": "KTS-KUVEYT TÜRK PORTFÖY KATILIM HİSSE SENEDİ SERBEST FON",
       "donem": "2026-09",
-      "fonToplamDegeri": 133616196.63,
-      "paySayisi": 9075480,
+      "fonToplamDegeri": 141647286.45,
+      "paySayisi": 9457513,
       "payFiyati": null,
       "aylikGetiri": null,
-      "hisseOrtYuzde": 84.13,
+      "hisseOrtYuzde": 83.23,
       "hisseDevirHizi": null
      },
      "hisse": [
       {
        "kod": "BIMAS",
-       "agirlik": 13.72,
-       "deger": 18327780,
-       "nominal": 44270
+       "agirlik": 13.87,
+       "deger": 19653182.5,
+       "nominal": 46270
       },
       {
        "kod": "MPARK",
-       "agirlik": 10.79,
-       "deger": 14419353.25,
+       "agirlik": 10,
+       "deger": 14162309,
        "nominal": 33167
       },
       {
        "kod": "EKGYO",
-       "agirlik": 8.28,
-       "deger": 11062850.26,
+       "agirlik": 7.88,
+       "deger": 11167271.5,
        "nominal": 580118
       },
       {
+       "kod": "TUPRS",
+       "agirlik": 7.88,
+       "deger": 11162970,
+       "nominal": 27495
+      },
+      {
        "kod": "ASELS",
-       "agirlik": 7.67,
-       "deger": 10248050.25,
+       "agirlik": 7.42,
+       "deger": 10516434.75,
        "nominal": 28251
       },
       {
-       "kod": "TUPRS",
-       "agirlik": 7.2,
-       "deger": 9611615,
-       "nominal": 25495
-      },
-      {
        "kod": "GUBRF",
-       "agirlik": 5.01,
-       "deger": 6698370.5,
+       "agirlik": 5.16,
+       "deger": 7308764,
        "nominal": 15958
       },
       {
        "kod": "ALBRK",
-       "agirlik": 4.92,
-       "deger": 6570045.93,
+       "agirlik": 4.59,
+       "deger": 6508137.37,
        "nominal": 773857
       },
       {
        "kod": "KRDMD",
-       "agirlik": 4.14,
-       "deger": 5535814.96,
+       "agirlik": 4.24,
+       "deger": 6006512.72,
        "nominal": 127907
       },
       {
        "kod": "EGGUB",
-       "agirlik": 3.77,
-       "deger": 5038419.6,
-       "nominal": 49836
-      },
-      {
-       "kod": "EREGL",
-       "agirlik": 3.6,
-       "deger": 4812600,
-       "nominal": 130000
+       "agirlik": 3.95,
+       "deger": 5593272,
+       "nominal": 54836
       },
       {
        "kod": "GRSEL",
-       "agirlik": 3.06,
-       "deger": 4092896.5,
-       "nominal": 15187
+       "agirlik": 3.67,
+       "deger": 5204473.75,
+       "nominal": 19187
+      },
+      {
+       "kod": "EREGL",
+       "agirlik": 3.46,
+       "deger": 4906200,
+       "nominal": 130000
       },
       {
        "kod": "SNGYO",
-       "agirlik": 2.81,
-       "deger": 3755652.12,
+       "agirlik": 2.6,
+       "deger": 3688104.42,
        "nominal": 1350954
       },
       {
        "kod": "LOGO",
-       "agirlik": 2.43,
-       "deger": 3240784.8,
+       "agirlik": 2.14,
+       "deger": 3032820,
        "nominal": 21663
       },
       {
        "kod": "FONET",
-       "agirlik": 1.93,
-       "deger": 2581281.6,
+       "agirlik": 1.76,
+       "deger": 2495619.6,
        "nominal": 571080
       },
       {
-       "kod": "EBEBK",
-       "agirlik": 1.63,
-       "deger": 2179378.25,
-       "nominal": 26497
-      },
-      {
        "kod": "EUPWR",
-       "agirlik": 1.62,
-       "deger": 2167760,
+       "agirlik": 1.7,
+       "deger": 2410800,
        "nominal": 39200
       },
       {
+       "kod": "EBEBK",
+       "agirlik": 1.51,
+       "deger": 2136983.05,
+       "nominal": 26497
+      },
+      {
        "kod": "ARASE",
-       "agirlik": 1.47,
-       "deger": 1967000,
+       "agirlik": 1.4,
+       "deger": 1985000,
        "nominal": 20000
       },
       {
        "kod": "KCAER",
        "agirlik": 0,
-       "deger": 5.04,
+       "deger": 5.38,
        "nominal": 0.48
       },
       {
        "kod": "KTLEV",
        "agirlik": 0,
-       "deger": 3.81,
+       "deger": 5.59,
        "nominal": 0.42
       }
      ],
      "hisseToplam": {
-      "deger": 112309661.87,
+      "deger": 117938865.63,
       "grup": 100,
-      "fpd": 85.8,
-      "ftd": 84.05,
+      "fpd": 82.81,
+      "ftd": 83.23,
       "adet": 1
      },
      "islem": {
-      "alis": {},
+      "alis": {
+       "SNGYO": {
+        "deger": 980000
+       }
+      },
       "satis": {
-       "GRSEL": {
-        "deger": 1114325
+       "TUPRS": {
+        "deger": 1180254
+       },
+       "ALBRK": {
+        "deger": 137083
+       },
+       "EBEBK": {
+        "deger": 45087
        },
        "BIMAS": {
-        "deger": 812433
+        "deger": 412292
+       },
+       "EKGYO": {
+        "deger": 238201
+       },
+       "GUBRF": {
+        "deger": 147306
+       },
+       "GRSEL": {
+        "deger": 109089
+       },
+       "EUPWR": {
+        "deger": 51720
+       },
+       "MPARK": {
+        "deger": 295919
+       },
+       "LOGO": {
+        "deger": 65283
        },
        "EGGUB": {
-        "deger": 505206
-       },
-       "TUPRS": {
-        "deger": 767000
+        "deger": 117495
        }
       }
      },
      "varlik": {
-      "hisse": 84.05,
-      "fon": 24,
-      "nakit": 2.03,
-      "_portfoyDegeriYuzde": 97.97,
-      "_hazirDeger": 0.07,
-      "_alacak": 2.39,
-      "_borc": -0.43,
-      "_toplam": 110.08,
-      "_tutarsiz": true
+      "hisse": 83.23,
+      "fon": 22.96,
+      "nakit": -0.55,
+      "_portfoyDegeriYuzde": 100.55,
+      "_hazirDeger": 0.03,
+      "_alacak": 0,
+      "_borc": -0.58,
+      "_toplam": 105.64
      },
      "diger": [
       {
        "kod": "KKT",
        "kategori": "fon",
-       "agirlik": 9.46,
-       "deger": 12641100
+       "agirlik": 8.86,
+       "deger": 12556040
       },
       {
        "kod": "Z30KP",
        "kategori": "fon",
-       "agirlik": 2.54,
-       "deger": 3389340
+       "agirlik": 2.62,
+       "deger": 3705000
       }
      ],
      "kaynak": {
-      "index": 1675073,
-      "objId": "4028328ca0b8418601a110e420b92191",
-      "yayin": "07.10.2026 17:34:32",
-      "islendi": "2026-11-30",
+      "index": 1669339,
+      "objId": "4028328ca0b8418501a0e82a4748689f",
+      "yayin": "29.09.2026 11:08:36",
+      "islendi": "2026-12-04",
       "ek": 1,
-      "metinUz": 33339,
+      "metinUz": 32433,
       "islemIz": {
        "satisBolum": true,
-       "alisBolum": false,
-       "satisUz": 9531,
-       "alisUz": 0
+       "alisBolum": true,
+       "satisUz": 9463,
+       "alisUz": 574
       }
      }
     },
@@ -20442,247 +20412,251 @@
       "kod": "KTS",
       "ad": "KTS-KUVEYT TÜRK PORTFÖY KATILIM HİSSE SENEDİ SERBEST FON",
       "donem": "2026-10",
-      "fonToplamDegeri": 104603839.57,
-      "paySayisi": 8221111,
+      "fonToplamDegeri": 116035623.4,
+      "paySayisi": 8830524,
       "payFiyati": null,
       "aylikGetiri": null,
-      "hisseOrtYuzde": 84.83,
+      "hisseOrtYuzde": 84.66,
       "hisseDevirHizi": null
      },
      "hisse": [
       {
        "kod": "BIMAS",
-       "agirlik": 13.01,
-       "deger": 13611227.5,
-       "nominal": 39169
+       "agirlik": 13.4,
+       "deger": 15542164,
+       "nominal": 41668
       },
       {
        "kod": "MPARK",
-       "agirlik": 9.84,
-       "deger": 10294398,
-       "nominal": 27162
-      },
-      {
-       "kod": "ASELS",
-       "agirlik": 8.29,
-       "deger": 8673959,
-       "nominal": 24997
+       "agirlik": 10.3,
+       "deger": 11955978,
+       "nominal": 30894
       },
       {
        "kod": "EKGYO",
-       "agirlik": 7.94,
-       "deger": 8309420.36,
-       "nominal": 513244
+       "agirlik": 8.01,
+       "deger": 9292988.08,
+       "nominal": 546004
+      },
+      {
+       "kod": "ASELS",
+       "agirlik": 7.74,
+       "deger": 8987758,
+       "nominal": 26591
       },
       {
        "kod": "TUPRS",
-       "agirlik": 7.41,
-       "deger": 7749360,
-       "nominal": 22560
-      },
-      {
-       "kod": "ALBRK",
-       "agirlik": 4.03,
-       "deger": 4220185.76,
-       "nominal": 538289
+       "agirlik": 7.46,
+       "deger": 8657278.5,
+       "nominal": 23998
       },
       {
        "kod": "KRDMD",
-       "agirlik": 3.91,
-       "deger": 4092046.4,
-       "nominal": 113165
+       "agirlik": 4.01,
+       "deger": 4646938.2,
+       "nominal": 120387
+      },
+      {
+       "kod": "ALBRK",
+       "agirlik": 3.97,
+       "deger": 4604073.84,
+       "nominal": 572646
       },
       {
        "kod": "GUBRF",
-       "agirlik": 3.52,
-       "deger": 3682178.5,
-       "nominal": 14714
+       "agirlik": 3.94,
+       "deger": 4575109.5,
+       "nominal": 15327
       },
       {
        "kod": "EGGUB",
-       "agirlik": 3.41,
-       "deger": 3565720,
-       "nominal": 45950
+       "agirlik": 3.17,
+       "deger": 3673562,
+       "nominal": 47864
       },
       {
        "kod": "GRSEL",
-       "agirlik": 3.1,
-       "deger": 3245760,
-       "nominal": 13440
-      },
-      {
-       "kod": "ARASE",
-       "agirlik": 3.09,
-       "deger": 3232740,
-       "nominal": 46182
+       "agirlik": 3.05,
+       "deger": 3531112,
+       "nominal": 14296
       },
       {
        "kod": "EREGL",
-       "agirlik": 2.94,
-       "deger": 3079330.86,
-       "nominal": 103821
-      },
-      {
-       "kod": "AHGAZ",
-       "agirlik": 2.83,
-       "deger": 2962210.72,
-       "nominal": 64312
+       "agirlik": 3.01,
+       "deger": 3490093.6,
+       "nominal": 110446
       },
       {
        "kod": "SNGYO",
-       "agirlik": 2.68,
-       "deger": 2797317.6,
-       "nominal": 1271508
-      },
-      {
-       "kod": "LOGO",
-       "agirlik": 2.04,
-       "deger": 2134246.4,
-       "nominal": 18656
-      },
-      {
-       "kod": "FONET",
-       "agirlik": 2.01,
-       "deger": 2102250.92,
-       "nominal": 605836
+       "agirlik": 2.69,
+       "deger": 3113896.8,
+       "nominal": 1297457
       },
       {
        "kod": "EBEBK",
+       "agirlik": 1.98,
+       "deger": 2294730,
+       "nominal": 28330
+      },
+      {
+       "kod": "LOGO",
        "agirlik": 1.96,
-       "deger": 2051918.55,
-       "nominal": 26631
+       "deger": 2272252.5,
+       "nominal": 19845
+      },
+      {
+       "kod": "FONET",
+       "agirlik": 1.88,
+       "deger": 2184875.34,
+       "nominal": 644506
+      },
+      {
+       "kod": "AHGAZ",
+       "agirlik": 1.83,
+       "deger": 2120620.8,
+       "nominal": 48416
+      },
+      {
+       "kod": "ARASE",
+       "agirlik": 1.75,
+       "deger": 2037573.55,
+       "nominal": 29129
       },
       {
        "kod": "EUPWR",
-       "agirlik": 1.37,
-       "deger": 1439086.72,
-       "nominal": 36488
+       "agirlik": 1.21,
+       "deger": 1404362.88,
+       "nominal": 38816
       },
       {
        "kod": "ENJSA",
-       "agirlik": 0.93,
-       "deger": 971866,
-       "nominal": 9212
+       "agirlik": 0.95,
+       "deger": 1106420,
+       "nominal": 9800
       },
       {
        "kod": "KCAER",
        "agirlik": 0,
-       "deger": 4.03,
+       "deger": 4.18,
        "nominal": 0.48
       },
       {
        "kod": "KTLEV",
        "agirlik": 0,
-       "deger": 1.57,
+       "deger": 1.73,
        "nominal": 0.42
       }
      ],
      "hisseToplam": {
-      "deger": 88215228.89,
+      "deger": 95491793.5,
       "grup": 100,
-      "fpd": 88.18,
-      "ftd": 84.31,
+      "fpd": 84.51,
+      "ftd": 82.31,
       "adet": 1
      },
      "islem": {
       "alis": {
-       "AHGAZ": {
-        "deger": 912200
+       "ENJSA": {
+        "deger": 1140000
        },
-       "ARASE": {
-        "deger": 1426000
+       "AHGAZ": {
+        "deger": 439400
        }
       },
       "satis": {
        "MPARK": {
-        "deger": 1392882
-       },
-       "FONET": {
-        "deger": 135732
-       },
-       "ASELS": {
-        "deger": 557502
-       },
-       "EKGYO": {
-        "deger": 543598
-       },
-       "EGGUB": {
-        "deger": 149866
+        "deger": 248322
        },
        "ARASE": {
-        "deger": 205553
-       },
-       "TUPRS": {
-        "deger": 503300
-       },
-       "EUPWR": {
-        "deger": 91196
-       },
-       "KRDMD": {
-        "deger": 266347
-       },
-       "EBEBK": {
-        "deger": 131927
-       },
-       "GUBRF": {
-        "deger": 156853
-       },
-       "BIMAS": {
-        "deger": 887770
-       },
-       "GRSEL": {
-        "deger": 207551
-       },
-       "EREGL": {
-        "deger": 201268
-       },
-       "ALBRK": {
-        "deger": 271306
-       },
-       "ENJSA": {
-        "deger": 64288
+        "deger": 42352
        },
        "AHGAZ": {
-        "deger": 190508
+        "deger": 33414
+       },
+       "GRSEL": {
+        "deger": 74546
        },
        "LOGO": {
-        "deger": 137686
+        "deger": 46737
+       },
+       "EBEBK": {
+        "deger": 43034
+       },
+       "ASELS": {
+        "deger": 182112
+       },
+       "EGGUB": {
+        "deger": 82282
+       },
+       "GUBRF": {
+        "deger": 106383
+       },
+       "ENJSA": {
+        "deger": 22980
+       },
+       "TUPRS": {
+        "deger": 174084
+       },
+       "EREGL": {
+        "deger": 80197
+       },
+       "BIMAS": {
+        "deger": 321088
+       },
+       "ALBRK": {
+        "deger": 902760
+       },
+       "KRDMD": {
+        "deger": 100401
        },
        "SNGYO": {
-        "deger": 57347
+        "deger": 64606
+       },
+       "EKGYO": {
+        "deger": 199553
+       },
+       "EUPWR": {
+        "deger": 29652
+       },
+       "ATATP": {
+        "deger": 959927
+       },
+       "FONET": {
+        "deger": 46299
        }
       }
      },
      "varlik": {
-      "hisse": 84.31,
-      "fon": 5.64,
-      "nakit": 4.37,
-      "_portfoyDegeriYuzde": 95.63,
-      "_hazirDeger": 0.03,
-      "_alacak": 5.18,
-      "_borc": -0.84,
-      "_toplam": 94.32
+      "hisse": 82.31,
+      "fon": 5.05,
+      "nakit": 2.62,
+      "_portfoyDegeriYuzde": 97.38,
+      "_hazirDeger": 0.05,
+      "_alacak": 3.24,
+      "_borc": -0.66,
+      "_toplam": 89.98,
+      "_tutarsiz": true
      },
      "diger": [
       {
        "kod": "KKT",
        "kategori": "fon",
-       "agirlik": 5.64,
-       "deger": 5904316
+       "agirlik": 5.05,
+       "deger": 5865234
       }
      ],
      "kaynak": {
-      "index": 1691710,
-      "objId": "4028328da17e515f01a1a08c1cd57cd3",
-      "yayin": "03.11.2026 16:52:57",
-      "islendi": "2026-11-30",
+      "index": 1688040,
+      "objId": "4028328ca16c7de501a17bc57c5c5748",
+      "yayin": "27.10.2026 15:21:12",
+      "islendi": "2026-12-04",
       "ek": 1,
-      "metinUz": 53625,
+      "metinUz": 48442,
       "islemIz": {
        "satisBolum": true,
        "alisBolum": true,
-       "satisUz": 18903,
-       "alisUz": 4451
+       "satisUz": 16386,
+       "alisUz": 1136
       }
      }
     },
@@ -24431,209 +24405,6 @@
   "TIL": {
    "ad": "TIL-İŞ PORTFÖY KATILIM HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ",
    "donemler": {
-    "2026-05": {
-     "baslik": {
-      "kod": "TIL",
-      "ad": "TIL-İŞ PORTFÖY KATILIM HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ",
-      "donem": "2026-05",
-      "fonToplamDegeri": 103093389.23,
-      "paySayisi": 74980963,
-      "payFiyati": 1.374928,
-      "aylikGetiri": -0.55,
-      "hisseOrtYuzde": 95.86,
-      "hisseDevirHizi": 0.14
-     },
-     "hisse": [
-      {
-       "kod": "ARASE",
-       "agirlik": 8.26,
-       "deger": 8520000,
-       "nominal": 75000
-      },
-      {
-       "kod": "MPARK",
-       "agirlik": 6.65,
-       "deger": 6856608,
-       "nominal": 15136
-      },
-      {
-       "kod": "ASELS",
-       "agirlik": 5.53,
-       "deger": 5703750,
-       "nominal": 15000
-      },
-      {
-       "kod": "EGPRO",
-       "agirlik": 4.99,
-       "deger": 5147291.52,
-       "nominal": 127661
-      },
-      {
-       "kod": "KRVGD",
-       "agirlik": 4.83,
-       "deger": 4974987.08,
-       "nominal": 1574363
-      },
-      {
-       "kod": "LKMNH",
-       "agirlik": 4.64,
-       "deger": 4785727.29,
-       "nominal": 286399
-      },
-      {
-       "kod": "EREGL",
-       "agirlik": 4.53,
-       "deger": 4672763.52,
-       "nominal": 119264
-      },
-      {
-       "kod": "BRISA",
-       "agirlik": 4.47,
-       "deger": 4603891.6,
-       "nominal": 49082
-      },
-      {
-       "kod": "AVPGY",
-       "agirlik": 4.4,
-       "deger": 4537435.8,
-       "nominal": 72483
-      },
-      {
-       "kod": "KRDMD",
-       "agirlik": 4.36,
-       "deger": 4492607,
-       "nominal": 113050
-      },
-      {
-       "kod": "TUPRS",
-       "agirlik": 4.21,
-       "deger": 4335687.2,
-       "nominal": 18356
-      },
-      {
-       "kod": "BIMAS",
-       "agirlik": 4.07,
-       "deger": 4194758,
-       "nominal": 11246
-      },
-      {
-       "kod": "NTGAZ",
-       "agirlik": 4.05,
-       "deger": 4172873.88,
-       "nominal": 329091
-      },
-      {
-       "kod": "EKGYO",
-       "agirlik": 4.04,
-       "deger": 4163819.1,
-       "nominal": 218001
-      },
-      {
-       "kod": "BASGZ",
-       "agirlik": 3.99,
-       "deger": 4110619.2,
-       "nominal": 84790
-      },
-      {
-       "kod": "ENJSA",
-       "agirlik": 3.85,
-       "deger": 3967842.6,
-       "nominal": 36137
-      },
-      {
-       "kod": "MAVI",
-       "agirlik": 3.71,
-       "deger": 3827318.22,
-       "nominal": 92851
-      },
-      {
-       "kod": "ALBRK",
-       "agirlik": 3.68,
-       "deger": 3797821.1,
-       "nominal": 478315
-      },
-      {
-       "kod": "GLRMK",
-       "agirlik": 3.53,
-       "deger": 3642011.1,
-       "nominal": 21411
-      },
-      {
-       "kod": "LOGO",
-       "agirlik": 1.79,
-       "deger": 1845244.8,
-       "nominal": 11664
-      },
-      {
-       "kod": "RGYAS",
-       "agirlik": 1.6,
-       "deger": 1653688.8,
-       "nominal": 8604
-      },
-      {
-       "kod": "CEMTS",
-       "agirlik": 1.39,
-       "deger": 1433920.06,
-       "nominal": 136694
-      },
-      {
-       "kod": "SELEC",
-       "agirlik": 1,
-       "deger": 1034000,
-       "nominal": 10000
-      },
-      {
-       "kod": "AAGYO",
-       "agirlik": 0.09,
-       "deger": 88350,
-       "nominal": 5000
-      }
-     ],
-     "hisseToplam": {
-      "deger": 96563015.87,
-      "grup": 100,
-      "fpd": 95.81,
-      "ftd": 93.66,
-      "adet": 1
-     },
-     "islem": {
-      "alis": {},
-      "satis": {}
-     },
-     "varlik": {
-      "hisse": 93.66,
-      "sukuk": 3.21,
-      "fon": 0.88,
-      "nakit": 2.24,
-      "_portfoyDegeriYuzde": 97.76,
-      "_hazirDeger": 3.71,
-      "_alacak": 0,
-      "_borc": -1.47,
-      "_toplam": 99.99
-     },
-     "diger": [
-      {
-       "kod": "KPI",
-       "kategori": "fon",
-       "agirlik": 0.88,
-       "deger": 908358
-      }
-     ],
-     "kaynak": {
-      "index": 1614609,
-      "objId": "4028328d9e9b8f9d019ea71926113391",
-      "yayin": "08.06.2026 15:47:14",
-      "islendi": "2026-09-10",
-      "ek": 1,
-      "metinUz": 23951,
-      "islemIz": {
-       "satisBolum": false,
-       "alisBolum": false,
-       "satisUz": 0,
-       "alisUz": 0
-      }
-     }
-    },
     "2026-06": {
      "baslik": {
       "kod": "TIL",
@@ -25705,163 +25476,182 @@
        "alisUz": 0
       }
      }
-    }
-   }
-  },
-  "HKH": {
-   "ad": "HKH-HEDEF PORTFÖY KATILIM HİSSE SENEDİ(TL) FONU",
-   "donemler": {
-    "2026-05": {
+    },
+    "2026-11": {
      "baslik": {
-      "kod": "HKH",
-      "ad": "HKH-HEDEF PORTFÖY KATILIM HİSSE SENEDİ(TL) FONU",
-      "donem": "2026-05",
-      "fonToplamDegeri": 1685013640.44,
-      "paySayisi": 196805033,
-      "payFiyati": 8.561842,
-      "aylikGetiri": 1.92,
-      "hisseOrtYuzde": 97.05,
-      "hisseDevirHizi": 0.32
+      "kod": "TIL",
+      "ad": "TIL-İŞ PORTFÖY KATILIM HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ",
+      "donem": "2026-11",
+      "fonToplamDegeri": 54916493.48,
+      "paySayisi": 50947319,
+      "payFiyati": 1.077907,
+      "aylikGetiri": -2.04,
+      "hisseOrtYuzde": 96.46,
+      "hisseDevirHizi": 0.61
      },
      "hisse": [
       {
-       "kod": "RGYAS",
-       "agirlik": 8.78,
-       "deger": 147994000,
-       "nominal": 770000
+       "kod": "TUPRS",
+       "agirlik": 9.46,
+       "deger": 5196464,
+       "nominal": 15652
       },
       {
-       "kod": "MAVI",
-       "agirlik": 8.77,
-       "deger": 147773700,
-       "nominal": 3585000
+       "kod": "ASELS",
+       "agirlik": 8.49,
+       "deger": 4662363.5,
+       "nominal": 14107
       },
       {
        "kod": "BIMAS",
-       "agirlik": 7.42,
-       "deger": 124955000,
-       "nominal": 335000
+       "agirlik": 8.17,
+       "deger": 4486075,
+       "nominal": 12100
       },
       {
-       "kod": "ARDYZ",
-       "agirlik": 7.04,
-       "deger": 118600000,
-       "nominal": 2000000
+       "kod": "KRDMD",
+       "agirlik": 6.29,
+       "deger": 3452149.92,
+       "nominal": 95258
       },
       {
-       "kod": "ALVES",
-       "agirlik": 6.16,
-       "deger": 103753500,
-       "nominal": 39450000
+       "kod": "ENJSA",
+       "agirlik": 6.25,
+       "deger": 3434691.2,
+       "nominal": 32464
       },
       {
-       "kod": "ORGE",
-       "agirlik": 5.36,
-       "deger": 90275610,
-       "nominal": 885055
-      },
-      {
-       "kod": "LOGO",
-       "agirlik": 4.89,
-       "deger": 82322217.6,
-       "nominal": 520368
-      },
-      {
-       "kod": "SNGYO",
-       "agirlik": 4.73,
-       "deger": 79638161.41,
-       "nominal": 22183331.87
-      },
-      {
-       "kod": "KRVGD",
-       "agirlik": 4.68,
-       "deger": 78794704.28,
-       "nominal": 24935033
-      },
-      {
-       "kod": "MPARK",
-       "agirlik": 4.47,
-       "deger": 75316233,
-       "nominal": 166261
-      },
-      {
-       "kod": "TUPRS",
-       "agirlik": 4.43,
-       "deger": 74639200,
-       "nominal": 316000
-      },
-      {
-       "kod": "LKMNH",
-       "agirlik": 4.42,
-       "deger": 74536475.61,
-       "nominal": 4460591
-      },
-      {
-       "kod": "YATAS",
-       "agirlik": 4.26,
-       "deger": 71761791.9,
-       "nominal": 1746029
-      },
-      {
-       "kod": "EKGYO",
-       "agirlik": 3.51,
-       "deger": 59210000,
-       "nominal": 3100000
-      },
-      {
-       "kod": "KOTON",
-       "agirlik": 3.31,
-       "deger": 55690505.92,
-       "nominal": 3740128
-      },
-      {
-       "kod": "BERA",
-       "agirlik": 3.27,
-       "deger": 55132829.01,
-       "nominal": 3241201
-      },
-      {
-       "kod": "SUWEN",
-       "agirlik": 3.11,
-       "deger": 52334000,
-       "nominal": 6850000
-      },
-      {
-       "kod": "GESAN",
-       "agirlik": 2.69,
-       "deger": 45300000,
-       "nominal": 600000
-      },
-      {
-       "kod": "TKNSA",
-       "agirlik": 2.37,
-       "deger": 39938400,
-       "nominal": 1935000
+       "kod": "EREGL",
+       "agirlik": 5,
+       "deger": 2745530.24,
+       "nominal": 84064
       },
       {
        "kod": "ALBRK",
-       "agirlik": 2.18,
-       "deger": 36789561.24,
-       "nominal": 4633446
+       "agirlik": 4.51,
+       "deger": 2477410,
+       "nominal": 323000
       },
       {
-       "kod": "GRSEL",
-       "agirlik": 1.08,
-       "deger": 18198750,
-       "nominal": 57500
+       "kod": "MPARK",
+       "agirlik": 4.43,
+       "deger": 2431647.5,
+       "nominal": 5870
       },
       {
-       "kod": "CATES",
-       "agirlik": 0.75,
-       "deger": 12709975.7,
-       "nominal": 316957
+       "kod": "EKGYO",
+       "agirlik": 4.36,
+       "deger": 2392647.36,
+       "nominal": 148704
+      },
+      {
+       "kod": "MAVI",
+       "agirlik": 4.3,
+       "deger": 2361952,
+       "nominal": 76192
+      },
+      {
+       "kod": "LOGO",
+       "agirlik": 4.26,
+       "deger": 2340749.7,
+       "nominal": 20479
+      },
+      {
+       "kod": "NTGAZ",
+       "agirlik": 4.07,
+       "deger": 2234790,
+       "nominal": 267000
+      },
+      {
+       "kod": "AVPGY",
+       "agirlik": 3.78,
+       "deger": 2074160,
+       "nominal": 44000
+      },
+      {
+       "kod": "AKCNS",
+       "agirlik": 3,
+       "deger": 1645000,
+       "nominal": 10000
+      },
+      {
+       "kod": "BASGZ",
+       "agirlik": 2.98,
+       "deger": 1635000,
+       "nominal": 50000
+      },
+      {
+       "kod": "LKMNH",
+       "agirlik": 2.53,
+       "deger": 1391980,
+       "nominal": 158000
+      },
+      {
+       "kod": "LMKDC",
+       "agirlik": 2.21,
+       "deger": 1215600,
+       "nominal": 60000
+      },
+      {
+       "kod": "GUBRF",
+       "agirlik": 2.06,
+       "deger": 1134000,
+       "nominal": 4000
+      },
+      {
+       "kod": "ARASE",
+       "agirlik": 1.95,
+       "deger": 1072547.5,
+       "nominal": 20275
+      },
+      {
+       "kod": "SSAAT",
+       "agirlik": 1.95,
+       "deger": 1070894.6,
+       "nominal": 54305
+      },
+      {
+       "kod": "BRISA",
+       "agirlik": 1.72,
+       "deger": 945000,
+       "nominal": 13500
+      },
+      {
+       "kod": "CEMTS",
+       "agirlik": 1.37,
+       "deger": 754446.06,
+       "nominal": 130527
+      },
+      {
+       "kod": "KRVGD",
+       "agirlik": 0.77,
+       "deger": 422016.48,
+       "nominal": 260504
+      },
+      {
+       "kod": "EGPRO",
+       "agirlik": 0.04,
+       "deger": 20688.78,
+       "nominal": 651
+      },
+      {
+       "kod": "GLRMK",
+       "agirlik": 0.02,
+       "deger": 8280,
+       "nominal": 72
+      },
+      {
+       "kod": "SELEC",
+       "agirlik": 0,
+       "deger": 80.05,
+       "nominal": 1
       }
      ],
      "hisseToplam": {
-      "deger": 1645664615.67,
+      "deger": 51606163.89,
       "grup": 100,
-      "fpd": 97.23,
-      "ftd": 97.68,
+      "fpd": 94.57,
+      "ftd": 93.97,
       "adet": 1
      },
      "islem": {
@@ -25869,23 +25659,37 @@
       "satis": {}
      },
      "varlik": {
-      "hisse": 97.68,
-      "fon": 2.78,
-      "nakit": -0.45,
-      "_portfoyDegeriYuzde": 100.45,
-      "_hazirDeger": 0,
+      "hisse": 93.97,
+      "sukuk": 0.99,
+      "fon": 8.82,
+      "nakit": 0.63,
+      "_portfoyDegeriYuzde": 99.37,
+      "_hazirDeger": 1.47,
       "_alacak": 0,
-      "_borc": -0.45,
-      "_toplam": 100.01
+      "_borc": -0.84,
+      "_toplam": 104.41
      },
-     "diger": [],
+     "diger": [
+      {
+       "kod": "Z30KP",
+       "kategori": "fon",
+       "agirlik": 2.41,
+       "deger": 1322347
+      },
+      {
+       "kod": "KPI",
+       "kategori": "fon",
+       "agirlik": 2,
+       "deger": 1097725
+      }
+     ],
      "kaynak": {
-      "index": 1614865,
-      "objId": "4028328d9e2771a0019e9761621000de",
-      "yayin": "08.06.2026 18:06:18",
-      "islendi": "2026-09-10",
+      "index": 1705898,
+      "objId": "4028328ca1fcb99401a23ab67a0566d9",
+      "yayin": "03.12.2026 11:29:44",
+      "islendi": "2026-12-04",
       "ek": 1,
-      "metinUz": 22491,
+      "metinUz": 26611,
       "islemIz": {
        "satisBolum": false,
        "alisBolum": false,
@@ -25893,7 +25697,12 @@
        "alisUz": 0
       }
      }
-    },
+    }
+   }
+  },
+  "HKH": {
+   "ad": "HKH-HEDEF PORTFÖY KATILIM HİSSE SENEDİ(TL) FONU",
+   "donemler": {
     "2026-06": {
      "baslik": {
       "kod": "HKH",
@@ -26688,6 +26497,159 @@
        "alisUz": 0
       }
      }
+    },
+    "2026-11": {
+     "baslik": {
+      "kod": "HKH",
+      "ad": "HKH-HEDEF PORTFÖY KATILIM HİSSE SENEDİ(TL) FONU",
+      "donem": "2026-11",
+      "fonToplamDegeri": 615347454.06,
+      "paySayisi": 85020805,
+      "payFiyati": 7.23761,
+      "aylikGetiri": 0.24,
+      "hisseOrtYuzde": 82.63,
+      "hisseDevirHizi": 0.01
+     },
+     "hisse": [
+      {
+       "kod": "ASELS",
+       "agirlik": 10.07,
+       "deger": 61968750,
+       "nominal": 187500
+      },
+      {
+       "kod": "BIMAS",
+       "agirlik": 9.94,
+       "deger": 61173750,
+       "nominal": 165000
+      },
+      {
+       "kod": "TUPRS",
+       "agirlik": 9.44,
+       "deger": 58100000,
+       "nominal": 175000
+      },
+      {
+       "kod": "EKGYO",
+       "agirlik": 8.89,
+       "deger": 54706000,
+       "nominal": 3400000
+      },
+      {
+       "kod": "ENJSA",
+       "agirlik": 4.84,
+       "deger": 29782700,
+       "nominal": 281500
+      },
+      {
+       "kod": "EREGL",
+       "agirlik": 4.78,
+       "deger": 29394000,
+       "nominal": 900000
+      },
+      {
+       "kod": "MPARK",
+       "agirlik": 4.71,
+       "deger": 28997500,
+       "nominal": 70000
+      },
+      {
+       "kod": "ALBRK",
+       "agirlik": 4.63,
+       "deger": 28494050,
+       "nominal": 3715000
+      },
+      {
+       "kod": "KRDMD",
+       "agirlik": 4.56,
+       "deger": 28086000,
+       "nominal": 775000
+      },
+      {
+       "kod": "PETKM",
+       "agirlik": 3.55,
+       "deger": 21851500,
+       "nominal": 1450000
+      },
+      {
+       "kod": "GUBRF",
+       "agirlik": 3.52,
+       "deger": 21687750,
+       "nominal": 76500
+      },
+      {
+       "kod": "LOGO",
+       "agirlik": 2.79,
+       "deger": 17145000,
+       "nominal": 150000
+      },
+      {
+       "kod": "CIMSA",
+       "agirlik": 2.47,
+       "deger": 15200000,
+       "nominal": 400000
+      },
+      {
+       "kod": "ORGE",
+       "agirlik": 2.27,
+       "deger": 13959000,
+       "nominal": 825000
+      },
+      {
+       "kod": "MAVI",
+       "agirlik": 1.51,
+       "deger": 9300000,
+       "nominal": 300000
+      },
+      {
+       "kod": "SDTTR",
+       "agirlik": 1.33,
+       "deger": 8181000,
+       "nominal": 900000
+      },
+      {
+       "kod": "AVPGY",
+       "agirlik": 1.26,
+       "deger": 7736003.98,
+       "nominal": 164107
+      }
+     ],
+     "hisseToplam": {
+      "deger": 495763003.98,
+      "grup": 100,
+      "fpd": 82.58,
+      "ftd": 80.56,
+      "adet": 1
+     },
+     "islem": {
+      "alis": {},
+      "satis": {}
+     },
+     "varlik": {
+      "hisse": 80.56,
+      "fon": 16.99,
+      "nakit": 2.44,
+      "_portfoyDegeriYuzde": 97.56,
+      "_hazirDeger": 6.36,
+      "_alacak": 0.1,
+      "_borc": -4.02,
+      "_toplam": 99.99
+     },
+     "diger": [],
+     "kaynak": {
+      "index": 1704634,
+      "objId": "4028328ca1fcb99501a231e880501446",
+      "yayin": "01.12.2026 17:03:50",
+      "islendi": "2026-12-04",
+      "ek": 1,
+      "metinUz": 20595,
+      "islemIz": {
+       "satisBolum": false,
+       "alisBolum": false,
+       "satisUz": 0,
+       "alisUz": 0
+      }
+     }
     }
    }
   },
@@ -27397,146 +27359,146 @@
       "kod": "HFI",
       "ad": "HFI-HEDEF PORTFÖY İKİNCİ KATILIM HİSSE SENEDİ SERBEST FON",
       "donem": "2026-08",
-      "fonToplamDegeri": 59999456.95,
-      "paySayisi": 33988100,
-      "payFiyati": null,
-      "aylikGetiri": null,
-      "hisseOrtYuzde": 89.86,
-      "hisseDevirHizi": null
+      "fonToplamDegeri": 62258268.35,
+      "paySayisi": 34120730,
+      "payFiyati": 1.824646,
+      "aylikGetiri": 7.62,
+      "hisseOrtYuzde": 92.31,
+      "hisseDevirHizi": 0.74
      },
      "hisse": [
       {
-       "kod": "TUPRS",
-       "agirlik": 12.3,
-       "deger": 7381500,
-       "nominal": 19000
-      },
-      {
        "kod": "BIMAS",
-       "agirlik": 10.36,
-       "deger": 6215462.5,
+       "agirlik": 9.74,
+       "deger": 6062225,
        "nominal": 14950
       },
       {
-       "kod": "ASELS",
-       "agirlik": 9.12,
-       "deger": 5474325,
-       "nominal": 14100
-      },
-      {
-       "kod": "EREGL",
-       "agirlik": 5.89,
-       "deger": 3534000,
-       "nominal": 95000
+       "kod": "TUPRS",
+       "agirlik": 9,
+       "deger": 5603500,
+       "nominal": 14000
       },
       {
        "kod": "ALBRK",
-       "agirlik": 4.77,
-       "deger": 2862486,
-       "nominal": 329400
+       "agirlik": 8.78,
+       "deger": 5463192,
+       "nominal": 629400
       },
       {
-       "kod": "SELEC",
-       "agirlik": 4.75,
-       "deger": 2848000,
-       "nominal": 8000
+       "kod": "ASELS",
+       "agirlik": 8.75,
+       "deger": 5446125,
+       "nominal": 14100
       },
       {
        "kod": "GLRMK",
-       "agirlik": 4.64,
-       "deger": 2786554.9,
-       "nominal": 17603
+       "agirlik": 7.52,
+       "deger": 4681468.8,
+       "nominal": 27603
+      },
+      {
+       "kod": "EREGL",
+       "agirlik": 5.92,
+       "deger": 3684100,
+       "nominal": 95000
+      },
+      {
+       "kod": "SELEC",
+       "agirlik": 4.82,
+       "deger": 3001500,
+       "nominal": 9000
       },
       {
        "kod": "RGYAS",
-       "agirlik": 4.59,
-       "deger": 2754000,
+       "agirlik": 4.67,
+       "deger": 2907900,
        "nominal": 13500
       },
       {
-       "kod": "ENJSA",
-       "agirlik": 4.38,
-       "deger": 2629881,
-       "nominal": 23130
+       "kod": "KRDMD",
+       "agirlik": 4.36,
+       "deger": 2710136,
+       "nominal": 57200
       },
       {
-       "kod": "KRDMD",
-       "agirlik": 4.15,
-       "deger": 2489344,
-       "nominal": 57200
+       "kod": "ENJSA",
+       "agirlik": 4.09,
+       "deger": 2546613,
+       "nominal": 23130
       },
       {
        "kod": "EBEBK",
        "agirlik": 3.99,
-       "deger": 2395275,
+       "deger": 2484640,
        "nominal": 29300
       },
       {
        "kod": "GENIL",
-       "agirlik": 3.55,
-       "deger": 2128000,
+       "agirlik": 3.49,
+       "deger": 2169800,
        "nominal": 190000
       },
       {
-       "kod": "GRSEL",
-       "agirlik": 2.98,
-       "deger": 1788000,
-       "nominal": 6000
-      },
-      {
-       "kod": "GUBRF",
-       "agirlik": 2.79,
-       "deger": 1675625,
-       "nominal": 3500
-      },
-      {
-       "kod": "MPARK",
-       "agirlik": 2.33,
-       "deger": 1400593.5,
-       "nominal": 3282
-      },
-      {
-       "kod": "KCAER",
-       "agirlik": 2.32,
-       "deger": 1390000,
-       "nominal": 100000
-      },
-      {
        "kod": "EUPWR",
-       "agirlik": 2.31,
-       "deger": 1388000,
+       "agirlik": 3.3,
+       "deger": 2052000,
        "nominal": 20000
       },
       {
+       "kod": "SNGYO",
+       "agirlik": 3.28,
+       "deger": 2040001.05,
+       "nominal": 600000.31
+      },
+      {
+       "kod": "LMKDC",
+       "agirlik": 3.01,
+       "deger": 1872000,
+       "nominal": 80000
+      },
+      {
+       "kod": "GRSEL",
+       "agirlik": 2.89,
+       "deger": 1800000,
+       "nominal": 6000
+      },
+      {
+       "kod": "KCAER",
+       "agirlik": 2.55,
+       "deger": 1590000,
+       "nominal": 100000
+      },
+      {
+       "kod": "MPARK",
+       "agirlik": 2.22,
+       "deger": 1381722,
+       "nominal": 3282
+      },
+      {
        "kod": "ALTNY",
-       "agirlik": 1.69,
-       "deger": 1013412.65,
+       "agirlik": 1.71,
+       "deger": 1064413.29,
        "nominal": 60000.75
       },
       {
        "kod": "EKGYO",
-       "agirlik": 1.62,
-       "deger": 972000,
+       "agirlik": 1.61,
+       "deger": 1000000,
        "nominal": 50000
       },
       {
        "kod": "MAVI",
-       "agirlik": 1.23,
-       "deger": 735519.54,
+       "agirlik": 1.2,
+       "deger": 748922.16,
        "nominal": 20307
-      },
-      {
-       "kod": "SNGYO",
-       "agirlik": 0,
-       "deger": 1,
-       "nominal": 0.31
       }
      ],
      "hisseToplam": {
-      "deger": 53861980.09,
+      "deger": 60310258.3,
       "grup": 100,
-      "fpd": 89.64,
-      "ftd": 89.76,
+      "fpd": 97.12,
+      "ftd": 96.9,
       "adet": 1
      },
      "islem": {
@@ -27544,24 +27506,23 @@
       "satis": {}
      },
      "varlik": {
-      "hisse": 89.76,
-      "byf": 20.74,
-      "nakit": -0.14,
-      "_portfoyDegeriYuzde": 100.14,
-      "_hazirDeger": 0.01,
-      "_alacak": 5.64,
-      "_borc": -5.8,
-      "_toplam": 110.36,
-      "_tutarsiz": true
+      "hisse": 96.9,
+      "fon": 2.88,
+      "nakit": 0.25,
+      "_portfoyDegeriYuzde": 99.75,
+      "_hazirDeger": 0.02,
+      "_alacak": 7.98,
+      "_borc": -7.75,
+      "_toplam": 100.03
      },
      "diger": [],
      "kaynak": {
-      "index": 1661077,
-      "objId": "4028328d9f52dddc01a0865e4a6363d7",
-      "yayin": "09.09.2026 17:12:21",
-      "islendi": "2026-11-30",
+      "index": 1657471,
+      "objId": "4028328d9f52dddc01a0629d6c57784d",
+      "yayin": "02.09.2026 17:59:07",
+      "islendi": "2026-12-04",
       "ek": 1,
-      "metinUz": 22638,
+      "metinUz": 27113,
       "islemIz": {
        "satisBolum": false,
        "alisBolum": false,
@@ -27753,249 +27714,6 @@
   "NNF": {
    "ad": "NNF-HEDEF PORT. BİR. HİS. SEN.(TL) FONU(HİS.YOĞUN)",
    "donemler": {
-    "2026-05": {
-     "baslik": {
-      "kod": "NNF",
-      "ad": "NNF-HEDEF PORT. BİR. HİS. SEN.(TL) FONU(HİS.YOĞUN)",
-      "donem": "2026-05",
-      "fonToplamDegeri": 2835999001.53,
-      "paySayisi": 129504048,
-      "payFiyati": 21.898922,
-      "aylikGetiri": -0.43,
-      "hisseOrtYuzde": 96.82,
-      "hisseDevirHizi": 0.84
-     },
-     "hisse": [
-      {
-       "kod": "SAHOL",
-       "agirlik": 9.63,
-       "deger": 273240000,
-       "nominal": 2970000
-      },
-      {
-       "kod": "RGYAS",
-       "agirlik": 9.01,
-       "deger": 255626000,
-       "nominal": 1330000
-      },
-      {
-       "kod": "ARDYZ",
-       "agirlik": 7.22,
-       "deger": 204881500,
-       "nominal": 3455000
-      },
-      {
-       "kod": "ALVES",
-       "agirlik": 7.14,
-       "deger": 202510000,
-       "nominal": 77000000
-      },
-      {
-       "kod": "INFO",
-       "agirlik": 5.48,
-       "deger": 155284057.39,
-       "nominal": 42896148.45
-      },
-      {
-       "kod": "PCILT",
-       "agirlik": 5.18,
-       "deger": 147040000,
-       "nominal": 4000000
-      },
-      {
-       "kod": "SNGYO",
-       "agirlik": 4.7,
-       "deger": 133373658.83,
-       "nominal": 37151437
-      },
-      {
-       "kod": "AGESA",
-       "agirlik": 4.53,
-       "deger": 128579792.8,
-       "nominal": 557588
-      },
-      {
-       "kod": "TRGYO",
-       "agirlik": 4.48,
-       "deger": 126958050,
-       "nominal": 1413000
-      },
-      {
-       "kod": "TUPRS",
-       "agirlik": 4.41,
-       "deger": 125186000,
-       "nominal": 530000
-      },
-      {
-       "kod": "MAVI",
-       "agirlik": 4.38,
-       "deger": 124278300,
-       "nominal": 3015000
-      },
-      {
-       "kod": "MGROS",
-       "agirlik": 3.95,
-       "deger": 112030000,
-       "nominal": 170000
-      },
-      {
-       "kod": "ISMEN",
-       "agirlik": 3.59,
-       "deger": 101803985.92,
-       "nominal": 2673424
-      },
-      {
-       "kod": "GRSEL",
-       "agirlik": 3.24,
-       "deger": 91785000,
-       "nominal": 290000
-      },
-      {
-       "kod": "MPARK",
-       "agirlik": 3.01,
-       "deger": 85390500,
-       "nominal": 188500
-      },
-      {
-       "kod": "AYDEM",
-       "agirlik": 2.78,
-       "deger": 78920600,
-       "nominal": 3190000
-      },
-      {
-       "kod": "ANSGR",
-       "agirlik": 2.42,
-       "deger": 68550000,
-       "nominal": 2500000
-      },
-      {
-       "kod": "GOZDE",
-       "agirlik": 2.07,
-       "deger": 58841708.24,
-       "nominal": 3067868
-      },
-      {
-       "kod": "YATAS",
-       "agirlik": 2.05,
-       "deger": 58014252.9,
-       "nominal": 1411539
-      },
-      {
-       "kod": "ISFIN",
-       "agirlik": 1.6,
-       "deger": 45508280.4,
-       "nominal": 2298398
-      },
-      {
-       "kod": "KLGYO",
-       "agirlik": 1.55,
-       "deger": 43906366.35,
-       "nominal": 9090345
-      },
-      {
-       "kod": "KRVGD",
-       "agirlik": 1.26,
-       "deger": 35708000,
-       "nominal": 11300000
-      },
-      {
-       "kod": "LIDFA",
-       "agirlik": 1.03,
-       "deger": 29290575,
-       "nominal": 9763525
-      },
-      {
-       "kod": "ENDAE",
-       "agirlik": 0.96,
-       "deger": 27345600,
-       "nominal": 1620000
-      },
-      {
-       "kod": "AKFYE",
-       "agirlik": 0.94,
-       "deger": 26750000,
-       "nominal": 1250000
-      },
-      {
-       "kod": "KOTON",
-       "agirlik": 0.53,
-       "deger": 14917725.18,
-       "nominal": 1001862
-      },
-      {
-       "kod": "VAKFN",
-       "agirlik": 0.43,
-       "deger": 12319515.51,
-       "nominal": 7289654.15
-      },
-      {
-       "kod": "GLRYH",
-       "agirlik": 0.33,
-       "deger": 9432447.5,
-       "nominal": 2694985
-      },
-      {
-       "kod": "EKDMR",
-       "agirlik": 0,
-       "deger": 59850,
-       "nominal": 1000
-      },
-      {
-       "kod": "KTLEV",
-       "agirlik": 0,
-       "deger": 63.1,
-       "nominal": 0.5
-      },
-      {
-       "kod": "PGSUS",
-       "agirlik": 0,
-       "deger": 149.69,
-       "nominal": 0.88
-      },
-      {
-       "kod": "TURSG",
-       "agirlik": 0,
-       "deger": 226.4,
-       "nominal": 17.94
-      }
-     ],
-     "hisseToplam": {
-      "deger": 2777532205.21,
-      "grup": 100,
-      "fpd": 97.31,
-      "ftd": 97.9,
-      "adet": 1
-     },
-     "islem": {
-      "alis": {},
-      "satis": {}
-     },
-     "varlik": {
-      "hisse": 97.9,
-      "fon": 2.71,
-      "nakit": -0.65,
-      "_portfoyDegeriYuzde": 100.65,
-      "_hazirDeger": 0,
-      "_alacak": 0,
-      "_borc": -0.65,
-      "_toplam": 99.96
-     },
-     "diger": [],
-     "kaynak": {
-      "index": 1614879,
-      "objId": "4028328d9e2771a0019e9764472d021e",
-      "yayin": "08.06.2026 18:06:38",
-      "islendi": "2026-09-10",
-      "ek": 1,
-      "metinUz": 30566,
-      "islemIz": {
-       "satisBolum": false,
-       "alisBolum": false,
-       "satisUz": 0,
-       "alisUz": 0
-      }
-     }
-    },
     "2026-06": {
      "baslik": {
       "kod": "NNF",
@@ -29019,6 +28737,214 @@
       "islendi": "2026-11-10",
       "ek": 1,
       "metinUz": 24535,
+      "islemIz": {
+       "satisBolum": false,
+       "alisBolum": false,
+       "satisUz": 0,
+       "alisUz": 0
+      }
+     }
+    },
+    "2026-11": {
+     "baslik": {
+      "kod": "NNF",
+      "ad": "NNF-HEDEF PORT. BİR. HİS. SEN.(TL) FONU(HİS.YOĞUN)",
+      "donem": "2026-11",
+      "fonToplamDegeri": 1393967363.39,
+      "paySayisi": 77294940,
+      "payFiyati": 18.034393,
+      "aylikGetiri": 0.86,
+      "hisseOrtYuzde": 83.11,
+      "hisseDevirHizi": 0
+     },
+     "hisse": [
+      {
+       "kod": "ASELS",
+       "agirlik": 7.11,
+       "deger": 99108687.5,
+       "nominal": 299875
+      },
+      {
+       "kod": "TUPRS",
+       "agirlik": 6.14,
+       "deger": 85656000,
+       "nominal": 258000
+      },
+      {
+       "kod": "AKBNK",
+       "agirlik": 5.95,
+       "deger": 82947612.5,
+       "nominal": 1395250
+      },
+      {
+       "kod": "BRSAN",
+       "agirlik": 5.11,
+       "deger": 71284587,
+       "nominal": 105842
+      },
+      {
+       "kod": "BIMAS",
+       "agirlik": 4.36,
+       "deger": 60780384.25,
+       "nominal": 163939
+      },
+      {
+       "kod": "GARAN",
+       "agirlik": 4.03,
+       "deger": 56146174.4,
+       "nominal": 400472
+      },
+      {
+       "kod": "YKBNK",
+       "agirlik": 3.93,
+       "deger": 54839598.22,
+       "nominal": 1675003
+      },
+      {
+       "kod": "INFO",
+       "agirlik": 3.65,
+       "deger": 50913696.69,
+       "nominal": 59201972.9
+      },
+      {
+       "kod": "KCHOL",
+       "agirlik": 3.44,
+       "deger": 47994098,
+       "nominal": 251278
+      },
+      {
+       "kod": "EREGL",
+       "agirlik": 3.43,
+       "deger": 47868129,
+       "nominal": 1465650
+      },
+      {
+       "kod": "AKSEN",
+       "agirlik": 3.21,
+       "deger": 44740050,
+       "nominal": 691500
+      },
+      {
+       "kod": "MGROS",
+       "agirlik": 3.18,
+       "deger": 44278663.5,
+       "nominal": 108726
+      },
+      {
+       "kod": "EKGYO",
+       "agirlik": 2.95,
+       "deger": 41069725,
+       "nominal": 2552500
+      },
+      {
+       "kod": "ASTOR",
+       "agirlik": 2.85,
+       "deger": 39788500,
+       "nominal": 256700
+      },
+      {
+       "kod": "ENJSA",
+       "agirlik": 2.6,
+       "deger": 36239145,
+       "nominal": 342525
+      },
+      {
+       "kod": "RGYAS",
+       "agirlik": 2.49,
+       "deger": 34656587.1,
+       "nominal": 225189
+      },
+      {
+       "kod": "ANSGR",
+       "agirlik": 2.45,
+       "deger": 34175586.14,
+       "nominal": 1696901
+      },
+      {
+       "kod": "AGESA",
+       "agirlik": 2.36,
+       "deger": 32873836.9,
+       "nominal": 164123
+      },
+      {
+       "kod": "MPARK",
+       "agirlik": 2.13,
+       "deger": 29758477.25,
+       "nominal": 71837
+      },
+      {
+       "kod": "TRGYO",
+       "agirlik": 2.12,
+       "deger": 29569599.3,
+       "nominal": 364382
+      },
+      {
+       "kod": "OYAKC",
+       "agirlik": 2.02,
+       "deger": 28139758.92,
+       "nominal": 1534338
+      },
+      {
+       "kod": "TCELL",
+       "agirlik": 2.01,
+       "deger": 27972000,
+       "nominal": 315000
+      },
+      {
+       "kod": "MAVI",
+       "agirlik": 1.88,
+       "deger": 26227116,
+       "nominal": 846036
+      },
+      {
+       "kod": "TAVHL",
+       "agirlik": 1.54,
+       "deger": 21487500,
+       "nominal": 75000
+      },
+      {
+       "kod": "SAHOL",
+       "agirlik": 1.17,
+       "deger": 16329680,
+       "nominal": 217150
+      },
+      {
+       "kod": "TRMET",
+       "agirlik": 0.6,
+       "deger": 8365500,
+       "nominal": 82500
+      }
+     ],
+     "hisseToplam": {
+      "deger": 1153210692.67,
+      "grup": 100,
+      "fpd": 82.48,
+      "ftd": 82.71,
+      "adet": 1
+     },
+     "islem": {
+      "alis": {},
+      "satis": {}
+     },
+     "varlik": {
+      "hisse": 82.71,
+      "fon": 4.7,
+      "nakit": -0.3,
+      "_portfoyDegeriYuzde": 100.3,
+      "_hazirDeger": 0.03,
+      "_alacak": 0,
+      "_borc": -0.33,
+      "_toplam": 87.11,
+      "_tutarsiz": true
+     },
+     "diger": [],
+     "kaynak": {
+      "index": 1704637,
+      "objId": "4028328ca1fcb99501a231e8815b1464",
+      "yayin": "01.12.2026 17:03:50",
+      "islendi": "2026-12-04",
+      "ek": 1,
+      "metinUz": 24596,
       "islemIz": {
        "satisBolum": false,
        "alisBolum": false,
@@ -31928,170 +31854,231 @@
       "kod": "II",
       "ad": "RKH - KATILIM HİSSE SENEDİ SERBEST (TL) FON",
       "donem": "2026-08",
-      "fonToplamDegeri": 8318670.25,
-      "paySayisi": 8018439,
+      "fonToplamDegeri": 9101010.06,
+      "paySayisi": 8273378,
       "payFiyati": null,
       "aylikGetiri": null,
-      "hisseOrtYuzde": 88.42,
+      "hisseOrtYuzde": 88.09,
       "hisseDevirHizi": null
      },
      "hisse": [
       {
        "kod": "TUPRS",
-       "agirlik": 10.9,
-       "deger": 906759,
+       "agirlik": 10.16,
+       "deger": 924264,
        "nominal": 2334
       },
       {
        "kod": "ASELS",
-       "agirlik": 10.4,
-       "deger": 865021,
+       "agirlik": 9.89,
+       "deger": 900112,
        "nominal": 2228
       },
       {
        "kod": "BIMAS",
-       "agirlik": 8,
-       "deger": 665200,
+       "agirlik": 7.3,
+       "deger": 664800,
        "nominal": 1600
       },
       {
-       "kod": "ENJSA",
-       "agirlik": 7.4,
-       "deger": 615912.9,
-       "nominal": 5417
-      },
-      {
        "kod": "EKGYO",
-       "agirlik": 7.23,
-       "deger": 601668,
+       "agirlik": 7.01,
+       "deger": 638189,
        "nominal": 30950
       },
       {
+       "kod": "ENJSA",
+       "agirlik": 7.01,
+       "deger": 638664.3,
+       "nominal": 5417
+      },
+      {
        "kod": "ALBRK",
-       "agirlik": 6.19,
-       "deger": 515317,
+       "agirlik": 5.94,
+       "deger": 540223,
        "nominal": 59300
       },
       {
+       "kod": "CWENE",
+       "agirlik": 5.36,
+       "deger": 487317.5,
+       "nominal": 12275
+      },
+      {
+       "kod": "ARDYZ",
+       "agirlik": 5.04,
+       "deger": 459000,
+       "nominal": 5100
+      },
+      {
+       "kod": "EUPWR",
+       "agirlik": 5.04,
+       "deger": 458925,
+       "nominal": 4350
+      },
+      {
        "kod": "GUBRF",
-       "agirlik": 5.13,
-       "deger": 426566.25,
+       "agirlik": 4.88,
+       "deger": 443495.25,
        "nominal": 891
       },
       {
        "kod": "GRSEL",
-       "agirlik": 5.02,
-       "deger": 417200,
+       "agirlik": 4.85,
+       "deger": 441700,
        "nominal": 1400
       },
       {
-       "kod": "ATATP",
-       "agirlik": 4.3,
-       "deger": 357650,
-       "nominal": 1150
-      },
-      {
        "kod": "RGYAS",
-       "agirlik": 4.17,
-       "deger": 346800,
+       "agirlik": 3.97,
+       "deger": 361250,
        "nominal": 1700
       },
       {
+       "kod": "ATATP",
+       "agirlik": 3.95,
+       "deger": 360237.5,
+       "nominal": 1150
+      },
+      {
        "kod": "ARASE",
-       "agirlik": 3.31,
-       "deger": 275310,
+       "agirlik": 3.08,
+       "deger": 280140,
        "nominal": 2300
       },
       {
        "kod": "NTGAZ",
-       "agirlik": 3.24,
-       "deger": 269651.9,
+       "agirlik": 3.03,
+       "deger": 275617.65,
        "nominal": 23863
       },
       {
        "kod": "FORTE",
-       "agirlik": 2.99,
-       "deger": 249075,
+       "agirlik": 2.97,
+       "deger": 270000,
        "nominal": 2250
-      },
-      {
-       "kod": "ARDYZ",
-       "agirlik": 2.68,
-       "deger": 222950,
-       "nominal": 2600
-      },
-      {
-       "kod": "CWENE",
-       "agirlik": 2.36,
-       "deger": 196031,
-       "nominal": 6275
       },
       {
        "kod": "MARMR",
        "agirlik": 0,
-       "deger": 1.02,
-       "nominal": 0.47
+       "deger": 2.14,
+       "nominal": 0.91
       },
       {
        "kod": "POLHO",
        "agirlik": 0,
-       "deger": 17.67,
-       "nominal": 0.79
+       "deger": 20.02,
+       "nominal": 0.9
+      },
+      {
+       "kod": "YEOTK",
+       "agirlik": 0,
+       "deger": 3.96,
+       "nominal": 0.11
       }
      ],
      "hisseToplam": {
-      "deger": 6931130.74,
+      "deger": 8143961.32,
       "grup": 100,
-      "fpd": 89.94,
-      "ftd": 83.32,
+      "fpd": 86.9,
+      "ftd": 89.48,
       "adet": 1
      },
      "islem": {
-      "alis": {},
-      "satis": {
-       "MARMR": {
-        "deger": 1
+      "alis": {
+       "EKGYO": {
+        "deger": 637665
        },
-       "POLHO": {
-        "deger": 3
+       "FORTE": {
+        "deger": 271800
        },
-       "YEOTK": {
-        "deger": 0
+       "ENJSA": {
+        "deger": 188640
        },
-       "ARDYZ": {
-        "deger": 208434
+       "RGYAS": {
+        "deger": 361250
        },
        "CWENE": {
-        "deger": 201240
+        "deger": 83370
+       },
+       "ARDYZ": {
+        "deger": 459000
+       },
+       "ALBRK": {
+        "deger": 540223
+       },
+       "ARASE": {
+        "deger": 280140
        },
        "EUPWR": {
-        "deger": 293190
+        "deger": 458925
+       },
+       "GUBRF": {
+        "deger": 154303
+       }
+      },
+      "satis": {
+       "FZLGY": {
+        "deger": 242160
+       },
+       "EFOR": {
+        "deger": 239305
+       },
+       "KBORU": {
+        "deger": 247406
+       },
+       "NTGAZ": {
+        "deger": 98175
+       },
+       "CIMSA": {
+        "deger": 96545
+       },
+       "YEOTK": {
+        "deger": 330500
+       },
+       "KRDMD": {
+        "deger": 623776
+       },
+       "VAKKO": {
+        "deger": 134600
+       },
+       "ASELS": {
+        "deger": 72720
+       },
+       "GESAN": {
+        "deger": 232375
+       },
+       "ATATP": {
+        "deger": 75180
+       },
+       "TUPRS": {
+        "deger": 542520
        }
       }
      },
      "varlik": {
-      "hisse": 83.32,
-      "fon": 9.32,
-      "nakit": 7.36,
-      "_portfoyDegeriYuzde": 92.64,
-      "_hazirDeger": 5.52,
-      "_alacak": 3.52,
-      "_borc": -1.69,
+      "hisse": 89.48,
+      "fon": 13.49,
+      "nakit": -2.97,
+      "_portfoyDegeriYuzde": 102.97,
+      "_hazirDeger": 4.09,
+      "_alacak": 32.25,
+      "_borc": -39.32,
       "_toplam": 100
      },
      "diger": [],
      "kaynak": {
-      "index": 1661310,
-      "objId": "4028328c9f52dc4001a085dbaac23394",
-      "yayin": "09.09.2026 18:51:32",
-      "islendi": "2026-11-30",
+      "index": 1661300,
+      "objId": "4028328c9f52dc4001a0856fa56c2f80",
+      "yayin": "09.09.2026 18:50:02",
+      "islendi": "2026-12-04",
       "ek": 1,
-      "metinUz": 22858,
+      "metinUz": 40894,
       "islemIz": {
        "satisBolum": true,
-       "alisBolum": false,
-       "satisUz": 2815,
-       "alisUz": 0
+       "alisBolum": true,
+       "satisUz": 10805,
+       "alisUz": 5380
       }
      }
     },
@@ -35611,6 +35598,341 @@
        "alisBolum": true,
        "satisUz": 6948,
        "alisUz": 12569
+      }
+     }
+    },
+    "2026-11": {
+     "baslik": {
+      "kod": "II",
+      "ad": "VHS - VAKIF KATILIM PORTFÖY KATILIM HİSSE SENEDİ FONU (HİSSE",
+      "donem": "2026-11",
+      "fonToplamDegeri": 47978536.73,
+      "paySayisi": 61494772,
+      "payFiyati": 0.780205,
+      "aylikGetiri": 1.77,
+      "hisseOrtYuzde": 90.39,
+      "hisseDevirHizi": 0.31
+     },
+     "hisse": [
+      {
+       "kod": "EREGL",
+       "agirlik": 8.65,
+       "deger": 4147820,
+       "nominal": 127000
+      },
+      {
+       "kod": "ALBRK",
+       "agirlik": 7.82,
+       "deger": 3750630,
+       "nominal": 489000
+      },
+      {
+       "kod": "ASELS",
+       "agirlik": 6.89,
+       "deger": 3305330.5,
+       "nominal": 10001
+      },
+      {
+       "kod": "BIMAS",
+       "agirlik": 6.57,
+       "deger": 3151375,
+       "nominal": 8500
+      },
+      {
+       "kod": "MPARK",
+       "agirlik": 4.45,
+       "deger": 2133387.5,
+       "nominal": 5150
+      },
+      {
+       "kod": "BASGZ",
+       "agirlik": 3.95,
+       "deger": 1896600,
+       "nominal": 58000
+      },
+      {
+       "kod": "EKGYO",
+       "agirlik": 3.92,
+       "deger": 1882530,
+       "nominal": 117000
+      },
+      {
+       "kod": "KRDMD",
+       "agirlik": 3.63,
+       "deger": 1739520,
+       "nominal": 48000
+      },
+      {
+       "kod": "ENJSA",
+       "agirlik": 3.53,
+       "deger": 1692800,
+       "nominal": 16000
+      },
+      {
+       "kod": "KIMMR",
+       "agirlik": 3.5,
+       "deger": 1679600,
+       "nominal": 170000
+      },
+      {
+       "kod": "TUPRS",
+       "agirlik": 2.96,
+       "deger": 1420960,
+       "nominal": 4280
+      },
+      {
+       "kod": "GUBRF",
+       "agirlik": 2.95,
+       "deger": 1417500,
+       "nominal": 5000
+      },
+      {
+       "kod": "PETKM",
+       "agirlik": 2.88,
+       "deger": 1381919,
+       "nominal": 91700
+      },
+      {
+       "kod": "KRSTL",
+       "agirlik": 2.43,
+       "deger": 1165300,
+       "nominal": 215000
+      },
+      {
+       "kod": "KOTON",
+       "agirlik": 2.3,
+       "deger": 1102530,
+       "nominal": 143000
+      },
+      {
+       "kod": "GOODY",
+       "agirlik": 2.23,
+       "deger": 1068800.43,
+       "nominal": 640000.26
+      },
+      {
+       "kod": "LMKDC",
+       "agirlik": 1.94,
+       "deger": 931960,
+       "nominal": 46000
+      },
+      {
+       "kod": "MAVI",
+       "agirlik": 1.62,
+       "deger": 775000,
+       "nominal": 25000
+      },
+      {
+       "kod": "CIMSA",
+       "agirlik": 1.58,
+       "deger": 760000,
+       "nominal": 20000
+      },
+      {
+       "kod": "ORGE",
+       "agirlik": 1.36,
+       "deger": 651420,
+       "nominal": 38500
+      },
+      {
+       "kod": "PLTUR",
+       "agirlik": 1.2,
+       "deger": 574980,
+       "nominal": 42000
+      },
+      {
+       "kod": "KATMR",
+       "agirlik": 1.19,
+       "deger": 568700,
+       "nominal": 470000
+      },
+      {
+       "kod": "ATATP",
+       "agirlik": 1.08,
+       "deger": 520500,
+       "nominal": 3000
+      },
+      {
+       "kod": "LOGO",
+       "agirlik": 0.95,
+       "deger": 457200,
+       "nominal": 4000
+      },
+      {
+       "kod": "KCAER",
+       "agirlik": 0.85,
+       "deger": 406000,
+       "nominal": 40000
+      },
+      {
+       "kod": "MEDTR",
+       "agirlik": 0.7,
+       "deger": 338200,
+       "nominal": 20000
+      },
+      {
+       "kod": "GEDZA",
+       "agirlik": 0.65,
+       "deger": 312300,
+       "nominal": 18000
+      },
+      {
+       "kod": "MERCN",
+       "agirlik": 0.59,
+       "deger": 286200,
+       "nominal": 90000
+      },
+      {
+       "kod": "SARKY",
+       "agirlik": 0.58,
+       "deger": 280560,
+       "nominal": 21000
+      },
+      {
+       "kod": "SNGYO",
+       "agirlik": 0.52,
+       "deger": 249700,
+       "nominal": 110000
+      },
+      {
+       "kod": "GRSEL",
+       "agirlik": 0.49,
+       "deger": 233700,
+       "nominal": 1000
+      },
+      {
+       "kod": "SSAAT",
+       "agirlik": 0.41,
+       "deger": 197200,
+       "nominal": 10000
+      },
+      {
+       "kod": "AYDEM",
+       "agirlik": 0.32,
+       "deger": 153824,
+       "nominal": 8800
+      },
+      {
+       "kod": "MOPAS",
+       "agirlik": 0.32,
+       "deger": 154100,
+       "nominal": 10000
+      },
+      {
+       "kod": "OBAMS",
+       "agirlik": 0.26,
+       "deger": 123600,
+       "nominal": 40000
+      },
+      {
+       "kod": "EKSUN",
+       "agirlik": 0.16,
+       "deger": 75800,
+       "nominal": 20000
+      },
+      {
+       "kod": "CATES",
+       "agirlik": 0.12,
+       "deger": 57240,
+       "nominal": 2000
+      }
+     ],
+     "hisseToplam": {
+      "deger": 41044786.43,
+      "grup": 100,
+      "fpd": 88.17,
+      "ftd": 85.55,
+      "adet": 1
+     },
+     "islem": {
+      "alis": {
+       "BASGZ": {
+        "deger": 457228
+       },
+       "ASELS": {
+        "deger": 759703
+       },
+       "ENJSA": {
+        "deger": 1308480
+       },
+       "GLRMK": {
+        "deger": 53450
+       },
+       "PETKM": {
+        "deger": 1734139
+       },
+       "EREGL": {
+        "deger": 292640
+       },
+       "CIMSA": {
+        "deger": 1116774
+       }
+      },
+      "satis": {
+       "MPARK": {
+        "deger": 255928
+       },
+       "ENJSA": {
+        "deger": 1940900
+       },
+       "ASELS": {
+        "deger": 769975
+       },
+       "BASGZ": {
+        "deger": 485618
+       },
+       "GLRMK": {
+        "deger": 1028082
+       },
+       "PETKM": {
+        "deger": 1515998
+       },
+       "EREGL": {
+        "deger": 294000
+       },
+       "FORMT": {
+        "deger": 290700
+       },
+       "LMKDC": {
+        "deger": 306300
+       },
+       "KATMR": {
+        "deger": 632500
+       },
+       "CIMSA": {
+        "deger": 1743500
+       },
+       "MERCN": {
+        "deger": 280800
+       },
+       "GEDZA": {
+        "deger": 86400
+       }
+      }
+     },
+     "varlik": {
+      "hisse": 85.55,
+      "nakit": 2.98,
+      "_portfoyDegeriYuzde": 97.02,
+      "_hazirDeger": 0.03,
+      "_alacak": 6.06,
+      "_borc": -3.11,
+      "_toplam": 88.53,
+      "_tutarsiz": true
+     },
+     "diger": [],
+     "kaynak": {
+      "index": 1705063,
+      "objId": "4028328ca1fcb99301a235dccb90336e",
+      "yayin": "02.12.2026 11:27:04",
+      "islendi": "2026-12-04",
+      "ek": 1,
+      "metinUz": 73287,
+      "islemIz": {
+       "satisBolum": true,
+       "alisBolum": true,
+       "satisUz": 15663,
+       "alisUz": 23992
       }
      }
     }
@@ -41090,9 +41412,9 @@
    }
   }
  },
- "guncelleme": "2026-11-30",
+ "guncelleme": "2026-12-04",
  "_yontem": "KAP Portföy Dağılım Raporu (aylık PDF) → pdftotext -layout → fonportfoy-pdf.mjs. Ağırlık = FTD% (fon toplam değerine göre), kod bazında netlenmiş (T+2 negatif satırlar dahil). islem = ay içi alış/satış toplamları (₺, nominal). Denetimden geçmeyen rapor yazılmaz.",
- "yol": "tarama(48 fon, 14648 kayıt)",
+ "yol": "tarama(48 fon, 13297 kayıt)",
  "pencereGun": 150,
  "evren_pasif": {
   "AC1": {
@@ -41721,7 +42043,7 @@
     "bas": "2026-09-15",
     "dip": "2026-09-30"
    },
-   "guncelleme": "2026-12-03",
+   "guncelleme": "2026-12-04",
    "kaynak": "Yahoo adjclose (Actions §457)",
    "endeks": {
     "XKTUM": -17.1,
@@ -41730,13 +42052,13 @@
     "XU100": -14
    },
    "hisseler": {
-    "AKHAN": {
-     "k30": -22.46,
-     "dip": -22.46
-    },
     "ACSEL": {
      "k30": -22.55,
      "dip": -22.55
+    },
+    "AKYHO": {
+     "k30": -18.75,
+     "dip": -25.48
     },
     "AKFYE": {
      "k30": -9.48,
@@ -41758,37 +42080,41 @@
      "k30": 5.35,
      "dip": -5.11
     },
-    "AKYHO": {
-     "k30": -18.75,
-     "dip": -25.48
-    },
-    "ALCTL": {
-     "k30": -21.63,
-     "dip": -21.63
-    },
-    "ALBTN": {
-     "k30": -27.08,
-     "dip": -28.25
+    "AKHAN": {
+     "k30": -22.46,
+     "dip": -22.46
     },
     "ALTNY": {
      "k30": -22.74,
      "dip": -29.72
     },
-    "ALKA": {
-     "k30": -24.87,
-     "dip": -24.87
+    "ALCTL": {
+     "k30": -21.63,
+     "dip": -21.63
     },
     "ANGEN": {
      "k30": -23.3,
      "dip": -23.76
     },
-    "ALKIM": {
-     "k30": -21.94,
-     "dip": -21.94
+    "ALBTN": {
+     "k30": -27.08,
+     "dip": -28.25
     },
     "ARASE": {
      "k30": -15.14,
      "dip": -15.62
+    },
+    "ALKA": {
+     "k30": -24.87,
+     "dip": -24.87
+    },
+    "ALKIM": {
+     "k30": -21.94,
+     "dip": -21.94
+    },
+    "ARDYZ": {
+     "k30": -24.46,
+     "dip": -24.46
     },
     "ATAKP": {
      "k30": -14.23,
@@ -41798,6 +42124,10 @@
      "k30": -22.02,
      "dip": -22.02
     },
+    "AVPGY": {
+     "k30": -15.18,
+     "dip": -15.18
+    },
     "ATATP": {
      "k30": -18.59,
      "dip": -18.78
@@ -41806,41 +42136,25 @@
      "k30": -7.48,
      "dip": -9.69
     },
-    "AVPGY": {
-     "k30": -15.18,
-     "dip": -15.18
+    "BAHKM": {
+     "k30": -8.47,
+     "dip": -8.47
     },
     "ASELS": {
      "k30": -10.74,
      "dip": -10.74
     },
-    "ARDYZ": {
-     "k30": -24.46,
-     "dip": -24.46
-    },
-    "BAHKM": {
-     "k30": -8.47,
-     "dip": -8.47
+    "BAKAB": {
+     "k30": -15.34,
+     "dip": -15.34
     },
     "BANVT": {
      "k30": -13.27,
      "dip": -13.33
     },
-    "BAYRK": {
-     "k30": -32.24,
-     "dip": -32.24
-    },
-    "BAKAB": {
-     "k30": -15.34,
-     "dip": -15.34
-    },
     "BASGZ": {
      "k30": -11.07,
      "dip": -11.07
-    },
-    "BEGYO": {
-     "k30": -20.13,
-     "dip": -20.13
     },
     "BERA": {
      "k30": -12.5,
@@ -41850,6 +42164,14 @@
      "k30": -29.03,
      "dip": -29.16
     },
+    "BEGYO": {
+     "k30": -20.13,
+     "dip": -20.13
+    },
+    "BAYRK": {
+     "k30": -32.24,
+     "dip": -32.24
+    },
     "BIENY": {
      "k30": -27.38,
      "dip": -27.38
@@ -41858,45 +42180,45 @@
      "k30": -65.59,
      "dip": -65.59
     },
-    "BKRGY": {
-     "k30": -33.46,
-     "dip": -33.46
-    },
     "BINHO": {
      "k30": -35.44,
      "dip": -41.24
     },
-    "BORSK": {
-     "k30": -14.63,
-     "dip": -14.63
-    },
-    "BLUME": {
-     "k30": -9.11,
-     "dip": -12.14
+    "BKRGY": {
+     "k30": -33.46,
+     "dip": -33.46
     },
     "BIMAS": {
      "k30": 1.27,
      "dip": -1.88
     },
+    "BMSTL": {
+     "k30": -26.8,
+     "dip": -26.8
+    },
+    "BORSK": {
+     "k30": -14.63,
+     "dip": -14.63
+    },
     "BOSSA": {
      "k30": -11.98,
      "dip": -11.98
     },
-    "BMSTL": {
-     "k30": -26.8,
-     "dip": -26.8
+    "BLUME": {
+     "k30": -9.11,
+     "dip": -12.14
+    },
+    "BRKSN": {
+     "k30": -24.47,
+     "dip": -24.47
     },
     "BRLSM": {
      "k30": -32.78,
      "dip": -32.78
     },
-    "BURCE": {
-     "k30": -21.77,
-     "dip": -21.77
-    },
-    "BRKSN": {
-     "k30": -24.47,
-     "dip": -24.47
+    "BRISA": {
+     "k30": -9.01,
+     "dip": -9.01
     },
     "BURVA": {
      "k30": -38.92,
@@ -41906,33 +42228,41 @@
      "k30": -12.61,
      "dip": -12.61
     },
+    "BURCE": {
+     "k30": -21.77,
+     "dip": -21.77
+    },
+    "CATES": {
+     "k30": -52.51,
+     "dip": -52.51
+    },
+    "CELHA": {
+     "k30": -8.54,
+     "dip": -17.29
+    },
     "BYDNR": {
      "k30": -34.85,
      "dip": -34.85
-    },
-    "CITAS": {
-     "k30": -20.31,
-     "dip": -46.79
     },
     "CEMTS": {
      "k30": -11.05,
      "dip": -11.05
     },
-    "BRISA": {
-     "k30": -9.01,
-     "dip": -9.01
+    "CIMSA": {
+     "k30": -3.11,
+     "dip": -5.67
+    },
+    "CITAS": {
+     "k30": -20.31,
+     "dip": -46.79
     },
     "CMBTN": {
      "k30": -22.69,
      "dip": -22.69
     },
-    "CIMSA": {
-     "k30": -3.11,
-     "dip": -5.67
-    },
-    "CATES": {
-     "k30": -52.51,
-     "dip": -52.51
+    "CWENE": {
+     "k30": -37.2,
+     "dip": -37.2
     },
     "COSMO": {
      "k30": -30.99,
@@ -41942,25 +42272,21 @@
      "k30": -14.72,
      "dip": -14.72
     },
-    "CELHA": {
-     "k30": -8.54,
-     "dip": -17.29
+    "DCTTR": {
+     "k30": -45.14,
+     "dip": -45.14
+    },
+    "DARDL": {
+     "k30": -26.85,
+     "dip": -26.85
     },
     "DAPGM": {
      "k30": -61.45,
      "dip": -61.45
     },
-    "DCTTR": {
-     "k30": -45.14,
-     "dip": -45.14
-    },
-    "CWENE": {
-     "k30": -37.2,
-     "dip": -37.2
-    },
-    "DARDL": {
-     "k30": -26.85,
-     "dip": -26.85
+    "DESPC": {
+     "k30": -25.74,
+     "dip": -25.74
     },
     "DGATE": {
      "k30": -28.91,
@@ -41970,14 +42296,6 @@
      "k30": -46.08,
      "dip": -46.08
     },
-    "DMSAS": {
-     "k30": -20.23,
-     "dip": -32.47
-    },
-    "DOFRB": {
-     "k30": -26.86,
-     "dip": -26.86
-    },
     "DOFER": {
      "k30": -21.26,
      "dip": -21.86
@@ -41986,17 +42304,25 @@
      "k30": -21.05,
      "dip": -21.05
     },
-    "DESPC": {
-     "k30": -25.74,
-     "dip": -25.74
+    "DMSAS": {
+     "k30": -20.23,
+     "dip": -32.47
     },
     "DYOBY": {
      "k30": -20.75,
      "dip": -20.75
     },
+    "DOFRB": {
+     "k30": -26.86,
+     "dip": -26.86
+    },
     "EBEBK": {
      "k30": -5.09,
      "dip": -5.09
+    },
+    "EDATA": {
+     "k30": -66.67,
+     "dip": -66.67
     },
     "EDIP": {
      "k30": -16.86,
@@ -42006,73 +42332,69 @@
      "k30": -31.97,
      "dip": -33.97
     },
-    "EGEPO": {
-     "k30": -27.9,
-     "dip": -27.9
-    },
-    "EDATA": {
-     "k30": -66.67,
-     "dip": -66.67
-    },
     "EGEGY": {
      "k30": -32.16,
      "dip": -34.3
+    },
+    "EGEPO": {
+     "k30": -27.9,
+     "dip": -27.9
     },
     "EGGUB": {
      "k30": -12.89,
      "dip": -12.89
     },
-    "EGPRO": {
-     "k30": -9.22,
-     "dip": -12.41
+    "EKGYO": {
+     "k30": -6.87,
+     "dip": -8.08
     },
     "EKOS": {
      "k30": -28.82,
      "dip": -28.82
     },
-    "EKGYO": {
-     "k30": -6.87,
-     "dip": -8.08
-    },
-    "ENJSA": {
-     "k30": -6.56,
-     "dip": -6.56
-    },
-    "EMPAE": {
-     "k30": -27.37,
-     "dip": -27.37
+    "EGPRO": {
+     "k30": -9.22,
+     "dip": -12.41
     },
     "EKSUN": {
      "k30": -16.2,
      "dip": -18.83
     },
-    "ESCOM": {
-     "k30": -16.06,
-     "dip": -16.06
-    },
     "ELITE": {
      "k30": -22.6,
      "dip": -22.6
     },
-    "EREGL": {
-     "k30": -6.06,
-     "dip": -9.1
+    "EMPAE": {
+     "k30": -27.37,
+     "dip": -27.37
     },
-    "ESEN": {
-     "k30": -25.97,
-     "dip": -25.97
+    "ENJSA": {
+     "k30": -6.56,
+     "dip": -6.56
     },
     "ENERY": {
      "k30": 4.09,
      "dip": -6.77
     },
+    "ESCOM": {
+     "k30": -16.06,
+     "dip": -16.06
+    },
     "EUPWR": {
      "k30": -28.33,
      "dip": -28.33
     },
+    "ESEN": {
+     "k30": -25.97,
+     "dip": -25.97
+    },
     "EYGYO": {
      "k30": -21.03,
      "dip": -22.62
+    },
+    "EREGL": {
+     "k30": -6.06,
+     "dip": -9.1
     },
     "FONET": {
      "k30": -4.46,
@@ -42082,9 +42404,17 @@
      "k30": -24.08,
      "dip": -24.08
     },
+    "FRIGO": {
+     "k30": -33.18,
+     "dip": -36.32
+    },
     "FORTE": {
      "k30": -18.39,
      "dip": -20.17
+    },
+    "FZLGY": {
+     "k30": -45.71,
+     "dip": -46.46
     },
     "FRMPL": {
      "k30": -24.57,
@@ -42094,17 +42424,21 @@
      "k30": -34.75,
      "dip": -34.75
     },
-    "FRIGO": {
-     "k30": -33.18,
-     "dip": -36.32
-    },
-    "FZLGY": {
-     "k30": -45.71,
-     "dip": -46.46
-    },
     "GEDZA": {
      "k30": -16.99,
      "dip": -16.99
+    },
+    "GESAN": {
+     "k30": -32.95,
+     "dip": -32.95
+    },
+    "GLRMK": {
+     "k30": -19.61,
+     "dip": -19.61
+    },
+    "GMTAS": {
+     "k30": 1.23,
+     "dip": -14.23
     },
     "GEREL": {
      "k30": -35.19,
@@ -42114,18 +42448,6 @@
      "k30": -47.3,
      "dip": -47.3
     },
-    "GESAN": {
-     "k30": -32.95,
-     "dip": -32.95
-    },
-    "GMTAS": {
-     "k30": 1.23,
-     "dip": -14.23
-    },
-    "GLRMK": {
-     "k30": -19.61,
-     "dip": -19.61
-    },
     "GOKNR": {
      "k30": -18.25,
      "dip": -18.25
@@ -42134,21 +42456,13 @@
      "k30": -33.78,
      "dip": -36.93
     },
-    "GOLTS": {
-     "k30": -12.03,
-     "dip": -12.03
-    },
     "GOODY": {
      "k30": -19.92,
      "dip": -19.92
     },
-    "GRSEL": {
-     "k30": -5.29,
-     "dip": -12.29
-    },
-    "HATSN": {
-     "k30": -49.41,
-     "dip": -49.41
+    "GUBRF": {
+     "k30": -10.79,
+     "dip": -10.79
     },
     "HKTM": {
      "k30": -28.02,
@@ -42158,45 +42472,53 @@
      "k30": -24.39,
      "dip": -24.39
     },
-    "GUBRF": {
-     "k30": -10.79,
-     "dip": -10.79
+    "HATSN": {
+     "k30": -49.41,
+     "dip": -49.41
     },
-    "IHLGM": {
-     "k30": -28.3,
-     "dip": -28.3
+    "GOLTS": {
+     "k30": -12.03,
+     "dip": -12.03
     },
     "HRKET": {
      "k30": 41.75,
      "dip": 0
     },
-    "IHYAY": {
-     "k30": -23.26,
-     "dip": -23.26
-    },
-    "IMASM": {
-     "k30": -32.74,
-     "dip": -32.74
-    },
-    "INTEM": {
-     "k30": -16.87,
-     "dip": -16.87
+    "GRSEL": {
+     "k30": -5.29,
+     "dip": -12.29
     },
     "IHEVA": {
      "k30": -17.26,
      "dip": -20.3
     },
-    "INGRM": {
-     "k30": -17.15,
-     "dip": -17.15
-    },
     "IHLAS": {
      "k30": -26.96,
      "dip": -26.96
     },
+    "IHYAY": {
+     "k30": -23.26,
+     "dip": -23.26
+    },
+    "IHLGM": {
+     "k30": -28.3,
+     "dip": -28.3
+    },
     "INTET": {
      "k30": -23.3,
      "dip": -23.3
+    },
+    "INGRM": {
+     "k30": -17.15,
+     "dip": -17.15
+    },
+    "INTEM": {
+     "k30": -16.87,
+     "dip": -16.87
+    },
+    "IMASM": {
+     "k30": -32.74,
+     "dip": -32.74
     },
     "ISDMR": {
      "k30": -0.25,
@@ -42210,13 +42532,13 @@
      "k30": -68.55,
      "dip": -68.55
     },
-    "IZINV": {
-     "k30": -37.13,
-     "dip": -37.13
-    },
     "KARSN": {
      "k30": -30.15,
      "dip": -30.85
+    },
+    "IZINV": {
+     "k30": -37.13,
+     "dip": -37.13
     },
     "JANTS": {
      "k30": -18.2,
@@ -42225,10 +42547,6 @@
     "KATMR": {
      "k30": -17.13,
      "dip": -18.78
-    },
-    "KBORU": {
-     "k30": -30.99,
-     "dip": -30.99
     },
     "KCAER": {
      "k30": -15.62,
@@ -42242,29 +42560,29 @@
      "k30": -26.85,
      "dip": -26.85
     },
-    "KIMMR": {
-     "k30": -15.32,
-     "dip": -15.32
+    "KBORU": {
+     "k30": -30.99,
+     "dip": -30.99
     },
     "KLSER": {
      "k30": -18.51,
      "dip": -18.51
     },
+    "KIMMR": {
+     "k30": -15.32,
+     "dip": -15.32
+    },
     "KMPUR": {
      "k30": -23.78,
      "dip": -25.04
-    },
-    "KNFRT": {
-     "k30": -17.03,
-     "dip": -22.46
     },
     "KOCMT": {
      "k30": -42.65,
      "dip": -42.65
     },
-    "KPEKS": {
-     "k30": -50.04,
-     "dip": -50.04
+    "KONKA": {
+     "k30": -13.14,
+     "dip": -20.95
     },
     "KOTON": {
      "k30": -19,
@@ -42274,6 +42592,18 @@
      "k30": -15.1,
      "dip": -15.1
     },
+    "KNFRT": {
+     "k30": -17.03,
+     "dip": -22.46
+    },
+    "KPEKS": {
+     "k30": -50.04,
+     "dip": -50.04
+    },
+    "KRDMA": {
+     "k30": -16.02,
+     "dip": -16.02
+    },
     "KRDMB": {
      "k30": -37.63,
      "dip": -37.63
@@ -42282,21 +42612,21 @@
      "k30": -0.05,
      "dip": -5.55
     },
-    "KONKA": {
-     "k30": -13.14,
-     "dip": -20.95
-    },
     "KRGYO": {
      "k30": -23.37,
      "dip": -23.37
     },
+    "KRPLS": {
+     "k30": -6.42,
+     "dip": -6.42
+    },
+    "KRONT": {
+     "k30": -12.98,
+     "dip": -12.98
+    },
     "KRSTL": {
      "k30": -7.48,
      "dip": -7.48
-    },
-    "KRDMA": {
-     "k30": -16.02,
-     "dip": -16.02
     },
     "KRVGD": {
      "k30": -7.14,
@@ -42306,25 +42636,21 @@
      "k30": -20.93,
      "dip": -20.93
     },
-    "KUTPO": {
-     "k30": -19.6,
-     "dip": -19.6
-    },
-    "KRONT": {
-     "k30": -12.98,
-     "dip": -12.98
-    },
     "KTLEV": {
      "k30": -68.49,
      "dip": -68.49
     },
-    "KRPLS": {
-     "k30": -6.42,
-     "dip": -6.42
+    "KUTPO": {
+     "k30": -19.6,
+     "dip": -19.6
     },
     "LINK": {
      "k30": -30.69,
      "dip": -30.69
+    },
+    "LXGYO": {
+     "k30": -17.29,
+     "dip": -22.9
     },
     "LKMNH": {
      "k30": -11.55,
@@ -42333,10 +42659,6 @@
     "LMKDC": {
      "k30": 8.24,
      "dip": -5.34
-    },
-    "LXGYO": {
-     "k30": -17.29,
-     "dip": -22.9
     },
     "MAGEN": {
      "k30": -64.97,
@@ -42350,6 +42672,10 @@
      "k30": -27.3,
      "dip": -27.3
     },
+    "MAVI": {
+     "k30": 2.78,
+     "dip": -4.56
+    },
     "LOGO": {
      "k30": 1.12,
      "dip": -5.21
@@ -42358,33 +42684,25 @@
      "k30": -45.85,
      "dip": -45.85
     },
-    "MAVI": {
-     "k30": 2.78,
-     "dip": -4.56
+    "MEKAG": {
+     "k30": -27.94,
+     "dip": -27.94
     },
     "MEDTR": {
      "k30": -21.55,
      "dip": -21.55
     },
-    "MEKAG": {
-     "k30": -27.94,
-     "dip": -27.94
-    },
-    "MEYSU": {
-     "k30": -20.53,
-     "dip": -20.53
-    },
     "MERCN": {
      "k30": -37.75,
      "dip": -37.75
     },
-    "MNDTR": {
-     "k30": -19.47,
-     "dip": -19.47
+    "MEGMT": {
+     "k30": -18.78,
+     "dip": -25.87
     },
-    "MOGAN": {
-     "k30": -29.18,
-     "dip": -33.47
+    "MEYSU": {
+     "k30": -20.53,
+     "dip": -20.53
     },
     "MOPAS": {
      "k30": -20.81,
@@ -42394,65 +42712,85 @@
      "k30": -2.22,
      "dip": -4.97
     },
-    "MEGMT": {
-     "k30": -18.78,
-     "dip": -25.87
+    "MOGAN": {
+     "k30": -29.18,
+     "dip": -33.47
+    },
+    "MNDTR": {
+     "k30": -19.47,
+     "dip": -19.47
     },
     "NATEN": {
      "k30": -24.75,
      "dip": -24.75
     },
-    "NETCD": {
-     "k30": -28.44,
-     "dip": -28.44
-    },
     "NETAS": {
      "k30": -26.15,
      "dip": -26.15
+    },
+    "NETCD": {
+     "k30": -28.44,
+     "dip": -28.44
     },
     "NTGAZ": {
      "k30": -5.95,
      "dip": -9.2
     },
-    "OBAMS": {
-     "k30": -17.15,
-     "dip": -18.11
-    },
     "OBASE": {
      "k30": -25.37,
      "dip": -28.91
-    },
-    "ONCSM": {
-     "k30": -49.87,
-     "dip": -49.87
     },
     "ORGE": {
      "k30": -6.58,
      "dip": -6.58
     },
+    "OBAMS": {
+     "k30": -17.15,
+     "dip": -18.11
+    },
+    "ONCSM": {
+     "k30": -49.87,
+     "dip": -49.87
+    },
     "OSTIM": {
      "k30": -26.42,
      "dip": -26.42
-    },
-    "OZRDN": {
-     "k30": -49.67,
-     "dip": -49.67
     },
     "OZYSR": {
      "k30": -5.53,
      "dip": -5.53
     },
-    "PENGD": {
-     "k30": -25.39,
-     "dip": -25.39
+    "OZRDN": {
+     "k30": -49.67,
+     "dip": -49.67
+    },
+    "PARSN": {
+     "k30": -16.68,
+     "dip": -16.68
+    },
+    "PAGYO": {
+     "k30": -9.17,
+     "dip": -12.97
+    },
+    "PASEU": {
+     "k30": -62.74,
+     "dip": -65
+    },
+    "PENTA": {
+     "k30": -24.47,
+     "dip": -24.47
     },
     "PETKM": {
      "k30": -16.62,
      "dip": -16.62
     },
-    "PASEU": {
-     "k30": -62.74,
-     "dip": -65
+    "PNLSN": {
+     "k30": -17.44,
+     "dip": -17.44
+    },
+    "PNSUT": {
+     "k30": -11.95,
+     "dip": -11.95
     },
     "PLTUR": {
      "k30": -25.82,
@@ -42462,21 +42800,13 @@
      "k30": -18.94,
      "dip": -18.94
     },
-    "PARSN": {
-     "k30": -16.68,
-     "dip": -16.68
+    "PENGD": {
+     "k30": -25.39,
+     "dip": -25.39
     },
-    "PENTA": {
-     "k30": -24.47,
-     "dip": -24.47
-    },
-    "PNLSN": {
-     "k30": -17.44,
-     "dip": -17.44
-    },
-    "PAGYO": {
-     "k30": -9.17,
-     "dip": -12.97
+    "POLHO": {
+     "k30": -17.96,
+     "dip": -18.19
     },
     "REEDR": {
      "k30": -37.38,
@@ -42486,49 +42816,25 @@
      "k30": -34.63,
      "dip": -34.63
     },
+    "SAMAT": {
+     "k30": -27.17,
+     "dip": -27.17
+    },
     "RODRG": {
      "k30": -26.83,
      "dip": -26.83
-    },
-    "POLHO": {
-     "k30": -17.96,
-     "dip": -18.19
-    },
-    "RUBNS": {
-     "k30": -44.32,
-     "dip": -44.32
     },
     "SAFKR": {
      "k30": -10.77,
      "dip": -16.77
     },
-    "PNSUT": {
-     "k30": -11.95,
-     "dip": -11.95
-    },
     "SANKO": {
      "k30": -11.5,
      "dip": -11.5
     },
-    "SAMAT": {
-     "k30": -27.17,
-     "dip": -27.17
-    },
-    "SAYAS": {
-     "k30": -19.6,
-     "dip": -19.6
-    },
-    "SELEC": {
-     "k30": -68.5,
-     "dip": -68.5
-    },
-    "SELVA": {
-     "k30": -22.6,
-     "dip": -23.29
-    },
-    "SEGMN": {
-     "k30": -50.28,
-     "dip": -50.28
+    "RUBNS": {
+     "k30": -44.32,
+     "dip": -44.32
     },
     "SDTTR": {
      "k30": -21.66,
@@ -42538,41 +42844,65 @@
      "k30": -11.81,
      "dip": -11.81
     },
-    "SILVR": {
-     "k30": -27.31,
-     "dip": -27.31
+    "SEGMN": {
+     "k30": -50.28,
+     "dip": -50.28
     },
-    "SMRTG": {
-     "k30": -42.79,
-     "dip": -42.79
+    "SAYAS": {
+     "k30": -19.6,
+     "dip": -19.6
+    },
+    "SELVA": {
+     "k30": -22.6,
+     "dip": -23.29
     },
     "SMART": {
      "k30": -28.17,
      "dip": -28.17
     },
-    "SNICA": {
-     "k30": -28.1,
-     "dip": -28.1
+    "SMRTG": {
+     "k30": -42.79,
+     "dip": -42.79
     },
-    "SOHOE": {
-     "k30": -34.82,
-     "dip": -34.82
+    "SILVR": {
+     "k30": -27.31,
+     "dip": -27.31
     },
     "SNGYO": {
      "k30": -10,
      "dip": -12.33
     },
-    "SURGY": {
-     "k30": -30.79,
-     "dip": -30.79
+    "SOHOE": {
+     "k30": -34.82,
+     "dip": -34.82
+    },
+    "SNICA": {
+     "k30": -28.1,
+     "dip": -28.1
+    },
+    "SELEC": {
+     "k30": -68.5,
+     "dip": -68.5
+    },
+    "SOKE": {
+     "k30": -38.52,
+     "dip": -38.52
+    },
+    "SRVGY": {
+     "k30": -11.81,
+     "dip": -12.66
+    },
+    "SSAAT": {
+     "k30": -16.63,
+     "dip": -16.63
     },
     "SUWEN": {
      "k30": -29.69,
      "dip": -29.69
     },
-    "SSAAT": {
-     "k30": -16.63,
-     "dip": -16.63
+    "SURGY": {
+     "k30": -30.79,
+     "dip": -30.79
     },
     "TARKM": {
      "k30": -31.54,
@@ -42582,14 +42912,6 @@
      "k30": -7.38,
      "dip": -13.37
     },
-    "SRVGY": {
-     "k30": -11.81,
-     "dip": -12.66
-    },
-    "TGSAS": {
-     "k30": -51.84,
-     "dip": -56.21
-    },
     "TEZOL": {
      "k30": -14.47,
      "dip": -17.01
@@ -42598,45 +42920,49 @@
      "k30": -56.26,
      "dip": -61.14
     },
-    "TMPOL": {
-     "k30": -68.52,
-     "dip": -68.52
-    },
-    "TKNSA": {
-     "k30": -21.27,
-     "dip": -21.27
-    },
     "TKFEN": {
      "k30": 0.61,
      "dip": 0
     },
-    "TURGG": {
-     "k30": -18.31,
-     "dip": -18.31
+    "TGSAS": {
+     "k30": -51.84,
+     "dip": -56.21
     },
     "TUREX": {
      "k30": -3.45,
      "dip": -14.66
     },
+    "TMPOL": {
+     "k30": -68.52,
+     "dip": -68.52
+    },
     "TUPRS": {
      "k30": -7.15,
      "dip": -7.15
     },
-    "UCAYM": {
-     "k30": -27.89,
-     "dip": -27.89
+    "TKNSA": {
+     "k30": -21.27,
+     "dip": -21.27
     },
-    "VAKKO": {
-     "k30": -12.2,
-     "dip": -12.2
+    "TURGG": {
+     "k30": -18.31,
+     "dip": -18.31
+    },
+    "ULUSE": {
+     "k30": -39.79,
+     "dip": -39.79
     },
     "VANGD": {
      "k30": -40.06,
      "dip": -44.41
     },
-    "VBTYZ": {
-     "k30": -28.72,
-     "dip": -28.72
+    "VAKKO": {
+     "k30": -12.2,
+     "dip": -12.2
+    },
+    "UCAYM": {
+     "k30": -27.89,
+     "dip": -27.89
     },
     "YATAS": {
      "k30": -13.19,
@@ -42646,10 +42972,6 @@
      "k30": -16.76,
      "dip": -16.76
     },
-    "ULUSE": {
-     "k30": -39.79,
-     "dip": -39.79
-    },
     "YIGIT": {
      "k30": -23.55,
      "dip": -23.55
@@ -42658,17 +42980,17 @@
      "k30": -59.06,
      "dip": -59.06
     },
-    "ZEDUR": {
-     "k30": -26.31,
-     "dip": -26.31
+    "VBTYZ": {
+     "k30": -28.72,
+     "dip": -28.72
     },
     "YUNSA": {
      "k30": -14.48,
      "dip": -14.48
     },
-    "SOKE": {
-     "k30": -38.52,
-     "dip": -38.52
+    "ZEDUR": {
+     "k30": -26.31,
+     "dip": -26.31
     }
    }
   }
