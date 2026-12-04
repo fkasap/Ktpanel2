@@ -282,6 +282,10 @@ async function fredModu(req, res){
     const ciftler = await Promise.all(SERILER.map(bir));
     const sonuc = {};
     ciftler.forEach(([k,v])=>{ sonuc[k]=v; });
+    /* §582 (4 Ara) EIA YEDEĞİ. WCESTUS1 / WPULEUS3 FRED'de seri DEĞİL — Ağustos'tan beri null dönüyordu, §572'de "veri yok" satırı yazdırdım,
+       bekçi bunu 7 gündür ekran uyarısı sayıyor. EIA'nın anahtarsız geçmiş sayfası (dnav LeafHandler) ölçüldü: haftalık değerler
+       <td class='B5'>AA/GG</td><td class='B3'>değer</td> çiftleri hâlinde, ay satırı <td class='B6'>YYYY-Ay</td>. Son iki gözlem alınır. */
+    await Promise.all(['WCESTUS1','WPULEUS3'].map(async id=>{ if(sonuc[id]) return; try{ const v=await eiaLeaf(id); if(v) sonuc[id]=v; }catch(e){} }));
     /* §272: ?hamSeri=<ID> verilirse o serinin ham gözlemleri de döner */
   const _ham = globalThis.__hamGozlem; globalThis.__hamGozlem = null;
   return res.status(200).json({ ok:true, kaynak:'FRED (St. Louis Fed)', alinma:new Date().toISOString(),
@@ -292,6 +296,20 @@ async function fredModu(req, res){
 }
 
 
+function eiaAyikla(html){
+  const G=[]; const reSatir=/<td class='B6'>(?:&nbsp;|\s)*(\d{4})-[A-Za-z]{3}<\/td>([\s\S]*?)<\/tr>/g; let m;
+  while((m=reSatir.exec(html))){ const yil=m[1]; const reCift=/<td class='B5'>\s*(\d{2})\/(\d{2})(?:&nbsp;|\s)*<\/td>\s*<td class='B3'>\s*([\d,.\-]+)(?:&nbsp;|\s)*<\/td>/g; let c;
+    while((c=reCift.exec(m[2]))){ const v=parseFloat(c[3].replace(/,/g,'')); if(isFinite(v)) G.push([yil+'-'+c[1]+'-'+c[2], v]); } }
+  G.sort((a,b)=>a[0]<b[0]?-1:1);
+  if(G.length<2) return null;
+  const son=G[G.length-1], once=G[G.length-2];
+  return { deger:son[1], fark:+(son[1]-once[1]).toFixed(3), tarih:son[0], kaynak:'EIA' };
+}
+async function eiaLeaf(id){
+  const r=await fetch('https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s='+encodeURIComponent(id)+'&f=W', { headers:{'User-Agent':'Mozilla/5.0 (KTPanel)','Accept':'text/html'}, signal:AbortSignal.timeout(9000) });
+  if(!r.ok) return null;
+  return eiaAyikla(await r.text());
+}
 // ═══ BoJ modu — Japonya makro (key GEREKMEZ, herkese açık API) ═══
 // Kaynak: stat-search.boj.or.jp/api/v1. Yanıt ASC sıralı, null=tatil.
 // Seriler kılavuz örneklerinden doğrulandı (26 Tem test edildi).
