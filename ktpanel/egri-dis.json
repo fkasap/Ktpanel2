@@ -1,22 +1,22 @@
 {
  "jp": {
-  "tarih": "2026-12-03",
+  "tarih": "2026-12-04",
   "vadeler": {
-   "1Y": 1.714,
-   "2Y": 1.862,
-   "3Y": 1.935,
-   "4Y": 2.086,
-   "5Y": 2.193,
-   "6Y": 2.273,
-   "7Y": 2.393,
-   "8Y": 2.531,
-   "9Y": 2.669,
-   "10Y": 2.81,
-   "15Y": 3.39,
-   "20Y": 3.726,
+   "1Y": 1.706,
+   "2Y": 1.852,
+   "3Y": 1.92,
+   "4Y": 2.061,
+   "5Y": 2.17,
+   "6Y": 2.25,
+   "7Y": 2.363,
+   "8Y": 2.502,
+   "9Y": 2.646,
+   "10Y": 2.783,
+   "15Y": 3.376,
+   "20Y": 3.717,
    "25Y": 4.036,
-   "30Y": 4.039,
-   "40Y": 4.112
+   "30Y": 4.043,
+   "40Y": 4.116
   },
   "kaynak": "MOF Japan — jgbcme.csv (günlük JGB getirileri)"
  },
@@ -35,6 +35,6 @@
   },
   "kaynak": "ECB Veri Portalı — avro bölgesi AAA devlet tahvili spot eğrisi (YC.B.U2.EUR.4F.G_N_A.SV_C_YM)"
  },
- "guncelleme": "2026-12-05",
+ "guncelleme": "2026-12-07",
  "_not": "§536 dış ülke getiri eğrileri — günlük, birincil kaynak; panel Getiri Eğrisi Görseli çizer."
 }

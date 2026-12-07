@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-05",
+ "guncelleme": "2026-12-07",
  "kaynak": "Yahoo adjclose + hacim (XKTUM üyeleri) · endeks-arsiv.json XKTUM · cds.json · fon-portfoy.json tasfiye · fm.json kalite · xktum.json ağırlık",
  "_yontem": "§530 aşamalar: 1 baskı (kapitülasyon | dip daralması, tasfiye listesi göreli ≥0) · 2 oynaklık (RV20 ≤ 60g tepe ×0,75, CDS 2h ≤0) · 3 katılım (Zweig itkisi | %>50g ≤%20 → ≥%50). Sepet: likidite ≥%0,05 XKTUM, z(−3A)+z(beta), kalite z ≥ −0,25.",
  "son": "2026-12-04",
@@ -54,7 +54,7 @@
      "esik": "≤ 0 bp (daralma)",
      "tamam": false,
      "birim": "bp",
-     "not": "1 ay +31 bp"
+     "not": "1 ay +42 bp"
     }
    ]
   },
@@ -1189,25 +1189,25 @@
   {
    "k": "DAPGM",
    "s": "Real Estate",
-   "w": 0.12,
+   "w": 0.11,
    "r3": -70.3,
    "dd": -78.2,
    "dipten": 0.9,
    "beta": 1.39,
    "kalite": 0.43,
-   "skor": 3.88,
+   "skor": 3.82,
    "baski": false
   },
   {
    "k": "EUPWR",
    "s": "Industrials",
-   "w": 0.44,
+   "w": 0.45,
    "r3": -55.4,
    "dd": -69.2,
    "dipten": 9.3,
    "beta": 1.36,
    "kalite": 0.01,
-   "skor": 3.04,
+   "skor": 2.99,
    "baski": false
   },
   {
@@ -1219,19 +1219,19 @@
    "dipten": 3.8,
    "beta": 0.84,
    "kalite": -0.08,
-   "skor": 2.68,
+   "skor": 2.63,
    "baski": false
   },
   {
    "k": "ARDYZ",
    "s": "Information Technology",
-   "w": 0.29,
+   "w": 0.28,
    "r3": -50.4,
    "dd": -56.8,
    "dipten": 0,
    "beta": 1.25,
    "kalite": 1.16,
-   "skor": 2.38,
+   "skor": 2.34,
    "baski": false
   },
   {
@@ -1243,19 +1243,19 @@
    "dipten": 4.2,
    "beta": 1.23,
    "kalite": -0.2,
-   "skor": 2.36,
+   "skor": 2.32,
    "baski": true
   },
   {
    "k": "TGSAS",
    "s": "Consumer Discretionary",
-   "w": 0.07,
+   "w": 0.06,
    "r3": -52.5,
    "dd": -58.7,
    "dipten": 10.9,
    "beta": 1.22,
    "kalite": 2.62,
-   "skor": 2.35,
+   "skor": 2.3,
    "baski": false
   },
   {
@@ -1267,31 +1267,31 @@
    "dipten": 0,
    "beta": 0.84,
    "kalite": -0.05,
-   "skor": 2.19,
+   "skor": 2.14,
    "baski": true
   },
   {
    "k": "CWENE",
    "s": "Industrials",
-   "w": 0.31,
+   "w": 0.3,
    "r3": -41.8,
    "dd": -60.2,
    "dipten": 21.8,
    "beta": 1.29,
    "kalite": -0.05,
-   "skor": 2.14,
+   "skor": 2.1,
    "baski": false
   },
   {
    "k": "GUBRF",
    "s": "Materials",
-   "w": 1.1,
+   "w": 1.09,
    "r3": -40.7,
    "dd": -43.5,
    "dipten": 8,
    "beta": 1.28,
    "kalite": 1.06,
-   "skor": 2.04,
+   "skor": 1.99,
    "baski": true
   },
   {
@@ -1303,7 +1303,7 @@
    "dipten": 8.3,
    "beta": 1.11,
    "kalite": 0.59,
-   "skor": 1.89,
+   "skor": 1.85,
    "baski": false
   },
   {
@@ -1315,25 +1315,25 @@
    "dipten": 1.9,
    "beta": 1.2,
    "kalite": 0.26,
-   "skor": 1.8,
+   "skor": 1.76,
    "baski": false
   },
   {
    "k": "GENIL",
    "s": "Health Care",
-   "w": 0.25,
+   "w": 0.24,
    "r3": -62.9,
    "dd": -65.9,
    "dipten": 4,
    "beta": 0.94,
    "kalite": 0.15,
-   "skor": 1.73,
+   "skor": 1.69,
    "baski": true
   }
  ],
  "eksik_gun": [],
  "geride_gun": [],
- "onceki_asama": 0,
+ "onceki_asama": 1,
  "asama_degisim": "2026-12-03 → 2026-12-04",
  "gecmis": [
   {

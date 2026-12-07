@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-05T13:11:42Z",
+ "guncelleme": "2026-12-07T07:34:42Z",
  "kaynak": "MKK VAP · mobil.vap.org.tr (MicroStrategy Library, anonim erişim)",
  "dosya_adi": "Fon Nakit Akış",
  "_yontem": "Hücreler gvs.items[0].items[].rv içinde satır sırasıyla düz dizi; ay etiketleri gts.col[0].es[].n. Hücre sayısı = ay × ölçü eşitliği DOĞRULANIR, tutmazsa yazılmaz. Anonim erişim: loginMode 1, kullanıcı \"public\". X-MSTR-ProjectID başlığı ve resultFlag=3 ŞART.",
@@ -13,7 +13,7 @@
   "Dönem Başı Fon Sayısı",
   "Dönem Sonu Fon Sayısı"
  ],
- "son_ay": "2026-10",
+ "son_ay": "2026-11",
  "satir_boyut": [
   "Ay",
   "Fon Türü"
@@ -38,6 +38,160 @@
   "SERBEST ŞEMSİYE FON"
  ],
  "tur_seri": [
+  {
+   "ay": "2026-11",
+   "tur": "BORÇLANMA ARAÇLARI ŞEMSİYE FONU",
+   "Dönem Başı Fon Adedi": 352089000000,
+   "Dönem Sonu Fon Adedi": 319641000000,
+   "Fon Adedi Değişim": -32449000000,
+   "Dönem Başı Fon Tutarı (TL)": 219894000000,
+   "Dönem Sonu Fon Tutarı (TL)": 209999000000,
+   "Dönem Başı Fon Sayısı": 84,
+   "Dönem Sonu Fon Sayısı": 84
+  },
+  {
+   "ay": "2026-11",
+   "tur": "DEĞİŞKEN ŞEMSİYE FONU",
+   "Dönem Başı Fon Adedi": 117957000000,
+   "Dönem Sonu Fon Adedi": 113148000000,
+   "Fon Adedi Değişim": -4809000000,
+   "Dönem Başı Fon Tutarı (TL)": 86385000000,
+   "Dönem Sonu Fon Tutarı (TL)": 82686000000,
+   "Dönem Başı Fon Sayısı": 176,
+   "Dönem Sonu Fon Sayısı": 178
+  },
+  {
+   "ay": "2026-11",
+   "tur": "FON SEPETİ ŞEMSİYE FONU",
+   "Dönem Başı Fon Adedi": 38538000000,
+   "Dönem Sonu Fon Adedi": 36591000000,
+   "Fon Adedi Değişim": -1946000000,
+   "Dönem Başı Fon Tutarı (TL)": 98599000000,
+   "Dönem Sonu Fon Tutarı (TL)": 90602000000,
+   "Dönem Başı Fon Sayısı": 92,
+   "Dönem Sonu Fon Sayısı": 91
+  },
+  {
+   "ay": "2026-11",
+   "tur": "GARANTİLİ ŞEMSİYE FON",
+   "Dönem Başı Fon Adedi": 0,
+   "Dönem Sonu Fon Adedi": 0,
+   "Fon Adedi Değişim": 0,
+   "Dönem Başı Fon Tutarı (TL)": 0,
+   "Dönem Sonu Fon Tutarı (TL)": 0,
+   "Dönem Başı Fon Sayısı": 0,
+   "Dönem Sonu Fon Sayısı": 0
+  },
+  {
+   "ay": "2026-11",
+   "tur": "GAYRİMENKUL YATIRIM FONU",
+   "Dönem Başı Fon Adedi": 1002623000000,
+   "Dönem Sonu Fon Adedi": 1002954000000,
+   "Fon Adedi Değişim": 331000000,
+   "Dönem Başı Fon Tutarı (TL)": 243033000000,
+   "Dönem Sonu Fon Tutarı (TL)": 247031000000,
+   "Dönem Başı Fon Sayısı": 262,
+   "Dönem Sonu Fon Sayısı": 263
+  },
+  {
+   "ay": "2026-11",
+   "tur": "GİRİŞİM SERMAYESİ ŞEMSİYE FONU",
+   "Dönem Başı Fon Adedi": 7652000000,
+   "Dönem Sonu Fon Adedi": 7706000000,
+   "Fon Adedi Değişim": 54000000,
+   "Dönem Başı Fon Tutarı (TL)": 10141000000,
+   "Dönem Sonu Fon Tutarı (TL)": 10339000000,
+   "Dönem Başı Fon Sayısı": 35,
+   "Dönem Sonu Fon Sayısı": 35
+  },
+  {
+   "ay": "2026-11",
+   "tur": "GİRİŞİM SERMAYESİ YATIRIM FONU",
+   "Dönem Başı Fon Adedi": 134283000000,
+   "Dönem Sonu Fon Adedi": 135696000000,
+   "Fon Adedi Değişim": 1413000000,
+   "Dönem Başı Fon Tutarı (TL)": 483252000000,
+   "Dönem Sonu Fon Tutarı (TL)": 499134000000,
+   "Dönem Başı Fon Sayısı": 511,
+   "Dönem Sonu Fon Sayısı": 511
+  },
+  {
+   "ay": "2026-11",
+   "tur": "HİSSE SENEDİ ŞEMSİYE FONU",
+   "Dönem Başı Fon Adedi": 196173000000,
+   "Dönem Sonu Fon Adedi": 218337000000,
+   "Fon Adedi Değişim": 22164000000,
+   "Dönem Başı Fon Tutarı (TL)": 135193000000,
+   "Dönem Sonu Fon Tutarı (TL)": 138009000000,
+   "Dönem Başı Fon Sayısı": 191,
+   "Dönem Sonu Fon Sayısı": 191
+  },
+  {
+   "ay": "2026-11",
+   "tur": "KARMA ŞEMSİYE FON",
+   "Dönem Başı Fon Adedi": 666000000,
+   "Dönem Sonu Fon Adedi": 651000000,
+   "Fon Adedi Değişim": -15000000,
+   "Dönem Başı Fon Tutarı (TL)": 5556000000,
+   "Dönem Sonu Fon Tutarı (TL)": 5261000000,
+   "Dönem Başı Fon Sayısı": 9,
+   "Dönem Sonu Fon Sayısı": 9
+  },
+  {
+   "ay": "2026-11",
+   "tur": "KATILIM ŞEMSİYE FONU",
+   "Dönem Başı Fon Adedi": 221424000000,
+   "Dönem Sonu Fon Adedi": 235603000000,
+   "Fon Adedi Değişim": 14179000000,
+   "Dönem Başı Fon Tutarı (TL)": 397676000000,
+   "Dönem Sonu Fon Tutarı (TL)": 385023000000,
+   "Dönem Başı Fon Sayısı": 115,
+   "Dönem Sonu Fon Sayısı": 119
+  },
+  {
+   "ay": "2026-11",
+   "tur": "KIYMETLİ MADENLER ŞEMSİYE FONU",
+   "Dönem Başı Fon Adedi": 141931000000,
+   "Dönem Sonu Fon Adedi": 139038000000,
+   "Fon Adedi Değişim": -2893000000,
+   "Dönem Başı Fon Tutarı (TL)": 176153000000,
+   "Dönem Sonu Fon Tutarı (TL)": 164299000000,
+   "Dönem Başı Fon Sayısı": 27,
+   "Dönem Sonu Fon Sayısı": 27
+  },
+  {
+   "ay": "2026-11",
+   "tur": "KORUMALI ŞEMSİYE FON",
+   "Dönem Başı Fon Adedi": 1592000000,
+   "Dönem Sonu Fon Adedi": 1566000000,
+   "Fon Adedi Değişim": -25000000,
+   "Dönem Başı Fon Tutarı (TL)": 1659000000,
+   "Dönem Sonu Fon Tutarı (TL)": 1600000000,
+   "Dönem Başı Fon Sayısı": 7,
+   "Dönem Sonu Fon Sayısı": 7
+  },
+  {
+   "ay": "2026-11",
+   "tur": "PARA PİYASASI ŞEMSİYE FONU",
+   "Dönem Başı Fon Adedi": 2586386000000,
+   "Dönem Sonu Fon Adedi": 2503590000000,
+   "Fon Adedi Değişim": -82795000000,
+   "Dönem Başı Fon Tutarı (TL)": 1492884000000,
+   "Dönem Sonu Fon Tutarı (TL)": 1458113000000,
+   "Dönem Başı Fon Sayısı": 87,
+   "Dönem Sonu Fon Sayısı": 87
+  },
+  {
+   "ay": "2026-11",
+   "tur": "SERBEST ŞEMSİYE FON",
+   "Dönem Başı Fon Adedi": 25887241000000,
+   "Dönem Sonu Fon Adedi": 25975904000000,
+   "Fon Adedi Değişim": 88662000000,
+   "Dönem Başı Fon Tutarı (TL)": 5284879000000,
+   "Dönem Sonu Fon Tutarı (TL)": 5094261000000,
+   "Dönem Başı Fon Sayısı": 1246,
+   "Dönem Sonu Fon Sayısı": 1235
+  },
   {
    "ay": "2026-10",
    "tur": "BORÇLANMA ARAÇLARI ŞEMSİYE FONU",
@@ -983,160 +1137,6 @@
    "Dönem Sonu Fon Tutarı (TL)": 110022000000,
    "Dönem Başı Fon Sayısı": 161,
    "Dönem Sonu Fon Sayısı": 162
-  },
-  {
-   "ay": "2026-04",
-   "tur": "FON SEPETİ ŞEMSİYE FONU",
-   "Dönem Başı Fon Adedi": 59435000000,
-   "Dönem Sonu Fon Adedi": 47540000000,
-   "Fon Adedi Değişim": -11896000000,
-   "Dönem Başı Fon Tutarı (TL)": 133010000000,
-   "Dönem Sonu Fon Tutarı (TL)": 130018000000,
-   "Dönem Başı Fon Sayısı": 88,
-   "Dönem Sonu Fon Sayısı": 88
-  },
-  {
-   "ay": "2026-04",
-   "tur": "GARANTİLİ ŞEMSİYE FON",
-   "Dönem Başı Fon Adedi": 0,
-   "Dönem Sonu Fon Adedi": 0,
-   "Fon Adedi Değişim": 0,
-   "Dönem Başı Fon Tutarı (TL)": 0,
-   "Dönem Sonu Fon Tutarı (TL)": 0,
-   "Dönem Başı Fon Sayısı": 0,
-   "Dönem Sonu Fon Sayısı": 0
-  },
-  {
-   "ay": "2026-04",
-   "tur": "GAYRİMENKUL YATIRIM FONU",
-   "Dönem Başı Fon Adedi": 996692000000,
-   "Dönem Sonu Fon Adedi": 998160000000,
-   "Fon Adedi Değişim": 1468000000,
-   "Dönem Başı Fon Tutarı (TL)": 216850000000,
-   "Dönem Sonu Fon Tutarı (TL)": 223430000000,
-   "Dönem Başı Fon Sayısı": 238,
-   "Dönem Sonu Fon Sayısı": 242
-  },
-  {
-   "ay": "2026-04",
-   "tur": "GİRİŞİM SERMAYESİ ŞEMSİYE FONU",
-   "Dönem Başı Fon Adedi": 1597000000,
-   "Dönem Sonu Fon Adedi": 1820000000,
-   "Fon Adedi Değişim": 223000000,
-   "Dönem Başı Fon Tutarı (TL)": 2921000000,
-   "Dönem Sonu Fon Tutarı (TL)": 3225000000,
-   "Dönem Başı Fon Sayısı": 23,
-   "Dönem Sonu Fon Sayısı": 25
-  },
-  {
-   "ay": "2026-04",
-   "tur": "GİRİŞİM SERMAYESİ YATIRIM FONU",
-   "Dönem Başı Fon Adedi": 109232000000,
-   "Dönem Sonu Fon Adedi": 112215000000,
-   "Fon Adedi Değişim": 2983000000,
-   "Dönem Başı Fon Tutarı (TL)": 442260000000,
-   "Dönem Sonu Fon Tutarı (TL)": 457532000000,
-   "Dönem Başı Fon Sayısı": 466,
-   "Dönem Sonu Fon Sayısı": 476
-  },
-  {
-   "ay": "2026-04",
-   "tur": "HİSSE SENEDİ ŞEMSİYE FONU",
-   "Dönem Başı Fon Adedi": 179649000000,
-   "Dönem Sonu Fon Adedi": 181166000000,
-   "Fon Adedi Değişim": 1517000000,
-   "Dönem Başı Fon Tutarı (TL)": 186002000000,
-   "Dönem Sonu Fon Tutarı (TL)": 217602000000,
-   "Dönem Başı Fon Sayısı": 177,
-   "Dönem Sonu Fon Sayısı": 178
-  },
-  {
-   "ay": "2026-04",
-   "tur": "KARMA ŞEMSİYE FON",
-   "Dönem Başı Fon Adedi": 800000000,
-   "Dönem Sonu Fon Adedi": 806000000,
-   "Fon Adedi Değişim": 7000000,
-   "Dönem Başı Fon Tutarı (TL)": 5449000000,
-   "Dönem Sonu Fon Tutarı (TL)": 6170000000,
-   "Dönem Başı Fon Sayısı": 9,
-   "Dönem Sonu Fon Sayısı": 9
-  },
-  {
-   "ay": "2026-04",
-   "tur": "KATILIM ŞEMSİYE FONU",
-   "Dönem Başı Fon Adedi": 245747000000,
-   "Dönem Sonu Fon Adedi": 293482000000,
-   "Fon Adedi Değişim": 47735000000,
-   "Dönem Başı Fon Tutarı (TL)": 356712000000,
-   "Dönem Sonu Fon Tutarı (TL)": 388534000000,
-   "Dönem Başı Fon Sayısı": 94,
-   "Dönem Sonu Fon Sayısı": 97
-  },
-  {
-   "ay": "2026-04",
-   "tur": "KIYMETLİ MADENLER ŞEMSİYE FONU",
-   "Dönem Başı Fon Adedi": 171766000000,
-   "Dönem Sonu Fon Adedi": 168265000000,
-   "Fon Adedi Değişim": -3501000000,
-   "Dönem Başı Fon Tutarı (TL)": 221653000000,
-   "Dönem Sonu Fon Tutarı (TL)": 217104000000,
-   "Dönem Başı Fon Sayısı": 25,
-   "Dönem Sonu Fon Sayısı": 25
-  },
-  {
-   "ay": "2026-04",
-   "tur": "KORUMALI ŞEMSİYE FON",
-   "Dönem Başı Fon Adedi": 3000000,
-   "Dönem Sonu Fon Adedi": 3000000,
-   "Fon Adedi Değişim": 0,
-   "Dönem Başı Fon Tutarı (TL)": 0,
-   "Dönem Sonu Fon Tutarı (TL)": 0,
-   "Dönem Başı Fon Sayısı": 4,
-   "Dönem Sonu Fon Sayısı": 4
-  },
-  {
-   "ay": "2026-04",
-   "tur": "PARA PİYASASI ŞEMSİYE FONU",
-   "Dönem Başı Fon Adedi": 2351891000000,
-   "Dönem Sonu Fon Adedi": 2491620000000,
-   "Fon Adedi Değişim": 139728000000,
-   "Dönem Başı Fon Tutarı (TL)": 1284594000000,
-   "Dönem Sonu Fon Tutarı (TL)": 1486034000000,
-   "Dönem Başı Fon Sayısı": 80,
-   "Dönem Sonu Fon Sayısı": 81
-  },
-  {
-   "ay": "2026-04",
-   "tur": "SERBEST ŞEMSİYE FON",
-   "Dönem Başı Fon Adedi": 1138001000000,
-   "Dönem Sonu Fon Adedi": 1235530000000,
-   "Fon Adedi Değişim": 97529000000,
-   "Dönem Başı Fon Tutarı (TL)": 5262975000000,
-   "Dönem Sonu Fon Tutarı (TL)": 5624175000000,
-   "Dönem Başı Fon Sayısı": 1281,
-   "Dönem Sonu Fon Sayısı": 1278
-  },
-  {
-   "ay": "2026-03",
-   "tur": "BORÇLANMA ARAÇLARI ŞEMSİYE FONU",
-   "Dönem Başı Fon Adedi": 403643000000,
-   "Dönem Sonu Fon Adedi": 351968000000,
-   "Fon Adedi Değişim": -51675000000,
-   "Dönem Başı Fon Tutarı (TL)": 189041000000,
-   "Dönem Sonu Fon Tutarı (TL)": 168519000000,
-   "Dönem Başı Fon Sayısı": 84,
-   "Dönem Sonu Fon Sayısı": 85
-  },
-  {
-   "ay": "2026-03",
-   "tur": "DEĞİŞKEN ŞEMSİYE FONU",
-   "Dönem Başı Fon Adedi": 216279000000,
-   "Dönem Sonu Fon Adedi": 191509000000,
-   "Fon Adedi Değişim": -24771000000,
-   "Dönem Başı Fon Tutarı (TL)": 112565000000,
-   "Dönem Sonu Fon Tutarı (TL)": 104829000000,
-   "Dönem Başı Fon Sayısı": 161,
-   "Dönem Sonu Fon Sayısı": 161
   }
  ],
  "tur_kismi": true,
