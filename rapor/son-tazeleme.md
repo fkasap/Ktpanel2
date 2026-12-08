@@ -3,54 +3,34 @@
 Katman: `hepsi` · Veri dizini: `ktpanel`
 
 
-### XK100 ağırlıkları — §307 YEDEK DEVREDE: BIST bülteni 2026-12-07
-- Yahoo 2026-12-04 gün döndürdü (hedef 2026-12-07) → resmî bülten kullanıldı
-- kapsam 100/100 · dosya thb202612071.csv · satır biçimi {".E":100} · TÜM fiyatlar tek kaynaktan (§114)
-
 ### XK100 ağırlıkları — ✓ GEÇTİ
 - ✓ **kapsam**: 100/100 (%100)
-- ✓ **tarih birliği**: tek tarih: 2026-12-07
-- ✓ **fiyat yasi (XK100 ağırlıkları)**: 2026-12-07 (1 is gunu — guncel)
+- ✓ **tarih birliği**: tek tarih: 2026-12-08
+- ✓ **fiyat yasi (XK100 ağırlıkları)**: 2026-12-08 (0 is gunu — guncel)
 - ✓ **toplam**: 100.00 (hedef 100 ±3)
-
-### XKTUM ağırlıkları — §307 YEDEK DEVREDE: BIST bülteni 2026-12-07
-- Yahoo 2026-12-04 gün döndürdü (hedef 2026-12-07) → resmî bülten kullanıldı
-- kapsam 236/236 · dosya thb202612071.csv · satır biçimi {".E":236} · TÜM fiyatlar tek kaynaktan (§114)
 
 ### XKTUM ağırlıkları — ✓ GEÇTİ
 - ✓ **kapsam**: 236/236 (%100)
-- ✓ **tarih birliği**: tek tarih: 2026-12-07
-- ✓ **fiyat yasi (XKTUM ağırlıkları)**: 2026-12-07 (1 is gunu — guncel)
+- ✓ **tarih birliği**: tek tarih: 2026-12-08
+- ✓ **fiyat yasi (XKTUM ağırlıkları)**: 2026-12-08 (0 is gunu — guncel)
 - ✓ **toplam**: 100.00 (hedef 100 ±3)
-
-### XKTMT ağırlıkları — §307 YEDEK DEVREDE: BIST bülteni 2026-12-07
-- Yahoo 2026-12-04 gün döndürdü (hedef 2026-12-07) → resmî bülten kullanıldı
-- kapsam 43/43 · dosya thb202612071.csv · satır biçimi {".E":43} · TÜM fiyatlar tek kaynaktan (§114)
 
 ### XKTMT ağırlıkları — ✓ GEÇTİ
 - ✓ **kapsam**: 43/43 (%100)
-- ✓ **tarih birliği**: tek tarih: 2026-12-07
-- ✓ **fiyat yasi (XKTMT ağırlıkları)**: 2026-12-07 (1 is gunu — guncel)
+- ✓ **tarih birliği**: tek tarih: 2026-12-08
+- ✓ **fiyat yasi (XKTMT ağırlıkları)**: 2026-12-08 (0 is gunu — guncel)
 - ✓ **toplam**: 100.00 (hedef 100 ±3)
-
-### Multiple fiyatları — §307 YEDEK DEVREDE: BIST bülteni 2026-12-07
-- Yahoo 2026-12-04 gün döndürdü (hedef 2026-12-07) → resmî bülten kullanıldı
-- kapsam 141/141 · dosya thb202612071.csv · satır biçimi {".E":141} · TÜM fiyatlar tek kaynaktan (§114)
 
 ### Multiple fiyatları — ✓ GEÇTİ
 - ✓ **kapsam**: 141/141 (%100)
-- ✓ **tarih birliği**: tek tarih: 2026-12-07
-- ✓ **fiyat yasi (Multiple fiyatları)**: 2026-12-07 (1 is gunu — guncel)
+- ✓ **tarih birliği**: tek tarih: 2026-12-08
+- ✓ **fiyat yasi (Multiple fiyatları)**: 2026-12-08 (0 is gunu — guncel)
 - ✓ **aykırı değer**: temiz (sınır ±%25)
-
-### Model sicili — §307 YEDEK DEVREDE: BIST bülteni 2026-12-07
-- Yahoo 2026-12-04 gün döndürdü (hedef 2026-12-07) → resmî bülten kullanıldı
-- kapsam 40/40 · dosya thb202612071.csv · satır biçimi {".E":40} · TÜM fiyatlar tek kaynaktan (§114)
 
 ### Model sicili — ✓ GEÇTİ
 - ✓ **kapsam**: 40/40 (%100)
-- ✓ **tarih birliği**: tek tarih: 2026-12-07
-- ✓ **fiyat yasi (Model sicili)**: 2026-12-07 (1 is gunu — guncel)
+- ✓ **tarih birliği**: tek tarih: 2026-12-08
+- ✓ **fiyat yasi (Model sicili)**: 2026-12-08 (0 is gunu — guncel)
 - ✓ **aykırı değer**: temiz (sınır ±%25)
 
 ### TR 5Y CDS — ✓ 291.95 bp · 2026-12-08 · +3.64
@@ -68,40 +48,41 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 - ℹ 6 gözlem kurumsal işlem süzgecine takıldı (±%20 üstü hareket — bölünme/bedelsiz)
 - ℹ 564 gözlem TARİH BOŞLUĞU nedeniyle atlandı (>5 gün ara — aylık tohum noktaları; §252z) — ✓ GERÇEK katılım çıpası (BIST resmî)
 
-### TEFAS genel bilgi (§253i) — ✓ 1819 fon · AUM + yatırımcı sayısı köprüden (ham 2014 kayıt, sayfalamalı)
+### TEFAS genel bilgi (§253i) — ✓ 1983 fon · AUM + yatırımcı sayısı köprüden (ham 2014 kayıt, sayfalamalı)
 
 ### TEFAS köprü (bilgi)
 - getiri: 1078 fon ✓ · liste: 974 kayıt · alanlar: fonKod, unvan, kurucuKod, kurucuAd, oprKod, oprAd, durum, tarih
 
-### Fon akışı — ℹ 925 fonun kurucusu fon adından türetildi (§279; mod=liste 974 kayıt kapsıyordu, evren 1819)
+### Fon akışı — ℹ 1001 fonun kurucusu fon adından türetildi (§279; mod=liste 974 kayıt kapsıyordu, evren 1983)
 
 ### Akış pencereleri (§359) — ✓ 1H, 1A hazır · arşiv 26 gün
 - 1H giriş: AK 36.9 mlr · YAPI KREDİ 31.7 mlr · DENİZ 1.7 mlr
-- 1A giriş: YAPI KREDİ 12.1 mlr · AZİMUT 2.6 mlr · AK 1.8 mlr
+- 1A giriş: YAPI KREDİ 11.5 mlr · AK 1.6 mlr · VAKIF KATILIM ANONİM ŞİRKETİ 0.4 mlr
 
-### PYŞ bazında akış (§358) — ✓ 63 kurum · 2026-12-08 · 135 fon eşleşmedi
-- giriş: TEB 2.55 mlr · ZİRAAT 1.70 mlr · AK 1.15 mlr
-- çıkış: GARANTİ -4.31 mlr · İŞ -5.58 mlr · YAPI KREDİ -9.35 mlr
+### PYŞ bazında akış (§358) — ✓ 69 kurum · 2026-12-08 · 84 fon eşleşmedi
+- giriş: TEB 2.96 mlr · ZİRAAT 1.70 mlr · AK 1.10 mlr
+- çıkış: GARANTİ -4.35 mlr · İŞ -5.58 mlr · YAPI KREDİ -9.36 mlr
 
-### Fon akışı (§263) — ✓ 1819 fon · 2026-12-07 → 2026-12-08
-- giriş 16.88 mlr ₺ · çıkış -34.30 mlr ₺ · net -17.42 mlr ₺
+### Fon akışı (§263) — ✓ 1983 fon · 2026-12-07 → 2026-12-08
+- giriş 18.08 mlr ₺ · çıkış -37.50 mlr ₺ · net -19.42 mlr ₺
 
 ### TEFAS çekim tanısı (bilgi)
-- yol: vercel-köprüsü (1819 fon fiyat + 1078 getiri)
-- yakalanan JSON: 0 / toplam yanıt: 1 · sayfa: "Request Rejected" · gövde: `The requested URL was rejected. Please consult with your administrator. Your support ID is: <13545013570108150266> [Go Back]`
+- yol: vercel-köprüsü (1983 fon fiyat + 1078 getiri)
+- yakalanan JSON: 0 / toplam yanıt: 1 · sayfa: "Request Rejected" · gövde: `The requested URL was rejected. Please consult with your administrator. Your support ID is: <13545013570152625324> [Go Back]`
 
-- §554 kapsam (tasfiye hariç): 31/42 · eksik: KPR, KLU, KTV, KKT, KSV, KTN, KTT, NKV, KNS, KFZ, KOB · tasfiyede 4 fon paydadan çıkarıldı
+- §554 kapsam (tasfiye hariç): 42/42 · tasfiyede 4 fon paydadan çıkarıldı
 
-### Katılım fonları — ✗ KALDI
-- ✗ **kapsam**: 31/42 (%74)
-  - eşik %95 — 11 kayıt eksik
+### Katılım fonları — ✓ GEÇTİ
+- ✓ **kapsam**: 42/42 (%100)
 - ✓ **aykırı değer**: temiz (sınır ±%2)
 - ✓ **dönem tutarlılığı**: temiz
 - ℹ tasfiyedeki fon(lar)da büyük günlük hareket (ara ödeme, kural dışı): HPH 4.68%
 
+- §427 yeni fiyat günü: 45/45 fonda fiyat değişti — 1G ve akış hesaplandı
+
 ### Depo hijyeni + kalem tazeligi (§297) — ✓ GEÇTİ
 - ✓ **ikiz dosya**: temiz
-- ✓ **seri guncelligi (track.series)**: 2026-12-07 (referans 2026-12-07, fark 0g)
+- ✓ **seri guncelligi (track.series)**: 2026-12-07 (referans 2026-12-08, fark 1g)
 - ✓ **seri guncelligi (fon-akis)**: 2026-12-08 (referans 2026-12-08, fark 0g)
 
 ### BIST bilanço takvimi (§459) — ✓ 3Ç26 · beklenen 4 · gerçekleşen 232 · bugün yeni açıklama yok
@@ -126,7 +107,7 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 - arşiv: 690 gün · dosyalar: bisttlrefkendeksi.csv(1), zip:[FiyatEndeksleri_PriceIndices.csv, GetiriEndeksleri_ReturnIndices.csv], FiyatEndeksleri_PriceIndices.csv(84), GetiriEndeksleri_ReturnIndices.csv(2)
 - ℹ beklenen 404 (§250b: bu dosyalar zip içinde, tekil URL yok): FiyatEndeksleri_PriceIndices.csv:HTTP404 · GetiriEndeksleri_ReturnIndices.csv:HTTP404
 
-### Model sicili serisi (§291) — ✓ 2026-12-07 · model %-30.169 / endeks %-23.496
+### Model sicili serisi (§291) — ⏭ 2026-12-08 icin XKTUM arsivde yok; satir yazilmadi (uydurma yok)
 
 ### Sektör ısı + rotasyon (§333) — ✓ 2026-12-07 · 15/15 sektör
 - çapalar: 1G 2026-12-04 · 1H 2026-11-30 · 1A 2026-11-06 · 3A 2026-09-08
@@ -150,20 +131,20 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 - 469 satır · 21 çeyrek · USDTRY Yahoo günlük · değişiklik yok
 
 ### Sürücü serileri (§464) — ✓ 16 seri
-- altin 3807.5 (2026-12-08, 538 gün)
-- gumus 45.94 (2026-12-08, 538 gün)
-- bakir 5.622 (2026-12-08, 538 gün)
-- aluminyum 2787.5 (2026-12-08, 537 gün)
+- altin 3809.1001 (2026-12-08, 538 gün)
+- gumus 45.74 (2026-12-08, 538 gün)
+- bakir 5.615 (2026-12-08, 538 gün)
+- aluminyum 2800 (2026-12-08, 537 gün)
 - hrc_abd 1460 (2026-12-08, 537 gün)
 - ttf 74.51 (2026-12-07, 537 gün)
-- henryhub 3.526 (2026-12-08, 538 gün)
-- bugday 583 (2026-12-08, 536 gün)
-- pamuk 87.73 (2026-12-07, 536 gün)
-- brent_yh 89.66 (2026-12-08, 538 gün)
-- eurusd 1.0874 (2026-12-08, 553 gün)
-- usdtry 51.0404 (2026-12-08, 555 gün)
-- hurda_lme 396 $/t (07 Dec 2026, 38 nokta, playwright)
-- demir_lme 609.5 $/t (07 Dec 2026, 38 nokta, playwright)
+- henryhub 3.6 (2026-12-08, 538 gün)
+- bugday 580 (2026-12-08, 536 gün)
+- pamuk 89.07 (2026-12-08, 537 gün)
+- brent_yh 90.62 (2026-12-08, 538 gün)
+- eurusd 1.0848 (2026-12-08, 553 gün)
+- usdtry 51.0449 (2026-12-08, 555 gün)
+- demir_lme 609.5 $/t (04 Dec 2026, 38 nokta, playwright)
+- hurda_lme 396 $/t (07 Dec 2026, 38 nokta, playwright·2.tur)
 - metal_marji_tr 213.5 $/t
 - wb 15 seri · 2026M11 · "Updated on December 02, 2026" (aynı sayı)
 
@@ -184,7 +165,7 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 - tuketici_guveni 86.8106 (2026-11, 143 ay, aylık 2.35%, yıllık 2.2%)
 - reel_kesim_guveni 99.2 (2026-11, 143 ay, aylık -0.60%, yıllık -1.6%)
 - aofm %39 (2026-12-07, 996 gün)
-- tlref %38.994 (2026-12-04, 977 gün)
+- tlref %38.9945 (2026-12-07, 978 gün)
 - ticari_kredi_faiz %44.71 (2026-11-27, 309 gün)
 - mevduat_3ay %42.59 (2026-11-27, 309 gün)
 - katilim_kar_payi %41.89 (2026-11-27, 309 gün)
@@ -194,7 +175,7 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 - 1438 gün (2023-01-01→) · bu koşuda 11 gün/264 saat · 1 parça
 - son 30 gün ort. 2862 TL/MWh · yıllık 1.8% · kimlik: EPIAS_ID+EPIAS_KEY
 
-### EPİAŞ üretim (§546) — ✓ hidro 343.5 GWh · rüzgâr 211.6 GWh · yenilenebilir %56.2 (2026-12-07)
+### EPİAŞ üretim (§546) — ✓ hidro 343.5 GWh · rüzgâr 211.8 GWh · yenilenebilir %56.2 (2026-12-07)
 - 892 gün (2024-01-01→) · bu koşu 8 gün/192 saat · 1 parça
 - son 30 gün ort.: hidro 295 GWh (y/y 153%) · rüzgâr 165 GWh (y/y 58%)
 
@@ -235,7 +216,7 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 
 ### PlasticPortal PE/PP (§488) — ⏭ bugün zaten denendi (günde 1; veri aylık) · son ay 2026-10 · yol {"tohum":4}
 
-### DCE polimer vadelileri (§489) — ✓ LLDPE 8797 CNY/t ≈ 1320 $/t (2026-12-07, $ y/y 41.3%, 234 ay) · PP 9307 CNY/t ≈ 1396 $/t (2026-12-07, $ y/y 55.9%, 155 ay) · PVC 5116 CNY/t ≈ 767 $/t (2026-12-07, $ y/y 17.2%, 212 ay) · Asya makası 509 $/t (2026-12)
+### DCE polimer vadelileri (§489) — ✓ LLDPE 8787 CNY/t ≈ 1319 $/t (2026-12-08, $ y/y 41.3%, 234 ay) · PP 9289 CNY/t ≈ 1395 $/t (2026-12-08, $ y/y 55.7%, 155 ay) · PVC 5101 CNY/t ≈ 766 $/t (2026-12-08, $ y/y 17.0%, 212 ay) · Asya makası 507 $/t (2026-12)
 
 ### SUT endeksi (§474) — ✓ SUT 597.14 (son artış 2026-01-01 +%25) · reel 66.53 (2020-12=100, 2026-11) · TTB 548.42 (son 2026-01-01 +%16.5) · TTB reel 136.59
 - 6 SUT adımı (2021-04-28→2026-01-01, 1 otomatik) · 7 TTB adımı · son SUT artışından bu yana TÜFE +%28.9 → reel %-22.4
@@ -244,23 +225,23 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 
 ### Faktör evreni (§361) — ✓ parti 6 · kapsam 222/236 · ⚠ 13 kayıt eski yöntemle (sıraya öne alındı)
 - bu turda: 0 tam · 5 eksik kalemli · 0 alınamadı
-- not: §455c arşivden 5 şirket (ağ yok) · temel kapsamın XKTUM ağırlığı %94.0 · ALBRK:2 ana kalem boş · BINHO:1 ana kalem boş · KTLEV:2 ana kalem boş · SAMAT:1 ana kalem boş · SURGY:1 ana kalem boş
+- not: §455c arşivden 5 şirket (ağ yok) · temel kapsamın XKTUM ağırlığı %93.8 · ALBRK:2 ana kalem boş · BINHO:1 ana kalem boş · KTLEV:2 ana kalem boş · SAMAT:1 ana kalem boş · SURGY:1 ana kalem boş
 - ⚠ ÖLÇÜM TURU: parti 6 şirketle sınırlı; KAP hız sınırı ve şablon uyumu görülünce büyütülecek. Panel HENÜZ bağlı değil (multiple.json korunuyor).
 
 ### Multiple kendi verimizden (§496) — ✓ 114 hisse KAP · 27 eski (evren dışı)
-- kurumsal işlem düzeltmesi: MERCN 2026-11-02 ×3.000 (Yahoo) · 40 sn
+- kurumsal işlem düzeltmesi: MERCN 2026-11-02 ×3.000 (Yahoo) · 35 sn
 
 ### Fonzi gerçekleşen (§457) — ✓ 235 hisse · endeks XKTUM -17.1 · XK100 -20.5 · XK030 -20 · XU100 -14 · fon-portfoy.json/tasfiye.gerceklesen
 
-### Faktör skorları (§455) — ✓ sıralanan 198/236 · temel veri 198 · fiyat 235 · beta çıpası XKTUM arşivi · Rel.Vol medyan 0.58 ✓
-- ✓ fm.json TERFİ ETTİ (adet 198 ≥ 100 · XKTUM ağırlık kapsamı %94.0 ≥ %70) — panel kendi hesabımızla çalışıyor
-- imza: VALUE 196 0.013 0.957 -3.00 1.35 0 · GROWTH 195 -0.009 0.970 -1.90 3.00 0 · QUALITY 198 -0.001 0.996 -2.77 3.00 0 · MOMENTUM 198 -0.002 0.992 -2.32 3.00 0 · LOW_RISK 198 0.000 1.000 -2.35 2.12 0
+### Faktör skorları (§455) — ✓ sıralanan 198/236 · temel veri 198 · fiyat 235 · beta çıpası XKTUM arşivi · Rel.Vol medyan 0.64 ✓
+- ✓ fm.json TERFİ ETTİ (adet 198 ≥ 100 · XKTUM ağırlık kapsamı %93.8 ≥ %70) — panel kendi hesabımızla çalışıyor
+- imza: VALUE 196 0.016 0.945 -3.00 1.35 0 · GROWTH 195 -0.009 0.970 -1.90 3.00 0 · QUALITY 198 -0.001 0.997 -2.77 3.00 0 · MOMENTUM 198 -0.003 0.989 -2.19 3.00 0 · LOW_RISK 198 0.000 1.000 -2.37 2.12 0
 
-### Faktör karnesi (§529) — ✓ 11 fotoğraf · 17 karne satırı · son 2026-12-04 · sicil: model -28.95% / eşit ağ. evren -41.17% / XKTUM -22.26% → ağırlık etkisi -18.91 · seçim 12.23 · kuruluş fotoğrafı kompozit IC 0.334 (n 147) · ek fiyat 40
+### Faktör karnesi (§529) — ✓ 11 fotoğraf · 17 karne satırı · son 2026-12-07 · sicil: model -29.86% / eşit ağ. evren -42.55% / XKTUM -23.5% → ağırlık etkisi -19.05 · seçim 12.69 · kuruluş fotoğrafı kompozit IC 0.337 (n 147) · ek fiyat 40
 
-### Toparlanma monitörü (§530) — ✓ aşama 1 (baskı tükeniyor) · son 2026-12-04 · evren 235 · %>50g 12.8 · 6a dip 10.7% · RV20 27.5% · Zweig 0.438 · momentum riski YÜKSEK · sepet 12 · ⚠ itki 2026-11-09 İPTAL (2026-11-20) · ⚠ fiyat serisi resmî takvimin 1 gün gerisinde (2026-12-07)
+### Toparlanma monitörü (§530) — ✓ aşama 1 (baskı tükeniyor) · son 2026-12-07 · evren 235 · %>50g 8.5 · 6a dip 17.4% · RV20 28.1% · Zweig 0.377 · momentum riski YÜKSEK · sepet 12 · ⚠ itki 2026-11-09 İPTAL (2026-11-20)
 
-### Dış getiri eğrileri (§536) — ✓ JP 2026-12-07 2Y 1.858 · 10Y 2.771 · 30Y 4.019 · DE The operation was aborted due to timeout
+### Dış getiri eğrileri (§536) — ✓ JP 2026-12-07 2Y 1.858 · 10Y 2.771 · 30Y 4.019 · DE 2026-12-07 2Y 3.0037438671 · 10Y 3.2558559336 · 30Y 3.5824567201
 
 ### Kamu yatırım nabzı (§533) — ⏭ bugün kontrol edildi · son dönem 2026-10 · reel y/y %-10.7
 
@@ -271,7 +252,7 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 - öncelik: bilanço tetiği → XK030 → XK100 → kalanlar (en çok bakılan önce dolar)
 - ⓘ Ham tablolar `kap-arsiv/<KOD>.json` içinde, şirket başına en fazla 15 çeyrek. Yayımlanmış bildirim değişmediği için bir kez yazılır; panel KAP yerine buradan okuyabilir (15 istek → 1).
 
-### PD/DD bandı (§539) — ✓ çekirdek 49/52 · toplam 155 hisse · FAVÖK y/y 117 · hacim 235 · geniş (§562): +106/149 (KAP eksik 0 · fiyat eksik 0 · kısa 43) · z≤−1: AKCNS -1.06, ALBRK -1.2, ALTNY -1.57, ARASE -2.23, ATAKP -2.18, AVPGY -1.31, AYDEM -2.26, BASGZ -2.09 · z≥+1: ENERY 1.82, TKFEN 1.56
+### PD/DD bandı (§539) — ✓ çekirdek 49/52 · toplam 155 hisse · FAVÖK y/y 117 · hacim 235 · geniş (§562): +106/149 (KAP eksik 0 · fiyat eksik 0 · kısa 43) · z≤−1: AKCNS -1.08, ALBRK -1.44, ALTNY -1.63, ARASE -2.37, ATAKP -2.25, AVPGY -1.56, AYDEM -2.48, BASGZ -2.39 · z≥+1: ENERY 1.89, TKFEN 1.41
 
 ### Karar modeli nakit akışı + net borç (§550) — ✓ 51 model · 0 değişti
 - AHGAZ 2026Q3: FCF YTD 8.5 · dönüşüm %64.1 · net borç -33.4 mlr ₺
@@ -287,7 +268,7 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 
 ### GYO NAV (§364) — ✓ 50 şirket · dönem 2026/06
 - sektör iskontosu: %-42.5 · borçluluk %29.5
-- en iskontolu: %-95.2 · medyan %-64.2 · en primli %441.5
+- en iskontolu: %-95.3 · medyan %-65.1 · en primli %346.6
 - 4 istek düştü
 
 - §366c tür kırılımı: 14 tür × 8 ay · 100/168 satır · 700 hücre eşlendi · ⚠ KISMİ (yanıt sayfalı; ilk blok alındı)
@@ -309,30 +290,28 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 - THYAO varyantları (kod=kapanış): THYAO.AOF=0 · THYAO.E=310.5
 - örnek satır: `2026-12-07;THYAO.AOF;TURK HAVA YOLLARI AOF;;Z;MSPOT;AOF;MSPOTAOF;MSPOTAOFTHYAO;SI;0;0;0;0;;0;0;0;0;0;0;0;0;0;0;0;0;;;;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0`
 
-- §429p kabul dağılımı: 42 fon kabul (KTI:5 EKH:1 YHK:6 RBH:5 VHK:3 DKH:5 NKM:6 TIL:5 MTK:5 ELZ:5 KST:5 KH1:5 PHK:5 NKT:5 RPI:6 VHS:6 IVF:5 RKH:19 KHC:5 HKH:6 NNF:6 ZPJ:3 KTS:17 OHK:5 GKV:5 MPS:4 HFO:5 MAC:5 MKA:5 TLZ:4 ZPE:5 TZD:5 KHJ:5 KPU:5 KCV:5 KPC:5 KPA:5 KTM:5 PKD:4 HFI:6 KLH:6 PUK:2)
+- §429p kabul dağılımı: 42 fon kabul (RKH:20 GKV:6 TZD:6 ZPE:6 KTI:5 EKH:1 YHK:6 RBH:5 VHK:3 DKH:5 NKM:6 TIL:5 MTK:5 ELZ:5 KST:5 KH1:5 PHK:5 NKT:5 RPI:6 VHS:6 IVF:5 KHC:5 HKH:6 NNF:6 ZPJ:3 KTS:17 OHK:5 MPS:4 HFO:5 MAC:5 MKA:5 TLZ:4 KHJ:5 KPU:5 KCV:5 KPC:5 KPA:5 KTM:5 PKD:4 HFI:6 KLH:6 PUK:2)
 
 - §429f teşhis: listede 1340 farklı fon kodu · evrenden görülen: 42/48
 - §429n GÖRÜLMEYEN (6, 150 günde KAP listesinde yok): FS3=ONE PORTFÖY KATILIM HİSSE SE · HKP=HEDEF PORTFÖY KATILIM HİSSE  · KBP=KUVEYT TÜRK PORTFÖY PY KATIL · KHD=ATLAS PORTFÖY İKİNCİ KATILIM · KHF=ALLBATROSS PORTFÖY KATILIM H · PKH=DENİZ PORTFÖY POYRAZ KATILIM
 - §429n kod uyuşmazlığı adayları (KAP başlığı katılım-hisse, kod evren dışı): OPK30=OSMANLI PORTFÖY KATILIM 30 ENDEKSİ HİSSE SENEDİ YOĞUN ( | Z30KP=ZİRAAT PORTFÖY BIST KATILIM 30 ENDEKSİ HİSSE SENEDİ YOĞ | ZPMDK=ZİRAAT PORTFÖY BIST KATILIM 100 ENDEKSİ MODEL PORTFÖY H | Z30KE=ZİRAAT PORTFÖY BIST KATILIM 30 EŞİT AĞIRLIKLI ENDEKSİ H
 
-- §429p kuyruk: liste 230 kayıt · daha önce işlenmiş 159 idx · iş 75
+- §429p kuyruk: liste 234 kayıt · daha önce işlenmiş 160 idx · iş 73
 
-### Fon portföy dağılımı (§429) — ✓ 23 rapor işlendi · evren 48 fon (oto +0) · depo 36 fon / 199 dönem · KAP yolu: tarama(48 fon, 13131 kayıt) · pencere 150 gün · kalıcı istisna 7 fon
-- bu turda hedef 71 (tur tavanı 80; kalan sonraki koşuda)
+### Fon portföy dağılımı (§429) — ✓ 23 rapor işlendi · evren 48 fon (oto +0) · depo 36 fon / 199 dönem · KAP yolu: tarama(48 fon, 13298 kayıt) · pencere 150 gün · kalıcı istisna 7 fon
+- bu turda hedef 69 (tur tavanı 80; kalan sonraki koşuda)
 - ⚠ denetimden düşen (yazılmadı): ELZ null: kod sayısı 0 · SATIR ÖRNEĞİ: "TRY Albaraka Türk Katılım Bankası ALBRK 1,150,000.00 7.972967 16.10.26 7.840000 9,016,000.00 5.26% 4.91% 4.82" | "TRY Doğu Aras Enerji Yatırımları A.Ş ARASE 80,000.98 64.108970 22.10.26 70.000000 5,600,068.60 3.27% 3.05% 2.99"; grup % toplamı 0.00 (100±0,5 bekleniyordu) · OKUNAMAYAN SATIRLAR: "TRY Albaraka Türk Katılım Bankası ALBRK 1,150,000.00 7.972967 16.10.26 7.840000 9,016,000.00 5.26% 4.91% 4.82" | "TRY Doğu Aras Enerji Yatırımları A.Ş ARASE 80,000.98 64.108970 22.10.26 70.000000 5,600,068.60 3.27% 3.05% 2.99" | "TRY Aselsan Elektronik Sanayi ve ASELS 50,000.00 300.345278 15.10.26 347.000000 17,350,000.00 10.12% 9.45% 9.27"; GRUP TOPLAMI yok ve grup % 0.0 — çifte belirsizlik; FTD ağırlık toplamı 0.0 (0-105 dışı) · KHJ null: kod sayısı 0 · SATIR ÖRNEĞİ: "TRY ALBARAKA TÜRK KATILIM BANKASI A.Ş. 0 ALBRK 0.00 0 50,000.00 8.67 25.08.2026 0.00 0.00 7.84 392,000.00 4.93% 4.06% 4.05" | "TRY ALTINAY SAVUNMA TEKNOLOJİLERİ A.Ş. 0 ALTNY 0.00 0 45,000.00 16.86 17.07.2026 0.00 0.00 10.07 453,150.00 5.70% 4.69% 4.69"; grup % toplamı 0.00 (100±0,5 bekleniyordu) · OKUNAMAYAN SATIRLAR: "TRY ALBARAKA TÜRK KATILIM BANKASI A.Ş. 0 ALBRK 0.00 0 50,000.00 8.67 25.08.2026 0.00 0.00 7.84 392,000.00 4.93% 4.06% 4.05" | "TRY ALTINAY SAVUNMA TEKNOLOJİLERİ A.Ş. 0 ALTNY 0.00 0 45,000.00 16.86 17.07.2026 0.00 0.00 10.07 453,150.00 5.70% 4.69% 4.69" | "TRY ASELSAN ELEKTRONİK SANAYİ VE 0 ASELS 0.00 0 1,500.00 332.25 22.10.2026 0.00 0.00 347.00 520,500.00 6.54% 5.39% 5.38"; GRUP TOPLAMI yok ve grup % 0.0 — çifte belirsizlik; FTD ağırlık toplamı 0.0 (0-105 dışı) · TLZ null: portföy tablosu başlığı yok · belge başı: "TLZ FON EKİM 2026 AYLIK PORTFÖY DAĞILIM RAPORU 1- FONU TANITICI BİLGİLER A. FONUN ADI : TLZ-ATA PORTFÖY KATILIM HİSSE SE" · HİSSE çevresi: " M (FTD L CİN TARİ FAİZ E NOMİNAL ALIŞ SATIN ALIM İSKONTO TEMİNAT SÖZLEŞM DÖNÜŞ GÜNLÜK TOPLAM GÖRE KIYMET Sİ İHRAÇCI KURUM Hİ VKG ISIN KODU ORAN SAYIS DE" · RPI null: kod sayısı 0 · SATIR ÖRNEĞİ: "TRY AKFEN YENİLENEBİLİR ENERJİ A.Ş. 0 AKFYE 0.00 0 155,901.00 3.06 24.09.2026 0.00 0.00 3.27 509,796.27 5.28% 4.35% 4.36" | "TRY ALBARAKA TÜRK KATILIM BANKASI A.Ş. 0 ALBRK 0.00 0 69,970.00 8.53 24.09.2026 0.00 0.00 7.84 548,564.80 5.68% 4.68% 4.69"; grup % toplamı 0.00 (100±0,5 bekleniyordu) · OKUNAMAYAN SATIRLAR: "TRY AKFEN YENİLENEBİLİR ENERJİ A.Ş. 0 AKFYE 0.00 0 155,901.00 3.06 24.09.2026 0.00 0.00 3.27 509,796.27 5.28% 4.35% 4.36" | "TRY ALBARAKA TÜRK KATILIM BANKASI A.Ş. 0 ALBRK 0.00 0 69,970.00 8.53 24.09.2026 0.00 0.00 7.84 548,564.80 5.68% 4.68% 4.69" | "TRY ASELSAN ELEKTRONİK SANAYİ VE TİCARET A.Ş 0 ASELS 0.00 0 1,595.00 312.76 24.09.2026 0.00 0.00 347.00 553,465.00 5.73% 4.72% 4.73"; GRUP TOPLAMI yok ve grup % 0.0 — çifte belirsizlik; FTD ağırlık toplamı 0.0 (0-105 dışı) · OHK null: kod sayısı 0 · SATIR ÖRNEĞİ: "TRY ASELSAN ELEKTRONİK SANAYİ 0 ASELS 0.00 0 8,250.00 337.45 30/10/2026 0.00 0.00 347.00 2,862,750.00 13.06% 9.49% 9.64" | "TRY BİM BIRLEŞIK MAĞZALAR A.Ş. 0 BIMAS 0.00 0 7,500.00 356.90 30/10/2026 0.00 0.00 347.50 2,606,250.00 11.89% 8.64% 8.78"; grup % toplamı 0.00 (100±0,5 bekleniyordu) · OKUNAMAYAN SATIRLAR: "TRY ASELSAN ELEKTRONİK SANAYİ 0 ASELS 0.00 0 8,250.00 337.45 30/10/2026 0.00 0.00 347.00 2,862,750.00 13.06% 9.49% 9.64" | "TRY BİM BIRLEŞIK MAĞZALAR A.Ş. 0 BIMAS 0.00 0 7,500.00 356.90 30/10/2026 0.00 0.00 347.50 2,606,250.00 11.89% 8.64% 8.78" | "TRY ÇİMSA ÇİMENTO SANAYİ VE 0 CIMSA 0.00 0 36,000.00 46.02 17/09/2026 0.00 0.00 38.96 1,402,560.00 6.40% 4.65% 4.72"; GRUP TOPLAMI yok ve grup % 0.0 — çifte belirsizlik; FTD ağırlık toplamı 0.0 (0-105 dışı)
 - ⚠ hata (ilk 3, tanılı): RKH idx1666763: dönem çözülemedi · belge başı: "RKH - KATILIM HİSSE SENEDİ SERBEST (TL) FON 14/09/2026 - 18/09/2026 I-FONU TANITICI BİLGİLER A-)Fonu"
   · RKH idx1669713: dönem çözülemedi · belge başı: "RKH - KATILIM HİSSE SENEDİ SERBEST (TL) FON 21/09/2026 - 25/09/2026 I-FONU TANITICI BİLGİLER A-)Fonu"
   · VHS null: ek bulunamadı (HTTP 200)
-  …+37
+  …+35
 
 ### SEC ticker yedeği (§448) — ✓ 10341 kayıt
 
 
 ---
-**Sonuç:** TR 5Y CDS (291.95 bp) · fon akışı (1819) · bilanço tetiği (206 bekliyor) · endeks üyelikleri · endeks arşivi · sicil serisi · sektör ısı (15 sektör) · küresel makro takvim (26 olay) · sürücü serileri (16) · EVDS serileri (21) · EPİAŞ PTF (1438 gün) · EPİAŞ üretim (892 gün) · ASELSAN sözleşme akışı (215) · TÜİK İME (5) · TÜİK tablolar (19) · DCE polimer (4) · faktör evreni (222/236) · multiple bilanço (114 kendi · 27 eski) · fonzi gerçekleşen · fm.json (§455 kendi hesap · ağırlık %94) · fm-oto · fm-karne · toparlanma · KAP arşivi (+0 çeyrek) · degerleme (155) · ton başına FAVÖK (2) · GYO NAV (50 şirket) · VAP fon akışı (8 ay) · fon portföy (23 rapor) · sec-tickers
-
-⚠ **Bir ya da daha fazla katman denetimden geçemedi — o katmanlar YAZILMADI.**
+**Sonuç:** XK100 ağırlıkları · XKTUM ağırlıkları · XKTMT ağırlıkları · Multiple fiyatları (140 fiyat) · Model sicili (40 fiyat) · TR 5Y CDS (291.95 bp) · risk metrikleri (114) · fon akışı (1983) · katılım fonları (45+akış) · bilanço tetiği (206 bekliyor) · endeks üyelikleri · endeks arşivi · sektör ısı (15 sektör) · küresel makro takvim (26 olay) · sürücü serileri (16) · EVDS serileri (21) · EPİAŞ PTF (1438 gün) · EPİAŞ üretim (892 gün) · ASELSAN sözleşme akışı (215) · TÜİK İME (5) · TÜİK tablolar (19) · DCE polimer (4) · faktör evreni (222/236) · multiple bilanço (114 kendi · 27 eski) · fonzi gerçekleşen · fm.json (§455 kendi hesap · ağırlık %94) · fm-oto · fm-karne · toparlanma · dış eğri (DE/JP) · KAP arşivi (+0 çeyrek) · degerleme (155) · ton başına FAVÖK (2) · GYO NAV (50 şirket) · VAP fon akışı (8 ay) · fon portföy (23 rapor) · sec-tickers
 
 ### Süre bütçesi (§326)
-- ⏱ Fon portföy dağılımı (§429) — 103 sn
+- ⏱ Fon portföy dağılımı (§429) — 88 sn
 - toplam: 343 sn
