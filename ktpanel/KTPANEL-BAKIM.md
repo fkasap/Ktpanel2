@@ -16188,3 +16188,17 @@ Kaynaklar: merkez bankası bildirileri, TCMB duyuru 2026-49, SPK 76/1903 + 7596 
 - **ECB evds2 zaman aşımı**: geçici ("0 gündür"), dokunulmadı.
 - **rezerv.json**: 20 Kas (141,97 / 24,19 / 11,6) ve 27 Kas (136,66 / 27,11 / −0,11) haftaları; swap stoku 27,22. Swap hariç net EKSİ. rezervSwapHaricKopru'daki `>0` koşulu eksi bülten değerinde köprüyü kapatıyordu → isFinite. Takvim dipnotu güncellendi.
 - Not: canlı 20261126f idi (k580 yüklenmemiş) — bu paket §580–§581'i de içerir.
+
+## §583 — Katılım fonları: erken koşuda "fiyat henüz yok" erteleme (8 Ara 2026)
+- Veri Tazele #47985230846 (07:16 TSİ) ve #48002339617 (09:27 TSİ) KALDI: kapsam 31/42. Eksik: KPR, KLU, KTV, KKT, KSV, KTN, KTT, KNS, KFZ, KOB (Kuveyt Türk Portföy) + NKV.
+- Tanı (log): TEFAS köprüsü ham 2014 kayıt verdi, geçerli fiyatlı 1819 (dün 1983) → 195 fonun günün fiyatı sabah henüz açıklanmamıştı. WAF değil (rapor satırındaki "Request Rejected" kullanılmayan doğrudan yedeğin tanısı). Akşam koşuları geçiyor.
+- Çözüm (tazele.mjs fonTazele): fiyatsız kodlar `__tefasFiyatsiz` kümesine alınır; kapsam eksiğinin TAMAMI bu kümedeyse ve katfon.json en çok 1 iş günü eskiyse katman ⏳ ERTELENİR — dosya dünkü tam veriyle kalır, `denetimDustu` kurulmaz, iş kırmızıya dönmez. Fon 1 iş gününden uzun fiyatsız kalırsa eski KALDI kuralı işler.
+- Bilinen: 4 Ara'da gönderilen `scripts/tazele.mjs` + `scripts/saglik.mjs` (§582 nabız) repoya yüklenmemişti; bu paket ikisini de içerir.
+- **§583 GERİ ALINDI (8 Ara, kullanıcı kararı):** "hata versin, ona göre bileyim; 10 gibi tekrar denerim". Erteleme kuralı kaldırıldı; tazele.mjs repodaki sürüme döndürüldü. Erken koşuda fon fiyatı eksikse iş KIRMIZI kalır — bu bilinçli davranıştır, düzeltilecek hata değildir. k583.zip yüklenmez.
+
+## §584 — Tüm panel taraması (8 Ara 2026, canlı 20261204a)
+- **HATA · getiri eğrisi kısa ucu çökmüş** (3A %20,5 · 6A %15,2 · 1Y %32,8; DİBS−sukuk makası −6,94 puan; "piyasa fiyatlıyor %4,64"): api/_lib/egri.js fiyat konvansiyonunu her çağrıda Temmuz'dan kalma sabit REF getirilerine yakınlıkla seçiyordu; piyasa kayınca "dönemsel+temiz" öne geçti. Konvansiyon kaynağın özelliğidir → `dönemsel+kirli` KİLİTLENDİ (parite kartı zaten bunu kullanıyor, orada fark 0). Skorlar tanı olarak dönüyor.
+- **ESKİ · Fonlama Rejimi / Makroihtiyati**: 26 Kas akşamı TCMB haftalık repo ihalelerine ara verdi (fonlama %39; canlı AOFM/TLREF bunu gösteriyordu ama sabit satır "23 Ağu'da yeniden açıldı" diyordu) + ZK faiz oranı %86→90. İki kart güncellendi.
+- **Stres termometresi**: tek STRES → bileşik en az GERGİN (TLREF +299 bp iken "NORMAL" yazıyordu).
+- Kredi ivmesi notu: sınır kullanımının %100'ü aşabilmesinin açıklaması (ihtiyaç %119).
+- Düzeltilmeyen/bilinen: Yahoo yine bir gün geride (7 Ara barı yok → toparlanma ve faktör karnesi 4 Ara) · API bakiyesi (notlar ortanca 42 gün) · Enflasyon Patikası 13 Eki (Kasım TÜFE %30,08 açıklandı) · GYO NAV 2026/06 · kredi notu takvimi boş · SPK PYŞ servisi boş · AV kotası · Avrupa şirket notları 27 Tem arşivi. Yaklaşan: Fed 9 Ara, PPK 10 Ara, ECB 17 Ara, BoJ 18 Ara → kartlar karar sonrası tazelenecek.
