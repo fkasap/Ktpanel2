@@ -244,7 +244,16 @@ module.exports = async (req, res) => {
       });
       skor[c.ad]= n? +(s/n).toFixed(2) : 9999;   // vade başına ortalama sapma
     });
-    const konv = Object.entries(skor).sort((a,b)=>a[1]-b[1])[0][0];
+    /* §584 (8 Ara 2026) KONVANSİYON KİLİDİ. Seçim her çağrıda "sabit REF getirilerine en yakın kombinasyon" ile yapılıyordu; REF
+       Temmuz 2026 seviyeleridir (2Y 41,26 · 10Y 33,43). Piyasa kayınca (8 Ara: 2Y ~40, 10Y ~35) "dönemsel+TEMİZ" 1,52 ile
+       "dönemsel+kirli"nin (2,40) önüne geçti → eğrinin kısa ucu çöktü: 3A %20,5 · 6A %15,2 · 1Y %32,8 (politika %36, TLREF %39 iken).
+       Kısa vadede birikmiş kupon fiyatın büyük parçasıdır; kirli fiyatı temiz saymak getiriyi onlarca puan düşürür.
+       Fiyatın kirli/temiz olması KAYNAĞIN özelliğidir, günlük tahmin konusu değil: EVDS bie_pydibs fiyatı kirlidir (Temmuz'da aynı
+       itfalı TRD/TRT çiftleriyle ölçüldü, parite modu da bunu kullanır). Kilit: dönemsel+kirli. Skorlar tanı için dönmeye devam eder. */
+    const KILIT = 'dönemsel+kirli';
+    const enYakin = Object.entries(skor).sort((a,b)=>a[1]-b[1])[0][0];
+    const kilitVar = Object.values(ham).some(x => x.hesap[KILIT] && isFinite(x.hesap[KILIT].getiri));
+    const konv = kilitVar ? KILIT : enYakin;
 
     const vadeler={};
     Object.entries(ham).forEach(([ad,x])=>{
