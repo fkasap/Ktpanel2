@@ -1195,7 +1195,7 @@
    "dipten": 0,
    "beta": 1.4,
    "kalite": 0.43,
-   "skor": 3.79,
+   "skor": 3.73,
    "baski": false
   },
   {
@@ -1207,7 +1207,7 @@
    "dipten": 5.4,
    "beta": 1.44,
    "kalite": 0.01,
-   "skor": 3.14,
+   "skor": 3.09,
    "baski": false
   },
   {
@@ -1219,7 +1219,7 @@
    "dipten": 0,
    "beta": 1.33,
    "kalite": -0.2,
-   "skor": 2.67,
+   "skor": 2.61,
    "baski": true
   },
   {
@@ -1231,7 +1231,7 @@
    "dipten": 0,
    "beta": 0.81,
    "kalite": -0.09,
-   "skor": 2.49,
+   "skor": 2.43,
    "baski": false
   },
   {
@@ -1243,19 +1243,19 @@
    "dipten": 12.2,
    "beta": 1.31,
    "kalite": -0.05,
-   "skor": 2.35,
+   "skor": 2.3,
    "baski": false
   },
   {
    "k": "ARDYZ",
    "s": "Information Technology",
-   "w": 0.28,
+   "w": 0.29,
    "r3": -51.3,
    "dd": -58.5,
    "dipten": 0,
    "beta": 1.27,
    "kalite": 1.15,
-   "skor": 2.3,
+   "skor": 2.25,
    "baski": false
   },
   {
@@ -1267,7 +1267,7 @@
    "dipten": 0,
    "beta": 0.84,
    "kalite": -0.06,
-   "skor": 2.11,
+   "skor": 2.06,
    "baski": true
   },
   {
@@ -1279,7 +1279,7 @@
    "dipten": 3.7,
    "beta": 1.29,
    "kalite": 1.05,
-   "skor": 2.06,
+   "skor": 2.01,
    "baski": true
   },
   {
@@ -1291,7 +1291,7 @@
    "dipten": 0.6,
    "beta": 1.24,
    "kalite": 1.58,
-   "skor": 2.06,
+   "skor": 2.01,
    "baski": false
   },
   {
@@ -1303,7 +1303,7 @@
    "dipten": 10,
    "beta": 1.23,
    "kalite": 2.62,
-   "skor": 2.03,
+   "skor": 1.98,
    "baski": false
   },
   {
@@ -1315,7 +1315,7 @@
    "dipten": 0,
    "beta": 1.2,
    "kalite": 0.25,
-   "skor": 1.87,
+   "skor": 1.83,
    "baski": false
   },
   {
@@ -1327,7 +1327,7 @@
    "dipten": 0,
    "beta": 0.95,
    "kalite": 0.15,
-   "skor": 1.81,
+   "skor": 1.76,
    "baski": true
   }
  ],

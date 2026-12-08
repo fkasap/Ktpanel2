@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-08 11:43 UTC — otomatik (§319)",
+ "guncelleme": "2026-12-08 15:07 UTC — otomatik (§319)",
  "kaynak": "ForexFactory/FairEconomy haftalık takvim JSON",
  "olaylar": [
   {
@@ -39,6 +39,14 @@
    "ulke": "AUD",
    "olay": "RBA Press Conference",
    "etki": "High",
+   "beklenti": "",
+   "onceki": ""
+  },
+  {
+   "t": "2026-12-08T14:30:00.000Z",
+   "ulke": "USD",
+   "olay": "Treasury Sec Bessent Speaks",
+   "etki": "Medium",
    "beklenti": "",
    "onceki": ""
   },
