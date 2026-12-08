@@ -635,8 +635,34 @@
      "kira": null
     }
    ]
+  },
+  "7-aralik-2026-tarihinde-gerceklestirilen-ihalenin-sonuclarina-iliskin-basin-duyu": {
+   "tarih": "2026-12-07",
+   "baslik": "7 Aralık 2026 Tarihinde Gerçekleştirilen İhalenin Sonuçlarına İlişkin Basın Duyurusu",
+   "ek": "https://ms.hmb.gov.tr/uploads/2026/12/KAF_20261207_ihale_sonucu_4TLREF-b76e69ed05a7ae85.pdf",
+   "dosyaAdi": "KAF_20261207_ihale_sonucu_4TLREF-b76e69ed05a7ae85.pdf",
+   "ihaleler": [
+    {
+     "ihaleNo": "2903",
+     "isin": "TRT041230T14",
+     "senet": "TLREF'e Endeksli Devlet Tahvili",
+     "donemsel": {
+      "teklif": 21.28,
+      "gerceklesme": 21.05
+     },
+     "basit": {
+      "teklif": 42.56,
+      "gerceklesme": 42.1
+     },
+     "bilesik": {
+      "teklif": 47.09,
+      "gerceklesme": 46.53
+     },
+     "kira": null
+    }
+   ]
   }
  },
- "guncelleme": "2026-12-07 07:29 UTC — otomatik (§314 HMB WP-API + PDF · mühürlü)",
- "sayi": 21
+ "guncelleme": "2026-12-08 04:17 UTC — otomatik (§314 HMB WP-API + PDF · mühürlü)",
+ "sayi": 22
 }
