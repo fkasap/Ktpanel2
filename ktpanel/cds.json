@@ -1,16 +1,12 @@
 {
  "guncelleme": "2026-12-09",
- "deger": 291.95,
- "tarih": "2026-12-08",
- "etiketTarih": "2026-12-08",
- "onceki": 288.31,
- "degisim": 3.64,
- "adet": 3381,
+ "deger": 292.31,
+ "tarih": "2026-12-09",
+ "etiketTarih": "2026-12-09",
+ "onceki": 291.95,
+ "degisim": 0.36,
+ "adet": 3382,
  "seri": [
-  [
-   "2026-07-30",
-   239.34
-  ],
   [
    "2026-08-01",
    239.57
@@ -486,6 +482,10 @@
   [
    "2026-12-08",
    291.95
+  ],
+  [
+   "2026-12-09",
+   292.31
   ]
  ],
  "kaynak": "worldgovernmentbonds.com · TR 5Y CDS (5 Years, SYMBOL 13)",
