@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-08",
+ "guncelleme": "2026-12-09",
  "kaynak": "Yahoo adjclose + hacim (XKTUM üyeleri) · endeks-arsiv.json XKTUM · cds.json · fon-portfoy.json tasfiye · fm.json kalite · xktum.json ağırlık",
  "_yontem": "§530 aşamalar: 1 baskı (kapitülasyon | dip daralması, tasfiye listesi göreli ≥0) · 2 oynaklık (RV20 ≤ 60g tepe ×0,75, CDS 2h ≤0) · 3 katılım (Zweig itkisi | %>50g ≤%20 → ≥%50). Sepet: likidite ≥%0,05 XKTUM, z(−3A)+z(beta), kalite z ≥ −0,25.",
  "son": "2026-12-07",
@@ -1332,7 +1332,9 @@
   }
  ],
  "eksik_gun": [],
- "geride_gun": [],
+ "geride_gun": [
+  "2026-12-08"
+ ],
  "onceki_asama": 1,
  "asama_degisim": "2026-12-03 → 2026-12-04",
  "gecmis": [
