@@ -3,7 +3,7 @@
  "endeks": "XKTUM",
  "endeks_kapanis": 18262.59,
  "fiyat_tarihi": "2026-12-09",
- "guncelleme": "2026-12-09",
+ "guncelleme": "2026-12-10",
  "sepet": "Top-40 · eşit ağırlık (%2,5)",
  "metod": "Sicil sepeti, faktör sıralamasının ilk 40 hissesi ve eşit ağırlıktır. Gerekçe (süreklilik ilkesi): sıralamada 24↔28 gibi küçük yer değişimleri dar (Top-25) sepette hisse giriş-çıkışı yaratıp getiri serisini koparır; geniş sepet bu gürültüyü emer ve ölçülen şey işlem maliyeti değil faktörün kendisi olur. Kompozit: VALUE %25 · GROWTH %10 · QUALITY %30 · MOMENTUM %20 · LOW_RISK %15 (kuruluş ağırlıkları, 14 Tem 2026 kapanış bazı).",
  "holdings": [
@@ -11,13 +11,13 @@
    "t": "MAVI",
    "w": 0.025,
    "p0": 39.98,
-   "p": 29.98
+   "p": 30.2
   },
   {
    "t": "ORGE",
    "w": 0.025,
    "p0": 21.7792,
-   "p": 16.72,
+   "p": 16.98,
    "_kurumsal": {
     "tarih": "2026-08-19",
     "oran": 0.2002
@@ -27,91 +27,91 @@
    "t": "ARASE",
    "w": 0.025,
    "p0": 123.5,
-   "p": 48.4
+   "p": 48
   },
   {
    "t": "LMKDC",
    "w": 0.025,
    "p0": 23.04,
-   "p": 20.3
+   "p": 20.1
   },
   {
    "t": "TUPRS",
    "w": 0.025,
    "p0": 270.75,
-   "p": 338
+   "p": 338.25
   },
   {
    "t": "NTGAZ",
    "w": 0.025,
    "p0": 11.3,
-   "p": 8.02
+   "p": 7.97
   },
   {
    "t": "KTLEV",
    "w": 0.025,
    "p0": 54.2,
-   "p": 12.84
+   "p": 13.37
   },
   {
    "t": "KRONT",
    "w": 0.025,
    "p0": 23.84,
-   "p": 17.7
+   "p": 17.42
   },
   {
    "t": "GRSEL",
    "w": 0.025,
    "p0": 318,
-   "p": 210.5
+   "p": 213.2
   },
   {
    "t": "ELITE",
    "w": 0.025,
    "p0": 31.32,
-   "p": 16.02
+   "p": 16.26
   },
   {
    "t": "PLTUR",
    "w": 0.025,
    "p0": 22.42,
-   "p": 12.67
+   "p": 12.74
   },
   {
    "t": "MPARK",
    "w": 0.025,
    "p0": 413,
-   "p": 431
+   "p": 436.25
   },
   {
    "t": "GUBRF",
    "w": 0.025,
    "p0": 413.25,
-   "p": 277.5
+   "p": 282
   },
   {
    "t": "GOKNR",
    "w": 0.025,
    "p0": 23.84,
-   "p": 10.35
+   "p": 10.46
   },
   {
    "t": "KOTON",
    "w": 0.025,
    "p0": 13.8,
-   "p": 7.58
+   "p": 7.63
   },
   {
    "t": "BIMAS",
    "w": 0.025,
    "p0": 384.5,
-   "p": 376.75
+   "p": 377.25
   },
   {
    "t": "BAHKM",
    "w": 0.025,
    "p0": 115.5,
-   "p": 202.6
+   "p": 199
   },
   {
    "t": "SEKUR",
@@ -123,49 +123,49 @@
    "t": "RGYAS",
    "w": 0.025,
    "p0": 198.2,
-   "p": 150.2
+   "p": 150.8
   },
   {
    "t": "FONET",
    "w": 0.025,
    "p0": 4.96,
-   "p": 3.78
+   "p": 3.81
   },
   {
    "t": "EUPWR",
    "w": 0.025,
    "p0": 90.55,
-   "p": 30.7
+   "p": 31.74
   },
   {
    "t": "DAPGM",
    "w": 0.025,
    "p0": 9.1,
-   "p": 2.27
+   "p": 2.3
   },
   {
    "t": "EGGUB",
    "w": 0.025,
    "p0": 97.25,
-   "p": 76.05
+   "p": 77.8
   },
   {
    "t": "BASGZ",
    "w": 0.025,
    "p0": 46.38,
-   "p": 30.18
+   "p": 30.2
   },
   {
    "t": "SAFKR",
    "w": 0.025,
    "p0": 20.44,
-   "p": 12.22
+   "p": 12.16
   },
   {
    "t": "ARDYZ",
    "w": 0.025,
    "p0": 66.05,
-   "p": 41.56
+   "p": 42.76
   },
   {
    "t": "EBEBK",
@@ -177,55 +177,55 @@
    "t": "GOLTS",
    "w": 0.025,
    "p0": 311.7511398816109,
-   "p": 205.9
+   "p": 205.5
   },
   {
    "t": "ISDMR",
    "w": 0.025,
    "p0": 55.6,
-   "p": 48.88
+   "p": 51.15
   },
   {
    "t": "CIMSA",
    "w": 0.025,
    "p0": 45.82,
-   "p": 38.84
+   "p": 39.56
   },
   {
    "t": "ENJSA",
    "w": 0.025,
    "p0": 99.5,
-   "p": 101.7
+   "p": 100.8
   },
   {
    "t": "YUNSA",
    "w": 0.025,
    "p0": 8.96,
-   "p": 5.89
+   "p": 6.02
   },
   {
    "t": "KRDMD",
    "w": 0.025,
    "p0": 40.84,
-   "p": 34.8
+   "p": 35.24
   },
   {
    "t": "GRTHO",
    "w": 0.025,
    "p0": 245.5,
-   "p": 62.1
+   "p": 62
   },
   {
    "t": "AVPGY",
    "w": 0.025,
    "p0": 52.9,
-   "p": 48.3
+   "p": 49
   },
   {
    "t": "KONYA",
    "w": 0.025,
    "p0": 3772.5,
-   "p": 2657.5
+   "p": 2670
   },
   {
    "t": "CEMTS",
@@ -237,19 +237,19 @@
    "t": "ASELS",
    "w": 0.025,
    "p0": 348.5,
-   "p": 339
+   "p": 350
   },
   {
    "t": "KARSN",
    "w": 0.025,
    "p0": 10.82,
-   "p": 6.36
+   "p": 6.4
   },
   {
    "t": "SUNTK",
    "w": 0.025,
    "p0": 34.5,
-   "p": 11.83
+   "p": 12
   }
  ],
  "series": [
@@ -682,6 +682,11 @@
    "d": "2026-12-08",
    "model": -30.454,
    "endeks": -23.312
+  },
+  {
+   "d": "2026-12-09",
+   "model": -29.593,
+   "endeks": -21.242
   }
  ],
  "not_sicil": "Model getirisi yalniz FIYAT TARIHI olan gunlerde kesindir; ara gunlerin model degeri onceki tazelemelerden korunur, bos olabilir. Endeks serisi her is gunu tam (endeks_mumlar_gunluk_gh). Bos model noktasi CIZILMEZ, uydurulmaz.",

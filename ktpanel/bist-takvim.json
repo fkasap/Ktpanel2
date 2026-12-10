@@ -5,7 +5,7 @@
  "_spk_siniri": "3C26 (9 aylik, sinirli denetim yok): konsolide olmayan 30 gun (30 Eki 2026, Cum) · konsolide 40 gun (9 Kas 2026, Pzt) · bankalar BDDK solo 45 gun (14 Kas → 16 Kas Pzt). Bu tarihi asan tahmin, sirketin MALI YILI TAKVIM YILIYLA UYUSMUYOR ya da gecen yil gecikmis demektir — ayri tutulur.",
  "_spk_kisa": "30 Eki (solo) · 9 Kas (konsolide)",
  "_kaynak": "KAP /tr/api/disclosure/members/byCriteria — 14 Eki–30 Kas 2025 penceresi, disclosureClass=FR, subject \"Finansal Rapor\", year=2025, period=3; sirket basina EN ERKEN yayin tarihi (569 sirket). 12 Eki 2026 tarayicidan (KAP oturumu) cekildi; Actions §459 katmani ayni sorguyu her sezon basinda kendi yapar.",
- "tarih": "2026-11-19",
+ "tarih": "2026-12-10",
  "donem": "3Ç26",
  "adet": 4,
  "beklenen": {
@@ -14,13 +14,7 @@
   "THYAO": "2026-11-06",
   "KTLEV": "2026-11-09"
  },
- "farkli_mali_yil": {
-  "MAVI": {
-   "tahmin": "2026-12-15",
-   "gecenYil": "2025-12-16",
-   "not": "mali yil 1 Sub–31 Oca; 3C = 31 Eki donem sonu"
-  }
- },
+ "farkli_mali_yil": {},
  "gerceklesen": {
   "EREGL": "2026-10-22",
   "ISDMR": "2026-10-22",
@@ -253,7 +247,8 @@
   "BAKAB": "2026-11-10",
   "LKMNH": "2026-11-16",
   "BURVA": "2026-11-16",
-  "SAMAT": "2026-11-19"
+  "SAMAT": "2026-11-19",
+  "MAVI": "2026-12-09"
  },
  "_gerceklesen_not": "3C26 icin KAP'ta henuz Finansal Rapor yok (12 Eki). Actions §459 her kosuda bu yilin penceresini (1 Eki–30 Kas 2026) tarar; aciklayan sirket GERCEK tarihiyle buraya tasinir ve beklenen listesinden duser.",
  "_gecenyil_tum": {
@@ -1801,6 +1796,10 @@
   "SAMAT": {
    "tarih": "2026-11-19",
    "id": "1700386"
+  },
+  "MAVI": {
+   "tarih": "2026-12-09",
+   "id": "1709499"
   }
  }
 }
