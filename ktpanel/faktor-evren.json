@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-10T05:42:11Z",
+ "guncelleme": "2026-12-11T07:20:13Z",
  "evren": "XKTUM",
  "_yontem": "§361d TTM = son_yıllık + cari_kümülatif − geçen_yıl_aynı_kümülatif. (Önceki \"çeyrek sütunlarını topla\" yöntemi, o sütunu vermeyen şablonlarda KISMİ TOPLAM üretiyordu — ALKIM/AKHAN'da yakalandı, terk edildi.) Enflasyon: yıllık rapor kendi parasıyla, ara dönem bugünkü parayla — fark kalır, göreli sıralama için kabul edilebilir. Eksik bacak varsa değer NULL, kısmi toplam YOK. Stok kalemler son dönem sonu. Pay adedi ödenmiş sermayeden (nominal 1₺ varsayımı) — kesin değil. Banka/GYO şablonlarında kalemler boş kalabilir, o kayıtlar eksik:true.",
  "sirketler": {
@@ -393,7 +393,7 @@
    "kaynak": "arşiv"
   },
   "BINHO": {
-   "ts": "2026-12-10T05:42:11Z",
+   "ts": "2026-12-11T07:20:13Z",
    "y": "496",
    "donem": "2026/3",
    "ceyrek": 5,
@@ -4136,43 +4136,43 @@
    "kaynak": "arşiv"
   },
   "MAVI": {
-   "ts": "2026-10-23T13:15:48Z",
+   "ts": "2026-12-11T07:20:13Z",
    "y": "496",
-   "donem": "2026/2",
+   "donem": "2026/3",
    "ceyrek": 5,
-   "ciro": 47432652000,
-   "brut": 24641202000,
-   "favok": 9080257000,
-   "favokCek": 8647367000,
-   "netKar": 1810466000,
-   "ozk": 15140684000,
-   "aktif": 32401601000,
-   "donen": 21468361000,
-   "kvY": 14769723000,
-   "finBorc": 6298734000,
-   "likit": 9484641000,
-   "netBorc": -3185907000,
-   "isletmeNA": 9659111000,
-   "capex": -2336538000,
-   "sna": 7322573000,
-   "tahakkuk": -24.22,
-   "odFaiz": -181600000,
-   "odTemettu": -1184720000,
-   "stoklar": 8074306000,
-   "ticariAlacak": 2783622000,
-   "ticariBorc": 8054205000,
+   "ciro": 46564506000,
+   "brut": 24323315000,
+   "favok": 8228645000,
+   "favokCek": 7812857000,
+   "netKar": 1180069000,
+   "ozk": 16437105000,
+   "aktif": 34594259000,
+   "donen": 22915194000,
+   "kvY": 15612409000,
+   "finBorc": 6736013000,
+   "likit": 7372712000,
+   "netBorc": -636699000,
+   "isletmeNA": 7176734000,
+   "capex": -2418511000,
+   "sna": 4758223000,
+   "tahakkuk": -17.33,
+   "odFaiz": -151773000,
+   "odTemettu": -1189440000,
+   "stoklar": 9793920000,
+   "ticariAlacak": 4440479000,
+   "ticariBorc": 7953182000,
    "buyume": {
-    "ciro": -1.1,
-    "netKar": -33,
-    "brut": 2.3
+    "ciro": -2.7,
+    "netKar": -38.9,
+    "brut": -0.1
    },
    "adet": 794512000,
    "adet_kaynak": "sermaye(nominal 1₺ varsayımı)",
-   "faal": 5427738000,
-   "amort": 3652519000,
-   "vergiOncesi": 3402001000,
-   "vergi": -1876690000,
-   "gecmisKar": 10642214000,
+   "faal": 4485459000,
+   "amort": 3743186000,
+   "vergiOncesi": 2724422000,
+   "vergi": -1859945000,
+   "gecmisKar": 11118800000,
    "eksik": false,
    "kaynak": "arşiv"
   },
@@ -5079,7 +5079,7 @@
    "kaynak": "arşiv"
   },
   "KTLEV": {
-   "ts": "2026-12-10T05:42:11Z",
+   "ts": "2026-12-11T07:20:13Z",
    "y": "496",
    "donem": "2026/2",
    "ceyrek": 5,
@@ -5503,7 +5503,7 @@
    "kaynak": "arşiv"
   },
   "ALBRK": {
-   "ts": "2026-12-10T05:42:10Z",
+   "ts": "2026-12-11T07:20:13Z",
    "y": "496",
    "donem": "2026/3",
    "ceyrek": 5,
@@ -7717,7 +7717,7 @@
    "kaynak": "arşiv"
   },
   "SURGY": {
-   "ts": "2026-12-10T05:42:11Z",
+   "ts": "2026-12-11T07:20:13Z",
    "y": "496",
    "donem": "2026/3",
    "ceyrek": 4,
@@ -8906,7 +8906,7 @@
    "kaynak": "arşiv"
   },
   "SAMAT": {
-   "ts": "2026-12-10T05:42:11Z",
+   "ts": "2026-12-11T07:20:13Z",
    "y": "496",
    "donem": "2026/3",
    "ceyrek": 4,
