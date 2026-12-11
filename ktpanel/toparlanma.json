@@ -1191,19 +1191,31 @@
    "dipten": 1.8,
    "beta": 1.4,
    "kalite": 0.43,
-   "skor": 3.86,
+   "skor": 3.88,
    "baski": false
   },
   {
    "k": "EUPWR",
    "s": "Industrials",
-   "w": 0.42,
+   "w": 0.41,
    "r3": -55.7,
    "dd": -69.9,
    "dipten": 6.7,
    "beta": 1.46,
    "kalite": 0.02,
-   "skor": 3.33,
+   "skor": 3.35,
+   "baski": false
+  },
+  {
+   "k": "MAGEN",
+   "s": "Utilities",
+   "w": 0.05,
+   "r3": -91.6,
+   "dd": -92.4,
+   "dipten": 11.8,
+   "beta": 0.88,
+   "kalite": -0.08,
+   "skor": 2.85,
    "baski": false
   },
   {
@@ -1215,20 +1227,8 @@
    "dipten": 1.5,
    "beta": 1.34,
    "kalite": -0.2,
-   "skor": 2.83,
+   "skor": 2.84,
    "baski": true
-  },
-  {
-   "k": "MAGEN",
-   "s": "Utilities",
-   "w": 0.05,
-   "r3": -91.6,
-   "dd": -92.4,
-   "dipten": 11.8,
-   "beta": 0.88,
-   "kalite": -0.08,
-   "skor": 2.83,
-   "baski": false
   },
   {
    "k": "SELEC",
@@ -1239,7 +1239,7 @@
    "dipten": 7.2,
    "beta": 0.92,
    "kalite": -0.24,
-   "skor": 2.37,
+   "skor": 2.39,
    "baski": true
   },
   {
@@ -1251,7 +1251,7 @@
    "dipten": 7.3,
    "beta": 1.28,
    "kalite": 1.17,
-   "skor": 2.23,
+   "skor": 2.24,
    "baski": false
   },
   {
@@ -1263,7 +1263,7 @@
    "dipten": 0,
    "beta": 0.79,
    "kalite": -0.1,
-   "skor": 2.17,
+   "skor": 2.19,
    "baski": true
   },
   {
@@ -1275,7 +1275,7 @@
    "dipten": 5.4,
    "beta": 1.3,
    "kalite": -0.05,
-   "skor": 2.15,
+   "skor": 2.16,
    "baski": false
   },
   {
@@ -1287,19 +1287,19 @@
    "dipten": 1.8,
    "beta": 1.19,
    "kalite": 2.65,
-   "skor": 2.14,
+   "skor": 2.16,
    "baski": false
   },
   {
    "k": "GUBRF",
    "s": "Materials",
-   "w": 1.06,
+   "w": 1.05,
    "r3": -43.5,
    "dd": -44.3,
    "dipten": 5.6,
    "beta": 1.27,
    "kalite": 1.06,
-   "skor": 2.05,
+   "skor": 2.07,
    "baski": true
   },
   {
@@ -1311,7 +1311,7 @@
    "dipten": 11.7,
    "beta": 0.98,
    "kalite": 0.17,
-   "skor": 1.89,
+   "skor": 1.91,
    "baski": true
   },
   {
@@ -1323,7 +1323,7 @@
    "dipten": 0.8,
    "beta": 1.18,
    "kalite": 0.26,
-   "skor": 1.85,
+   "skor": 1.86,
    "baski": false
   }
  ],
