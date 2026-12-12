@@ -21,20 +21,20 @@
   "kaynak": "MOF Japan — jgbcme.csv (günlük JGB getirileri)"
  },
  "de": {
-  "tarih": "2026-12-09",
+  "tarih": "2026-12-10",
   "vadeler": {
-   "10Y": 3.2302020903,
-   "15Y": 3.4420471096,
-   "1Y": 2.9409147192,
-   "20Y": 3.5589741878,
-   "2Y": 2.9763739893,
-   "30Y": 3.5874555417,
-   "3Y": 2.9604289911,
-   "5Y": 2.9826935741,
-   "7Y": 3.0707351114
+   "10Y": 3.2006675018,
+   "15Y": 3.4090254386,
+   "1Y": 2.9493332721,
+   "20Y": 3.5283344169,
+   "2Y": 2.9745528965,
+   "30Y": 3.5687197106,
+   "3Y": 2.9528461004,
+   "5Y": 2.9664641565,
+   "7Y": 3.0477769912
   },
   "kaynak": "ECB Veri Portalı — avro bölgesi AAA devlet tahvili spot eğrisi (YC.B.U2.EUR.4F.G_N_A.SV_C_YM)"
  },
- "guncelleme": "2026-12-11",
+ "guncelleme": "2026-12-12",
  "_not": "§536 dış ülke getiri eğrileri — günlük, birincil kaynak; panel Getiri Eğrisi Görseli çizer."
 }
