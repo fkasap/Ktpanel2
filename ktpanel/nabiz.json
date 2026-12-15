@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-12T19:28:59.666Z",
+ "guncelleme": "2026-12-15T01:22:52.222Z",
  "_aciklama": "dosya → katmanının son BAŞARILI çalıştığı gün (TSİ). İçerik değişmese de yazılır; bekçi (saglik.mjs) \"otomasyon durdu\" kararında kullanır (§582).",
  "dosyalar": {
   "xk100.json": "2026-12-12",
@@ -13,7 +13,7 @@
   "risk.json": "2026-12-12",
   "fon-akis.json": "2026-12-12",
   "fon-arsiv.json": "2026-12-12",
-  "katfon.json": "2026-12-12",
+  "katfon.json": "2026-12-15",
   "bist-takvim.json": "2026-12-12",
   "bilanco-tetik.json": "2026-12-12",
   "endeks-uyeler.json": "2026-12-12",
