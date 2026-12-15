@@ -1,6 +1,6 @@
 {
  "guncelleme": "2026-12-15",
- "son": "2026-12-11",
+ "son": "2026-12-14",
  "kaynak": "fm-arsiv.json (nokta-zaman skor) · Yahoo adjclose · endeks-arsiv.json XKTUM · track.json · xktum.json",
  "_yontem": "§529 IC = Spearman sıra korelasyonu (skor ↔ sonraki getiri). Sektör-nötr IC: getiriden sektör ortalaması çıkarılır. |IC| > 2/√n ≈ %95 anlamlılık (tek kesit). Örtüşen pencereler bağımsız değildir. Ayrıştırma: eşit ağırlıklı evren kıyası; faktör katkısı = aktif maruziyet × EKK faktör getirisi, kalan = hisseye özgü.",
  "fotograflar": [
@@ -168,47 +168,47 @@
    "tarih": "2026-07-14",
    "kaynak": "Koyfin CSV (elle, 14 Tem)",
    "ufuk": "bugune",
-   "bitis": "2026-12-11",
-   "isgunu": 105,
+   "bitis": "2026-12-14",
+   "isgunu": 106,
    "n": 147,
    "evren": 147,
    "ic": {
-    "VALUE": 0.363,
-    "GROWTH": 0.044,
-    "QUALITY": 0.221,
-    "MOMENTUM": -0.005,
-    "LOW_RISK": 0.298,
-    "KOMPOZIT": 0.334
+    "VALUE": 0.352,
+    "GROWTH": 0.042,
+    "QUALITY": 0.223,
+    "MOMENTUM": -0.003,
+    "LOW_RISK": 0.294,
+    "KOMPOZIT": 0.331
    },
    "ic_sn": {
-    "VALUE": 0.357,
-    "GROWTH": 0.051,
-    "QUALITY": 0.21,
-    "MOMENTUM": -0.02,
-    "LOW_RISK": 0.244,
-    "KOMPOZIT": 0.314
+    "VALUE": 0.353,
+    "GROWTH": 0.048,
+    "QUALITY": 0.209,
+    "MOMENTUM": -0.022,
+    "LOW_RISK": 0.239,
+    "KOMPOZIT": 0.311
    },
    "t": {
-    "VALUE": 4.65,
-    "GROWTH": 0.53,
-    "QUALITY": 2.72,
-    "MOMENTUM": -0.06,
-    "LOW_RISK": 3.76,
-    "KOMPOZIT": 4.26
+    "VALUE": 4.5,
+    "GROWTH": 0.5,
+    "QUALITY": 2.74,
+    "MOMENTUM": -0.04,
+    "LOW_RISK": 3.71,
+    "KOMPOZIT": 4.23
    },
    "anlam_esik": 0.165,
    "kuintil": [
-    -31.22,
-    -37.15,
-    -39.6,
-    -51.94,
-    -52.06
+    -30.58,
+    -36.31,
+    -38.73,
+    -50.76,
+    -51.15
    ],
-   "makas": 20.84,
-   "ilk10": -32.21,
-   "son10": -56.51,
-   "makas10": 24.3,
-   "evren_ort": -42.44
+   "makas": 20.57,
+   "ilk10": -31.95,
+   "son10": -55.2,
+   "makas10": 23.25,
+   "evren_ort": -41.55
   },
   {
    "tarih": "2026-08-24",
@@ -306,47 +306,47 @@
    "tarih": "2026-08-24",
    "kaynak": "Koyfin CSV (elle, 24 Ağu)",
    "ufuk": "bugune",
-   "bitis": "2026-12-11",
-   "isgunu": 77,
+   "bitis": "2026-12-14",
+   "isgunu": 78,
    "n": 215,
    "evren": 215,
    "ic": {
-    "VALUE": 0.297,
-    "GROWTH": 0.124,
-    "QUALITY": 0.168,
+    "VALUE": 0.301,
+    "GROWTH": 0.111,
+    "QUALITY": 0.155,
     "MOMENTUM": 0.053,
-    "LOW_RISK": 0.278,
-    "KOMPOZIT": 0.255
+    "LOW_RISK": 0.279,
+    "KOMPOZIT": 0.247
    },
    "ic_sn": {
-    "VALUE": 0.289,
-    "GROWTH": 0.123,
-    "QUALITY": 0.153,
-    "MOMENTUM": 0.07,
-    "LOW_RISK": 0.226,
-    "KOMPOZIT": 0.256
+    "VALUE": 0.295,
+    "GROWTH": 0.115,
+    "QUALITY": 0.136,
+    "MOMENTUM": 0.071,
+    "LOW_RISK": 0.223,
+    "KOMPOZIT": 0.25
    },
    "t": {
-    "VALUE": 4.53,
-    "GROWTH": 1.81,
-    "QUALITY": 2.49,
-    "MOMENTUM": 0.78,
-    "LOW_RISK": 4.22,
-    "KOMPOZIT": 3.84
+    "VALUE": 4.6,
+    "GROWTH": 1.63,
+    "QUALITY": 2.29,
+    "MOMENTUM": 0.77,
+    "LOW_RISK": 4.24,
+    "KOMPOZIT": 3.72
    },
    "anlam_esik": 0.136,
    "kuintil": [
-    -39.84,
-    -34.99,
-    -41.66,
-    -42.18,
-    -54.21
+    -38.76,
+    -34.27,
+    -40.91,
+    -41.51,
+    -52.6
    ],
-   "makas": 14.37,
-   "ilk10": -33.98,
-   "son10": -58.95,
-   "makas10": 24.97,
-   "evren_ort": -42.58
+   "makas": 13.84,
+   "ilk10": -33.78,
+   "son10": -57,
+   "makas10": 23.22,
+   "evren_ort": -41.61
   },
   {
    "tarih": "2026-10-12",
@@ -398,47 +398,47 @@
    "tarih": "2026-10-12",
    "kaynak": "§455 KAP+Yahoo",
    "ufuk": "bugune",
-   "bitis": "2026-12-11",
-   "isgunu": 42,
+   "bitis": "2026-12-14",
+   "isgunu": 43,
    "n": 113,
    "evren": 113,
    "ic": {
-    "VALUE": 0.013,
-    "GROWTH": 0.079,
-    "QUALITY": 0.057,
-    "MOMENTUM": 0.101,
-    "LOW_RISK": 0.017,
-    "KOMPOZIT": 0.104
+    "VALUE": 0.057,
+    "GROWTH": 0.091,
+    "QUALITY": 0.022,
+    "MOMENTUM": 0.059,
+    "LOW_RISK": 0.029,
+    "KOMPOZIT": 0.093
    },
    "ic_sn": {
-    "VALUE": -0.008,
-    "GROWTH": 0.045,
-    "QUALITY": 0.023,
-    "MOMENTUM": 0.091,
-    "LOW_RISK": -0.006,
-    "KOMPOZIT": 0.065
+    "VALUE": 0.027,
+    "GROWTH": 0.054,
+    "QUALITY": -0.026,
+    "MOMENTUM": 0.048,
+    "LOW_RISK": -0.016,
+    "KOMPOZIT": 0.034
    },
    "t": {
-    "VALUE": 0.13,
-    "GROWTH": 0.83,
-    "QUALITY": 0.6,
-    "MOMENTUM": 1.07,
-    "LOW_RISK": 0.18,
-    "KOMPOZIT": 1.1
+    "VALUE": 0.6,
+    "GROWTH": 0.96,
+    "QUALITY": 0.23,
+    "MOMENTUM": 0.62,
+    "LOW_RISK": 0.3,
+    "KOMPOZIT": 0.98
    },
    "anlam_esik": 0.188,
    "kuintil": [
-    -16.4,
-    -20.07,
-    -24.49,
-    -21.21,
-    -16.65
+    -14.74,
+    -19.1,
+    -23.68,
+    -19.04,
+    -15.17
    ],
-   "makas": 0.25,
-   "ilk10": -18.65,
-   "son10": -11.8,
-   "makas10": -6.85,
-   "evren_ort": -19.75
+   "makas": 0.43,
+   "ilk10": -17.89,
+   "son10": -11.36,
+   "makas10": -6.53,
+   "evren_ort": -18.33
   },
   {
    "tarih": "2026-10-19",
@@ -490,47 +490,47 @@
    "tarih": "2026-10-19",
    "kaynak": "§455 KAP+Yahoo",
    "ufuk": "bugune",
-   "bitis": "2026-12-11",
-   "isgunu": 37,
+   "bitis": "2026-12-14",
+   "isgunu": 38,
    "n": 115,
    "evren": 115,
    "ic": {
-    "VALUE": 0.036,
-    "GROWTH": 0.1,
-    "QUALITY": 0.007,
-    "MOMENTUM": -0.043,
-    "LOW_RISK": -0.073,
-    "KOMPOZIT": 0.021
+    "VALUE": 0.068,
+    "GROWTH": 0.113,
+    "QUALITY": -0.02,
+    "MOMENTUM": -0.087,
+    "LOW_RISK": -0.059,
+    "KOMPOZIT": -0.005
    },
    "ic_sn": {
-    "VALUE": 0.017,
-    "GROWTH": 0.038,
-    "QUALITY": -0.043,
-    "MOMENTUM": -0.082,
-    "LOW_RISK": -0.07,
-    "KOMPOZIT": -0.031
+    "VALUE": 0.057,
+    "GROWTH": 0.056,
+    "QUALITY": -0.073,
+    "MOMENTUM": -0.133,
+    "LOW_RISK": -0.075,
+    "KOMPOZIT": -0.058
    },
    "t": {
-    "VALUE": 0.39,
-    "GROWTH": 1.07,
-    "QUALITY": 0.08,
-    "MOMENTUM": -0.45,
-    "LOW_RISK": -0.78,
-    "KOMPOZIT": 0.23
+    "VALUE": 0.72,
+    "GROWTH": 1.2,
+    "QUALITY": -0.21,
+    "MOMENTUM": -0.93,
+    "LOW_RISK": -0.63,
+    "KOMPOZIT": -0.05
    },
    "anlam_esik": 0.187,
    "kuintil": [
+    -8.01,
+    -10.39,
+    -13.23,
     -10.05,
-    -10.62,
-    -14.63,
-    -13.19,
-    -2.87
+    -1.71
    ],
-   "makas": -7.18,
-   "ilk10": -11.51,
-   "son10": 2.3,
-   "makas10": -13.81,
-   "evren_ort": -10.27
+   "makas": -6.3,
+   "ilk10": -10.6,
+   "son10": 2.34,
+   "makas10": -12.94,
+   "evren_ort": -8.68
   },
   {
    "tarih": "2026-10-26",
@@ -582,47 +582,47 @@
    "tarih": "2026-10-26",
    "kaynak": "§455 KAP+Yahoo",
    "ufuk": "bugune",
-   "bitis": "2026-12-11",
-   "isgunu": 32,
+   "bitis": "2026-12-14",
+   "isgunu": 33,
    "n": 134,
    "evren": 134,
    "ic": {
-    "VALUE": -0.132,
+    "VALUE": -0.11,
     "GROWTH": 0.08,
-    "QUALITY": -0.01,
-    "MOMENTUM": -0.023,
-    "LOW_RISK": -0.127,
-    "KOMPOZIT": -0.056
+    "QUALITY": -0.04,
+    "MOMENTUM": -0.074,
+    "LOW_RISK": -0.133,
+    "KOMPOZIT": -0.086
    },
    "ic_sn": {
-    "VALUE": -0.151,
-    "GROWTH": 0.039,
-    "QUALITY": -0.084,
-    "MOMENTUM": -0.033,
-    "LOW_RISK": -0.079,
-    "KOMPOZIT": -0.097
+    "VALUE": -0.108,
+    "GROWTH": 0.036,
+    "QUALITY": -0.111,
+    "MOMENTUM": -0.077,
+    "LOW_RISK": -0.073,
+    "KOMPOZIT": -0.116
    },
    "t": {
-    "VALUE": -1.53,
+    "VALUE": -1.27,
     "GROWTH": 0.92,
-    "QUALITY": -0.12,
-    "MOMENTUM": -0.26,
-    "LOW_RISK": -1.47,
-    "KOMPOZIT": -0.65
+    "QUALITY": -0.46,
+    "MOMENTUM": -0.85,
+    "LOW_RISK": -1.54,
+    "KOMPOZIT": -0.99
    },
    "anlam_esik": 0.173,
    "kuintil": [
-    -7.65,
-    -4.73,
-    -5.23,
-    1.54,
-    -3.02
+    -6.09,
+    -3.86,
+    -3.7,
+    3.88,
+    -1.19
    ],
-   "makas": -4.63,
-   "ilk10": -11.8,
-   "son10": 11.02,
-   "makas10": -22.82,
-   "evren_ort": -3.79
+   "makas": -4.9,
+   "ilk10": -11.26,
+   "son10": 11.17,
+   "makas10": -22.43,
+   "evren_ort": -2.16
   },
   {
    "tarih": "2026-11-02",
@@ -674,47 +674,47 @@
    "tarih": "2026-11-02",
    "kaynak": "§455 KAP+Yahoo",
    "ufuk": "bugune",
-   "bitis": "2026-12-11",
-   "isgunu": 28,
+   "bitis": "2026-12-14",
+   "isgunu": 29,
    "n": 170,
    "evren": 170,
    "ic": {
-    "VALUE": -0.169,
-    "GROWTH": 0.092,
-    "QUALITY": -0.15,
-    "MOMENTUM": -0.179,
-    "LOW_RISK": -0.161,
-    "KOMPOZIT": -0.225
+    "VALUE": -0.149,
+    "GROWTH": 0.096,
+    "QUALITY": -0.174,
+    "MOMENTUM": -0.209,
+    "LOW_RISK": -0.149,
+    "KOMPOZIT": -0.238
    },
    "ic_sn": {
-    "VALUE": -0.162,
-    "GROWTH": 0.076,
-    "QUALITY": -0.177,
-    "MOMENTUM": -0.191,
-    "LOW_RISK": -0.14,
-    "KOMPOZIT": -0.248
+    "VALUE": -0.128,
+    "GROWTH": 0.067,
+    "QUALITY": -0.208,
+    "MOMENTUM": -0.221,
+    "LOW_RISK": -0.124,
+    "KOMPOZIT": -0.261
    },
    "t": {
-    "VALUE": -2.22,
-    "GROWTH": 1.2,
-    "QUALITY": -1.96,
-    "MOMENTUM": -2.35,
-    "LOW_RISK": -2.11,
-    "KOMPOZIT": -3
+    "VALUE": -1.95,
+    "GROWTH": 1.25,
+    "QUALITY": -2.29,
+    "MOMENTUM": -2.78,
+    "LOW_RISK": -1.95,
+    "KOMPOZIT": -3.18
    },
    "anlam_esik": 0.153,
    "kuintil": [
-    -4.72,
-    -3.01,
-    -3.2,
-    5.8,
-    7.07
+    -3.29,
+    -1.73,
+    -2.13,
+    8.02,
+    9.54
    ],
-   "makas": -11.79,
-   "ilk10": -10.88,
-   "son10": 6.02,
-   "makas10": -16.9,
-   "evren_ort": 0.39
+   "makas": -12.83,
+   "ilk10": -9.74,
+   "son10": 7.51,
+   "makas10": -17.26,
+   "evren_ort": 2.08
   },
   {
    "tarih": "2026-11-09",
@@ -766,185 +766,231 @@
    "tarih": "2026-11-09",
    "kaynak": "§455 KAP+Yahoo",
    "ufuk": "bugune",
-   "bitis": "2026-12-11",
-   "isgunu": 23,
+   "bitis": "2026-12-14",
+   "isgunu": 24,
    "n": 191,
    "evren": 191,
    "ic": {
-    "VALUE": -0.097,
-    "GROWTH": 0.081,
-    "QUALITY": -0.034,
-    "MOMENTUM": 0.176,
-    "LOW_RISK": 0.054,
-    "KOMPOZIT": 0.019
+    "VALUE": -0.072,
+    "GROWTH": 0.076,
+    "QUALITY": -0.063,
+    "MOMENTUM": 0.123,
+    "LOW_RISK": 0.053,
+    "KOMPOZIT": -0.006
    },
    "ic_sn": {
-    "VALUE": -0.102,
-    "GROWTH": 0.074,
-    "QUALITY": -0.053,
-    "MOMENTUM": 0.15,
-    "LOW_RISK": -0.014,
-    "KOMPOZIT": -0.015
+    "VALUE": -0.088,
+    "GROWTH": 0.067,
+    "QUALITY": -0.092,
+    "MOMENTUM": 0.093,
+    "LOW_RISK": -0.018,
+    "KOMPOZIT": -0.053
    },
    "t": {
-    "VALUE": -1.33,
-    "GROWTH": 1.11,
-    "QUALITY": -0.47,
-    "MOMENTUM": 2.46,
-    "LOW_RISK": 0.74,
-    "KOMPOZIT": 0.26
+    "VALUE": -0.98,
+    "GROWTH": 1.04,
+    "QUALITY": -0.86,
+    "MOMENTUM": 1.71,
+    "LOW_RISK": 0.73,
+    "KOMPOZIT": -0.08
    },
    "anlam_esik": 0.145,
    "kuintil": [
-    -10.78,
-    -14.33,
-    -15.86,
-    -9.76,
-    -10.46
+    -9.47,
+    -13.57,
+    -14.88,
+    -8.14,
+    -8.16
    ],
-   "makas": -0.32,
-   "ilk10": -12.96,
-   "son10": -10.41,
-   "makas10": -2.55,
-   "evren_ort": -12.23
+   "makas": -1.31,
+   "ilk10": -11.99,
+   "son10": -9.37,
+   "makas10": -2.62,
+   "evren_ort": -10.83
   },
   {
    "tarih": "2026-11-16",
    "kaynak": "§455 KAP+Yahoo",
    "ufuk": "bugune",
-   "bitis": "2026-12-11",
-   "isgunu": 18,
+   "bitis": "2026-12-14",
+   "isgunu": 19,
    "n": 199,
    "evren": 199,
    "ic": {
-    "VALUE": -0.075,
-    "GROWTH": 0.098,
-    "QUALITY": 0.01,
-    "MOMENTUM": 0.333,
-    "LOW_RISK": 0.156,
-    "KOMPOZIT": 0.131
+    "VALUE": -0.062,
+    "GROWTH": 0.1,
+    "QUALITY": -0.033,
+    "MOMENTUM": 0.3,
+    "LOW_RISK": 0.135,
+    "KOMPOZIT": 0.099
    },
    "ic_sn": {
-    "VALUE": -0.093,
-    "GROWTH": 0.105,
-    "QUALITY": 0.023,
-    "MOMENTUM": 0.334,
-    "LOW_RISK": 0.08,
-    "KOMPOZIT": 0.119
+    "VALUE": -0.064,
+    "GROWTH": 0.106,
+    "QUALITY": -0.019,
+    "MOMENTUM": 0.3,
+    "LOW_RISK": 0.063,
+    "KOMPOZIT": 0.094
    },
    "t": {
-    "VALUE": -1.05,
-    "GROWTH": 1.37,
-    "QUALITY": 0.14,
-    "MOMENTUM": 4.95,
-    "LOW_RISK": 2.22,
-    "KOMPOZIT": 1.86
+    "VALUE": -0.86,
+    "GROWTH": 1.4,
+    "QUALITY": -0.46,
+    "MOMENTUM": 4.41,
+    "LOW_RISK": 1.91,
+    "KOMPOZIT": 1.4
    },
    "anlam_esik": 0.142,
    "kuintil": [
-    -11.58,
-    -12.51,
-    -15.41,
-    -11.63,
-    -16.17
+    -11,
+    -10.78,
+    -14.65,
+    -9.8,
+    -14.47
    ],
-   "makas": 4.59,
-   "ilk10": -9.65,
-   "son10": -19.93,
-   "makas10": 10.27,
-   "evren_ort": -13.47
+   "makas": 3.47,
+   "ilk10": -9.68,
+   "son10": -18.24,
+   "makas10": 8.56,
+   "evren_ort": -12.15
   },
   {
    "tarih": "2026-11-24",
    "kaynak": "§455 KAP+Yahoo",
    "ufuk": "bugune",
-   "bitis": "2026-12-11",
-   "isgunu": 12,
+   "bitis": "2026-12-14",
+   "isgunu": 13,
    "n": 200,
    "evren": 200,
    "ic": {
-    "VALUE": -0.153,
-    "GROWTH": 0.071,
-    "QUALITY": 0.065,
-    "MOMENTUM": 0.169,
-    "LOW_RISK": 0.039,
-    "KOMPOZIT": 0.046
+    "VALUE": -0.112,
+    "GROWTH": 0.065,
+    "QUALITY": 0.027,
+    "MOMENTUM": 0.118,
+    "LOW_RISK": 0.02,
+    "KOMPOZIT": 0.018
    },
    "ic_sn": {
-    "VALUE": -0.134,
-    "GROWTH": 0.088,
-    "QUALITY": 0.073,
-    "MOMENTUM": 0.142,
+    "VALUE": -0.1,
+    "GROWTH": 0.072,
+    "QUALITY": 0.038,
+    "MOMENTUM": 0.111,
     "LOW_RISK": -0.013,
-    "KOMPOZIT": 0.037
+    "KOMPOZIT": 0.019
    },
    "t": {
-    "VALUE": -2.16,
-    "GROWTH": 0.99,
-    "QUALITY": 0.92,
-    "MOMENTUM": 2.42,
-    "LOW_RISK": 0.55,
-    "KOMPOZIT": 0.65
+    "VALUE": -1.58,
+    "GROWTH": 0.91,
+    "QUALITY": 0.38,
+    "MOMENTUM": 1.67,
+    "LOW_RISK": 0.28,
+    "KOMPOZIT": 0.26
    },
    "anlam_esik": 0.141,
    "kuintil": [
-    -3.38,
-    -4.6,
-    -7.85,
-    -1.24,
-    -7.3
+    -2.43,
+    -3.41,
+    -6.39,
+    0.48,
+    -5.22
    ],
-   "makas": 3.92,
-   "ilk10": -2.99,
-   "son10": -10.03,
-   "makas10": 7.04,
-   "evren_ort": -4.87
+   "makas": 2.79,
+   "ilk10": -2.93,
+   "son10": -8.57,
+   "makas10": 5.64,
+   "evren_ort": -3.39
   },
   {
    "tarih": "2026-11-30",
    "kaynak": "§455 KAP+Yahoo",
    "ufuk": "bugune",
-   "bitis": "2026-12-11",
-   "isgunu": 8,
+   "bitis": "2026-12-14",
+   "isgunu": 9,
    "n": 200,
    "evren": 200,
    "ic": {
-    "VALUE": -0.229,
-    "GROWTH": 0.005,
-    "QUALITY": -0.077,
-    "MOMENTUM": 0.131,
-    "LOW_RISK": 0.074,
-    "KOMPOZIT": -0.092
+    "VALUE": -0.186,
+    "GROWTH": 0.006,
+    "QUALITY": -0.134,
+    "MOMENTUM": 0.048,
+    "LOW_RISK": 0.072,
+    "KOMPOZIT": -0.134
    },
    "ic_sn": {
-    "VALUE": -0.229,
-    "GROWTH": 0.011,
-    "QUALITY": -0.103,
-    "MOMENTUM": 0.126,
-    "LOW_RISK": 0.06,
-    "KOMPOZIT": -0.12
+    "VALUE": -0.183,
+    "GROWTH": 0.004,
+    "QUALITY": -0.153,
+    "MOMENTUM": 0.052,
+    "LOW_RISK": 0.057,
+    "KOMPOZIT": -0.157
    },
    "t": {
-    "VALUE": -3.29,
-    "GROWTH": 0.07,
-    "QUALITY": -1.09,
-    "MOMENTUM": 1.86,
-    "LOW_RISK": 1.05,
-    "KOMPOZIT": -1.3
+    "VALUE": -2.64,
+    "GROWTH": 0.09,
+    "QUALITY": -1.9,
+    "MOMENTUM": 0.68,
+    "LOW_RISK": 1.02,
+    "KOMPOZIT": -1.9
    },
    "anlam_esik": 0.141,
    "kuintil": [
-    -5.03,
-    -3.2,
-    -1.61,
-    -0.94,
-    -4.79
+    -3.94,
+    -2.06,
+    -0.24,
+    1.24,
+    -2.87
    ],
-   "makas": -0.24,
-   "ilk10": -3.01,
-   "son10": -3.87,
-   "makas10": 0.87,
-   "evren_ort": -3.11
+   "makas": -1.07,
+   "ilk10": -3.36,
+   "son10": -2.49,
+   "makas10": -0.87,
+   "evren_ort": -1.57
+  },
+  {
+   "tarih": "2026-12-07",
+   "kaynak": "§455 KAP+Yahoo",
+   "ufuk": "bugune",
+   "bitis": "2026-12-14",
+   "isgunu": 5,
+   "n": 198,
+   "evren": 198,
+   "ic": {
+    "VALUE": -0.15,
+    "GROWTH": 0.066,
+    "QUALITY": -0.129,
+    "MOMENTUM": -0.038,
+    "LOW_RISK": -0.056,
+    "KOMPOZIT": -0.15
+   },
+   "ic_sn": {
+    "VALUE": -0.135,
+    "GROWTH": 0.1,
+    "QUALITY": -0.125,
+    "MOMENTUM": 0.019,
+    "LOW_RISK": -0.049,
+    "KOMPOZIT": -0.128
+   },
+   "t": {
+    "VALUE": -2.12,
+    "GROWTH": 0.92,
+    "QUALITY": -1.82,
+    "MOMENTUM": -0.53,
+    "LOW_RISK": -0.79,
+    "KOMPOZIT": -2.12
+   },
+   "anlam_esik": 0.142,
+   "kuintil": [
+    0.34,
+    1.54,
+    3.16,
+    2.92,
+    2.7
+   ],
+   "makas": -2.36,
+   "ilk10": -0.61,
+   "son10": 4.12,
+   "makas10": -4.73,
+   "evren_ort": 2.14
   }
  ],
  "kanit": {
@@ -1017,48 +1063,48 @@
   {
    "pencere": "kurulus",
    "bas": "2026-07-14",
-   "bitis": "2026-12-11",
+   "bitis": "2026-12-14",
    "anlik": "2026-07-14",
    "anlik_kaynak": "Koyfin CSV (elle, 14 Tem)",
    "anlik_yas_isgunu": 0,
    "n_sepet": 40,
    "n_sepet_toplam": 40,
    "n_evren": 147,
-   "Rp": -30.67,
-   "Rew": -42.44,
-   "Rb": -22.47,
-   "Rcw": -22.05,
+   "Rp": -29.92,
+   "Rew": -41.55,
+   "Rb": -21.1,
+   "Rcw": -20.36,
    "xk_kapsam": 228,
-   "fark": -8.2,
-   "agirlik_etkisi": -19.97,
-   "secim_etkisi": 11.78,
+   "fark": -8.81,
+   "agirlik_etkisi": -20.45,
+   "secim_etkisi": 11.63,
    "konsantrasyon": {
     "ilk3": [
      {
       "k": "ASELS",
-      "w0": 17.4,
-      "r": 0.3,
+      "w0": 17.1,
+      "r": 1.9,
       "modelde": true,
       "model_w": 2.5
      },
      {
       "k": "BIMAS",
-      "w0": 13.6,
-      "r": -1.7,
+      "w0": 13.7,
+      "r": 1.5,
       "modelde": true,
       "model_w": 2.5
      },
      {
       "k": "TUPRS",
       "w0": 10.6,
-      "r": 19.4,
+      "r": 21.5,
       "modelde": true,
       "model_w": 2.5
      }
     ],
-    "ilk3_agirlik": 41.6,
-    "ilk3_katki": 1.87,
-    "kalan_getiri": -40.96
+    "ilk3_agirlik": 41.5,
+    "ilk3_katki": 2.81,
+    "kalan_getiri": -39.58
    },
    "sektor": {
     "satirlar": [
@@ -1068,10 +1114,10 @@
       "n_model": 10,
       "wp": 25,
       "wu": 22.4,
-      "rp": -21.6,
-      "ru": -35.4,
-      "dagilim": 0.18,
-      "secim": 3.46
+      "rp": -21.2,
+      "ru": -34.7,
+      "dagilim": 0.17,
+      "secim": 3.39
      },
      {
       "s": "Industrials",
@@ -1079,10 +1125,10 @@
       "n_model": 7,
       "wp": 17.5,
       "wu": 27.2,
-      "rp": -32.2,
-      "ru": -48.2,
+      "rp": -31.6,
+      "ru": -47.2,
       "dagilim": 0.55,
-      "secim": 2.78
+      "secim": 2.73
      },
      {
       "s": "Health Care",
@@ -1090,10 +1136,10 @@
       "n_model": 2,
       "wp": 5,
       "wu": 6.1,
-      "rp": -9.3,
-      "ru": -43.9,
-      "dagilim": 0.02,
-      "secim": 1.73
+      "rp": -9.1,
+      "ru": -42.4,
+      "dagilim": 0.01,
+      "secim": 1.66
      },
      {
       "s": "Energy",
@@ -1101,9 +1147,9 @@
       "n_model": 2,
       "wp": 5,
       "wu": 1.4,
-      "rp": -5.6,
-      "ru": -5.6,
-      "dagilim": 1.34,
+      "rp": -4.4,
+      "ru": -4.4,
+      "dagilim": 1.35,
       "secim": 0
      },
      {
@@ -1112,10 +1158,10 @@
       "n_model": 2,
       "wp": 5,
       "wu": 6.1,
-      "rp": -28.6,
-      "ru": -48,
+      "rp": -29.7,
+      "ru": -47.3,
       "dagilim": 0.06,
-      "secim": 0.97
+      "secim": 0.88
      },
      {
       "s": "Utilities",
@@ -1123,10 +1169,10 @@
       "n_model": 3,
       "wp": 7.5,
       "wu": 4.1,
-      "rp": -32.8,
-      "ru": -43.7,
-      "dagilim": -0.04,
-      "secim": 0.81
+      "rp": -31.6,
+      "ru": -42.9,
+      "dagilim": -0.05,
+      "secim": 0.85
      },
      {
       "s": "Financials",
@@ -1134,10 +1180,10 @@
       "n_model": 1,
       "wp": 2.5,
       "wu": 1.4,
-      "rp": -77.2,
-      "ru": -44.6,
+      "rp": -74.9,
+      "ru": -43.2,
       "dagilim": -0.02,
-      "secim": -0.82
+      "secim": -0.79
      },
      {
       "s": "Consumer Staples",
@@ -1145,10 +1191,10 @@
       "n_model": 4,
       "wp": 10,
       "wu": 14.3,
-      "rp": -45.3,
-      "ru": -48.5,
-      "dagilim": 0.26,
-      "secim": 0.32
+      "rp": -43.9,
+      "ru": -47.4,
+      "dagilim": 0.25,
+      "secim": 0.35
      },
      {
       "s": "Consumer Discretionary",
@@ -1156,10 +1202,10 @@
       "n_model": 6,
       "wp": 15,
       "wu": 12.2,
-      "rp": -39.2,
-      "ru": -36.8,
+      "rp": -38.2,
+      "ru": -36.1,
       "dagilim": 0.15,
-      "secim": -0.35
+      "secim": -0.32
      },
      {
       "s": "Real Estate",
@@ -1167,17 +1213,17 @@
       "n_model": 3,
       "wp": 7.5,
       "wu": 4.8,
-      "rp": -35.5,
-      "ru": -38.7,
-      "dagilim": 0.1,
-      "secim": 0.24
+      "rp": -34.2,
+      "ru": -38.1,
+      "dagilim": 0.09,
+      "secim": 0.3
      }
     ],
-    "dagilim": 2.61,
-    "secim": 9.17
+    "dagilim": 2.58,
+    "secim": 9.05
    },
    "faktor": {
-    "r2": 0.178,
+    "r2": 0.176,
     "n": 147,
     "boyut": true,
     "satirlar": [
@@ -1186,32 +1232,32 @@
       "model": 0.32,
       "evren": -0.15,
       "aktif": 0.47,
-      "getiri_1s": 11.54,
-      "katki": 5.46
+      "getiri_1s": 11.44,
+      "katki": 5.41
      },
      {
       "f": "GROWTH",
       "model": 0.22,
       "evren": -0.01,
       "aktif": 0.23,
-      "getiri_1s": -0.69,
-      "katki": -0.16
+      "getiri_1s": -0.77,
+      "katki": -0.17
      },
      {
       "f": "QUALITY",
       "model": 0.86,
       "evren": 0.15,
       "aktif": 0.71,
-      "getiri_1s": -0.82,
-      "katki": -0.59
+      "getiri_1s": -1.05,
+      "katki": -0.75
      },
      {
       "f": "MOMENTUM",
       "model": 0.26,
       "evren": 0.01,
       "aktif": 0.25,
-      "getiri_1s": 0.78,
-      "katki": 0.2
+      "getiri_1s": 0.96,
+      "katki": 0.24
      },
      {
       "f": "LOW_RISK",
@@ -1219,82 +1265,82 @@
       "evren": 0.01,
       "aktif": 0.43,
       "getiri_1s": 5.5,
-      "katki": 2.38
+      "katki": 2.39
      },
      {
       "f": "BUYUKLUK",
       "model": 0.56,
       "evren": 0,
       "aktif": 0.56,
-      "getiri_1s": 4.12,
-      "katki": 2.29
+      "getiri_1s": 4.26,
+      "katki": 2.38
      }
     ],
-    "toplam": 9.58,
-    "kalan": 2.19
+    "toplam": 9.49,
+    "kalan": 2.14
    },
    "en_iyi": [
     {
      "k": "BAHKM",
      "s": "Materials",
-     "r": 57.2,
-     "katki": 2.49
+     "r": 55.8,
+     "katki": 2.43
     },
     {
      "k": "TUPRS",
      "s": "Energy",
-     "r": 19.4,
-     "katki": 1.55
+     "r": 21.5,
+     "katki": 1.58
     },
     {
      "k": "MPARK",
      "s": "Health Care",
-     "r": 6.5,
-     "katki": 1.22
-    },
-    {
-     "k": "ENJSA",
-     "s": "Utilities",
-     "r": 1,
-     "katki": 1.09
+     "r": 8.4,
+     "katki": 1.25
     },
     {
      "k": "ASELS",
      "s": "Industrials",
-     "r": 0.3,
-     "katki": 1.07
+     "r": 1.9,
+     "katki": 1.09
+    },
+    {
+     "k": "BIMAS",
+     "s": "Consumer Staples",
+     "r": 1.5,
+     "katki": 1.08
     }
    ],
    "en_kotu": [
     {
      "k": "SEKUR",
      "s": "Materials",
-     "r": -85.2,
-     "katki": -1.07
-    },
-    {
-     "k": "KTLEV",
-     "s": "Financials",
-     "r": -77.2,
-     "katki": -0.87
+     "r": -85.1,
+     "katki": -1.09
     },
     {
      "k": "GRTHO",
      "s": "Consumer Staples",
-     "r": -76.3,
-     "katki": -0.85
+     "r": -75.8,
+     "katki": -0.86
+    },
+    {
+     "k": "KTLEV",
+     "s": "Financials",
+     "r": -74.9,
+     "katki": -0.83
     },
     {
      "k": "DAPGM",
      "s": "Real Estate",
-     "r": -75.1,
-     "katki": -0.82
+     "r": -73.3,
+     "katki": -0.79
     },
     {
-     "k": "SUNTK",
-     "s": "Consumer Discretionary",
-     "r": -68.2,
-     "katki": -0.64
+     "k": "EUPWR",
+     "s": "Industrials",
+     "r": -66.6,
+     "katki": -0.63
     }
    ],
    "seri": [
@@ -1721,54 +1767,58 @@
     {
      "d": "2026-12-11",
      "ew": -42.44
+    },
+    {
+     "d": "2026-12-14",
+     "ew": -41.55
     }
    ]
   },
   {
    "pencere": "3A",
-   "bas": "2026-09-11",
-   "bitis": "2026-12-11",
+   "bas": "2026-09-14",
+   "bitis": "2026-12-14",
    "anlik": "2026-08-24",
    "anlik_kaynak": "Koyfin CSV (elle, 24 Ağu)",
-   "anlik_yas_isgunu": 14,
+   "anlik_yas_isgunu": 15,
    "n_sepet": 40,
    "n_sepet_toplam": 40,
    "n_evren": 215,
-   "Rp": -33.23,
-   "Rew": -40.16,
-   "Rb": -28.71,
-   "Rcw": -27.14,
+   "Rp": -31.41,
+   "Rew": -38.22,
+   "Rb": -25.91,
+   "Rcw": -23.94,
    "xk_kapsam": 235,
-   "fark": -4.52,
-   "agirlik_etkisi": -11.45,
-   "secim_etkisi": 6.93,
+   "fark": -5.49,
+   "agirlik_etkisi": -12.31,
+   "secim_etkisi": 6.81,
    "konsantrasyon": {
     "ilk3": [
      {
       "k": "ASELS",
-      "w0": 18.3,
-      "r": -11.2,
+      "w0": 17.4,
+      "r": -4.7,
       "modelde": true,
       "model_w": 2.5
      },
      {
       "k": "TUPRS",
-      "w0": 15.1,
-      "r": -21.8,
+      "w0": 15.5,
+      "r": -20.9,
       "modelde": true,
       "model_w": 2.5
      },
      {
       "k": "BIMAS",
-      "w0": 14.3,
-      "r": -13,
+      "w0": 14.6,
+      "r": -9.2,
       "modelde": true,
       "model_w": 2.5
      }
     ],
-    "ilk3_agirlik": 47.6,
-    "ilk3_katki": -7.21,
-    "kalan_getiri": -38.07
+    "ilk3_agirlik": 47.5,
+    "ilk3_katki": -5.39,
+    "kalan_getiri": -35.31
    },
    "sektor": {
     "satirlar": [
@@ -1778,10 +1828,10 @@
       "n_model": 7,
       "wp": 17.5,
       "wu": 25.1,
-      "rp": -30.2,
-      "ru": -42.2,
-      "dagilim": 0.15,
-      "secim": 2.1
+      "rp": -27.8,
+      "ru": -39.9,
+      "dagilim": 0.13,
+      "secim": 2.11
      },
      {
       "s": "Health Care",
@@ -1789,10 +1839,10 @@
       "n_model": 2,
       "wp": 5,
       "wu": 4.7,
-      "rp": -9.8,
-      "ru": -41,
+      "rp": -7.9,
+      "ru": -39.2,
       "dagilim": 0,
-      "secim": 1.56
+      "secim": 1.57
      },
      {
       "s": "Materials",
@@ -1800,21 +1850,10 @@
       "n_model": 10,
       "wp": 25,
       "wu": 18.6,
-      "rp": -30.1,
-      "ru": -33.9,
-      "dagilim": 0.4,
-      "secim": 0.94
-     },
-     {
-      "s": "Information Technology",
-      "n_evren": 17,
-      "n_model": 2,
-      "wp": 5,
-      "wu": 7.9,
-      "rp": -30.8,
-      "ru": -47.8,
-      "dagilim": 0.22,
-      "secim": 0.85
+      "rp": -28.8,
+      "ru": -32.3,
+      "dagilim": 0.38,
+      "secim": 0.88
      },
      {
       "s": "Utilities",
@@ -1822,10 +1861,21 @@
       "n_model": 3,
       "wp": 7.5,
       "wu": 3.7,
-      "rp": -37.2,
-      "ru": -47.3,
-      "dagilim": -0.27,
-      "secim": 0.76
+      "rp": -35.1,
+      "ru": -45.9,
+      "dagilim": -0.29,
+      "secim": 0.81
+     },
+     {
+      "s": "Information Technology",
+      "n_evren": 17,
+      "n_model": 2,
+      "wp": 5,
+      "wu": 7.9,
+      "rp": -30.4,
+      "ru": -46.2,
+      "dagilim": 0.23,
+      "secim": 0.79
      },
      {
       "s": "Energy",
@@ -1833,10 +1883,10 @@
       "n_model": 2,
       "wp": 5,
       "wu": 1.4,
-      "rp": -26.2,
-      "ru": -32.4,
-      "dagilim": 0.28,
-      "secim": 0.31
+      "rp": -25.5,
+      "ru": -30.8,
+      "dagilim": 0.27,
+      "secim": 0.27
      },
      {
       "s": "Financials",
@@ -1844,10 +1894,10 @@
       "n_model": 1,
       "wp": 2.5,
       "wu": 1.9,
-      "rp": -64.8,
-      "ru": -43.8,
-      "dagilim": -0.02,
-      "secim": -0.52
+      "rp": -57,
+      "ru": -39.9,
+      "dagilim": -0.01,
+      "secim": -0.43
      },
      {
       "s": "Consumer Discretionary",
@@ -1855,10 +1905,10 @@
       "n_model": 6,
       "wp": 15,
       "wu": 14,
-      "rp": -38.5,
-      "ru": -36.1,
+      "rp": -36.6,
+      "ru": -34.1,
       "dagilim": 0.04,
-      "secim": -0.36
+      "secim": -0.38
      },
      {
       "s": "Consumer Staples",
@@ -1866,10 +1916,10 @@
       "n_model": 4,
       "wp": 10,
       "wu": 13.5,
-      "rp": -41.5,
-      "ru": -43.3,
-      "dagilim": 0.11,
-      "secim": 0.17
+      "rp": -39.4,
+      "ru": -41,
+      "dagilim": 0.1,
+      "secim": 0.16
      },
      {
       "s": "Real Estate",
@@ -1877,10 +1927,10 @@
       "n_model": 3,
       "wp": 7.5,
       "wu": 8.8,
-      "rp": -36.6,
-      "ru": -39.6,
-      "dagilim": -0.01,
-      "secim": 0.23
+      "rp": -35.5,
+      "ru": -38.1,
+      "dagilim": 0,
+      "secim": 0.19
      },
      {
       "s": "Communication Services",
@@ -1889,16 +1939,16 @@
       "wp": 0,
       "wu": 0.5,
       "rp": null,
-      "ru": -37.9,
-      "dagilim": -0.01,
+      "ru": -41.9,
+      "dagilim": 0.02,
       "secim": 0
      }
     ],
-    "dagilim": 0.89,
-    "secim": 6.04
+    "dagilim": 0.85,
+    "secim": 5.96
    },
    "faktor": {
-    "r2": 0.158,
+    "r2": 0.154,
     "n": 215,
     "boyut": true,
     "satirlar": [
@@ -1907,163 +1957,163 @@
       "model": 0.25,
       "evren": -0.06,
       "aktif": 0.31,
-      "getiri_1s": 7.86,
-      "katki": 2.47
+      "getiri_1s": 8.14,
+      "katki": 2.56
      },
      {
       "f": "GROWTH",
       "model": 0.13,
       "evren": 0.01,
       "aktif": 0.12,
-      "getiri_1s": -0.5,
-      "katki": -0.06
+      "getiri_1s": -0.83,
+      "katki": -0.1
      },
      {
       "f": "QUALITY",
       "model": 0.57,
       "evren": 0,
       "aktif": 0.57,
-      "getiri_1s": 1.3,
-      "katki": 0.74
+      "getiri_1s": 0.96,
+      "katki": 0.55
      },
      {
       "f": "MOMENTUM",
       "model": 0.19,
       "evren": -0.02,
       "aktif": 0.2,
-      "getiri_1s": -1.27,
-      "katki": -0.26
+      "getiri_1s": -0.92,
+      "katki": -0.19
      },
      {
       "f": "LOW_RISK",
       "model": 0.19,
       "evren": 0.02,
       "aktif": 0.17,
-      "getiri_1s": 6.08,
-      "katki": 1.02
+      "getiri_1s": 5.65,
+      "katki": 0.94
      },
      {
       "f": "BUYUKLUK",
-      "model": 0.86,
+      "model": 0.87,
       "evren": 0,
-      "aktif": 0.86,
-      "getiri_1s": 1.81,
-      "katki": 1.55
+      "aktif": 0.87,
+      "getiri_1s": 2.01,
+      "katki": 1.74
      }
     ],
-    "toplam": 5.46,
-    "kalan": 1.47
+    "toplam": 5.51,
+    "kalan": 1.3
    },
    "en_iyi": [
     {
      "k": "MPARK",
      "s": "Health Care",
-     "r": -0.7,
-     "katki": 0.99
-    },
-    {
-     "k": "BAHKM",
-     "s": "Materials",
-     "r": -1.1,
-     "katki": 0.98
+     "r": 2.1,
+     "katki": 1.01
     },
     {
      "k": "ASELS",
      "s": "Industrials",
-     "r": -11.2,
-     "katki": 0.72
+     "r": -4.7,
+     "katki": 0.84
+    },
+    {
+     "k": "BAHKM",
+     "s": "Materials",
+     "r": -4.8,
+     "katki": 0.84
     },
     {
      "k": "BIMAS",
      "s": "Consumer Staples",
-     "r": -13,
-     "katki": 0.68
+     "r": -9.2,
+     "katki": 0.73
     },
     {
      "k": "CIMSA",
      "s": "Materials",
-     "r": -13.8,
-     "katki": 0.66
+     "r": -10.3,
+     "katki": 0.7
     }
    ],
    "en_kotu": [
     {
      "k": "SEKUR",
      "s": "Materials",
-     "r": -81.5,
-     "katki": -1.03
+     "r": -81,
+     "katki": -1.07
     },
     {
      "k": "GRTHO",
      "s": "Consumer Staples",
-     "r": -74.6,
-     "katki": -0.86
+     "r": -74.7,
+     "katki": -0.91
     },
     {
      "k": "DAPGM",
      "s": "Real Estate",
-     "r": -72.3,
-     "katki": -0.8
+     "r": -68.8,
+     "katki": -0.77
     },
     {
      "k": "SUNTK",
      "s": "Consumer Discretionary",
-     "r": -66.2,
-     "katki": -0.65
+     "r": -61.9,
+     "katki": -0.59
     },
     {
-     "k": "KTLEV",
-     "s": "Financials",
-     "r": -64.8,
-     "katki": -0.62
+     "k": "ARASE",
+     "s": "Utilities",
+     "r": -58.9,
+     "katki": -0.52
     }
    ]
   },
   {
    "pencere": "1A",
-   "bas": "2026-11-11",
-   "bitis": "2026-12-11",
+   "bas": "2026-11-12",
+   "bitis": "2026-12-14",
    "anlik": "2026-11-09",
    "anlik_kaynak": "§455 KAP+Yahoo",
-   "anlik_yas_isgunu": 2,
+   "anlik_yas_isgunu": 3,
    "n_sepet": 40,
    "n_sepet_toplam": 40,
    "n_evren": 198,
-   "Rp": -6.99,
-   "Rew": -9.66,
-   "Rb": -3.97,
-   "Rcw": -5.22,
+   "Rp": -7.76,
+   "Rew": -9.81,
+   "Rb": -4.09,
+   "Rcw": -5.5,
    "xk_kapsam": 236,
-   "fark": -3.03,
-   "agirlik_etkisi": -5.69,
-   "secim_etkisi": 2.67,
+   "fark": -3.67,
+   "agirlik_etkisi": -5.71,
+   "secim_etkisi": 2.04,
    "konsantrasyon": {
     "ilk3": [
      {
       "k": "ASELS",
-      "w0": 20.7,
-      "r": 1.8,
+      "w0": 20,
+      "r": 3,
       "modelde": true,
       "model_w": 2.5
      },
      {
       "k": "TUPRS",
       "w0": 16.8,
-      "r": -8.9,
+      "r": -9.5,
       "modelde": true,
       "model_w": 2.5
      },
      {
       "k": "BIMAS",
-      "w0": 16.3,
-      "r": -0.5,
+      "w0": 16.4,
+      "r": 0,
       "modelde": true,
       "model_w": 2.5
      }
     ],
-    "ilk3_agirlik": 53.8,
-    "ilk3_katki": -1.19,
-    "kalan_getiri": -8.71
+    "ilk3_agirlik": 53.2,
+    "ilk3_katki": -1,
+    "kalan_getiri": -9.62
    },
    "sektor": {
     "satirlar": [
@@ -2079,26 +2129,26 @@
       "secim": 0
      },
      {
-      "s": "Information Technology",
-      "n_evren": 18,
-      "n_model": 2,
-      "wp": 5,
-      "wu": 9.1,
-      "rp": -0.9,
-      "ru": -15.4,
-      "dagilim": 0.23,
-      "secim": 0.72
-     },
-     {
       "s": "Consumer Discretionary",
       "n_evren": 28,
       "n_model": 6,
       "wp": 15,
       "wu": 14.1,
-      "rp": -14.8,
-      "ru": -8.8,
+      "rp": -15.2,
+      "ru": -8.6,
       "dagilim": 0.01,
-      "secim": -0.9
+      "secim": -1
+     },
+     {
+      "s": "Information Technology",
+      "n_evren": 18,
+      "n_model": 2,
+      "wp": 5,
+      "wu": 9.1,
+      "rp": -7.3,
+      "ru": -16.5,
+      "dagilim": 0.27,
+      "secim": 0.46
      },
      {
       "s": "Consumer Staples",
@@ -2106,21 +2156,10 @@
       "n_model": 4,
       "wp": 10,
       "wu": 14.1,
-      "rp": -14.6,
-      "ru": -10.6,
-      "dagilim": 0.04,
-      "secim": -0.39
-     },
-     {
-      "s": "Utilities",
-      "n_evren": 12,
-      "n_model": 3,
-      "wp": 7.5,
-      "wu": 6.1,
-      "rp": -19.9,
-      "ru": -16.6,
-      "dagilim": -0.1,
-      "secim": -0.24
+      "rp": -12.7,
+      "ru": -8.9,
+      "dagilim": -0.04,
+      "secim": -0.38
      },
      {
       "s": "Industrials",
@@ -2128,32 +2167,10 @@
       "n_model": 7,
       "wp": 17.5,
       "wu": 22.2,
-      "rp": -9.9,
-      "ru": -11.2,
-      "dagilim": 0.07,
-      "secim": 0.23
-     },
-     {
-      "s": "Energy",
-      "n_evren": 3,
-      "n_model": 2,
-      "wp": 5,
-      "wu": 1.5,
-      "rp": -6.2,
-      "ru": -9.7,
-      "dagilim": 0,
-      "secim": 0.17
-     },
-     {
-      "s": "Health Care",
-      "n_evren": 8,
-      "n_model": 2,
-      "wp": 5,
-      "wu": 4,
-      "rp": -2.4,
-      "ru": -4.7,
-      "dagilim": 0.05,
-      "secim": 0.12
+      "rp": -10.8,
+      "ru": -11.5,
+      "dagilim": 0.08,
+      "secim": 0.14
      },
      {
       "s": "Materials",
@@ -2161,10 +2178,10 @@
       "n_model": 10,
       "wp": 25,
       "wu": 21.2,
-      "rp": -8.1,
-      "ru": -8.5,
+      "rp": -9.2,
+      "ru": -8.8,
       "dagilim": 0.04,
-      "secim": 0.09
+      "secim": -0.11
      },
      {
       "s": "Real Estate",
@@ -2172,10 +2189,43 @@
       "n_model": 3,
       "wp": 7.5,
       "wu": 6.6,
-      "rp": -6.5,
-      "ru": -6.9,
-      "dagilim": 0.03,
-      "secim": 0.03
+      "rp": -6.6,
+      "ru": -8.3,
+      "dagilim": 0.01,
+      "secim": 0.13
+     },
+     {
+      "s": "Utilities",
+      "n_evren": 12,
+      "n_model": 3,
+      "wp": 7.5,
+      "wu": 6.1,
+      "rp": -18.3,
+      "ru": -18.1,
+      "dagilim": -0.12,
+      "secim": -0.01
+     },
+     {
+      "s": "Energy",
+      "n_evren": 3,
+      "n_model": 2,
+      "wp": 5,
+      "wu": 1.5,
+      "rp": -8.4,
+      "ru": -10,
+      "dagilim": -0.01,
+      "secim": 0.08
+     },
+     {
+      "s": "Health Care",
+      "n_evren": 8,
+      "n_model": 2,
+      "wp": 5,
+      "wu": 4,
+      "rp": -5.4,
+      "ru": -4.8,
+      "dagilim": 0.05,
+      "secim": -0.03
      },
      {
       "s": "Communication Services",
@@ -2184,16 +2234,16 @@
       "wp": 0,
       "wu": 0.5,
       "rp": null,
-      "ru": 0,
-      "dagilim": -0.05,
+      "ru": 1.3,
+      "dagilim": -0.06,
       "secim": 0
      }
     ],
-    "dagilim": 2.83,
-    "secim": -0.16
+    "dagilim": 2.76,
+    "secim": -0.71
    },
    "faktor": {
-    "r2": 0.077,
+    "r2": 0.069,
     "n": 198,
     "boyut": true,
     "satirlar": [
@@ -2202,115 +2252,115 @@
       "model": 0.35,
       "evren": 0.01,
       "aktif": 0.34,
-      "getiri_1s": -1.18,
-      "katki": -0.4
+      "getiri_1s": -0.63,
+      "katki": -0.21
      },
      {
       "f": "GROWTH",
       "model": 0.07,
       "evren": 0,
       "aktif": 0.08,
-      "getiri_1s": 1.03,
-      "katki": 0.08
+      "getiri_1s": 1.51,
+      "katki": 0.12
      },
      {
       "f": "QUALITY",
       "model": 0.57,
       "evren": 0,
       "aktif": 0.57,
-      "getiri_1s": -2.18,
-      "katki": -1.24
+      "getiri_1s": -2.72,
+      "katki": -1.55
      },
      {
       "f": "MOMENTUM",
       "model": 0.39,
       "evren": 0,
       "aktif": 0.39,
-      "getiri_1s": 2.91,
-      "katki": 1.14
+      "getiri_1s": 2.07,
+      "katki": 0.81
      },
      {
       "f": "LOW_RISK",
       "model": 0.27,
       "evren": 0,
       "aktif": 0.27,
-      "getiri_1s": -0.79,
-      "katki": -0.21
+      "getiri_1s": 0.4,
+      "katki": 0.11
      },
      {
       "f": "BUYUKLUK",
       "model": 0.71,
       "evren": 0,
       "aktif": 0.71,
-      "getiri_1s": 0.99,
-      "katki": 0.7
+      "getiri_1s": 0.89,
+      "katki": 0.63
      }
     ],
-    "toplam": 0.07,
-    "kalan": 2.6
+    "toplam": -0.1,
+    "kalan": 2.15
    },
    "en_iyi": [
     {
      "k": "KTLEV",
      "s": "Financials",
      "r": 116,
-     "katki": 3.14
+     "katki": 3.15
     },
     {
      "k": "BAHKM",
      "s": "Materials",
-     "r": 24.8,
-     "katki": 0.86
-    },
-    {
-     "k": "KRONT",
-     "s": "Information Technology",
      "r": 14.7,
      "katki": 0.61
     },
     {
-     "k": "AVPGY",
-     "s": "Real Estate",
-     "r": 2.2,
-     "katki": 0.3
-    },
-    {
      "k": "ASELS",
      "s": "Industrials",
-     "r": 1.8,
-     "katki": 0.29
+     "r": 3,
+     "katki": 0.32
+    },
+    {
+     "k": "KRONT",
+     "s": "Information Technology",
+     "r": 1.5,
+     "katki": 0.28
+    },
+    {
+     "k": "BIMAS",
+     "s": "Consumer Staples",
+     "r": 0,
+     "katki": 0.25
     }
    ],
    "en_kotu": [
     {
      "k": "SEKUR",
      "s": "Materials",
-     "r": -45.1,
-     "katki": -0.89
+     "r": -44.6,
+     "katki": -0.87
     },
     {
      "k": "GRTHO",
      "s": "Consumer Staples",
-     "r": -28.8,
-     "katki": -0.48
+     "r": -25.9,
+     "katki": -0.4
     },
     {
      "k": "SUNTK",
      "s": "Consumer Discretionary",
-     "r": -28.3,
-     "katki": -0.47
-    },
-    {
-     "k": "ARASE",
-     "s": "Utilities",
-     "r": -23.1,
-     "katki": -0.34
+     "r": -24.2,
+     "katki": -0.36
     },
     {
      "k": "MAVI",
      "s": "Consumer Discretionary",
-     "r": -22.5,
-     "katki": -0.32
+     "r": -21.9,
+     "katki": -0.3
+    },
+    {
+     "k": "ARASE",
+     "s": "Utilities",
+     "r": -21.5,
+     "katki": -0.29
     }
    ]
   }
