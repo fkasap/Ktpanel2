@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-17 19:42 UTC — otomatik (§319)",
+ "guncelleme": "2026-12-18 08:13 UTC — otomatik (§319)",
  "kaynak": "ForexFactory/FairEconomy haftalık takvim JSON",
  "olaylar": [
   {
@@ -219,7 +219,7 @@
    "onceki": ""
   },
   {
-   "t": "2026-12-18T03:30:00.000Z",
+   "t": "2026-12-18T02:53:00.000Z",
    "ulke": "JPY",
    "olay": "BOJ Policy Rate",
    "etki": "High",
@@ -227,7 +227,7 @@
    "onceki": "<1.25%"
   },
   {
-   "t": "2026-12-18T03:30:00.000Z",
+   "t": "2026-12-18T02:53:00.000Z",
    "ulke": "JPY",
    "olay": "Monetary Policy Statement",
    "etki": "High",
