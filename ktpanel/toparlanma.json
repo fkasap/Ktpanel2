@@ -1,10 +1,10 @@
 {
- "guncelleme": "2026-12-18",
+ "guncelleme": "2026-12-19",
  "kaynak": "Yahoo adjclose + hacim (XKTUM üyeleri) · endeks-arsiv.json XKTUM · cds.json · fon-portfoy.json tasfiye · fm.json kalite · xktum.json ağırlık",
  "_yontem": "§530 aşamalar: 1 baskı (kapitülasyon | dip daralması, tasfiye listesi göreli ≥0) · 2 oynaklık (RV20 ≤ 60g tepe ×0,75, CDS 2h ≤0) · 3 katılım (Zweig itkisi | %>50g ≤%20 → ≥%50). Sepet: likidite ≥%0,05 XKTUM, z(−3A)+z(beta), kalite z ≥ −0,25.",
  "son": "2026-12-18",
  "evren": 236,
- "asama": 1,
+ "asama": 2,
  "asamalar": [
   {
    "no": 1,
@@ -38,7 +38,7 @@
   {
    "no": 2,
    "ad": "Oynaklık sakinleşiyor mu",
-   "tamam": false,
+   "tamam": true,
    "sinyaller": [
     {
      "ad": "RV20 (eşit ağırlıklı evren, yıllık)",
@@ -50,11 +50,11 @@
     },
     {
      "ad": "TR CDS 2 hafta değişim",
-     "deger": 13,
+     "deger": -2,
      "esik": "≤ 0 bp (daralma)",
-     "tamam": false,
+     "tamam": true,
      "birim": "bp",
-     "not": "1 ay +58 bp"
+     "not": "1 ay +49 bp"
     }
    ]
   },
@@ -1330,7 +1330,7 @@
  "eksik_gun": [],
  "geride_gun": [],
  "onceki_asama": 1,
- "asama_degisim": "2026-12-03 → 2026-12-04",
+ "asama_degisim": "2026-12-18 → 2026-12-18",
  "gecmis": [
   {
    "d": "2026-10-23",
@@ -1622,7 +1622,7 @@
   },
   {
    "d": "2026-12-18",
-   "asama": 1,
+   "asama": 2,
    "ab50": 14.8,
    "dip": 13.6,
    "zw": 0.435,
