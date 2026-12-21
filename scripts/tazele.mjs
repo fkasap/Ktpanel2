@@ -2963,7 +2963,7 @@ async function surucuSeriler() {
       (searchResults, anahtarsız; veri ucu anahtar ister):
         TP.TUKFIY2025.GENEL / .01 (gıda) / .03 (giyim)   TÜFE 2025=100 (COICOP 2018 — 2026-1'den itibaren resmî)
         TP.FG.J0 / J01 / J03                              TÜFE 2003=100 (Arşiv; 2026-1'de biter) → 2025 öncesi ZİNCİR
-        TP.TUFE1YI.T1 / T69 / T74 / T120 / T53            Yİ-ÜFE genel · çimento-kireç-alçı · ana demir-çelik · elektrik · temel kimyasal-gübre
+        §585 (21 Ara 2026): EVDS 17 Ara'da yeniden kodladı → TP.YURTICIUFE.BE36 / C235 / C241 / D351 / C201 (eski: TP.TUFE1YI.T1 / T69 / T74 / T120 / T53)            Yİ-ÜFE genel · çimento-kireç-alçı · ana demir-çelik · elektrik · temel kimyasal-gübre
         TP.KFE.TR                                         Konut Fiyat Endeksi (TCMB)
         TP.APIFON4                                        TCMB ağırlıklı ortalama fonlama maliyeti (iş günü, %)
         TP.BISTTLREF.ORAN                                 BIST TLREF gecelik referans faiz (iş günü, %)
@@ -2988,11 +2988,11 @@ const EVDS_KAYIT = {
   tufe:         { kod: 'TP.TUKFIY2025.GENEL', eski: 'TP.FG.J0',  ad: 'TÜFE genel (2025=100; 2025 öncesi 2003 bazından zincirli)',           birim: 'endeks', siklik: 'aylik',  aralik: [20, 50000], hisse: ['ENJSA', 'ENERY', 'AHGAZ', 'BIMAS', 'MAVI', 'MPARK', 'ALBRK'] },
   tufe_gida:    { kod: 'TP.TUKFIY2025.01',    eski: 'TP.FG.J01', ad: 'TÜFE 01 gıda ve alkolsüz içecekler (2025=100; zincirli)',             birim: 'endeks', siklik: 'aylik',  aralik: [20, 50000], hisse: ['BIMAS'] },
   tufe_giyim:   { kod: 'TP.TUKFIY2025.03',    eski: 'TP.FG.J03', ad: 'TÜFE 03 giyim ve ayakkabı (2025=100; zincirli)',                     birim: 'endeks', siklik: 'aylik',  aralik: [20, 50000], hisse: ['MAVI'] },
-  yiufe:        { kod: 'TP.TUFE1YI.T1',                           ad: 'Yİ-ÜFE genel (2003=100)',                                             birim: 'endeks', siklik: 'aylik',  aralik: [50, 200000], hisse: [] },
-  cimento_ufe:  { kod: 'TP.TUFE1YI.T69',                          ad: 'Yİ-ÜFE 3.14.5 çimento, kireç ve alçı (2003=100)',                     birim: 'endeks', siklik: 'aylik',  aralik: [50, 200000], hisse: ['AKCNS', 'CIMSA'] },
-  celik_ufe:    { kod: 'TP.TUFE1YI.T74',                          ad: 'Yİ-ÜFE 3.15.1 ana demir-çelik ve ferro alaşımlar (2003=100)',         birim: 'endeks', siklik: 'aylik',  aralik: [50, 200000], hisse: ['EREGL', 'KRDMD', 'KCAER'] },
-  elektrik_ufe: { kod: 'TP.TUFE1YI.T120',                         ad: 'Yİ-ÜFE 4.1.1 elektrik üretim-iletim-dağıtım (2003=100)',             birim: 'endeks', siklik: 'aylik',  aralik: [50, 200000], hisse: ['AKFYE', 'ENJSA', 'ENERY', 'AHGAZ'] },
-  gubre_ufe:    { kod: 'TP.TUFE1YI.T53',                          ad: 'Yİ-ÜFE 3.11.1 temel kimyasallar, gübre ve azot bileşikleri (2003=100)', birim: 'endeks', siklik: 'aylik', aralik: [50, 200000], hisse: ['GUBRF', 'TKFEN'] },
+  yiufe:        { kod: 'TP.YURTICIUFE.BE36',                           ad: 'Yİ-ÜFE genel (2003=100)',                                             birim: 'endeks', siklik: 'aylik',  aralik: [50, 200000], hisse: [] },
+  cimento_ufe:  { kod: 'TP.YURTICIUFE.C235',                          ad: 'Yİ-ÜFE 3.14.5 çimento, kireç ve alçı (2003=100)',                     birim: 'endeks', siklik: 'aylik',  aralik: [50, 200000], hisse: ['AKCNS', 'CIMSA'] },
+  celik_ufe:    { kod: 'TP.YURTICIUFE.C241',                          ad: 'Yİ-ÜFE 3.15.1 ana demir-çelik ve ferro alaşımlar (2003=100)',         birim: 'endeks', siklik: 'aylik',  aralik: [50, 200000], hisse: ['EREGL', 'KRDMD', 'KCAER'] },
+  elektrik_ufe: { kod: 'TP.YURTICIUFE.D351',                         ad: 'Yİ-ÜFE 4.1.1 elektrik üretim-iletim-dağıtım (2003=100)',             birim: 'endeks', siklik: 'aylik',  aralik: [50, 200000], hisse: ['AKFYE', 'ENJSA', 'ENERY', 'AHGAZ'] },
+  gubre_ufe:    { kod: 'TP.YURTICIUFE.C201',                          ad: 'Yİ-ÜFE 3.11.1 temel kimyasallar, gübre ve azot bileşikleri (2003=100)', birim: 'endeks', siklik: 'aylik', aralik: [50, 200000], hisse: ['GUBRF', 'TKFEN'] },
   plastik_uretim: { kod: 'TP.TSANAYTKVM2021.C2016',                ad: 'Sanayi üretim endeksi — C20.16 birincil formda plastik hammadde (2021=100, takvim etkisinden arındırılmış) §485', birim: 'endeks', siklik: 'aylik', aralik: [5, 1000], hisse: ['PETKM'] },
   konut_ilk_el: { kod: 'TP.AKONUTSAT3.KTRTOPLAM',                   ad: 'Konut satışı — ilk el, Türkiye (TÜİK, adet/ay) §485',              birim: 'adet', siklik: 'aylik', aralik: [1000, 1000000], hisse: ['EKGYO'] },
   konut_toplam: { kod: 'TP.AKONUTSAT1.KTRTOPLAM',                   ad: 'Konut satışı — toplam, Türkiye (TÜİK, adet/ay) §485',              birim: 'adet', siklik: 'aylik', aralik: [5000, 2000000], hisse: ['EKGYO'] },
