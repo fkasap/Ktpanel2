@@ -1328,7 +1328,9 @@
   }
  ],
  "eksik_gun": [],
- "geride_gun": [],
+ "geride_gun": [
+  "2026-12-21"
+ ],
  "onceki_asama": 2,
  "asama_degisim": "2026-12-18 → 2026-12-18",
  "gecmis": [

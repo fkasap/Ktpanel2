@@ -712,6 +712,11 @@
    "d": "2026-12-18",
    "model": -30.497,
    "endeks": -20.948
+  },
+  {
+   "d": "2026-12-21",
+   "model": -29.88,
+   "endeks": -20.079
   }
  ],
  "not_sicil": "Model getirisi yalniz FIYAT TARIHI olan gunlerde kesindir; ara gunlerin model degeri onceki tazelemelerden korunur, bos olabilir. Endeks serisi her is gunu tam (endeks_mumlar_gunluk_gh). Bos model noktasi CIZILMEZ, uydurulmaz.",
