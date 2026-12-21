@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19",
+ "guncelleme": "2026-12-21",
  "kaynak": "Yahoo adjclose + hacim (XKTUM üyeleri) · endeks-arsiv.json XKTUM · cds.json · fon-portfoy.json tasfiye · fm.json kalite · xktum.json ağırlık",
  "_yontem": "§530 aşamalar: 1 baskı (kapitülasyon | dip daralması, tasfiye listesi göreli ≥0) · 2 oynaklık (RV20 ≤ 60g tepe ×0,75, CDS 2h ≤0) · 3 katılım (Zweig itkisi | %>50g ≤%20 → ≥%50). Sepet: likidite ≥%0,05 XKTUM, z(−3A)+z(beta), kalite z ≥ −0,25.",
  "son": "2026-12-18",
@@ -54,7 +54,7 @@
      "esik": "≤ 0 bp (daralma)",
      "tamam": true,
      "birim": "bp",
-     "not": "1 ay +49 bp"
+     "not": "1 ay +42 bp"
     }
    ]
   },
@@ -1191,13 +1191,13 @@
    "dipten": 0.9,
    "beta": 1.46,
    "kalite": 0.43,
-   "skor": 4.14,
+   "skor": 4.13,
    "baski": false
   },
   {
    "k": "EUPWR",
    "s": "Industrials",
-   "w": 0.38,
+   "w": 0.37,
    "r3": -56.2,
    "dd": -73.2,
    "dipten": 0,
@@ -1251,13 +1251,13 @@
    "dipten": 4.9,
    "beta": 1.26,
    "kalite": 1.06,
-   "skor": 2.38,
+   "skor": 2.39,
    "baski": true
   },
   {
    "k": "SELEC",
    "s": "Health Care",
-   "w": 0.53,
+   "w": 0.55,
    "r3": -44.5,
    "dd": -73.4,
    "dipten": 35.1,
@@ -1269,7 +1269,7 @@
   {
    "k": "ARDYZ",
    "s": "Information Technology",
-   "w": 0.3,
+   "w": 0.31,
    "r3": -29.6,
    "dd": -54.5,
    "dipten": 9.6,
@@ -1287,7 +1287,7 @@
    "dipten": 8,
    "beta": 1.03,
    "kalite": 0.17,
-   "skor": 1.79,
+   "skor": 1.8,
    "baski": true
   },
   {
@@ -1299,7 +1299,7 @@
    "dipten": 0,
    "beta": 0.97,
    "kalite": 1.22,
-   "skor": 1.78,
+   "skor": 1.79,
    "baski": false
   },
   {
@@ -1311,13 +1311,13 @@
    "dipten": 2.4,
    "beta": 1.1,
    "kalite": 3,
-   "skor": 1.6,
+   "skor": 1.61,
    "baski": false
   },
   {
    "k": "KRDMA",
    "s": "Materials",
-   "w": 1.64,
+   "w": 1.63,
    "r3": -38.4,
    "dd": -59.4,
    "dipten": 0,
@@ -1329,7 +1329,7 @@
  ],
  "eksik_gun": [],
  "geride_gun": [],
- "onceki_asama": 1,
+ "onceki_asama": 2,
  "asama_degisim": "2026-12-18 → 2026-12-18",
  "gecmis": [
   {
