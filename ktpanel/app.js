@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261208a';
+const KTP_SURUM = '20261221a';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -4291,7 +4291,8 @@ async function makroKartlar(){
   try{
     /* §247k: /genel/ deseni 124 serinin HİÇBİRİNDE geçmiyor (ölçüldü) —
        ana seri 'T1: 1.Yurt İçi Üretici Fiyat Endeksi'. Kod doğrudan. */
-    const s=await mkSeriKod('TP.TUFE1YI.T1',700);
+    /* §585 (21 Ara): EVDS 17 Ara'da Yİ-ÜFE grubunu yeniden kodladı — bie_tufe1yi/TP.TUFE1YI.Tnn → bie_yuiufe/TP.YURTICIUFE.<NACE>. Genel = BE36 */
+    const s=await mkSeriKod('TP.YURTICIUFE.BE36',700);
     if(s&&s.items.length>=13){
       const son=s.items[s.items.length-1], onc=s.items[s.items.length-2], yil=s.items[s.items.length-13];
       const yoy=(son.v/yil.v-1)*100, mom=(son.v/onc.v-1)*100, d=mkDonem(son.t);
@@ -4758,20 +4759,20 @@ async function hrcCek(){
   hrcRender();
 }
 const UFE_STATIK_SOL=[
-  ['Yİ-ÜFE — aylık / yıllık', /yurt içi üretici/, '%1,80 / %28,09', 9],   /* §247g: ölçülen ad T1 '1.Yurt İçi Üretici Fiyat Endeksi' */
-  ['Madencilik ve taş ocakçılığı (aylık)', /madencilik/, 8.30, 1],
-  ['Elektrik, gaz üretimi ve dağıtımı (aylık)', /elektrik.*gaz/, 7.10, 1, 'TP.TUFE1YI.T118'],   /* §247i: ölçülen '4. Elektrik Gaz Buhar...' */
-  ['Su temini (aylık)', /su temini/, 1.97, 0, 'TP.TUFE1YI.T123'],   /* §247i: ölçülen '5. Su Temini Kanalizasyon...' */
-  ['İmalat (aylık)', /imalat/, 1.01, 0]];   /* §247f: seri adı '3. İmalat' — önekli, ilk eşleşme ana sektör */
+  ['Yİ-ÜFE — aylık / yıllık', /yurt içi üretici/, '%1,80 / %28,09', 9, 'TP.YURTICIUFE.BE36'],   /* §247g: ölçülen ad T1 '1.Yurt İçi Üretici Fiyat Endeksi' */
+  ['Madencilik ve taş ocakçılığı (aylık)', /madencilik/, 8.30, 1, 'TP.YURTICIUFE.B'],
+  ['Elektrik, gaz üretimi ve dağıtımı (aylık)', /elektrik.*gaz/, 7.10, 1, 'TP.YURTICIUFE.D'],   /* §247i: ölçülen '4. Elektrik Gaz Buhar...' */
+  ['Su temini (aylık)', /su temini/, 1.97, 0, 'TP.YURTICIUFE.E'],   /* §247i: ölçülen '5. Su Temini Kanalizasyon...' */
+  ['İmalat (aylık)', /imalat/, 1.01, 0, 'TP.YURTICIUFE.C']];   /* §247f: seri adı '3. İmalat' — önekli, ilk eşleşme ana sektör */
 /* §247j: MIGS beşlisi EVDS'de YOK (6 ölçümle kesin) — sağ blok, grupta
    YAŞAYAN imalat alt sektörlerine çevrildi (kullanıcı B kararı; kodlar
    ölçüldü). Portföy dili: ana metal=çelik girdisi, kok-rafine=petrokimya. */
 const UFE_STATIK_SAG=[
-  ['Gıda ürünleri (imalat, aylık)', /gıda ürünleri/, null, 0, 'TP.TUFE1YI.T16'],
-  ['Kok ve rafine petrol (aylık)', /kok/, null, 1, 'TP.TUFE1YI.T49'],
-  ['Kimyasallar (aylık)', /kimyasal/, null, 0, 'TP.TUFE1YI.T52'],
-  ['Ana metaller (aylık)', /ana metal/, null, 0, 'TP.TUFE1YI.T73'],
-  ['Motorlu kara taşıtları (aylık)', /motorlu/, null, 0, 'TP.TUFE1YI.T105']];
+  ['Gıda ürünleri (imalat, aylık)', /gıda ürünleri/, null, 0, 'TP.YURTICIUFE.C10'],
+  ['Kok ve rafine petrol (aylık)', /kok/, null, 1, 'TP.YURTICIUFE.C19'],
+  ['Kimyasallar (aylık)', /kimyasal/, null, 0, 'TP.YURTICIUFE.C20'],
+  ['Ana metaller (aylık)', /ana metal/, null, 0, 'TP.YURTICIUFE.C24'],
+  ['Motorlu kara taşıtları (aylık)', /motorlu/, null, 0, 'TP.YURTICIUFE.C29']];
 let UFE_CANLI=null, UFE_DONEM='';
 function ufeSatir(r){
   const c=UFE_CANLI?UFE_CANLI[r[0]]:null;
@@ -4800,7 +4801,7 @@ async function ufeCek(){
     /* §247e: grup kodu kullanıcı ölçümüyle SABİTLENDİ — ?ara=üretici çıktısı:
        bie_tufe1yi = 'Yurt İçi Üretici Fiyat Endeksi' (arşiv değil).
        Eski arama 'üfe' hiç grup bulamıyordu: grup ADLARINDA kısaltma yok. */
-    const g='bie_tufe1yi';
+    const g='bie_yuiufe';   /* §585: eski bie_tufe1yi 17 Ara 2026'da emekli */
     {
       const sonuc={};
       for(const r of [...UFE_STATIK_SOL,...UFE_STATIK_SAG]){
@@ -7970,7 +7971,12 @@ const tufeGerekenAylik = (hedef)=> (Math.pow(1+hedef/100, 1/12)-1)*100;
 const PPK_VARSAYILAN = [
   {tarih:'2026-09-10', p:{'-250':10,'-150':35,'-100':35,'0':20,'+100':0,'+250':0}},
   {tarih:'2026-10-22', p:{'-250':15,'-150':35,'-100':30,'0':20,'+100':0,'+250':0}},
-  {tarih:'2026-12-10', p:{'-250':15,'-150':30,'-100':30,'0':25,'+100':0,'+250':0}}
+  {tarih:'2026-12-10', p:{'-250':15,'-150':30,'-100':30,'0':25,'+100':0,'+250':0}},
+  /* §585 (21 Ara): TCMB 2027 takvimi (8 toplantı: 21 Oca · 18 Mar · 22 Nis · 10 Haz · 22 Tem · 16 Eyl · 21 Eki · 16 Ara).
+     OLASILIK GİRİLMEDİ: '0':100 YER TUTUCUDUR (panel dağılım uydurmaz) — beklenen hareket 0 çıkar; dağılımı Tahminler'de sen gir. */
+  {tarih:'2027-01-21', p:{'-250':0,'-150':0,'-100':0,'0':100,'+100':0,'+250':0}},
+  {tarih:'2027-03-18', p:{'-250':0,'-150':0,'-100':0,'0':100,'+100':0,'+250':0}},
+  {tarih:'2027-04-22', p:{'-250':0,'-150':0,'-100':0,'0':100,'+100':0,'+250':0}}
 ];
 /* §303 ARTIRIM KOLU: dağılım eskiden yalnız indirim/sabit kollarını içeriyordu —
    KESİK dağılım. Kuyruk senaryosu (şok, jeopolitik, kur atağı → artırım)
@@ -10947,6 +10953,8 @@ async function mbOzetCanli(){
     if(son!=null) td[2].innerHTML=son; if(sira!=null) td[3].innerHTML=sira; };
   const kontrolSira=k=>{ const tr=satir(k); if(!tr) return; const td=tr.children[3]; const m=td.textContent.match(/(\d{1,2})\s*(Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)/);
     if(!m) return; const ay=AY.indexOf(m[2]); const y=new Date().getFullYear(); const t=y+'-'+String(ay+1).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0');
+    /* §585: yıl dönümü — 'Şub' Aralık'ta gelecek yılı gösterir (BoE 4 Şub 'geçti' damgası yiyordu) */
+    if(t<bugun && (Date.now()-new Date(t).getTime())>200*864e5) return;
     if(t<bugun) td.innerHTML='<span class="sub" title="elle yazılan tarih geçti">'+esc(td.textContent)+' geçti — takvim?</span>'; };
   const ok=(x)=>(x>0?'▲ +':'▼ −')+Math.abs(x)+'bp';
   /* TCMB */

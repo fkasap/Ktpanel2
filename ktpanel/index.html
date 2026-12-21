@@ -394,19 +394,19 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
          sıradaki toplantı panelin resmî takvim sabitlerinden (PPK_VARSAYILAN, FOMC_2026, ECB_TAKVIM, BOJ_TAKVIM). BoJ/BoE politika faizi
          için canlı seri yok: elle satır korunur, geçmiş "sıradaki" tarihi görünür biçimde işaretlenir. -->
     <table><thead><tr><th>Banka</th><th class="num">Faiz</th><th>Son Karar</th><th>Sıradaki</th></tr></thead><tbody id="mbOzetTb">
-      <tr data-mb="tcmb"><td><b>TCMB</b></td><td class="num" style="color:var(--mm2);font-weight:600">%36,00</td><td class="up">▼ −100bp (22 Eki)</td><td>10 Ara</td></tr>
+      <tr data-mb="tcmb"><td><b>TCMB</b></td><td class="num" style="color:var(--mm2);font-weight:600">%36,00</td><td>Sabit (10 Ara) · son değişim ▼ −100bp (22 Eki)</td><td>21 Oca</td></tr>
       <!-- §284b SIRADAKİ FOMC 15-16 EYLÜL. "29 Tem ÇAR" GEÇMİŞTİ (bugün 13 Ağu)
      ve Fed & Politika kartı ZATEN "15 Eyl–16 Eyl" diyordu — aynı ekranda
      iki farklı tarih. Ağustos'ta FOMC yok, o yüzden sıradaki Eylül. -->
-<tr data-mb="fed"><td>Fed</td><td class="num">%3,75–4,00</td><td class="down">▲ +25bp (16 Eyl, 12-0)</td><td>27–28 Eki</td></tr>
-      <tr data-mb="ecb"><td>ECB</td><td class="num">%2,50</td><td class="down">▲ +25bp (10 Eyl)</td><td>29 Eki</td></tr>
-      <tr data-mb="boj"><td>BoJ</td><td class="num">%1,25</td><td class="down">▲ +25bp (18 Eyl) · 31 yılın zirvesi</td><td>29–30 Eki</td></tr>
+<tr data-mb="fed"><td>Fed</td><td class="num">%4,00–4,25</td><td class="down">▲ +25bp (9 Ara, 12-0)</td><td>26–27 Oca</td></tr>
+      <tr data-mb="ecb"><td>ECB</td><td class="num">%2,75</td><td class="down">▲ +25bp (17 Ara · yürürlük 23 Ara)</td><td><span class="sub">2027 takvimi girilmedi</span></td></tr>
+      <tr data-mb="boj"><td>BoJ</td><td class="num">%1,50</td><td class="down">▲ +25bp (18 Ara, 7–2) · 31 yılın zirvesi</td><td>21–22 Oca</td></tr>
       <tr data-mb="bok"><td>BOK</td><td class="num">%3,00</td><td class="down">▲ +25bp (27 Ağu) · 22 Eki sabit</td><td><span class="sub">takvim teyitsiz</span></td></tr>
-      <tr data-mb="boe"><td>BoE</td><td class="num">%3,75</td><td>Sabit (son değişim 18 Ara 2025 · BoE)</td><td>5 Kas</td></tr>
+      <tr data-mb="boe"><td>BoE</td><td class="num">%4,00</td><td>Sabit (17 Ara, 5–4) · son değişim <span class="down">▲ +25bp (5 Kas)</span></td><td>4 Şub</td></tr>
     </tbody></table>
     <div class="kv" style="margin-top:6px"><span class="k">TCMB koridor / AOFM</span><span id="mbKoridor">%34,50–39,00 / AOFM ≈%36</span></div>
     <div class="kv"><span class="k">Karahan 2026 sonu TÜFE öngörüsü</span><span>%26</span></div>
-    <div class="note" style="font-size:9px"><b>Koro:</b> 2026'da BoJ, ECB ve BOK ikişer kez, Fed bir kez (16 Eyl, 2023'ten beri ilk) artırdı; TCMB 22 Eki'de tek başına −100bp indirdi (haftalık notta "ters akıntı" teması). <span class="thin">Kaynak: federalreserve.gov · ecb.europa.eu · BOK ECOS · bankofengland.co.uk — 25 Eki doğrulandı.</span></div>
+    <div class="note" style="font-size:9px"><b>Koro:</b> 2026'da BoJ, ECB ve BOK üçer, Fed iki (16 Eyl · 9 Ara), BoE bir kez (5 Kas) artırdı; TCMB 22 Eki'de −100bp indirdi, 10 Ara'da bekledi. Aralık'ta BoE'de 4 üye artırım istedi (5–4) — koro 2027'ye de taşınıyor. <span class="thin">Kaynak: federalreserve.gov · ecb.europa.eu · BOK ECOS · bankofengland.co.uk — 25 Eki doğrulandı.</span></div>
   </div>
   <div class="card">
     <div class="kv" style="border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px"><span class="k" style="font-weight:700;color:var(--mm2)">Enflasyon: beklenti → gerçekleşen</span><span id="ppkGercek" style="font-weight:600">—</span></div>
@@ -459,7 +459,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
       <tr><td><b>29 Eki</b></td><td><b style="color:var(--purple)">ECB</b> · <b style="color:#E8933B">BoJ 29–30 Eki</b> · <span class="sub">30 Eki: 3Ç26 SPK sınırı (konsolide olmayan)</span></td></tr>
       <tr><td>~3 Kas</td><td><b style="color:var(--mm2)">TÜİK Ekim TÜFE</b> · <b style="color:var(--blue)">BoE 5 Kas</b> · <span class="sub">9 Kas: 3Ç26 konsolide sınırı (87 şirket o gün bekleniyor)</span></td></tr>
     </tbody></table>
-    <div class="sub" style="font-size:9px;margin-top:6px">~ işareti: tarih henüz kesinleşmedi, kurumun olağan takvimine göre tahmin. <b>Ters yön gerçekleşti:</b> 2026'da BoJ ve ECB ikişer, BOK üç (sonuncusu 26 Kas), Fed bir kez (16 Eyl) artırdı; TCMB 22 Eki'de tek başına 100 bp indirdi (%37 → %36). Bedeli rezerv tarafında görünüyor: swap hariç net rezerv üç haftada 28,4 → 11,6 → −0,1 mlr $ (13 · 20 · 27 Kas bültenleri) ile EKSİYE döndü; brüt 136,7 mlr $ ile 2,5 yılın dibinde. Aynı hafta net rezervin artması (+2,9) swap borçlanmasından: swap stoku 12,6 → 27,2 mlr $ (güncel değer Makro › Para Politikası › Rezerv Karnesi'nde canlı). 10 Ara PPK'sı bu yüzden yalnız enflasyon değil, rezerv ve kur dengesi toplantısıdır.</div>
+    <div class="sub" style="font-size:9px;margin-top:6px">~ işareti: tarih henüz kesinleşmedi, kurumun olağan takvimine göre tahmin. <b>Ters yön gerçekleşti:</b> 2026'da Fed iki (16 Eyl · 9 Ara), ECB üç, BoJ üç, BOK üç kez artırdı; Aralık'ta Fed, ECB ve BoJ on gün içinde birlikte artırdı ve Fed 2027 için iki artırım daha işaret etti. TCMB 22 Eki'de 100 bp indirdi (%37 → %36), 10 Ara'da bekledi; ama 26 Kas'tan beri haftalık repo kapalı ve fiilî fonlama %39. Rezerv: swap hariç net 27 Kas'ta −0,1 mlr $ ile dibi gördü, 11 Ara'da 3,1'e döndü — toparlanma swap borçlanmasıyla (stok ~32 mlr $). Güncel değerler Makro › Para Politikası'nda canlı.</div>
     <div id="makroOto"></div><!-- SS319 kuresel makro burada dogar: elle tablo+dipnot AYNEN korunur, otomatik bolum altina gelir -->
   </div>
   <div class="card" data-ebu-oncelik="yuksek" style="padding:8px 12px;display:flex;flex-direction:column">
@@ -496,7 +496,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
   <button class="subtab-btn" data-subtab="mk-patika" style="background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-weight:600;font-size:12px;padding:6px 14px;cursor:pointer;font-family:inherit">Enflasyon Patikası</button>
 </div>
 <div id="mk-para" class="subtab-panel">
-<h2 style="margin-top:0">03 Türkiye — Para Politikası &amp; Likidite <span class="thin">(TCMB · efektif fonlama · rezervler · 22 Eki PPK sonrası · sıradaki 10 Ara)</span></h2>
+<h2 style="margin-top:0">03 Türkiye — Para Politikası &amp; Likidite <span class="thin">(TCMB · efektif fonlama · rezervler · 10 Ara PPK sonrası · sıradaki 21 Oca 2027)</span></h2>
 <div class="grid g2">
   <div class="card">
     <div class="lbl">FONLAMA REJİMİ <span class="tag">SIKI DURUŞ</span> <span class="tag snap" id="polTag">22 EKİ: −100BP → %36 · SIRADAKİ 10 ARA</span></div>
@@ -509,7 +509,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
     <div class="kv"><span class="k">Haftalık repo ihaleleri</span><span style="color:var(--down)"><b>26 Kas 2026'da yeniden ARA VERİLDİ</b> — fonlama gecelik üst banda (%39) kaydı: politika faizi %36'da dururken fiilî maliyet +300 bp. PPK kararı olmadan yapılan ÖRTÜLÜ SIKILAŞTIRMA (Mart 2026'daki adımın aynısı; 23 Ağu'da geri alınmıştı). Yeniden başlama tarihi verilmedi. Okuma: rezerv kaybına (17–24 Kas'ta net −20 mlr $) verilen yanıt faiz artırmak değil TL'yi pahalılaştırmak oldu; 10 Ara'da indirim beklentisi zayıfladı. Üstteki AOFM ve TLREF satırları canlıdır</span></div>
     <div class="kv"><span class="k">Fonlama kanalı</span><span id="fonKanal">—</span></div>
     <div class="kv"><span class="k">Sistem likiditesi</span><span id="sisLik">—</span></div>
-    <div class="kv"><span class="k">22 Eki PPK kararı</span><span style="color:var(--mm2);font-weight:600">−100 bp → %36 · koridor %34,50–%39,00 (−100 bp)</span></div><div class="kv"><span class="k">Karar metni</span><span>ana eğilimde dezenflasyon sürüyor · iç talep zayıf, arz şoku geçişi sınırlı · enerji fiyatları yukarı yönlü risk · adımlar "toplantı bazında, temkinli", büyüklük/zamanlama taahhüdü yok · kalıcı bozulmada sıkılaştırma</span></div><div class="kv"><span class="k">Sonraki toplantı</span><span><b>10 Aralık</b> (7 hafta) · toplantı özeti 5 iş günü içinde</span></div>
+    <div class="kv"><span class="k">22 Eki PPK kararı</span><span style="color:var(--mm2);font-weight:600">−100 bp → %36 · koridor %34,50–%39,00 (−100 bp)</span></div><div class="kv"><span class="k">Karar metni</span><span>ana eğilimde dezenflasyon sürüyor · iç talep zayıf, arz şoku geçişi sınırlı · enerji fiyatları yukarı yönlü risk · adımlar "toplantı bazında, temkinli", büyüklük/zamanlama taahhüdü yok · kalıcı bozulmada sıkılaştırma</span></div><div class="kv"><span class="k">10 Ara PPK kararı</span><span style="font-weight:600">SABİT %36 · koridor %34,50–%39,00 değişmedi</span></div><div class="kv"><span class="k">10 Ara okuması</span><span>Kasım anketi −100 bp bekliyordu; kurul bekledi. Haftalık repo ihaleleri hâlâ kapalı olduğu için karar metnindeki %36 fiilî değil — bankalar gecelik %39'dan fonlanıyor (üstteki AOFM satırı canlı). Metin: ana eğilimde gerileme ve iç talepte zayıflık sürüyor, jeopolitik kaynaklı yukarı yönlü riskler canlı. 2027 Para Politikası metni: temel araç bir hafta vadeli repo olmaya devam edecek; PPK yılda 8 kez toplanacak</span></div><div class="kv"><span class="k">Sonraki toplantı</span><span><b>21 Ocak 2027</b> · ardından 18 Mar · 22 Nis · 10 Haz · 22 Tem · 16 Eyl · 21 Eki · 16 Ara <span class="thin">(TCMB 2027 takvimi)</span></span></div>
     <div class="note" data-tarihsel="23 Ağu 2026 repo kararı notu"><b style="color:var(--mm2)">ARŞİV — 23 Ağustos 2026 (Duyuru 2026-35):</b> TCMB, 1 Mart 2026'da ara verdiği <b>bir hafta vadeli repo ihalelerine yeniden başladı.</b> Bu, panelin aylardır "rejim riski" diye işaret ettiği senaryonun gerçekleşmesidir: fonlama gecelik pencereden (koridor tavanı %40) politika faizine (%37) kayar ve <b>AOFM ~300bp düşer — PPK hiç toplanmadan, karar açıklanmadan.</b> Örtülü sıkılaşma sona eriyor, yerini <em>örtülü indirime</em> bırakıyor.<br><br>
     <b>Neden önemli:</b> Mart'taki adım kur oynaklığına karşı alınmıştı (aynı gün TL uzlaşmalı vadeli döviz satımı da başlatıldı). Geri alınması, TCMB'nin <b>kur tarafında rahatladığını</b> düşündüğünü söyler. Beş buçuk aylık olağanüstü duruş kapanıyor.<br><br>
     <b>İzlenecekler:</b> TLREF'in politika faizine yakınsaması (kartta canlı) · getiri eğrisinin kısa ucunun düşmesi ve eğrinin dikleşmesi · para piyasası fonu getirilerinin gerilemesi (MKK verisinde Para Piyasası Şemsiye Fonu 1.839 mlr ₺ ile ikinci büyük kalem) · kredi faizlerinde gecikmeli düşüş.<br><br>
@@ -1716,9 +1716,9 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
     <div class="note" style="font-size:10px">BoJ Time-Series API canlı (key gerektirmez). <b>Gecelik çağrı faizi</b> politika faizinin fiili gölgesi — 16 Haz artırımı (%0,75→%1,00) seride sıçrama olarak görünür. <b>ÜFE (CGPI)</b> endeksten yıllık % hesaplanır; Brent geçişkenliği Japonya'ya da vurdu, ivme pozitifse fiyat baskısı hızlanıyor demektir. <b>TANKAN</b> (çeyreklik) Japonya'nın en önemli iş dünyası anketi: büyük imalat DI pozitif = iyimserler çoğunlukta. Okuma: güçlü ekonomi + hızlanan ÜFE = BoJ'a ek artırım baskısı → yen güçlenme potansiyeli → küresel carry çözülme riski (üstteki USD/JPY ile birlikte izle).</div>
   </div>
   <div class="card">
-    <div class="lbl">BOJ POLİTİKA <span class="tag snap">26 KAS · 30 EKİ TOPLANTISI SONRASI</span></div>
-    <div class="kv"><span class="k">Politika faizi</span><span style="font-weight:600">%1,25 — 30 Eki: SABİT (8–1; Takata daha hızlı artırım istedi — muhalefet ŞAHİN yönde) · son artırım 18 Eyl +25bp · 1995'ten beri en yüksek</span></div>
-    <div class="kv"><span class="k">Patika</span><span>2024 negatiften çıkış · Ara %0,75 → Haz %1,00 → Eyl %1,25 (6. artırım) → 30 Eki bekle. BoJ: temel enflasyon, hedefin konduğu 2013'ten beri ilk kez %2'ye ulaştı; "artırımlar sürecek" sinyali korundu. Ekim toplantı özeti (10 Kas): kurul bölünmüş — bir kanat daha hızlı gitmek, diğeri her artırımdan sonra birkaç ay izlemek istiyor; Ueda (19 Kas): "artırmaya devam". Sıradaki <span id="bojSonraki">—</span> <span class="thin">(takvimden)</span></span></div>
+    <div class="lbl">BOJ POLİTİKA <span class="tag snap">21 ARA · 18 ARA TOPLANTISI SONRASI</span></div>
+    <div class="kv"><span class="k">Politika faizi</span><span style="font-weight:600">%1,50 — 18 Ara: +25bp (7–2) · 2026'nın ÜÇÜNCÜ artırımı (16 Haz · 18 Eyl · 18 Ara) — 1989'dan beri ilk kez bir yılda üç artırım · 31 yılın en yükseği · "artırımlar sürecek" yönlendirmesi korundu</span></div>
+    <div class="kv"><span class="k">Patika</span><span>2024 negatiften çıkış · Ara %0,75 → Haz %1,00 → Eyl %1,25 → 30 Eki bekle (8–1) → Ara %1,50 (7. artırım). BoJ: temel enflasyon, hedefin konduğu 2013'ten beri ilk kez %2'ye ulaştı; "artırımlar sürecek" sinyali korundu. Ekim toplantı özeti (10 Kas): kurul bölünmüş — bir kanat daha hızlı gitmek, diğeri her artırımdan sonra birkaç ay izlemek istiyor; Ueda (19 Kas): "artırmaya devam". Sıradaki <span id="bojSonraki">—</span> <span class="thin">(takvimden)</span></span></div>
     <div class="kv"><span class="k">Bilanço (QT)</span><span>JGB alımı çeyrekte ¥200 mlr azaltılıyor</span></div>
     <div class="kv"><span class="k">Enflasyon</span><span>Ekim Görünüm Raporu: enflasyon 2026 mali yılı %2,5 (değişmedi), 2027 %2,6 (2,4'ten yukarı) · büyüme 2026 %0,7 (0,6'dan), 2027 %0,7 (0,8'den) — enflasyon yukarı, büyüme aşağı revize: artırım gerekçesi fiyat tarafında</span></div>
     <div class="note" style="font-size:10px">Damgalı satırlar (politika kararı, TÜFE) Claude günceller — TÜFE'yi İstatistik Bürosu yayınlar (BoJ API'de yok), JGB getiri eğrisini MoF yayınlar. Türkiye bağı: BoJ artırım patikası hızlanırsa yen fonlamalı küresel carry pozisyonları çözülür — TL dahil yüksek getirili EM'lere dolaylı satış baskısı gelir. USD/JPY düşüşü (yen güçlenmesi) bu zincirin erken sinyalidir.</div>
@@ -1758,9 +1758,9 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
   </div>
   <div class="card">
     <div class="lbl">OKUMA &amp; BAĞLAR <span class="tag snap">26 KAS · CLAUDE</span></div>
-    <div class="kv"><span class="k">Küresel koro</span><span style="font-weight:600">BoJ 16 Haz + 18 Eyl · ECB 17 Haz + 10 Eyl · BOK 16 Tem + 27 Ağu + 26 Kas · Fed 16 Eyl — Ekim sonu turunda Fed (28 Eki, 10-2), ECB (29 Eki) ve BoJ (30 Eki, 8-1) SABİT kaldı ama Fed ve BoJ'da muhalefet artırım yönünde; TCMB 22 Eki'de tek başına −100bp</span></div>
+    <div class="kv"><span class="k">Küresel koro</span><span style="font-weight:600">BoJ 16 Haz + 18 Eyl + 18 Ara · ECB 17 Haz + 10 Eyl + 17 Ara · BOK 16 Tem + 27 Ağu + 26 Kas · Fed 16 Eyl + 9 Ara — 2026'da dört büyük merkez toplam 11 artırım yaptı; Aralık turunda Fed, ECB ve BoJ on gün içinde üçü birden artırdı. TCMB 22 Eki'de −100bp indirdi, 10 Ara'da %36'da bekledi (fiilî fonlama %39)</span></div>
     <div class="kv"><span class="k">Kore'nin rolü</span><span>küresel çip döngüsünün kanaryası — ihracatı en erken açıklanan büyük ekonomi</span></div>
-    <div class="kv"><span class="k">Son toplantı</span><span>BOK 26 Kas: +25bp → %3,25 (5–2) — Ekim sonu "bekle" turundan sonra koroda ilk yeni artırım · sıradakiler: Fed 8–9 Ara · TCMB 10 Ara · ECB 17 Ara · BoJ 17–18 Ara</span></div>
+    <div class="kv"><span class="k">Son toplantı</span><span>Aralık turu: Fed 9 Ara +25bp → %4,00–4,25 (12-0; 2027 için iki artırım daha) · TCMB 10 Ara sabit %36 · ECB 17 Ara +25bp → %2,75 (2027 enflasyon tahmini %3,1) · BoJ 18 Ara +25bp → %1,50 (7–2) · BOK'un son adımı 26 Kas +25bp → %3,25. Sıradaki tur Ocak 2027 sonu (TCMB 21 Oca · BoJ 21–22 Oca · Fed 26–27 Oca)</span></div>
     <div class="note" style="font-size:10px">Türkiye bağı: (1) Koro: BoJ/ECB ikişer, BOK üç, Fed bir kez artırdı; EM fonlama koşulları daralırken TCMB 22 Eki'de tek başına −100bp indirdi — Eylül'de portföy hesabından 7,7 mlr $ net çıkış oldu (ödemeler dengesi), swap hariç net rezerv 16 Eki 39,4 → 30 Eki 24,2 mlr $'a eridi, 6 Kas haftasında 27,4'e döndü; indirimin sürmesi rezerv ve kur dengesine bağlı. (2) Bellek-zirvesi endişesi ABD mega-cap AI temasının ilk çatlak sinyali olabilir — MSFT/META bilançolarında AI capex rehberliğini bu gözle oku. (3) KOSPI'nin sidecar rekoru = Asya risk iştahı kırılgan; sert Asya geceleri BIST açılışına taşar (Asya seansı TR sabahından önce biter — sabah ilk bakılacak yer burası).</div>
   </div>
 </div>
@@ -1868,13 +1868,13 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 </div>
 <div class="grid g2" style="margin-top:10px">
   <div class="card">
-    <div class="lbl">FED &amp; POLİTİKA <span class="tag snap">28 EKİ KARARI · BAŞKAN: WARSH</span></div>
+    <div class="lbl">FED &amp; POLİTİKA <span class="tag snap">9 ARA KARARI · BAŞKAN: WARSH</span></div>
     <div class="kv"><span class="k">Sıradaki FOMC</span><span id="fomcSonraki" style="color:var(--mm2);font-weight:600">—</span></div>
     <!-- §270c YAŞ GÖRÜNÜR. Satır "27 Tem'de ≈%82" diyor — 16 GÜN eski ve
      fiyatlama OYNAK oldugu kendi metninde yazili. Alttaki not ise "piyasa
      YUKSEK OLASILIKLA fiyatlamakta" diye KESIN konusuyordu — ikisi zit.
      Rakam kaldirilmadi (gecmis bir olcum, degerli) ama yasi yazildi. -->
-<div class="kv"><span class="k">Son karar</span><span><b>28 Eki: SABİT %3,75–4,00 (10-2)</b> — iki üye (Cook, Hammack) +25bp istedi: muhalefet ŞAHİN yönde; metin "enflasyon yüksek seyrediyor", belirsizlik kaynağı jeopolitik (federalreserve.gov, 28 Eki bildirisi). Önceki: <span class="down">16 Eyl +25bp</span> (12-0; 2023'ten beri ilk artırım), Eylül nokta grafiği yıl sonu %4,1–4,4 <span class="thin" id="fedOlasilikYas" data-tarih="2026-10-28"></span>. Güncel vadeli fiyatlama panelde İZLENMİYOR</span></div>
+<div class="kv"><span class="k">Son karar</span><span class="down"><b>9 Ara: +25bp → %4,00–4,25 (12-0)</b></span><span> — yılın İKİNCİ artırımı; Ekim'deki iki şahin muhalif (10-2) bu kez çoğunluk oldu, oy birliği. Asıl haber nokta grafiği: 2027 sonu medyanı %4,1 → <b>%4,6</b> (iki artırım daha), uzun dönem %3,2 → %3,4; metin "faaliyet güçlü hızda genişliyor", "enflasyon yüksek". Önceki: 28 Eki sabit (10-2) · 16 Eyl +25bp <span class="thin" id="fedOlasilikYas" data-tarih="2026-12-09"></span>. Güncel vadeli fiyatlama panelde İZLENMİYOR</span></div>
     <!-- §270b RAKAMSIZLASTIRILDI. "zirve 102$, duzeltmede ~91$" 15 gun eskiydi;
      canli Brent 86,25. Sayi ustteki serit ve Global Risk kartinda ZATEN canli —
      burada tekrarlamak iki sahipli deger yaratiyordu. Metin artik YONU anlatiyor. -->
@@ -2077,7 +2077,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261208a"></script>
+<script src="/app.js?v=20261221a"></script>
 <script src="/ajan.js?v=20261027c"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden

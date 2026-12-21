@@ -16202,3 +16202,20 @@ Kaynaklar: merkez bankası bildirileri, TCMB duyuru 2026-49, SPK 76/1903 + 7596 
 - **Stres termometresi**: tek STRES → bileşik en az GERGİN (TLREF +299 bp iken "NORMAL" yazıyordu).
 - Kredi ivmesi notu: sınır kullanımının %100'ü aşabilmesinin açıklaması (ihtiyaç %119).
 - Düzeltilmeyen/bilinen: Yahoo yine bir gün geride (7 Ara barı yok → toparlanma ve faktör karnesi 4 Ara) · API bakiyesi (notlar ortanca 42 gün) · Enflasyon Patikası 13 Eki (Kasım TÜFE %30,08 açıklandı) · GYO NAV 2026/06 · kredi notu takvimi boş · SPK PYŞ servisi boş · AV kotası · Avrupa şirket notları 27 Tem arşivi. Yaklaşan: Fed 9 Ara, PPK 10 Ara, ECB 17 Ara, BoJ 18 Ara → kartlar karar sonrası tazelenecek.
+
+## §585 — 21 Ara 2026 · bekçinin 8 kritiği (Yİ-ÜFE kodları) + Aralık merkez bankası turu + rezerv
+SORUN: Sağlık Bekçisi 17 Ara'dan beri 8 kritik: TP.TUFE1YI.T1/T16/T49/T52/T73/T105/T118/T123 BOŞ.
+KÖK NEDEN: EVDS 17 Ara 2026'da Yİ-ÜFE grubunu yeniden kodladı. bie_tufe1yi → bie_yuiufe; seri kodu
+sıra numarasından (Tnn) NACE koduna geçti (TP.YURTICIUFE.<NACE>). Veri kaybı yok, 2026-11'e kadar dolu.
+EŞLEME (EVDS list_series ile ölçüldü): T1→BE36 (genel) · T118→D · T123→E · T16→C10 · T49→C19 ·
+T52→C20 · T73→C24 · T105→C29 · madencilik→B · imalat→C (bu ikisi eskiden ad-deseniyle aranıyordu,
+artık doğrudan kod) · tazele.mjs: T69→C235 · T74→C241 · T120→D351 · T53→C201.
+DOĞRULAMA: BE36 Kas 6076,82 / Eki 5998,51 / Kas-25 4747,63 → aylık %1,31 · yıllık %28,00.
+ELLE KARTLAR: Fed 9 Ara +25bp → %4,00–4,25 (12-0; 2027 medyanı 4,6) · TCMB 10 Ara sabit %36 (fiilî %39) ·
+ECB 17 Ara +25bp → %2,75 · BoJ 18 Ara +25bp → %1,50 (7–2) · BoE 17 Ara sabit %4,00 (5–4).
+BoE satırı YANLIŞTI: %3,75 yazıyordu, 5 Kas artırımı (→%4,00) işlenmemişti.
+PPK_VARSAYILAN'a 2027 ilk üç toplantı eklendi (21 Oca · 18 Mar · 22 Nis) — olasılık YER TUTUCU ('0':100).
+kontrolSira: yıl dönümü düzeltmesi (Şub tarihi Aralık'ta "geçti" sayılıyordu).
+rezerv.json: 4 Ara ve 11 Ara haftaları (brüt 144,30 · net 35,18 · swap hariç 3,1 · swap stoku 32,08).
+BORÇ: ECB_TAKVIM 2027 tarihleri girilmedi (resmî takvim doğrulanmadı) — satır "2027 takvimi girilmedi" der.
+Sürüm 20261221a.

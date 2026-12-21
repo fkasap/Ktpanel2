@@ -1,13 +1,13 @@
 {
- "guncelleme": "2026-12-04",
+ "guncelleme": "2026-12-21",
  "kaynak": "TCMB haftalık basın açıklaması (web) — swap stoku bileşeni EVDS'de yok (yurt dışı ikili swap, ağırlıkla Katar)",
- "swapStoku": 27.22,
+ "swapStoku": 32.08,
  "webDogrulama": {
-  "tarih": "27-11-2026",
-  "brut": 136.66,
-  "net": 27.11,
-  "swapHaricNet": -0.11,
-  "not": "swapStoku = net − swapHaricNet = 27,11 − (−0,112) = 27,22. Kaynak: TCMB haftalık verisi (3 Ara yayını), Forbes TR aktarımı (brüt 141,97→136,66 · altın 91,6→86,33 · döviz 50,38→50,32 · net 24,19→27,11 · swap hariç 11,6→−0,112); Bloomberg HT aynı rakamlar. Swap hariç net EKSİYE döndü; net'in artması (+2,9) swap borçlanmasından: swap stoku bir haftada 12,6 → 27,2 (+14,6 mlr $)."
+  "tarih": "11-12-2026",
+  "brut": 144.3,
+  "net": 35.18,
+  "swapHaricNet": 3.1,
+  "not": "swapStoku = net − swapHaricNet = 35,18 − 3,1 = 32,08. Kaynak: TCMB haftalık verisi (17 Ara yayını), CNBC-e / Ekotürk / Endeks24 aktarımı (brüt 140,25→144,30 · altın 87,6 · net 33,25→35,18 · swap hariç 0,255→3,1). Döviz varlığı için kaynaklar çelişkili (56,7 / 49,1) — yazılmadı. Swap hariç net 27 Kas'ta −0,11 ile dip, iki haftadır artıda; swap stoku 27,2 → 33,0 → 32,1."
  },
  "aciklama": "Swap stoku yavaş değişen bir kalemdir (yurt dışı MB ikili anlaşmaları, ağırlıkla Katar ~15 mlr limit). Haftalık net rezerv hareketi ağırlıkla kur+bilançodan gelir. Bu dosya 'rezervleri güncelle' komutuyla web'den tazelenir; ara zamanlarda swap hariç net = canlı net − swapStoku olarak hesaplanır (net EVDS'den canlı).",
  "seri": [
@@ -65,6 +65,22 @@
    "swapHaric": -0.11,
    "swap": 27.22,
    "not": "Forbes TR / Bloomberg HT 3 Ara; swap hariç net eksi · brüt 2,5 yılın dibi · swap stoku +14,6 mlr $"
+  },
+  {
+   "h": "4 Ara",
+   "brut": 140.25,
+   "net": 33.25,
+   "swapHaric": 0.26,
+   "swap": 32.99,
+   "not": "CNBC-e 17 Ara (önceki hafta sütunu; swap hariç 0,255 — Ekotürk 0,268); yeniden artıya geçti"
+  },
+  {
+   "h": "11 Ara",
+   "brut": 144.3,
+   "net": 35.18,
+   "swapHaric": 3.1,
+   "swap": 32.08,
+   "not": "CNBC-e / Ekotürk 17 Ara; brüt +4,05 · net +1,93 · swap hariç +2,8"
   }
  ],
  "_553": "5 Kas: iki hafta (16 ve 23 Eki) gecikmeyle işlendi. EVDS bie_swaptektarf yalnız yurt içi swapı (alım 0 · satım 30 Eki 2,8 → 4 Kas 3,4 mlr $) verir; buradaki swapStoku yurt dışı ikili swap dahil toplam (net − swap hariç net), makine-okunur kaynağı yok → borç sınıfı c."
