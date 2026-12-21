@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-21T07:36:06Z",
+ "guncelleme": "2026-12-21T08:03:48Z",
  "_surum": "§462 Actions sektorSurucu() · USDTRY Yahoo günlük",
  "kaynak": {
   "crack": "Neste Oyj · Market data · Oil products → ProductMargins monitörü (ir-service.appspot.com) · LSEG · 5 günlük hareketli ortalama · Brent’e fark (USD/bbl)",
@@ -320,8 +320,8 @@
    "n": 57,
    "ilk": "2026-10-01",
    "son": "2026-12-18",
-   "usdtry_ort": 50.231,
-   "usdtry_son": 51.352,
+   "usdtry_ort": 50.232,
+   "usdtry_son": 51.4378,
    "tam": false
   }
  },
@@ -3205,7 +3205,7 @@
   "2026-09": 49.028,
   "2026-10": 49.9428,
   "2026-11": 50.7932,
-  "2026-12": 51.352
+  "2026-12": 51.4378
  },
  "seriler": {
   "altin": {
@@ -5403,12 +5403,12 @@
     ],
     [
      "2026-12-21",
-     3667.8999
+     3670.7
     ]
    ],
    "son": {
     "tarih": "2026-12-21",
-    "deger": 3667.8999
+    "deger": 3670.7
    },
    "guncelleme": "2026-12-21"
   },
@@ -9811,12 +9811,12 @@
     ],
     [
      "2026-12-21",
-     5.5085
+     5.5115
     ]
    ],
    "son": {
     "tarih": "2026-12-21",
-    "deger": 5.5085
+    "deger": 5.5115
    },
    "guncelleme": "2026-12-21"
   },
@@ -18608,12 +18608,12 @@
     ],
     [
      "2026-12-21",
-     3.492
+     3.487
     ]
    ],
    "son": {
     "tarih": "2026-12-21",
-    "deger": 3.492
+    "deger": 3.487
    },
    "guncelleme": "2026-12-21"
   },
@@ -20804,12 +20804,12 @@
     ],
     [
      "2026-12-21",
-     559.5
+     559.75
     ]
    ],
    "son": {
     "tarih": "2026-12-21",
-    "deger": 559.5
+    "deger": 559.75
    },
    "guncelleme": "2026-12-21"
   },
@@ -23008,12 +23008,12 @@
     ],
     [
      "2026-12-21",
-     87.54
+     87.47
     ]
    ],
    "son": {
     "tarih": "2026-12-21",
-    "deger": 87.54
+    "deger": 87.47
    },
    "guncelleme": "2026-12-21"
   },
@@ -25279,12 +25279,12 @@
     ],
     [
      "2026-12-21",
-     1.0686
+     1.0678
     ]
    ],
    "son": {
     "tarih": "2026-12-21",
-    "deger": 1.0686
+    "deger": 1.0678
    },
    "guncelleme": "2026-12-21"
   },
@@ -27555,12 +27555,12 @@
     ],
     [
      "2026-12-21",
-     51.352
+     51.4378
     ]
    ],
    "son": {
     "tarih": "2026-12-21",
-    "deger": 51.352
+    "deger": 51.4378
    },
    "guncelleme": "2026-12-21"
   },
@@ -31559,8 +31559,8 @@
   "yiufe": {
    "ad": "Yİ-ÜFE genel (2003=100)",
    "birim": "endeks",
-   "kaynak": "TCMB EVDS TP.TUFE1YI.T1",
-   "kod": "TP.TUFE1YI.T1",
+   "kaynak": "TCMB EVDS TP.YURTICIUFE.BE36",
+   "kod": "TP.YURTICIUFE.BE36",
    "siklik": "aylik",
    "hisse": [],
    "aylik": {
@@ -31774,13 +31774,13 @@
     "tarih": "2026-11",
     "deger": 6076.82
    },
-   "guncelleme": "2026-12-16"
+   "guncelleme": "2026-12-21"
   },
   "cimento_ufe": {
    "ad": "Yİ-ÜFE 3.14.5 çimento, kireç ve alçı (2003=100)",
    "birim": "endeks",
-   "kaynak": "TCMB EVDS TP.TUFE1YI.T69",
-   "kod": "TP.TUFE1YI.T69",
+   "kaynak": "TCMB EVDS TP.YURTICIUFE.C235",
+   "kod": "TP.YURTICIUFE.C235",
    "siklik": "aylik",
    "hisse": [
     "AKCNS",
@@ -31997,13 +31997,13 @@
     "tarih": "2026-11",
     "deger": 6717.34
    },
-   "guncelleme": "2026-12-16"
+   "guncelleme": "2026-12-21"
   },
   "celik_ufe": {
    "ad": "Yİ-ÜFE 3.15.1 ana demir-çelik ve ferro alaşımlar (2003=100)",
    "birim": "endeks",
-   "kaynak": "TCMB EVDS TP.TUFE1YI.T74",
-   "kod": "TP.TUFE1YI.T74",
+   "kaynak": "TCMB EVDS TP.YURTICIUFE.C241",
+   "kod": "TP.YURTICIUFE.C241",
    "siklik": "aylik",
    "hisse": [
     "EREGL",
@@ -32221,13 +32221,13 @@
     "tarih": "2026-11",
     "deger": 7270.16
    },
-   "guncelleme": "2026-12-16"
+   "guncelleme": "2026-12-21"
   },
   "elektrik_ufe": {
    "ad": "Yİ-ÜFE 4.1.1 elektrik üretim-iletim-dağıtım (2003=100)",
    "birim": "endeks",
-   "kaynak": "TCMB EVDS TP.TUFE1YI.T120",
-   "kod": "TP.TUFE1YI.T120",
+   "kaynak": "TCMB EVDS TP.YURTICIUFE.D351",
+   "kod": "TP.YURTICIUFE.D351",
    "siklik": "aylik",
    "hisse": [
     "AKFYE",
@@ -32446,13 +32446,13 @@
     "tarih": "2026-11",
     "deger": 3280.07
    },
-   "guncelleme": "2026-12-16"
+   "guncelleme": "2026-12-21"
   },
   "gubre_ufe": {
    "ad": "Yİ-ÜFE 3.11.1 temel kimyasallar, gübre ve azot bileşikleri (2003=100)",
    "birim": "endeks",
-   "kaynak": "TCMB EVDS TP.TUFE1YI.T53",
-   "kod": "TP.TUFE1YI.T53",
+   "kaynak": "TCMB EVDS TP.YURTICIUFE.C201",
+   "kod": "TP.YURTICIUFE.C201",
    "siklik": "aylik",
    "hisse": [
     "GUBRF",
@@ -32669,7 +32669,7 @@
     "tarih": "2026-11",
     "deger": 10575.18
    },
-   "guncelleme": "2026-12-16"
+   "guncelleme": "2026-12-21"
   },
   "kfe": {
    "ad": "Konut Fiyat Endeksi — TCMB KFE (aylık)",
@@ -66798,12 +66798,12 @@
     ],
     [
      "2026-12-21",
-     91.52
+     91.48
     ]
    ],
    "son": {
     "tarih": "2026-12-21",
-    "deger": 91.52
+    "deger": 91.48
    },
    "guncelleme": "2026-12-21"
   },
@@ -77412,7 +77412,7 @@
     "2026-09": 1253.587,
     "2026-10": 1341.611,
     "2026-11": 1267.9,
-    "2026-12": 1282.3864
+    "2026-12": 1282.1474
    },
    "ceyreklik": {
     "2007Q3": 1672.0354,
@@ -77492,7 +77492,7 @@
     "2026Q1": 1057.0443,
     "2026Q2": 1175.1341,
     "2026Q3": 1175.6256,
-    "2026Q4": 1297.2991
+    "2026Q4": 1297.2195
    },
    "yillik": {
     "2008": 1793.1093,
@@ -77513,7 +77513,7 @@
     "2023": 1139.388,
     "2024": 1152.3159,
     "2025": 1015.6254,
-    "2026": 1176.2758
+    "2026": 1176.2559
    },
    "son": {
     "tarih": "2026-12",
@@ -77928,7 +77928,7 @@
     "2026-09": 1301.4777,
     "2026-10": 1447.4156,
     "2026-11": 1379.366,
-    "2026-12": 1363.5589
+    "2026-12": 1363.3047
    },
    "ceyreklik": {
     "2014Q2": 1759.4096,
@@ -77981,7 +77981,7 @@
     "2026Q1": 1053.5869,
     "2026Q2": 1251.6767,
     "2026Q3": 1232.55,
-    "2026Q4": 1396.7802
+    "2026Q4": 1396.6954
    },
    "yillik": {
     "2015": 1211.5623,
@@ -77995,11 +77995,11 @@
     "2023": 1059.661,
     "2024": 1049.1369,
     "2025": 974.9472,
-    "2026": 1233.6484
+    "2026": 1233.6273
    },
    "son": {
     "tarih": "2026-12",
-    "deger": 1364,
+    "deger": 1363,
     "gun": "2026-12-18",
     "kapanis": 8500
    },
@@ -78548,7 +78548,7 @@
     "2026-09": 736.619,
     "2026-10": 754.3118,
     "2026-11": 744.9337,
-    "2026-12": 756.3953
+    "2026-12": 756.2543
    },
    "ceyreklik": {
     "2009Q3": 1036.8848,
@@ -78620,7 +78620,7 @@
     "2026Q1": 745.3526,
     "2026Q2": 732.3732,
     "2026Q3": 696.8051,
-    "2026Q4": 751.8803
+    "2026Q4": 751.8333
    },
    "yillik": {
     "2010": 1141.1238,
@@ -78639,7 +78639,7 @@
     "2023": 858.5203,
     "2024": 797.3152,
     "2025": 687.8207,
-    "2026": 731.6028
+    "2026": 731.591
    },
    "son": {
     "tarih": "2026-12",
@@ -78802,7 +78802,7 @@
     "2026-09": 254.5596,
     "2026-10": 296.5826,
     "2026-11": 456.6066,
-    "2026-12": 500.1073
+    "2026-12": 499.924
    },
    "ceyreklik": {
     "2015Q1": 780.0415,
@@ -78852,7 +78852,7 @@
     "2026Q1": 329.9076,
     "2026Q2": 290.5601,
     "2026Q3": 337.8144,
-    "2026Q4": 417.7655
+    "2026Q4": 417.7044
    },
    "yillik": {
     "2015": 764.2717,
@@ -78866,7 +78866,7 @@
     "2023": 353.343,
     "2024": 368.7816,
     "2025": 362.9093,
-    "2026": 344.0119
+    "2026": 343.9966
    },
    "son": {
     "tarih": "2026-12",
@@ -94569,17 +94569,17 @@
  "seriler_guncelleme": "2026-12-21",
  "evds": {
   "guncelleme": "2026-12-21",
-  "seriler": 16,
+  "seriler": 21,
   "kaynak": "evds3.tcmb.gov.tr/igmevdsms-dis",
   "kodlar": {
    "tufe": "TP.TUKFIY2025.GENEL",
    "tufe_gida": "TP.TUKFIY2025.01",
    "tufe_giyim": "TP.TUKFIY2025.03",
-   "yiufe": "TP.TUFE1YI.T1",
-   "cimento_ufe": "TP.TUFE1YI.T69",
-   "celik_ufe": "TP.TUFE1YI.T74",
-   "elektrik_ufe": "TP.TUFE1YI.T120",
-   "gubre_ufe": "TP.TUFE1YI.T53",
+   "yiufe": "TP.YURTICIUFE.BE36",
+   "cimento_ufe": "TP.YURTICIUFE.C235",
+   "celik_ufe": "TP.YURTICIUFE.C241",
+   "elektrik_ufe": "TP.YURTICIUFE.D351",
+   "gubre_ufe": "TP.YURTICIUFE.C201",
    "plastik_uretim": "TP.TSANAYTKVM2021.C2016",
    "konut_ilk_el": "TP.AKONUTSAT3.KTRTOPLAM",
    "konut_toplam": "TP.AKONUTSAT1.KTRTOPLAM",
@@ -107299,13 +107299,13 @@
   "rg_olaylar": [
    {
     "t": "2026-12-12",
-    "baslik": "Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
-    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-4.pdf"
+    "baslik": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-3.pdf"
    },
    {
     "t": "2026-12-12",
-    "baslik": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
-    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-3.pdf"
+    "baslik": "Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-4.pdf"
    }
   ],
   "sepet": {

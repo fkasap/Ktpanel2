@@ -1124,7 +1124,7 @@
    "Rp": -30.14,
    "Rew": -42.39,
    "Rb": -20.95,
-   "Rcw": -20.19,
+   "Rcw": -20.28,
    "xk_kapsam": 228,
    "fark": -9.2,
    "agirlik_etkisi": -21.44,
@@ -1140,7 +1140,7 @@
      },
      {
       "k": "BIMAS",
-      "w0": 13.5,
+      "w0": 13.4,
       "r": 2.8,
       "modelde": true,
       "model_w": 2.5
@@ -1153,9 +1153,9 @@
       "model_w": 2.5
      }
     ],
-    "ilk3_agirlik": 41.7,
-    "ilk3_katki": 3.98,
-    "kalan_getiri": -41.48
+    "ilk3_agirlik": 41.6,
+    "ilk3_katki": 3.96,
+    "kalan_getiri": -41.51
    },
    "sektor": {
     "satirlar": [
@@ -1283,7 +1283,7 @@
       "model": 0.32,
       "evren": -0.15,
       "aktif": 0.47,
-      "getiri_1s": 12.29,
+      "getiri_1s": 12.28,
       "katki": 5.81
      },
      {
@@ -1299,7 +1299,7 @@
       "model": 0.86,
       "evren": 0.15,
       "aktif": 0.71,
-      "getiri_1s": -1.46,
+      "getiri_1s": -1.45,
       "katki": -1.04
      },
      {
@@ -1315,7 +1315,7 @@
       "model": 0.44,
       "evren": 0.01,
       "aktif": 0.43,
-      "getiri_1s": 5.46,
+      "getiri_1s": 5.45,
       "katki": 2.37
      },
      {
@@ -1323,12 +1323,12 @@
       "model": 0.56,
       "evren": 0,
       "aktif": 0.56,
-      "getiri_1s": 4.48,
-      "katki": 2.52
+      "getiri_1s": 4.47,
+      "katki": 2.51
      }
     ],
-    "toplam": 9.97,
-    "kalan": 2.28
+    "toplam": 9.96,
+    "kalan": 2.29
    },
    "en_iyi": [
     {
@@ -1854,7 +1854,7 @@
    "Rp": -25.63,
    "Rew": -31.13,
    "Rb": -19.62,
-   "Rcw": -18.71,
+   "Rcw": -18.73,
    "xk_kapsam": 236,
    "fark": -6.01,
    "agirlik_etkisi": -11.51,
@@ -1863,14 +1863,14 @@
     "ilk3": [
      {
       "k": "ASELS",
-      "w0": 18.9,
+      "w0": 19,
       "r": -4.8,
       "modelde": true,
       "model_w": 2.5
      },
      {
       "k": "TUPRS",
-      "w0": 16.8,
+      "w0": 16.7,
       "r": -15.2,
       "modelde": true,
       "model_w": 2.5
@@ -1883,8 +1883,8 @@
       "model_w": 2.5
      }
     ],
-    "ilk3_agirlik": 50.7,
-    "ilk3_katki": -4.43,
+    "ilk3_agirlik": 50.6,
+    "ilk3_katki": -4.41,
     "kalan_getiri": -28.99
    },
    "sektor": {
@@ -2040,7 +2040,7 @@
       "model": 0.57,
       "evren": 0,
       "aktif": 0.57,
-      "getiri_1s": 0.76,
+      "getiri_1s": 0.77,
       "katki": 0.44
      },
      {
@@ -2056,7 +2056,7 @@
       "model": 0.19,
       "evren": 0.02,
       "aktif": 0.17,
-      "getiri_1s": 4.45,
+      "getiri_1s": 4.44,
       "katki": 0.74
      },
      {
@@ -2064,11 +2064,11 @@
       "model": 0.89,
       "evren": 0,
       "aktif": 0.89,
-      "getiri_1s": 1.59,
-      "katki": 1.41
+      "getiri_1s": 1.58,
+      "katki": 1.4
      }
     ],
-    "toplam": 5.02,
+    "toplam": 5.01,
     "kalan": 0.49
    },
    "en_iyi": [
@@ -2149,7 +2149,7 @@
    "Rp": -8.47,
    "Rew": -10.87,
    "Rb": -2.2,
-   "Rcw": -2.78,
+   "Rcw": -2.79,
    "xk_kapsam": 236,
    "fark": -6.27,
    "agirlik_etkisi": -8.67,
@@ -2165,22 +2165,22 @@
      },
      {
       "k": "TUPRS",
-      "w0": 16.9,
+      "w0": 16.8,
       "r": 0.5,
       "modelde": true,
       "model_w": 2.5
      },
      {
       "k": "BIMAS",
-      "w0": 16.7,
+      "w0": 16.6,
       "r": 0.8,
       "modelde": true,
       "model_w": 2.5
      }
     ],
-    "ilk3_agirlik": 54.5,
+    "ilk3_agirlik": 54.4,
     "ilk3_katki": 0.89,
-    "kalan_getiri": -8.06
+    "kalan_getiri": -8.07
    },
    "sektor": {
     "satirlar": [
@@ -2319,7 +2319,7 @@
       "model": 0.32,
       "evren": 0.01,
       "aktif": 0.31,
-      "getiri_1s": 0.15,
+      "getiri_1s": 0.14,
       "katki": 0.04
      },
      {
@@ -2359,12 +2359,12 @@
       "model": 0.73,
       "evren": 0,
       "aktif": 0.73,
-      "getiri_1s": 0.79,
-      "katki": 0.57
+      "getiri_1s": 0.78,
+      "katki": 0.56
      }
     ],
-    "toplam": 1.74,
-    "kalan": 0.66
+    "toplam": 1.73,
+    "kalan": 0.67
    },
    "en_iyi": [
     {

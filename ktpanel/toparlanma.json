@@ -1191,7 +1191,7 @@
    "dipten": 0.9,
    "beta": 1.46,
    "kalite": 0.43,
-   "skor": 4.13,
+   "skor": 4.15,
    "baski": false
   },
   {
@@ -1203,7 +1203,7 @@
    "dipten": 0,
    "beta": 1.44,
    "kalite": 0.01,
-   "skor": 4.05,
+   "skor": 4.07,
    "baski": false
   },
   {
@@ -1215,7 +1215,7 @@
    "dipten": 0.2,
    "beta": 1.33,
    "kalite": -0.2,
-   "skor": 2.91,
+   "skor": 2.93,
    "baski": true
   },
   {
@@ -1227,7 +1227,7 @@
    "dipten": 0,
    "beta": 1.3,
    "kalite": -0.05,
-   "skor": 2.53,
+   "skor": 2.55,
    "baski": false
   },
   {
@@ -1239,7 +1239,7 @@
    "dipten": 14.4,
    "beta": 0.77,
    "kalite": -0.07,
-   "skor": 2.46,
+   "skor": 2.48,
    "baski": true
   },
   {
@@ -1251,19 +1251,19 @@
    "dipten": 4.9,
    "beta": 1.26,
    "kalite": 1.06,
-   "skor": 2.39,
+   "skor": 2.4,
    "baski": true
   },
   {
    "k": "SELEC",
    "s": "Health Care",
-   "w": 0.55,
+   "w": 0.56,
    "r3": -44.5,
    "dd": -73.4,
    "dipten": 35.1,
    "beta": 1.16,
    "kalite": -0.22,
-   "skor": 2.35,
+   "skor": 2.37,
    "baski": true
   },
   {
@@ -1275,7 +1275,7 @@
    "dipten": 9.6,
    "beta": 1.28,
    "kalite": 1.17,
-   "skor": 1.94,
+   "skor": 1.96,
    "baski": false
   },
   {
@@ -1287,7 +1287,7 @@
    "dipten": 8,
    "beta": 1.03,
    "kalite": 0.17,
-   "skor": 1.8,
+   "skor": 1.81,
    "baski": true
   },
   {
@@ -1299,7 +1299,7 @@
    "dipten": 0,
    "beta": 0.97,
    "kalite": 1.22,
-   "skor": 1.79,
+   "skor": 1.8,
    "baski": false
   },
   {
@@ -1311,19 +1311,19 @@
    "dipten": 2.4,
    "beta": 1.1,
    "kalite": 3,
-   "skor": 1.61,
+   "skor": 1.62,
    "baski": false
   },
   {
    "k": "KRDMA",
    "s": "Materials",
-   "w": 1.63,
+   "w": 1.64,
    "r3": -38.4,
    "dd": -59.4,
    "dipten": 0,
    "beta": 1.05,
    "kalite": 0,
-   "skor": 1.58,
+   "skor": 1.6,
    "baski": false
   }
  ],

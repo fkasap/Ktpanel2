@@ -16,238 +16,238 @@
  "kaynak": "KAP arşivi (Actions §381) · Yahoo adjclose · faktor-evren.json — §539",
  "evren": "karar kataloğu ∪ XK050 (çekirdek) + faktör evreninin kalanı (genis:true, §562)",
  "hacim": {
-  "AKFIS": 165.8,
-  "AKFYE": 46.1,
-  "ACSEL": 21.4,
   "AKHAN": 42.8,
+  "AKFIS": 165.8,
   "AKYHO": 3.4,
+  "AKFYE": 46.1,
   "AHGAZ": 217.1,
   "ALBRK": 73.7,
   "AKCNS": 23.2,
+  "ACSEL": 21.4,
   "ALBTN": 32.8,
   "ALCTL": 13.7,
   "ALTNY": 118.8,
   "ANGEN": 41.5,
   "ALKA": 3.2,
   "ALKIM": 3.9,
-  "ARASE": 29.4,
   "ARDYZ": 222,
-  "ATAKP": 7.2,
-  "ATATP": 88.5,
-  "AVPGY": 16.7,
-  "AYDEM": 186,
+  "ARASE": 29.4,
   "ARENA": 9.1,
+  "ATAKP": 7.2,
+  "ASELS": 10766.2,
+  "ATATP": 88.5,
+  "AYDEM": 186,
+  "AVPGY": 16.7,
   "BAHKM": 260.8,
   "BAKAB": 10.1,
-  "ASELS": 10766.2,
-  "BANVT": 33.5,
   "BAYRK": 9.5,
   "BASGZ": 21.9,
-  "BEGYO": 4.7,
-  "BETAE": 203.9,
+  "BANVT": 33.5,
   "BERA": 28.5,
   "BIENY": 27.5,
+  "BETAE": 203.9,
+  "BEGYO": 4.7,
   "BIMAS": 3955.5,
   "BINBN": 62.3,
+  "BINHO": 88.1,
   "BKRGY": 19.5,
   "BMSTL": 52.1,
-  "BOSSA": 0.9,
-  "BINHO": 88.1,
   "BLUME": 211.2,
-  "BRLSM": 23.9,
-  "BRKSN": 0.9,
-  "BUCIM": 21.8,
-  "BURCE": 49.5,
-  "BURVA": 11.8,
-  "BYDNR": 5.2,
-  "BRISA": 13.5,
-  "CATES": 49.7,
-  "CELHA": 51.9,
-  "CITAS": 506.4,
-  "CEMTS": 6.5,
-  "CMBTN": 9.1,
-  "CIMSA": 158.7,
   "BORSK": 10.7,
+  "BOSSA": 0.9,
+  "BRKSN": 0.9,
+  "BRLSM": 23.9,
+  "BRISA": 13.5,
+  "BURCE": 49.5,
+  "BYDNR": 5.2,
+  "BUCIM": 21.8,
+  "BURVA": 11.8,
+  "CELHA": 51.9,
+  "CATES": 49.7,
+  "CITAS": 506.4,
+  "CMBTN": 9.1,
+  "CEMTS": 6.5,
+  "CIMSA": 158.7,
   "CVKMD": 329.7,
   "COSMO": 1.5,
+  "CWENE": 539,
   "DAPGM": 55.4,
   "DARDL": 6,
   "DCTTR": 15.8,
-  "CWENE": 539,
   "DESPC": 3.5,
-  "DITAS": 14.8,
   "DGATE": 17.1,
+  "DITAS": 14.8,
   "DMSAS": 14.2,
-  "DNISI": 3.8,
-  "DOFRB": 99.9,
   "DOFER": 2.9,
+  "DNISI": 3.8,
   "DYOBY": 7.6,
   "EBEBK": 24.9,
-  "EDATA": 41.5,
   "EDIP": 5.6,
+  "DOFRB": 99.9,
   "EFOR": 653.1,
   "EGEGY": 55,
   "EGEPO": 16.7,
-  "EGPRO": 18.3,
   "EGGUB": 77.6,
+  "EGPRO": 18.3,
   "EKOS": 13.4,
   "EKSUN": 6.6,
   "EKGYO": 1258,
   "ELITE": 5,
   "EMPAE": 67.3,
   "ENERY": 380.5,
+  "EDATA": 41.5,
   "ESCOM": 27.8,
-  "ENJSA": 327.6,
-  "EUPWR": 436.3,
   "ESEN": 16.3,
+  "EUPWR": 436.3,
   "EYGYO": 4.3,
+  "ENJSA": 327.6,
   "EREGL": 3102.3,
   "FADE": 6.3,
   "FONET": 50.2,
+  "FORMT": 6.5,
   "FORTE": 34.3,
   "FRIGO": 43.4,
-  "FORMT": 6.5,
   "FRMPL": 12.5,
   "FZLGY": 545.2,
   "GEDZA": 3.2,
   "GENIL": 215.7,
   "GEREL": 142.8,
+  "GLRMK": 268.9,
   "GESAN": 170.4,
   "GMTAS": 69.6,
-  "GLRMK": 268.9,
-  "GOLDA": 45.2,
   "GOKNR": 16.5,
+  "GOLDA": 45.2,
   "GOLTS": 18.4,
   "GOODY": 6.1,
   "GRSEL": 49.3,
   "HATSN": 46.2,
   "HKTM": 37,
   "HOROZ": 19.8,
-  "GUBRF": 649.7,
   "HRKET": 197.7,
-  "IHLAS": 52.7,
   "IHEVA": 8.6,
+  "IHLAS": 52.7,
   "IHLGM": 82.4,
   "IHYAY": 2.9,
-  "INTEM": 5.9,
-  "INGRM": 6.8,
-  "INTET": 60.3,
+  "GUBRF": 649.7,
   "IMASM": 19.4,
+  "INGRM": 6.8,
+  "INTEM": 5.9,
+  "INTET": 60.3,
   "ISDMR": 72.4,
   "ISSEN": 3.4,
   "IZFAS": 124.5,
+  "IZINV": 4.8,
   "KARSN": 45.8,
   "KATMR": 119.9,
   "JANTS": 14,
-  "IZINV": 4.8,
-  "KBORU": 59.8,
-  "KFEIN": 17.4,
   "KCAER": 76.7,
-  "KMPUR": 16.7,
-  "KLSER": 14.9,
-  "KIMMR": 6.7,
-  "KNFRT": 22.1,
   "KGYO": 171.4,
+  "KBORU": 59.8,
+  "KIMMR": 6.7,
+  "KFEIN": 17.4,
+  "KNFRT": 22.1,
+  "KMPUR": 16.7,
   "KOCMT": 41.5,
   "KONKA": 6,
-  "KONYA": 15.6,
+  "KLSER": 14.9,
   "KOTON": 4.9,
   "KPEKS": 62.9,
-  "KRDMA": 73,
+  "KONYA": 15.6,
   "KRDMB": 96.4,
-  "KRDMD": 739.7,
-  "KRGYO": 47.2,
+  "KRDMA": 73,
   "KRONT": 39.4,
+  "KRGYO": 47.2,
+  "KRDMD": 739.7,
   "KRPLS": 26.8,
   "KRSTL": 24,
   "KRVGD": 8.5,
   "KTLEV": 5633.2,
-  "KUTPO": 5.9,
   "KZBGY": 19.7,
+  "KUTPO": 5.9,
   "LMKDC": 30.6,
-  "LINK": 13.2,
   "LKMNH": 10,
-  "LOGO": 35.2,
+  "LINK": 13.2,
   "LXGYO": 13.3,
+  "LOGO": 35.2,
   "MAGEN": 149.3,
   "MAKIM": 16.3,
   "MARBL": 3,
   "MCARD": 133.2,
+  "MAVI": 204.7,
   "MEDTR": 3.2,
   "MEGMT": 56.9,
-  "MAVI": 204.7,
   "MEKAG": 6.5,
   "MEYSU": 25.5,
   "MERCN": 13.4,
   "MNDTR": 2.2,
   "MOGAN": 40.7,
   "MOPAS": 41.4,
-  "MPARK": 178.3,
   "NATEN": 10.4,
-  "NETAS": 45.6,
   "NETCD": 143.3,
-  "NETGL": 308.3,
+  "NETAS": 45.6,
+  "MPARK": 178.3,
   "NTGAZ": 21.9,
-  "OBASE": 5.6,
-  "OBAMS": 33.2,
+  "NETGL": 308.3,
   "ONCSM": 67.2,
-  "OSTIM": 8.5,
+  "OBAMS": 33.2,
   "ORGE": 61.1,
+  "OSTIM": 8.5,
+  "OBASE": 5.6,
   "OZRDN": 4.8,
-  "OZYSR": 20.1,
-  "PASEU": 653.6,
-  "PENGD": 12.7,
   "PAGYO": 7,
   "PARSN": 5.8,
+  "PASEU": 653.6,
+  "OZYSR": 20.1,
+  "PENGD": 12.7,
   "PENTA": 15.9,
-  "PKART": 50,
-  "PLTUR": 11.6,
-  "PNLSN": 7.7,
   "PETKM": 673,
+  "PKART": 50,
+  "PNLSN": 7.7,
+  "PLTUR": 11.6,
+  "QUAGR": 103.4,
   "PNSUT": 6.4,
   "REEDR": 40.9,
   "POLHO": 84.8,
   "RODRG": 0.9,
-  "QUAGR": 103.4,
   "RUBNS": 12.5,
   "SAFKR": 21.2,
   "SAMAT": 2.8,
-  "SANKO": 3,
   "SAYAS": 33.8,
-  "SEGMN": 54.8,
   "SDTTR": 54.9,
+  "SANKO": 3,
+  "SEGMN": 54.8,
   "SARKY": 33.4,
-  "SELVA": 7.2,
   "SELEC": 445.9,
-  "SMART": 56.9,
+  "SELVA": 7.2,
   "SILVR": 1.2,
+  "SMART": 56.9,
   "SMRTG": 31.7,
   "SNICA": 7,
   "SOHOE": 82.4,
   "SNGYO": 28.2,
   "SOKE": 9.4,
-  "SSAAT": 30,
   "SRVGY": 12.7,
   "SURGY": 15.3,
+  "SSAAT": 30,
   "SUWEN": 3.1,
+  "TARKM": 20.3,
   "TCKRC": 253.5,
   "TEZOL": 6.9,
   "TGSAS": 82.5,
-  "TARKM": 20.3,
   "TKNKA": 149.3,
-  "TKNSA": 28.1,
   "TKFEN": 442,
-  "TMPOL": 142.4,
-  "TUPRS": 6384.3,
+  "TKNSA": 28.1,
   "TUREX": 18.4,
   "TURGG": 8.4,
-  "UCAYM": 18.6,
-  "VANGD": 4.1,
+  "TMPOL": 142.4,
   "ULUSE": 15.9,
-  "VAKKO": 4.3,
+  "TUPRS": 6384.3,
   "VBTYZ": 18.6,
+  "VANGD": 4.1,
+  "UCAYM": 18.6,
   "YATAS": 16.3,
   "YEOTK": 216.1,
+  "VAKKO": 4.3,
   "YIGIT": 10.7,
   "YKSLN": 19.5,
   "ZEDUR": 2.6,
@@ -276,9 +276,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 45.8,
-    "pddd": 1.888,
-    "z": 0.29
+    "fiyat": 45.48,
+    "pddd": 1.875,
+    "z": 0.26
    },
    "seri": [
     {
@@ -363,8 +363,8 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 150.2,
-    "pddd": 0.949,
+    "fiyat": 149.9,
+    "pddd": 0.947,
     "z": -1.16
    },
    "seri": [
@@ -446,9 +446,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 13.55,
-    "pddd": 1.29,
-    "z": 0.85
+    "fiyat": 13.48,
+    "pddd": 1.284,
+    "z": 0.83
    },
    "seri": [
     {
@@ -493,8 +493,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 2.64,
-    "pddd": 0.259,
+    "fiyat": 2.61,
+    "pddd": 0.256,
     "z": -0.6
    },
    "seri": [
@@ -573,9 +573,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 1.4,
-    "pddd": 0.489,
-    "z": -2.13
+    "fiyat": 1.41,
+    "pddd": 0.493,
+    "z": -2.12
    },
    "seri": [
     {
@@ -619,9 +619,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 6.69,
-    "pddd": 0.578,
-    "z": -1.51
+    "fiyat": 6.76,
+    "pddd": 0.584,
+    "z": -1.46
    },
    "seri": [
     {
@@ -694,9 +694,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 4.14,
-    "pddd": 1.186,
-    "z": -2.04
+    "fiyat": 4.17,
+    "pddd": 1.195,
+    "z": -2.01
    },
    "seri": [
     {
@@ -742,7 +742,7 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 10.12,
+    "fiyat": 10.11,
     "pddd": 0.586,
     "z": -2.3
    },
@@ -793,9 +793,9 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 11.03,
-    "pddd": 1.874,
-    "z": -1.53
+    "fiyat": 11,
+    "pddd": 1.869,
+    "z": -1.54
    },
    "seri": [
     {
@@ -860,8 +860,8 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 47.9,
-    "pddd": 0.46,
+    "fiyat": 47.98,
+    "pddd": 0.461,
     "z": -2.4
    },
    "seri": [
@@ -919,9 +919,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 46.16,
-    "pddd": 1.96,
-    "z": -1.11
+    "fiyat": 46.66,
+    "pddd": 1.981,
+    "z": -1.05
    },
    "seri": [
     {
@@ -966,9 +966,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 357,
-    "pddd": 4.86,
-    "z": 1.2
+    "fiyat": 356.25,
+    "pddd": 4.85,
+    "z": 1.19
    },
    "seri": [
     {
@@ -1053,9 +1053,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 32.42,
-    "pddd": 0.607,
-    "z": -2.12
+    "fiyat": 32.14,
+    "pddd": 0.602,
+    "z": -2.15
    },
    "seri": [
     {
@@ -1108,9 +1108,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 190.4,
-    "pddd": 2.398,
-    "z": -1.23
+    "fiyat": 192,
+    "pddd": 2.419,
+    "z": -1.19
    },
    "seri": [
     {
@@ -1155,9 +1155,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 47.18,
-    "pddd": 0.38,
-    "z": -1.56
+    "fiyat": 47.04,
+    "pddd": 0.379,
+    "z": -1.57
    },
    "seri": [
     {
@@ -1210,9 +1210,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 15.42,
+    "fiyat": 15.36,
     "pddd": 0.207,
-    "z": -2.56
+    "z": -2.57
    },
    "seri": [
     {
@@ -1269,9 +1269,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 199.6,
-    "pddd": 7.485,
-    "z": 2.32
+    "fiyat": 198.8,
+    "pddd": 7.455,
+    "z": 2.3
    },
    "seri": [
     {
@@ -1317,8 +1317,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 23.46,
-    "pddd": 0.472,
+    "fiyat": 23.48,
+    "pddd": 0.473,
     "z": -0.81
    },
    "seri": [
@@ -1392,9 +1392,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 125.8,
-    "pddd": 0.983,
-    "z": -1.54
+    "fiyat": 130.5,
+    "pddd": 1.02,
+    "z": -1.43
    },
    "seri": [
     {
@@ -1442,7 +1442,7 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 31.56,
+    "fiyat": 31.58,
     "pddd": 0.596,
     "z": -2.25
    },
@@ -1501,8 +1501,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 9.26,
-    "pddd": 0.171,
+    "fiyat": 9.24,
+    "pddd": 0.17,
     "z": -2.61
    },
    "seri": [
@@ -1553,9 +1553,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 12.6,
-    "pddd": 0.305,
-    "z": -1.33
+    "fiyat": 12.56,
+    "pddd": 0.304,
+    "z": -1.34
    },
    "seri": [
     {
@@ -1604,9 +1604,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 397,
-    "pddd": 2.149,
-    "z": -0.64
+    "fiyat": 395,
+    "pddd": 2.138,
+    "z": -0.66
    },
    "seri": [
     {
@@ -1686,9 +1686,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 2.89,
-    "pddd": 0.263,
-    "z": -2.23
+    "fiyat": 2.88,
+    "pddd": 0.262,
+    "z": -2.24
    },
    "seri": [
     {
@@ -1745,9 +1745,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 31.5,
-    "pddd": 8.832,
-    "z": -1.22
+    "fiyat": 31.32,
+    "pddd": 8.782,
+    "z": -1.23
    },
    "seri": [
     {
@@ -1793,9 +1793,9 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 4.69,
-    "pddd": 0.456,
-    "z": -1.3
+    "fiyat": 4.74,
+    "pddd": 0.461,
+    "z": -1.29
    },
    "seri": [
     {
@@ -1865,9 +1865,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 8.56,
-    "pddd": 1.173,
-    "z": -2.26
+    "fiyat": 8.53,
+    "pddd": 1.169,
+    "z": -2.27
    },
    "seri": [
     {
@@ -1916,9 +1916,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 1.42,
+    "fiyat": 1.41,
     "pddd": 0.105,
-    "z": -2.6
+    "z": -2.61
    },
    "seri": [
     {
@@ -1968,8 +1968,8 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 15.59,
-    "pddd": 0.811,
+    "fiyat": 15.62,
+    "pddd": 0.812,
     "z": -1.26
    },
    "seri": [
@@ -2032,9 +2032,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 12.12,
-    "pddd": 0.566,
-    "z": -2.76
+    "fiyat": 12.22,
+    "pddd": 0.571,
+    "z": -2.75
    },
    "seri": [
     {
@@ -2091,8 +2091,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 32.26,
-    "pddd": 2.689,
+    "fiyat": 32.24,
+    "pddd": 2.687,
     "z": -0.01
    },
    "seri": [
@@ -2154,8 +2154,8 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 41.1,
-    "pddd": 0.953,
+    "fiyat": 41.18,
+    "pddd": 0.955,
     "z": -0.79
    },
    "seri": [
@@ -2234,9 +2234,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 63.55,
-    "pddd": 4.093,
-    "z": -1.49
+    "fiyat": 64.9,
+    "pddd": 4.18,
+    "z": -1.47
    },
    "seri": [
     {
@@ -2285,8 +2285,8 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 9.69,
-    "pddd": 2.438,
+    "fiyat": 9.6,
+    "pddd": 2.416,
     "z": -1.33
    },
    "seri": [
@@ -2368,8 +2368,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 14.32,
-    "pddd": 0.656,
+    "fiyat": 14.34,
+    "pddd": 0.657,
     "z": -1
    },
    "seri": [
@@ -2448,8 +2448,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 2.25,
-    "pddd": 0.325,
+    "fiyat": 2.23,
+    "pddd": 0.322,
     "z": -1.17
    },
    "seri": [
@@ -2528,9 +2528,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 0.79,
-    "pddd": 0.275,
-    "z": -2.32
+    "fiyat": 0.8,
+    "pddd": 0.278,
+    "z": -2.3
    },
    "seri": [
     {
@@ -2575,9 +2575,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 3.15,
-    "pddd": 1.027,
-    "z": -2.57
+    "fiyat": 3.12,
+    "pddd": 1.018,
+    "z": -2.58
    },
    "seri": [
     {
@@ -2639,8 +2639,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 4.63,
-    "pddd": 0.643,
+    "fiyat": 4.57,
+    "pddd": 0.635,
     "z": -0.36
    },
    "seri": [
@@ -2703,9 +2703,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 20.06,
-    "pddd": 0.15,
-    "z": -3.02
+    "fiyat": 20.02,
+    "pddd": 0.149,
+    "z": -3.03
    },
    "seri": [
     {
@@ -2759,9 +2759,9 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 14.17,
-    "pddd": 5.457,
-    "z": -0.52
+    "fiyat": 13.86,
+    "pddd": 5.338,
+    "z": -0.56
    },
    "seri": [
     {
@@ -2822,9 +2822,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 72.35,
-    "pddd": 0.681,
-    "z": -1.91
+    "fiyat": 72.15,
+    "pddd": 0.679,
+    "z": -1.92
    },
    "seri": [
     {
@@ -2889,9 +2889,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 30.28,
-    "pddd": 1.367,
-    "z": -1.08
+    "fiyat": 30.44,
+    "pddd": 1.374,
+    "z": -1.06
    },
    "seri": [
     {
@@ -2944,7 +2944,7 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 15.24,
+    "fiyat": 15.23,
     "pddd": 0.358,
     "z": -0.96
    },
@@ -3155,8 +3155,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 16.44,
-    "pddd": 0.722,
+    "fiyat": 16.39,
+    "pddd": 0.72,
     "z": -2.03
    },
    "seri": [
@@ -3206,9 +3206,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 15.66,
-    "pddd": 2.022,
-    "z": 2.03
+    "fiyat": 15.62,
+    "pddd": 2.017,
+    "z": 2.01
    },
    "seri": [
     {
@@ -3285,8 +3285,8 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 106.3,
-    "pddd": 1.052,
+    "fiyat": 106.1,
+    "pddd": 1.05,
     "z": -0.17
    },
    "seri": [
@@ -3372,7 +3372,7 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 30.32,
+    "fiyat": 30.34,
     "pddd": 0.63,
     "z": -1.13
    },
@@ -3511,8 +3511,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 27.82,
-    "pddd": 1.306,
+    "fiyat": 27.9,
+    "pddd": 1.31,
     "z": -0.89
    },
    "seri": [
@@ -3590,9 +3590,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 1.71,
-    "pddd": 0.682,
-    "z": -1.25
+    "fiyat": 1.72,
+    "pddd": 0.686,
+    "z": -1.24
    },
    "seri": [
     {
@@ -3642,9 +3642,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 3.45,
-    "pddd": 1.4,
-    "z": -1.1
+    "fiyat": 3.42,
+    "pddd": 1.388,
+    "z": -1.13
    },
    "seri": [
     {
@@ -3740,9 +3740,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 1.9,
-    "pddd": 1.133,
-    "z": -0.57
+    "fiyat": 1.94,
+    "pddd": 1.157,
+    "z": -0.51
    },
    "seri": [
     {
@@ -3787,9 +3787,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 5.93,
-    "pddd": 1.605,
-    "z": -1.83
+    "fiyat": 5.84,
+    "pddd": 1.581,
+    "z": -1.86
    },
    "seri": [
     {
@@ -3839,8 +3839,8 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 16.5,
-    "pddd": 0.555,
+    "fiyat": 16.48,
+    "pddd": 0.554,
     "z": -2.53
    },
    "seri": [
@@ -3903,9 +3903,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 4.15,
-    "pddd": 1.353,
-    "z": -2.59
+    "fiyat": 4.13,
+    "pddd": 1.346,
+    "z": -2.6
    },
    "seri": [
     {
@@ -3991,9 +3991,9 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 19.11,
-    "pddd": 1.649,
-    "z": -1.17
+    "fiyat": 18.77,
+    "pddd": 1.619,
+    "z": -1.18
    },
    "seri": [
     {
@@ -4054,9 +4054,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 25.58,
-    "pddd": 0.648,
-    "z": -2.96
+    "fiyat": 25.72,
+    "pddd": 0.652,
+    "z": -2.95
    },
    "seri": [
     {
@@ -4117,8 +4117,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 115.5,
-    "pddd": 1.252,
+    "fiyat": 115.6,
+    "pddd": 1.253,
     "z": -2
    },
    "seri": [
@@ -4168,9 +4168,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 47.3,
-    "pddd": 2.932,
-    "z": 1.09
+    "fiyat": 47.4,
+    "pddd": 2.938,
+    "z": 1.1
    },
    "seri": [
     {
@@ -4216,8 +4216,8 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 10.6,
-    "pddd": 0.313,
+    "fiyat": 10.57,
+    "pddd": 0.312,
     "z": -1.99
    },
    "seri": [
@@ -4280,7 +4280,7 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 200,
+    "fiyat": 199.9,
     "pddd": 0.302,
     "z": -2.1
    },
@@ -4378,9 +4378,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 217.8,
-    "pddd": 1.462,
-    "z": -2.18
+    "fiyat": 214.1,
+    "pddd": 1.437,
+    "z": -2.22
    },
    "seri": [
     {
@@ -4441,8 +4441,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 271.5,
-    "pddd": 2.139,
+    "fiyat": 271.25,
+    "pddd": 2.137,
     "z": -0.8
    },
    "seri": [
@@ -4520,9 +4520,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 23.02,
-    "pddd": 0.771,
-    "z": -2.3
+    "fiyat": 22.54,
+    "pddd": 0.755,
+    "z": -2.36
    },
    "seri": [
     {
@@ -4568,9 +4568,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 8.12,
-    "pddd": 1.505,
-    "z": 1.29
+    "fiyat": 8.02,
+    "pddd": 1.487,
+    "z": 1.2
    },
    "seri": [
     {
@@ -4632,9 +4632,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 1.59,
-    "pddd": 0.237,
-    "z": -1.57
+    "fiyat": 1.62,
+    "pddd": 0.241,
+    "z": -1.53
    },
    "seri": [
     {
@@ -4750,9 +4750,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 1.23,
-    "pddd": 0.461,
-    "z": -1.22
+    "fiyat": 1.28,
+    "pddd": 0.48,
+    "z": -1.19
    },
    "seri": [
     {
@@ -4806,9 +4806,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 0.74,
-    "pddd": 0.763,
-    "z": -1.85
+    "fiyat": 0.75,
+    "pddd": 0.773,
+    "z": -1.82
    },
    "seri": [
     {
@@ -4917,8 +4917,8 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 9.25,
-    "pddd": 3.64,
+    "fiyat": 9.16,
+    "pddd": 3.604,
     "z": -1.76
    },
    "seri": [
@@ -4981,8 +4981,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 21.38,
-    "pddd": 0.979,
+    "fiyat": 21.36,
+    "pddd": 0.978,
     "z": -2.46
    },
    "seri": [
@@ -5033,8 +5033,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 9.79,
-    "pddd": 0.762,
+    "fiyat": 9.77,
+    "pddd": 0.761,
     "z": -2
    },
    "seri": [
@@ -5084,9 +5084,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 6.08,
-    "pddd": 0.655,
-    "z": -2.57
+    "fiyat": 6.12,
+    "pddd": 0.66,
+    "z": -2.56
    },
    "seri": [
     {
@@ -5232,8 +5232,8 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 9.18,
-    "pddd": 1.139,
+    "fiyat": 9.17,
+    "pddd": 1.137,
     "z": -1.33
    },
    "seri": [
@@ -5312,9 +5312,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 4.75,
-    "pddd": 0.639,
-    "z": -2.11
+    "fiyat": 4.73,
+    "pddd": 0.636,
+    "z": -2.12
    },
    "seri": [
     {
@@ -5372,9 +5372,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 5.84,
-    "pddd": 4.266,
-    "z": 1.07
+    "fiyat": 5.8,
+    "pddd": 4.237,
+    "z": 1.06
    },
    "seri": [
     {
@@ -5415,9 +5415,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 14.6,
-    "pddd": 1.175,
-    "z": -2.77
+    "fiyat": 14.69,
+    "pddd": 1.182,
+    "z": -2.75
    },
    "seri": [
     {
@@ -5463,8 +5463,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 10.5,
-    "pddd": 1.126,
+    "fiyat": 10.51,
+    "pddd": 1.127,
     "z": -2.15
    },
    "seri": [
@@ -5515,9 +5515,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 8.94,
-    "pddd": 1.387,
-    "z": -1.27
+    "fiyat": 8.86,
+    "pddd": 1.375,
+    "z": -1.28
    },
    "seri": [
     {
@@ -5574,9 +5574,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 1.96,
-    "pddd": 0.358,
-    "z": -2.14
+    "fiyat": 1.93,
+    "pddd": 0.353,
+    "z": -2.2
    },
    "seri": [
     {
@@ -5622,7 +5622,7 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 27.38,
+    "fiyat": 27.36,
     "pddd": 0.272,
     "z": -0.72
    },
@@ -5701,7 +5701,7 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 35.28,
+    "fiyat": 35.3,
     "pddd": 0.351,
     "z": -0.59
    },
@@ -5776,9 +5776,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 3.62,
-    "pddd": 1.233,
-    "z": 0.89
+    "fiyat": 3.61,
+    "pddd": 1.23,
+    "z": 0.87
    },
    "seri": [
     {
@@ -5824,9 +5824,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 20.04,
-    "pddd": 3.44,
-    "z": -0.56
+    "fiyat": 19.93,
+    "pddd": 3.421,
+    "z": -0.58
    },
    "seri": [
     {
@@ -5883,9 +5883,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 11.41,
-    "pddd": 1.78,
-    "z": 0.62
+    "fiyat": 11.43,
+    "pddd": 1.783,
+    "z": 0.63
    },
    "seri": [
     {
@@ -6089,9 +6089,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 2.2,
-    "pddd": 0.915,
-    "z": -1.63
+    "fiyat": 2.29,
+    "pddd": 0.952,
+    "z": -1.6
    },
    "seri": [
     {
@@ -6137,8 +6137,8 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 8.26,
-    "pddd": 0.491,
+    "fiyat": 8.22,
+    "pddd": 0.489,
     "z": -2.55
    },
    "seri": [
@@ -6200,8 +6200,8 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 19.65,
-    "pddd": 1.079,
+    "fiyat": 19.64,
+    "pddd": 1.078,
     "z": -1.72
    },
    "seri": [
@@ -6260,8 +6260,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 2.14,
-    "pddd": 0.457,
+    "fiyat": 2.06,
+    "pddd": 0.44,
     "z": -1.86
    },
    "seri": [
@@ -6312,9 +6312,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 11.5,
-    "pddd": 0.909,
-    "z": -1.58
+    "fiyat": 11.41,
+    "pddd": 0.902,
+    "z": -1.59
    },
    "seri": [
     {
@@ -6439,8 +6439,8 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 26.34,
-    "pddd": 1.259,
+    "fiyat": 26.42,
+    "pddd": 1.262,
     "z": -1.71
    },
    "seri": [
@@ -6527,8 +6527,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 2.98,
-    "pddd": 1.386,
+    "fiyat": 2.97,
+    "pddd": 1.381,
     "z": -1.35
    },
    "seri": [
@@ -6574,8 +6574,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 1.26,
-    "pddd": 0.611,
+    "fiyat": 1.25,
+    "pddd": 0.606,
     "z": -1.87
    },
    "seri": [
@@ -6626,9 +6626,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 2.8,
+    "fiyat": 2.79,
     "pddd": 0.175,
-    "z": -1.43
+    "z": -1.44
    },
    "seri": [
     {
@@ -6678,9 +6678,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 2.61,
-    "pddd": 0.337,
-    "z": -2.9
+    "fiyat": 2.59,
+    "pddd": 0.334,
+    "z": -2.92
    },
    "seri": [
     {
@@ -6729,9 +6729,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 13.12,
-    "pddd": 0.587,
-    "z": -2.54
+    "fiyat": 13,
+    "pddd": 0.581,
+    "z": -2.55
    },
    "seri": [
     {
@@ -6784,8 +6784,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 445.75,
-    "pddd": 1.931,
+    "fiyat": 444.75,
+    "pddd": 1.927,
     "z": -0.58
    },
    "seri": [
@@ -6868,8 +6868,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 2.5,
-    "pddd": 0.243,
+    "fiyat": 2.49,
+    "pddd": 0.242,
     "z": -1.98
    },
    "seri": [
@@ -6919,9 +6919,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 8.09,
-    "pddd": 0.894,
-    "z": -1.8
+    "fiyat": 8.07,
+    "pddd": 0.891,
+    "z": -1.81
    },
    "seri": [
     {
@@ -7050,9 +7050,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 15.56,
-    "pddd": 0.834,
-    "z": -3.53
+    "fiyat": 15.8,
+    "pddd": 0.846,
+    "z": -3.5
    },
    "seri": [
     {
@@ -7114,9 +7114,9 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 6.92,
-    "pddd": 0.295,
-    "z": -1.54
+    "fiyat": 6.82,
+    "pddd": 0.291,
+    "z": -1.56
    },
    "seri": [
     {
@@ -7232,9 +7232,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 10.42,
-    "pddd": 3.04,
-    "z": -0.55
+    "fiyat": 10.7,
+    "pddd": 3.122,
+    "z": -0.51
    },
    "seri": [
     {
@@ -7279,9 +7279,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 95.25,
-    "pddd": 0.436,
-    "z": -1.49
+    "fiyat": 95.45,
+    "pddd": 0.437,
+    "z": -1.48
    },
    "seri": [
     {
@@ -7326,9 +7326,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 40.84,
+    "fiyat": 40.68,
     "pddd": 0.215,
-    "z": -2.46
+    "z": -2.47
    },
    "seri": [
     {
@@ -7386,8 +7386,8 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 24.42,
-    "pddd": 3.702,
+    "fiyat": 24.3,
+    "pddd": 3.683,
     "z": -1.37
    },
    "seri": [
@@ -7458,9 +7458,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 5.36,
-    "pddd": 0.179,
-    "z": -3.23
+    "fiyat": 5.31,
+    "pddd": 0.177,
+    "z": -3.26
    },
    "seri": [
     {
@@ -7517,8 +7517,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 8.34,
-    "pddd": 0.655,
+    "fiyat": 8.33,
+    "pddd": 0.654,
     "z": -2.03
    },
    "seri": [
@@ -7564,8 +7564,8 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 14.85,
-    "pddd": 0.482,
+    "fiyat": 14.8,
+    "pddd": 0.481,
     "z": -1.02
    },
    "seri": [
@@ -7652,8 +7652,8 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 13.57,
-    "pddd": 0.317,
+    "fiyat": 13.62,
+    "pddd": 0.318,
     "z": -1.79
    },
    "seri": [
@@ -7775,9 +7775,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 8.12,
-    "pddd": 0.2,
-    "z": -2.34
+    "fiyat": 8.09,
+    "pddd": 0.199,
+    "z": -2.36
    },
    "seri": [
     {
@@ -7822,9 +7822,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 20.18,
-    "pddd": 1.023,
-    "z": 0.56
+    "fiyat": 19.6,
+    "pddd": 0.994,
+    "z": 0.49
    },
    "seri": [
     {
@@ -7878,8 +7878,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 1.38,
-    "pddd": 0.334,
+    "fiyat": 1.37,
+    "pddd": 0.331,
     "z": -1.12
    },
    "seri": [
@@ -7962,9 +7962,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 2.05,
-    "pddd": 0.253,
-    "z": -2.21
+    "fiyat": 2.03,
+    "pddd": 0.25,
+    "z": -2.22
    },
    "seri": [
     {
@@ -8014,7 +8014,7 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 10.5,
+    "fiyat": 10.53,
     "pddd": 0.143,
     "z": -1.93
    },
@@ -8066,8 +8066,8 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 12,
-    "pddd": 1.602,
+    "fiyat": 11.99,
+    "pddd": 1.601,
     "z": -1.91
    },
    "seri": [
@@ -8130,9 +8130,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 13.45,
-    "pddd": 1.397,
-    "z": -1.63
+    "fiyat": 13.57,
+    "pddd": 1.409,
+    "z": -1.6
    },
    "seri": [
     {
@@ -8194,9 +8194,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 9.95,
-    "pddd": 2.333,
-    "z": -3.3
+    "fiyat": 9.86,
+    "pddd": 2.312,
+    "z": -3.33
    },
    "seri": [
     {
@@ -8246,9 +8246,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 13.86,
-    "pddd": 0.403,
-    "z": -2.13
+    "fiyat": 13.89,
+    "pddd": 0.404,
+    "z": -2.12
    },
    "seri": [
     {
@@ -8310,8 +8310,8 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 114.8,
-    "pddd": 1.805,
+    "fiyat": 114.7,
+    "pddd": 1.804,
     "z": -0.26
    },
    "seri": [
@@ -8438,9 +8438,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 18.7,
-    "pddd": 0.956,
-    "z": 2.98
+    "fiyat": 18.98,
+    "pddd": 0.97,
+    "z": 3.05
    },
    "seri": [
     {
@@ -8485,9 +8485,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 3.59,
-    "pddd": 0.842,
-    "z": -1.77
+    "fiyat": 3.65,
+    "pddd": 0.856,
+    "z": -1.76
    },
    "seri": [
     {
@@ -8532,9 +8532,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 2.07,
-    "pddd": 0.139,
-    "z": -2.09
+    "fiyat": 2.06,
+    "pddd": 0.138,
+    "z": -2.1
    },
    "seri": [
     {
@@ -8584,9 +8584,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 6.68,
-    "pddd": 0.778,
-    "z": -1.96
+    "fiyat": 6.8,
+    "pddd": 0.792,
+    "z": -1.92
    },
    "seri": [
     {
@@ -8692,8 +8692,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 3.95,
-    "pddd": 1.397,
+    "fiyat": 3.93,
+    "pddd": 1.39,
     "z": -1.68
    },
    "seri": [
@@ -8743,9 +8743,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 108.9,
-    "pddd": 2.212,
-    "z": 0.12
+    "fiyat": 108.6,
+    "pddd": 2.206,
+    "z": 0.11
    },
    "seri": [
     {
@@ -8807,8 +8807,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 6.08,
-    "pddd": 0.436,
+    "fiyat": 6.1,
+    "pddd": 0.437,
     "z": -1.96
    },
    "seri": [
@@ -8863,9 +8863,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 95.8,
-    "pddd": 3.328,
-    "z": -1.56
+    "fiyat": 95,
+    "pddd": 3.3,
+    "z": -1.58
    },
    "seri": [
     {
@@ -8914,9 +8914,9 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 183.8,
-    "pddd": 1.726,
-    "z": 1.38
+    "fiyat": 183.4,
+    "pddd": 1.723,
+    "z": 1.37
    },
    "seri": [
     {
@@ -9002,8 +9002,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 63,
-    "pddd": 0.904,
+    "fiyat": 62.95,
+    "pddd": 0.903,
     "z": -0.94
    },
    "seri": [
@@ -9065,9 +9065,9 @@
    "guven": "orta",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 352.25,
-    "pddd": 1.298,
-    "z": 0.16
+    "fiyat": 351,
+    "pddd": 1.293,
+    "z": 0.15
    },
    "seri": [
     {
@@ -9144,8 +9144,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 4.01,
-    "pddd": 0.459,
+    "fiyat": 4,
+    "pddd": 0.458,
     "z": -1.24
    },
    "seri": [
@@ -9232,8 +9232,8 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 117.8,
-    "pddd": 6.102,
+    "fiyat": 118.2,
+    "pddd": 6.122,
     "z": -1.22
    },
    "seri": [
@@ -9295,9 +9295,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 40.54,
-    "pddd": 0.593,
-    "z": -1.62
+    "fiyat": 40.42,
+    "pddd": 0.591,
+    "z": -1.63
    },
    "seri": [
     {
@@ -9354,9 +9354,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 40.94,
-    "pddd": 1.798,
-    "z": -1.47
+    "fiyat": 40.34,
+    "pddd": 1.771,
+    "z": -1.49
    },
    "seri": [
     {
@@ -9402,9 +9402,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 16.85,
-    "pddd": 1.625,
-    "z": -2.13
+    "fiyat": 16.87,
+    "pddd": 1.627,
+    "z": -2.12
    },
    "seri": [
     {
@@ -9454,9 +9454,9 @@
    "guven": "yüksek",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 17.79,
+    "fiyat": 17.83,
     "pddd": 0.197,
-    "z": -3.12
+    "z": -3.11
    },
    "seri": [
     {
@@ -9518,9 +9518,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 23.24,
-    "pddd": 2.974,
-    "z": -0.91
+    "fiyat": 24.14,
+    "pddd": 3.089,
+    "z": -0.89
    },
    "seri": [
     {
@@ -9606,9 +9606,9 @@
    "guven": "düşük",
    "canli": {
     "tarih": "2026-12-21",
-    "fiyat": 3.56,
+    "fiyat": 3.55,
     "pddd": 0.228,
-    "z": -3.13
+    "z": -3.14
    },
    "seri": [
     {
