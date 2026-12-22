@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-21",
+ "guncelleme": "2026-12-22",
  "kaynak": "Yahoo adjclose + hacim (XKTUM üyeleri) · endeks-arsiv.json XKTUM · cds.json · fon-portfoy.json tasfiye · fm.json kalite · xktum.json ağırlık",
  "_yontem": "§530 aşamalar: 1 baskı (kapitülasyon | dip daralması, tasfiye listesi göreli ≥0) · 2 oynaklık (RV20 ≤ 60g tepe ×0,75, CDS 2h ≤0) · 3 katılım (Zweig itkisi | %>50g ≤%20 → ≥%50). Sepet: likidite ≥%0,05 XKTUM, z(−3A)+z(beta), kalite z ≥ −0,25.",
  "son": "2026-12-18",
@@ -50,11 +50,11 @@
     },
     {
      "ad": "TR CDS 2 hafta değişim",
-     "deger": -2,
+     "deger": -9,
      "esik": "≤ 0 bp (daralma)",
      "tamam": true,
      "birim": "bp",
-     "not": "1 ay +42 bp"
+     "not": "1 ay +39 bp"
     }
    ]
   },
@@ -1197,7 +1197,7 @@
   {
    "k": "EUPWR",
    "s": "Industrials",
-   "w": 0.37,
+   "w": 0.4,
    "r3": -56.2,
    "dd": -73.2,
    "dipten": 0,
@@ -1257,7 +1257,7 @@
   {
    "k": "SELEC",
    "s": "Health Care",
-   "w": 0.56,
+   "w": 0.57,
    "r3": -44.5,
    "dd": -73.4,
    "dipten": 35.1,
@@ -1269,7 +1269,7 @@
   {
    "k": "ARDYZ",
    "s": "Information Technology",
-   "w": 0.31,
+   "w": 0.32,
    "r3": -29.6,
    "dd": -54.5,
    "dipten": 9.6,
@@ -1317,7 +1317,7 @@
   {
    "k": "KRDMA",
    "s": "Materials",
-   "w": 1.64,
+   "w": 1.63,
    "r3": -38.4,
    "dd": -59.4,
    "dipten": 0,
