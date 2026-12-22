@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261221a';
+const KTP_SURUM = '20261222a';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -275,18 +275,19 @@ const EMTIA=[
   ['wti','WTI Petrol','$/varil','Enerji','ABD referans ham petrol; Brent ile makası küresel arz-talep sinyali'],
   ['dogalgaz','Doğalgaz','$/MMBtu','Enerji','Henry Hub; ısınma/elektrik girdisi, BOTAŞ maliyeti ve enflasyon kanalı'],
   ['benzin','Benzin','$/galon','Enerji','Rafineri marjı (crack spread) — TUPRS kârlılığının göstergesi'],
+  /* §586 (22 Ara): CBOT tahıl (ZW/ZC/ZS) ve ICE pamuk/şeker/kahve (CT/SB/KC) ABD SENTİ ile kote edilir — etiket '$' diyordu (buğday 560 = 5,60 $/kile). Değer aynı, birim etiketi düzeltildi. */
   ['isilyag','Isıtma Yağı','$/galon','Enerji','Distilat talebi; sanayi ve ulaşım aktivite sinyali'],
   ['altin','Altın','$/ons','Değerli Metal','Güvenli liman + kuyumcu/perakende (kart harcamasında korunma kalemi); reel faize ters'],
   ['gumus','Gümüş','$/ons','Değerli Metal','Hem değerli metal hem sanayi girdisi (panel, elektronik); altından oynak'],
   ['platin','Platin','$/ons','Değerli Metal','Otomotiv katalizör; sanayi talebi göstergesi'],
   ['paladyum','Paladyum','$/ons','Değerli Metal','Benzinli motor katalizörü; arz Rusya yoğunluklu, jeopolitik duyarlı'],
   ['bakir','Bakır','$/lb','Sanayi Metali','"Dr. Copper" — küresel büyüme barometresi; inşaat ve sanayi talebi'],
-  ['bugday','Buğday','$/kile','Tahıl','Gıda enflasyonu; un/ekmek zinciri, Türkiye önemli ithalatçı'],
-  ['misir','Mısır','$/kile','Tahıl','Yem girdisi → kanatlı/kırmızı et fiyatları; gıda TÜFE kanalı'],
-  ['soya','Soya','$/kile','Tahıl','Yem ve yağ girdisi; küresel tarım fiyat trendi'],
-  ['pamuk','Pamuk','$/lb','Yumuşak Emtia','Tekstil girdisi — Türkiye ihracatçısı; KOTON/YUNSA gibi hisselere etki'],
-  ['seker','Şeker','$/lb','Yumuşak Emtia','Gıda/içecek girdisi; şeker fiyat rejimi'],
-  ['kahve','Kahve','$/lb','Yumuşak Emtia','Küresel talep + iklim; perakende gıda maliyeti'],
+  ['bugday','Buğday','¢/kile','Tahıl','Gıda enflasyonu; un/ekmek zinciri, Türkiye önemli ithalatçı'],
+  ['misir','Mısır','¢/kile','Tahıl','Yem girdisi → kanatlı/kırmızı et fiyatları; gıda TÜFE kanalı'],
+  ['soya','Soya','¢/kile','Tahıl','Yem ve yağ girdisi; küresel tarım fiyat trendi'],
+  ['pamuk','Pamuk','¢/lb','Yumuşak Emtia','Tekstil girdisi — Türkiye ihracatçısı; KOTON/YUNSA gibi hisselere etki'],
+  ['seker','Şeker','¢/lb','Yumuşak Emtia','Gıda/içecek girdisi; şeker fiyat rejimi'],
+  ['kahve','Kahve','¢/lb','Yumuşak Emtia','Küresel talep + iklim; perakende gıda maliyeti'],
   ['kakao','Kakao','$/mt','Yumuşak Emtia','Çikolata/gıda girdisi; arz Batı Afrika yoğunluklu, iklim şoklarına açık']
 ];
 const EMTIA_GRUP=['Enerji','Değerli Metal','Sanayi Metali','Tahıl','Yumuşak Emtia'];
@@ -10990,7 +10991,9 @@ async function mbOzetCanli(){
      Küresel: FOMC (FOMC_2026) · ECB (ECB_TAKVIM, ECB resmî duyurusu) · BoJ (BOJ_TAKVIM, boj.or.jp) · makro-takvim.json yüksek etkili veriler
    Geçen 7 gün: politika kararı (seriden, §514) · not hamlesi · açıklanan bilançolar · yüksek etkili veriler. Piyasa: endeks arşivinden
    5 iş günü değişimi + CDS. Eski elle not kartın altında katlı durur. BOK'un 2026 takvimi birincil kaynaktan doğrulanamadığı için YOK. */
-const ECB_TAKVIM=['2026-10-29','2026-12-17'];   /* ECB basın duyurusu 24 Nis 2025 (Governing Council para politikası toplantıları) */
+const ECB_TAKVIM=['2026-10-29','2026-12-17',
+  /* §586: 2027 — ECB 30 Haz 2026 basın duyurusu; sekiz karar günü (Perşembe) */
+  '2027-02-04','2027-03-18','2027-04-29','2027-06-10','2027-07-22','2027-09-09','2027-10-28','2027-12-16'];   /* ECB basın duyurusu 24 Nis 2025 (Governing Council para politikası toplantıları) */
 const BOJ_TAKVIM=[['2026-10-29','2026-10-30'],['2026-12-17','2026-12-18'],['2027-01-21','2027-01-22'],['2027-03-17','2027-03-18'],
   ['2027-04-27','2027-04-28'],['2027-06-10','2027-06-11'],['2027-07-21','2027-07-22'],['2027-09-21','2027-09-22'],['2027-10-28','2027-10-29'],['2027-12-16','2027-12-17']];   /* boj.or.jp/en/mopo/mpmsche_minu */
 /* Sabit tarihli resmî tatiller (BIST/TCMB kapalı). Dinî bayramlar ay takvimine bağlı — doğrulanmadan YAZILMAZ (eklenecekse kaynakla). */
@@ -11813,7 +11816,12 @@ function politikaCanli(){
       const bugun=new Date().toISOString().slice(0,10);
       const sira=(typeof PPK_VARSAYILAN!=='undefined'?PPK_VARSAYILAN:[]).map(t=>t.tarih).filter(t=>t>=bugun).sort()[0];
       const siraT=sira? (+sira.slice(8,10))+' '+ay[+sira.slice(5,7)-1] : null;
-      $('polTag').textContent=(karar? trT(karar.tarih)+': '+(karar.bp>0?'+':'−')+Math.abs(karar.bp)+'BP → %'+trN(karar.yeni,0) : 'POLİTİKA %'+trN(p,2))+(siraT?' · SIRADAKİ '+siraT:'');
+      /* §586: etiket yalnız SON DEĞİŞİMİ yazıyordu (22 Eki) — arada 10 Ara toplantısı SABİT geçti, kart güncel olduğu halde
+         'eski' görünüyordu (bekçi 61 gün saydı). Son değişimden sonra toplantı yapıldıysa etiket o toplantıyla başlar. */
+      const kIso=karar? String(karar.tarih||'').replace(/^(\d{2})-(\d{2})-(\d{4}).*$/,'$3-$2-$1') : '';
+      const sonTop=(typeof PPK_VARSAYILAN!=='undefined'?PPK_VARSAYILAN:[]).map(t=>t.tarih).filter(t=>t<bugun && (!kIso||t>kIso)).sort().pop();
+      const sonTopT=sonTop? (+sonTop.slice(8,10))+' '+ay[+sonTop.slice(5,7)-1]+': SABİT %'+trN(p,0)+' · SON DEĞİŞİM ' : '';
+      $('polTag').textContent=sonTopT+(karar? trT(karar.tarih)+(sonTop?' ':': ')+(karar.bp>0?'+':'−')+Math.abs(karar.bp)+'BP'+(sonTop?'':' → %'+trN(karar.yeni,0)) : 'POLİTİKA %'+trN(p,2))+(siraT?' · SIRADAKİ '+siraT:'');
       $('polTag').title='Son karar politika faizi serisinin değiştiği son günden türetildi (EVDS3 '+K+')';
     }
     return o;

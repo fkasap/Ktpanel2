@@ -16219,3 +16219,14 @@ kontrolSira: yıl dönümü düzeltmesi (Şub tarihi Aralık'ta "geçti" sayıl�
 rezerv.json: 4 Ara ve 11 Ara haftaları (brüt 144,30 · net 35,18 · swap hariç 3,1 · swap stoku 32,08).
 BORÇ: ECB_TAKVIM 2027 tarihleri girilmedi (resmî takvim doğrulanmadı) — satır "2027 takvimi girilmedi" der.
 Sürüm 20261221a.
+
+## §586 — 22 Ara 2026 · dış tarama raporundan doğrulanan dört düzeltme
+1) market.js mod=ecb: HICP kalemleri KARIŞIK DÖNEM dönebiliyordu (manşet ICP arşivi 2025-12, çekirdek HICP 2026-11) —
+   biri taze akıştan geldiyse arşivden gelenler atılır. Zaman aşımının kendisi çözülmedi (ECB tarafı, aralıklı).
+2) ECB_TAKVIM'e 2027 (4 Şub · 18 Mar · 29 Nis · 10 Haz · 22 Tem · 9 Eyl · 28 Eki · 16 Ara) eklendi — "takvim bitti" kalkar.
+3) polTag: son değişimden sonra toplantı yapıldıysa etiket o toplantıyla başlar ("10 ARA: SABİT %36 · SON DEĞİŞİM 22 EKİ −100BP").
+   Bekçinin "Fonlama Rejimi 61 gündür güncellenmedi" uyarısı buradan geliyordu (etiketin İLK tarihine bakar).
+4) Emtia: buğday/mısır/soya ¢/kile, pamuk/şeker/kahve ¢/lb (Yahoo vadeli kotasyonu sent; etiket '$' idi).
+AÇIK (karar/girdi bekliyor): API bakiyesi (Ebu) · depo görünürlüğü · Enflasyon Patikası devri (senaryolar) ·
+PPK olasılıkları (2027 satırları yer tutucu) · SPK PYŞ kaynağı · GYO NAV 2026/09 · Alpha Vantage kotası.
+Sürüm 20261222a.
