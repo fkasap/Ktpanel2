@@ -617,7 +617,7 @@ async function ecbModu(req, res){
     /* §246e: kırılım SUNUCUDAN. Client'ın ECB fetch'i tarayıcı ortamına
        bağımlı (CORS/engelleyici) ve sahada iki gündür doğrulanamadı; Vercel
        çıkışı bu bağımlılıkların hiçbirine takılmaz. */
-    const [dfr, bilanco, manset, cekirdek, enerji, gida, hizmet, sanayi, bund, btp, oat] = await Promise.all([
+    let [dfr, bilanco, manset, cekirdek, enerji, gida, hizmet, sanayi, bund, btp, oat] = await Promise.all([
       cekCsv('FM','B.U2.EUR.4F.KR.DFR.LEV',3),
       cekCsv('ILM','W.U2.C.T000000.Z5.Z01',6),
       hicpCek('000000'), hicpCek('XEF000'), hicpCek('NRGY00'),
@@ -626,6 +626,11 @@ async function ecbModu(req, res){
       cekCsv('IRS','M.IT.L.L40.CI.0000.EUR.N.Z',3),  // İtalya 10Y
       cekCsv('IRS','M.FR.L.L40.CI.0000.EUR.N.Z',3)   // Fransa 10Y
     ]);
+    /* §586 (22 Ara): KARIŞIK DÖNEM YASAK. Yeni 'HICP' akışı bir kalemde zaman aşımına düşünce o kalem 'ICP' arşivine
+       (son 2025-12) düşüyor, ötekiler 2026-11 geliyordu: kart "manşet çekirdeğin altında" diye BİR YIL ARAYLA iki rakamı
+       kıyaslıyordu. Kural: kalemlerden biri taze akıştan geldiyse arşivden gelenler ATILIR (boş satır, yanlış kıyastan iyidir). */
+    { const H=[manset,cekirdek,enerji,gida,hizmet,sanayi]; if(H.some(x=>x&&x.akis==='HICP')){
+        const at=x=>(x&&x.akis!=='HICP')?null:x; manset=at(manset); cekirdek=at(cekirdek); enerji=at(enerji); gida=at(gida); hizmet=at(hizmet); sanayi=at(sanayi); } }
     if(req.query.debug) return res.status(200).json({ tani:TANI, ozet:{dfr:!!dfr, bilanco:!!bilanco, manset:!!manset, bund:!!bund, btp:!!btp, oat:!!oat} });
     if(!dfr||!bilanco||!manset) res.setHeader('Cache-Control', 's-maxage=120, stale-while-revalidate=120');   /* §553: eksik yanıt 3 saat saklanmasın */
     const seriler={};
