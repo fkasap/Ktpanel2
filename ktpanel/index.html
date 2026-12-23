@@ -183,6 +183,8 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 .arzTbl th:first-child{text-align:left}
 .arzTbl td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);white-space:nowrap}
 .arzTbl td:first-child{text-align:left;font-family:var(--sans)}
+/* §589 (23 Ara): Muhakeme › 'Ne kadarı fiyatlanmış' — EV/FAVÖK tablosu taşıyordu. .arzTbl hücreleri nowrap; uzun 'İleri (…)' etiketi tabloyu 729 px'e açıyor, 271 px'lik sütundan taşıyordu. Yalnız bu kartta ilk/son sütun ve başlık satır kırar. */
+#kararFiyat .arzTbl td:first-child,#kararFiyat .arzTbl td:last-child,#kararFiyat .arzTbl th{white-space:normal}#kararFiyat .arzTbl td,#kararFiyat .arzTbl th{padding-left:5px;padding-right:5px}#kararFiyat .arzTbl td:first-child{min-width:84px}#kararFiyat>div>div{min-width:0;overflow-x:auto}
 </style>
 </head>
 <body>
@@ -2082,7 +2084,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261223b"></script>
+<script src="/app.js?v=20261223c"></script>
 <script src="/ajan.js?v=20261027c"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden

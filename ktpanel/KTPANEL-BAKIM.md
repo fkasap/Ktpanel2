@@ -16256,3 +16256,8 @@ grfCizgi: veri eksiye inmiyorsa eksen 0'dan başlar; ay etiketleri Ocak'a hizal�
 Yerel test: kredi/NPL/enflasyon SENTETİK veriyle, toparlanma gerçek dosyayla; sayfa hatası 0. Canlı doğrulama yüklemeden sonra.
 SÖKME: #enfGrafikKart ve #tpGrafik satırları silinir; nplGrafik/krediGrafik fonksiyonları silinirse kartlar eski görünüme düşer.
 Sürüm 20261223b.
+
+## §589 — 23 Ara 2026 · Muhakeme EV/FAVÖK tablosu taşması
+.arzTbl hücreleri nowrap; 'İleri (3 gerçek + gerçekleşen 3Ç26 · …)' etiketi tabloyu 729 px'e açıp 271 px sütundan taşırıyordu (sayfa yatay kayıyordu: 1041/614).
+Düzeltme index.html CSS: yalnız #kararFiyat içinde ilk/son sütun ve başlık satır kırar; ızgara hücresi min-width:0. Canlıda geçici stil ile doğrulandı: tablo 271/271, sayfa taşması yok, Muhakeme'de başka taşan öğe yok.
+Sürüm 20261223c (k588 içeriğini de kapsar).
