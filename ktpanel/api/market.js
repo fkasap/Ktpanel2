@@ -110,6 +110,7 @@ async function fiyatModu(req, res){
   res.setHeader('Cache-Control', 's-maxage=180, stale-while-revalidate=600');
   const kodlar = String(req.query.kodlar||'').split(',').map(x=>x.trim().toUpperCase()).filter(Boolean).slice(0,200);
   if(!kodlar.length) return res.status(400).json({ ok:false, err:'kodlar boş' });
+  const ONCEKI={};
   const sonFiyat = async (kod) => {
     try{
       const url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(kod+'.IS')+'?interval=1d&range=1d';
@@ -119,7 +120,9 @@ async function fiyatModu(req, res){
       const res0=j&&j.chart&&j.chart.result&&j.chart.result[0];
       if(!res0) return null;
       const m=res0.meta||{};
-      if(typeof m.regularMarketPrice==='number') return m.regularMarketPrice;
+      /* §590: önceki kapanış da alınır (ısı haritası günlük değişimi). Yanıt GERİYE UYUMLU: 'fiyat' aynı, 'degisim' eklendi. */
+      const onc=(typeof m.chartPreviousClose==='number'&&m.chartPreviousClose>0)?m.chartPreviousClose:((typeof m.previousClose==='number'&&m.previousClose>0)?m.previousClose:null);
+      if(typeof m.regularMarketPrice==='number'){ if(onc) ONCEKI[kod]=onc; return m.regularMarketPrice; }
       const c=(((res0.indicators||{}).quote||[])[0]||{}).close||[];
       for(let i=c.length-1;i>=0;i--) if(typeof c[i]==='number'&&isFinite(c[i])) return c[i];
       return null;
@@ -129,7 +132,8 @@ async function fiyatModu(req, res){
   const out={}; let i=0;
   const isci=async()=>{ while(i<kodlar.length){ const k=i++; const v=await sonFiyat(kodlar[k]); if(v!=null) out[kodlar[k]]=+v.toFixed(2); } };
   await Promise.all(Array.from({length:Math.min(10,kodlar.length)}, isci));
-  return res.status(200).json({ ok:true, fiyat:out, tarih:new Date().toISOString().slice(0,10), adet:Object.keys(out).length });
+  const degisim={}; for(const k in out){ const o=ONCEKI[k]; if(o){ const d=(out[k]/o-1)*100; if(isFinite(d)&&Math.abs(d)<=25) degisim[k]=+d.toFixed(2); } }   /* ±%25 üstü: bölünme/bedelli günü — renklendirilmez */
+  return res.status(200).json({ ok:true, fiyat:out, degisim, tarih:new Date().toISOString().slice(0,10), adet:Object.keys(out).length });
 }
 
 
