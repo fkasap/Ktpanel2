@@ -1,14 +1,14 @@
 {
- "tarih": "2026-12-22",
+ "tarih": "2026-12-23",
  "guncelleme": "2026-12-23",
  "benchmark": {
   "k": "XU100",
   "ad": "BIST 100",
   "g": [
-   -1.52,
-   0.3,
-   -1.81,
-   -17.52
+   0.18,
+   2.26,
+   -1.4,
+   -15.04
   ]
  },
  "donemler": [
@@ -22,159 +22,159 @@
    "k": "XKMYA",
    "ad": "Kimya / Petrol",
    "g": [
-    -0.43,
-    6.27,
-    3.57,
-    -21.7
+    -0.91,
+    5.1,
+    2.4,
+    -21.01
    ]
   },
   {
    "k": "XGIDA",
    "ad": "Gıda / İçecek",
    "g": [
-    -2.17,
-    -3.79,
-    -6.1,
-    -23.97
+    -0.21,
+    -2.92,
+    -5.3,
+    -22.57
    ]
   },
   {
    "k": "XMANA",
    "ad": "Madencilik",
    "g": [
-    -1.01,
-    -1.18,
-    -4.23,
-    -25.74
+    -0.36,
+    0.5,
+    -3.91,
+    -24.51
    ]
   },
   {
    "k": "XUSIN",
    "ad": "Sınai",
    "g": [
-    -1.88,
-    -0.26,
-    -2.79,
-    -27.86
+    -0.82,
+    0.04,
+    -3.37,
+    -26.8
    ]
   },
   {
    "k": "XHOLD",
    "ad": "Holding",
    "g": [
-    -2.53,
-    -2.64,
-    -6.1,
-    -31.64
+    0.74,
+    -0.28,
+    -5.12,
+    -28.36
    ]
   },
   {
    "k": "XELKT",
    "ad": "Elektrik",
    "g": [
-    -1.22,
-    -2.48,
-    -5.06,
-    -22.71
+    -0.37,
+    -1.61,
+    -4.18,
+    -20.47
    ]
   },
   {
    "k": "XUHIZ",
    "ad": "Hizmetler",
    "g": [
-    -1.99,
-    -1.73,
-    -2.3,
-    -14.37
+    0.01,
+    0.81,
+    -0.97,
+    -11.93
    ]
   },
   {
    "k": "XILTM",
    "ad": "İletişim",
    "g": [
-    -2.84,
-    -1.79,
-    -11.82,
-    -21.12
+    -0.12,
+    0.78,
+    -12.06,
+    -20.4
    ]
   },
   {
    "k": "XINSA",
    "ad": "İnşaat",
    "g": [
-    -1.9,
-    -0.24,
-    -2.78,
-    -27.4
+    -0.92,
+    0.44,
+    -4.17,
+    -25.64
    ]
   },
   {
    "k": "XUTEK",
    "ad": "Teknoloji",
    "g": [
-    -0.13,
-    2.31,
-    6.97,
-    -11.73
+    -0.52,
+    4.21,
+    6.88,
+    -8.94
    ]
   },
   {
    "k": "XSGRT",
    "ad": "Sigorta",
    "g": [
-    -2.28,
-    -0.75,
-    -7.85,
-    -35.65
+    0.87,
+    -0.17,
+    -5.21,
+    -33.43
    ]
   },
   {
    "k": "XTRZM",
    "ad": "Turizm",
    "g": [
-    -1.5,
-    -4.83,
-    -11.4,
-    -26.7
+    0.91,
+    -1.64,
+    -8.25,
+    -23.17
    ]
   },
   {
    "k": "XGMYO",
    "ad": "GYO",
    "g": [
-    -3.99,
-    -4.98,
-    -12.71,
-    -27.99
+    -1.1,
+    -4.13,
+    -12.87,
+    -26.44
    ]
   },
   {
    "k": "XUMAL",
    "ad": "Mali",
    "g": [
-    -2.21,
-    -1.83,
-    -8.68,
-    -28.54
+    0.99,
+    0.74,
+    -7.57,
+    -24.92
    ]
   },
   {
    "k": "XBANK",
    "ad": "Banka",
    "g": [
-    -1.25,
-    1.68,
-    -10.57,
-    -15.88
+    1.92,
+    4.77,
+    -9.44,
+    -11.56
    ]
   }
  ],
  "capalar": {
-  "son": "2026-12-22",
-  "1G": "2026-12-21",
-  "1H": "2026-12-15",
-  "1A": "2026-11-20",
-  "3A": "2026-09-23"
+  "son": "2026-12-23",
+  "1G": "2026-12-22",
+  "1H": "2026-12-16",
+  "1A": "2026-11-23",
+  "3A": "2026-09-24"
  },
  "kaynak": "BIST resmi kapanislari (endeks-arsiv.json) — §333 otomatik",
  "not": "Yahoo 13 BIST sektor endeksine 1H/1A/3A serisi VERMIYOR (§115: 4 varyant denendi, hicbiri >=22 bar dondurmedi). 1G canli akar; 1H/1A/3A bu damgadan gelir. Rotasyon RS hesabi taban esleştirir (§114) — sektor damgaliysa benchmark da damgali kullanilir, karisik taban olmaz. §252t (10 Agu): capa tarihleri artik DOSYADA yazili (capalar alani) — hangi gune gore hesaplandigi sonradan sorgulanabilsin. 3A capasi 8 May HAFTA SONUNA denk geldi, en yakin islem gunu 11 May kullanildi."

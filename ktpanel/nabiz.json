@@ -1,10 +1,10 @@
 {
- "guncelleme": "2026-12-23T13:34:52.621Z",
+ "guncelleme": "2026-12-23T15:53:57.886Z",
  "_aciklama": "dosya → katmanının son BAŞARILI çalıştığı gün (TSİ). İçerik değişmese de yazılır; bekçi (saglik.mjs) \"otomasyon durdu\" kararında kullanır (§582).",
  "dosyalar": {
-  "xk100.json": "2026-12-22",
-  "xktum.json": "2026-12-22",
-  "xktmt.json": "2026-12-22",
+  "xk100.json": "2026-12-23",
+  "xktum.json": "2026-12-23",
+  "xktmt.json": "2026-12-23",
   "multiple.json": "2026-12-23",
   "track.json": "2026-12-23",
   "cds.json": "2026-12-23",
