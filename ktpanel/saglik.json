@@ -1,46 +1,46 @@
 {
- "guncelleme": "2026-12-22T21:28:22Z",
+ "guncelleme": "2026-12-23T07:44:03Z",
  "surum": "§547c",
- "sure_sn": 417,
+ "sure_sn": 399,
  "ozet": {
   "kritik": 0,
   "uyari": 2,
   "bilgi": 3,
-  "yeni": 0,
-  "duzelen": 0
+  "yeni": 1,
+  "duzelen": 1
  },
  "katmanlar": {
   "seriler": {
-   "sure": 9,
-   "not": "52 seri (app.js'ten keşfedildi)"
+   "sure": 8,
+   "not": "53 seri (app.js'ten keşfedildi)"
   },
   "dosyalar": {
-   "sure": 4,
+   "sure": 3,
    "not": "37 otomatik dosya izlendi · 12 elle güncellenen (otomasyon borcu)"
   },
   "kopruler": {
-   "sure": 104,
-   "not": "31 uç · 30 geçti"
+   "sure": 92,
+   "not": "31 uç · 29 geçti"
   },
   "tutarlilik": {
-   "sure": 7,
+   "sure": 4,
    "not": "2 kural"
   },
   "ekran": {
-   "sure": 293,
+   "sure": 292,
    "not": "38 sekme/alt sekme"
   }
  },
  "bulgular": [
   {
-   "id": "ekran:t18·Avrupa|HICP serisi alınamadı. ECB Data Portal yanıt vermiyor olabil",
+   "id": "kopruler:market · ECB (sunucu bacagı)",
    "seviye": "uyari",
-   "katman": "ekran",
-   "baslik": "t18·Avrupa: HICP serisi alınamadı. ECB Data Portal yanıt vermiyor olabilir.",
-   "ayrinti": "En az iki turdur ekranda.",
-   "ilk": "2026-12-22",
+   "katman": "kopruler",
+   "baslik": "market · ECB (sunucu bacagı) — hata",
+   "ayrinti": "The operation was aborted due to timeout",
+   "ilk": "2026-12-23",
    "gun": 0,
-   "yeni": false
+   "yeni": true
   },
   {
    "id": "kopruler:evds2 · ECB (HICP + GSYH)",
@@ -49,7 +49,7 @@
    "baslik": "evds2 · ECB (HICP + GSYH) — hata",
    "ayrinti": "The operation was aborted due to timeout",
    "ilk": "2026-12-21",
-   "gun": 1,
+   "gun": 2,
    "yeni": false
   },
   {
@@ -59,7 +59,7 @@
    "baslik": "Elle rakam envanteri: 1 eski etiketli kartta 1 rakamlı cümle",
    "ayrinti": "AVRUPA MEGA-CAP (1, 149g) — 60 günden eski ve ≥3 cümle olanlar uyarıya yükselir.",
    "ilk": "2026-10-26",
-   "gun": 57,
+   "gun": 58,
    "yeni": false
   },
   {
@@ -69,7 +69,7 @@
    "baslik": "Elle kart 149 gündür güncellenmedi (t18 · AVRUPA MEGA-CAP) · 1 rakamlı cümle",
    "ayrinti": "“FİYAT NOT 27 TEM (ARŞİV)” — elle yazılmış kart; olay geçti ya da etiket eskidi. Kart canlıya bağlanmalı ya da metin yenilenmeli. Örnek rakamlı cümle: “AVRUPA MEGA-CAP ASML €1.254 -3,2% · LVMH €368 -0,6% · SAP €187 -1,4% · Novo kr2”",
    "ilk": "2026-10-24",
-   "gun": 59,
+   "gun": 60,
    "yeni": false
   },
   {
@@ -79,11 +79,22 @@
    "baslik": "Elle kart 121 gündür güncellenmedi (t2 · HAFTALIK ARAŞTIRMA NOTU)",
    "ayrinti": "“24–30 AĞU · REPO REJİMİ DÖNDÜ” — elle yazılmış kart; olay geçti ya da etiket eskidi. Kart canlıya bağlanmalı ya da metin yenilenmeli.",
    "ilk": "2026-10-24",
-   "gun": 59,
+   "gun": 60,
    "yeni": false
   }
  ],
  "duzelen": [
+  {
+   "id": "ekran:t18·Avrupa|HICP serisi alınamadı. ECB Data Portal yanıt vermiyor olabil",
+   "seviye": "uyari",
+   "katman": "ekran",
+   "baslik": "t18·Avrupa: HICP serisi alınamadı. ECB Data Portal yanıt vermiyor olabilir.",
+   "ayrinti": "En az iki turdur ekranda.",
+   "ilk": "2026-12-22",
+   "gun": 0,
+   "yeni": false,
+   "duzeldi": "2026-12-23"
+  },
   {
    "id": "ekran:elle|etiket|FONLAMA REJİMİ",
    "seviye": "uyari",
@@ -195,17 +206,6 @@
    "duzeldi": "2026-12-21"
   },
   {
-   "id": "kopruler:market · ECB (sunucu bacagı)",
-   "seviye": "uyari",
-   "katman": "kopruler",
-   "baslik": "market · ECB (sunucu bacagı) — hata",
-   "ayrinti": "The operation was aborted due to timeout",
-   "ilk": "2026-12-21",
-   "gun": 0,
-   "yeni": true,
-   "duzeldi": "2026-12-21"
-  },
-  {
    "id": "ekran:elle|sıradaki|FONLAMA REJİMİ",
    "seviye": "uyari",
    "katman": "ekran",
@@ -251,15 +251,6 @@
   }
  ],
  "seriler": {
-  "TP.APIFON1.TOP": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "günlük",
-   "son": 373223,
-   "tarih": "2026-12-22",
-   "yas": 1,
-   "limit": 7
-  },
   "TP.APIFON4": {
    "rol": "birincil",
    "durum": "ok",
@@ -287,6 +278,15 @@
    "yas": 1,
    "limit": 7
   },
+  "TP.APIFON1.TOP": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "günlük",
+   "son": 373223,
+   "tarih": "2026-12-22",
+   "yas": 1,
+   "limit": 7
+  },
   "TP.BISPOLFAIZ.TUR": {
    "rol": "yedek",
    "durum": "ok",
@@ -297,53 +297,72 @@
    "limit": 98,
    "yy": -8.86
   },
-  "TP.BISTTLREF.ORAN": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "günlük",
-   "son": 38.9917,
-   "tarih": "2026-12-21",
-   "yas": 2,
-   "limit": 7
-  },
   "TP.ENFBEK.HBA12ENF": {
    "rol": "birincil",
    "durum": "ok",
    "siklik": "aylık",
-   "son": 43.24,
-   "tarih": "2026-11-01",
-   "yas": 52,
+   "son": 43.37,
+   "tarih": "2026-12-01",
+   "yas": 22,
    "limit": 98,
-   "yy": -17.23
-  },
-  "TP.ENFBEK.IYA12ENF": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "aylık",
-   "son": 31.7,
-   "tarih": "2026-11-01",
-   "yas": 52,
-   "limit": 98,
-   "yy": -11.2
-  },
-  "TP.ENFBEK.PKA12ENF": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "aylık",
-   "son": 24.04,
-   "tarih": "2026-11-01",
-   "yas": 52,
-   "limit": 98,
-   "yy": 2.34
+   "yy": -14.79
   },
   "TP.DK.USD.A.YTL": {
    "rol": "birincil",
    "durum": "ok",
    "siklik": "günlük",
-   "son": 51.3481,
+   "son": 51.3744,
+   "tarih": "2026-12-23",
+   "yas": 0,
+   "limit": 7
+  },
+  "TP.ENFBEK.IYA12ENF": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "aylık",
+   "son": 31.5,
+   "tarih": "2026-12-01",
+   "yas": 22,
+   "limit": 98,
+   "yy": -9.48
+  },
+  "TP.BISTTLREF.ORAN": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "günlük",
+   "son": 38.9911,
    "tarih": "2026-12-22",
    "yas": 1,
    "limit": 7
+  },
+  "TP.ENFBEK.PKA12ENF": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "aylık",
+   "son": 24.11,
+   "tarih": "2026-12-01",
+   "yas": 22,
+   "limit": 98,
+   "yy": 3.25
+  },
+  "TP.FE25.OKTG03": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "aylık",
+   "son": 140.86049,
+   "tarih": "2026-11-01",
+   "yas": 52,
+   "limit": 98,
+   "yy": 28.17
+  },
+  "TP.HPBITABLO5.1": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "haftalık",
+   "son": 399.817534,
+   "tarih": "2026-12-11",
+   "yas": 12,
+   "limit": 21
   },
   "TP.FG.J0": {
    "rol": "birincil",
@@ -356,11 +375,11 @@
    "yy": 30.65,
    "tarihsel": true
   },
-  "TP.HPBITABLO5.1": {
+  "TP.HPBITABLO5.12": {
    "rol": "birincil",
    "durum": "ok",
    "siklik": "haftalık",
-   "son": 399.817534,
+   "son": 553.777466,
    "tarih": "2026-12-11",
    "yas": 12,
    "limit": 21
@@ -374,24 +393,6 @@
    "yas": 12,
    "limit": 21
   },
-  "TP.HPBITABLO5.12": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "haftalık",
-   "son": 553.777466,
-   "tarih": "2026-12-11",
-   "yas": 12,
-   "limit": 21
-  },
-  "TP.HPBITABLO5.6": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "haftalık",
-   "son": -163.044,
-   "tarih": "2026-12-11",
-   "yas": 12,
-   "limit": 21
-  },
   "TP.IHRISICREV4.TT": {
    "rol": "birincil",
    "durum": "ok",
@@ -401,6 +402,15 @@
    "yas": 83,
    "limit": 98,
    "yy": 8.03
+  },
+  "TP.HPBITABLO5.6": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "haftalık",
+   "son": -163.044,
+   "tarih": "2026-12-11",
+   "yas": 12,
+   "limit": 21
   },
   "TP.ITHISICREV4.TT": {
    "rol": "birincil",
@@ -457,20 +467,20 @@
    "yas": 12,
    "limit": 21
   },
-  "TP.MKNETHAR.M7": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "haftalık",
-   "son": 298.41,
-   "tarih": "2026-12-11",
-   "yas": 12,
-   "limit": 21
-  },
   "TP.MKNETHAR.M8": {
    "rol": "birincil",
    "durum": "ok",
    "siklik": "haftalık",
    "son": -235.46,
+   "tarih": "2026-12-11",
+   "yas": 12,
+   "limit": 21
+  },
+  "TP.MKNETHAR.M7": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "haftalık",
+   "son": 298.41,
    "tarih": "2026-12-11",
    "yas": 12,
    "limit": 21
@@ -544,20 +554,20 @@
    "limit": 98,
    "yy": -20.11
   },
-  "TP.PY.P02.1H": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "günlük",
-   "son": 36,
-   "tarih": "2026-12-22",
-   "yas": 1,
-   "limit": 7
-  },
   "TP.PY.P01.ON": {
    "rol": "birincil",
    "durum": "ok",
    "siklik": "günlük",
    "son": 34.5,
+   "tarih": "2026-12-22",
+   "yas": 1,
+   "limit": 7
+  },
+  "TP.PY.P02.1H": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "günlük",
+   "son": 36,
    "tarih": "2026-12-22",
    "yas": 1,
    "limit": 7
@@ -570,6 +580,15 @@
    "tarih": "2026-12-22",
    "yas": 1,
    "limit": 7
+  },
+  "TP.TRY.MT01": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "haftalık",
+   "son": 43.44,
+   "tarih": "2026-12-11",
+   "yas": 12,
+   "limit": 21
   },
   "TP.SWAPTEKTAR.TOTALSTOKALIMYONLU": {
    "rol": "birincil",
@@ -585,24 +604,6 @@
    "durum": "ok",
    "siklik": "haftalık",
    "son": 44.04,
-   "tarih": "2026-12-11",
-   "yas": 12,
-   "limit": 21
-  },
-  "TP.TRY.MT03": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "haftalık",
-   "son": 42.89,
-   "tarih": "2026-12-11",
-   "yas": 12,
-   "limit": 21
-  },
-  "TP.TRY.MT01": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "haftalık",
-   "son": 43.44,
    "tarih": "2026-12-11",
    "yas": 12,
    "limit": 21
@@ -625,6 +626,15 @@
    "yas": 52,
    "limit": 98,
    "yy": 39.82
+  },
+  "TP.TRY.MT03": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "haftalık",
+   "son": 42.89,
+   "tarih": "2026-12-11",
+   "yas": 12,
+   "limit": 21
   },
   "TP.TUKFIY2025.07": {
    "rol": "birincil",
@@ -656,6 +666,16 @@
    "limit": 98,
    "yy": 28
   },
+  "TP.YURTICIUFE.C": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "aylık",
+   "son": 5924.16,
+   "tarih": "2026-11-01",
+   "yas": 52,
+   "limit": 98,
+   "yy": 29.14
+  },
   "TP.YURTICIUFE.B": {
    "rol": "birincil",
    "durum": "ok",
@@ -676,15 +696,15 @@
    "limit": 98,
    "yy": 26.64
   },
-  "TP.YURTICIUFE.C": {
+  "TP.YURTICIUFE.C24": {
    "rol": "birincil",
    "durum": "ok",
    "siklik": "aylık",
-   "son": 5924.16,
+   "son": 8348.02,
    "tarih": "2026-11-01",
    "yas": 52,
    "limit": 98,
-   "yy": 29.14
+   "yy": 29.36
   },
   "TP.YURTICIUFE.C20": {
    "rol": "birincil",
@@ -696,26 +716,6 @@
    "limit": 98,
    "yy": 38.45
   },
-  "TP.YURTICIUFE.C19": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "aylık",
-   "son": 16254.87,
-   "tarih": "2026-11-01",
-   "yas": 52,
-   "limit": 98,
-   "yy": 93.55
-  },
-  "TP.YURTICIUFE.C24": {
-   "rol": "birincil",
-   "durum": "ok",
-   "siklik": "aylık",
-   "son": 8348.02,
-   "tarih": "2026-11-01",
-   "yas": 52,
-   "limit": 98,
-   "yy": 29.36
-  },
   "TP.YURTICIUFE.C29": {
    "rol": "birincil",
    "durum": "ok",
@@ -725,6 +725,16 @@
    "yas": 52,
    "limit": 98,
    "yy": 17.19
+  },
+  "TP.YURTICIUFE.C19": {
+   "rol": "birincil",
+   "durum": "ok",
+   "siklik": "aylık",
+   "son": 16254.87,
+   "tarih": "2026-11-01",
+   "yas": 52,
+   "limit": 98,
+   "yy": 93.55
   },
   "TP.YURTICIUFE.D": {
    "rol": "birincil",
@@ -750,119 +760,119 @@
  "dosyalar": [
   {
    "dosya": "bilanco-tetik.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "bist-takvim.json",
    "son": "2026-12-10",
-   "isGunu": 8,
+   "isGunu": 9,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22",
+   "nabiz": "2026-12-23",
    "degismedi": true
   },
   {
    "dosya": "cds.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "degerleme.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "egri-dis.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "endeks-arsiv.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "endeks-uyeler.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "faktor-evren.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "fm-arsiv.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3
   },
   {
    "dosya": "fm-girdi.csv",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3
   },
   {
    "dosya": "fm-karne.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "fm-oto.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "fm-sektor.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "fm.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "fon-akis.json",
    "son": "2026-12-22",
-   "isGunu": 0,
+   "isGunu": 1,
    "ritim": 1,
    "limit": 3,
    "nabiz": "2026-12-22"
@@ -870,158 +880,158 @@
   {
    "dosya": "fon-arsiv.json",
    "son": "2026-12-22",
-   "isGunu": 0,
+   "isGunu": 1,
    "ritim": 1,
    "limit": 3,
    "nabiz": "2026-12-22"
   },
   {
    "dosya": "fon-portfoy.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "gyo-nav.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "hazine-sonuc.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "hazine-takvim.json",
    "son": "2026-12-01",
-   "isGunu": 15,
+   "isGunu": 16,
    "ritim": 22,
    "limit": 66
   },
   {
    "dosya": "hkma.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "kamu-yatirim.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "karar-model.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "katfon.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "kredi-notu.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "makro-takvim.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "multiple.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "risk.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "sec-tickers.json",
    "son": "2026-12-22",
-   "isGunu": 0,
+   "isGunu": 1,
    "ritim": 1.5,
    "limit": 5,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "sektor-surucu.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "sektor.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "toparlanma.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "track.json",
    "son": "2026-12-22",
-   "isGunu": 0,
+   "isGunu": 1,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "vap-fon-akis.json",
-   "son": "2026-12-22",
+   "son": "2026-12-23",
    "isGunu": 0,
    "ritim": 1,
    "limit": 3,
-   "nabiz": "2026-12-22"
+   "nabiz": "2026-12-23"
   },
   {
    "dosya": "xk100.json",
    "son": "2026-12-22",
-   "isGunu": 0,
+   "isGunu": 1,
    "ritim": 1,
    "limit": 3,
    "nabiz": "2026-12-22"
@@ -1029,7 +1039,7 @@
   {
    "dosya": "xktmt.json",
    "son": "2026-12-22",
-   "isGunu": 0,
+   "isGunu": 1,
    "ritim": 1,
    "limit": 3,
    "nabiz": "2026-12-22"
@@ -1037,7 +1047,7 @@
   {
    "dosya": "xktum.json",
    "son": "2026-12-22",
-   "isGunu": 0,
+   "isGunu": 1,
    "ritim": 1,
    "limit": 3,
    "nabiz": "2026-12-22"
@@ -1053,25 +1063,25 @@
   {
    "dosya": "yevren.json",
    "son": "2026-08-03",
-   "gun": 141,
+   "gun": 142,
    "bot": 0
   },
   {
    "dosya": "pyssektor.json",
    "son": "2026-08-25",
-   "gun": 119,
+   "gun": 120,
    "bot": 0
   },
   {
    "dosya": "inceleme-ai.json",
    "son": "2026-08-28",
-   "gun": 116,
+   "gun": 117,
    "bot": 0
   },
   {
    "dosya": "kap-arsiv-oncelik.json",
    "son": "2026-10-25",
-   "gun": 58,
+   "gun": 59,
    "bot": 1
   },
   {
@@ -1121,187 +1131,187 @@
   {
    "ad": "market · küresel endeksler",
    "sonuc": "GECTI",
-   "ms": 1576,
+   "ms": 1006,
    "not": ""
   },
   {
    "ad": "market · toplu fiyat",
    "sonuc": "GECTI",
-   "ms": 311,
+   "ms": 359,
    "not": ""
   },
   {
    "ad": "market · SEKTÖR serisi (RS tabanı)",
    "sonuc": "GECTI",
-   "ms": 1323,
+   "ms": 895,
    "not": ""
   },
   {
    "ad": "market · Avrupa mega-cap",
    "sonuc": "GECTI",
-   "ms": 681,
+   "ms": 762,
    "not": ""
   },
   {
    "ad": "market · FRED (ABD tahvil)",
    "sonuc": "GECTI",
-   "ms": 1107,
+   "ms": 698,
    "not": ""
   },
   {
    "ad": "market · ECB (sunucu bacagı)",
-   "sonuc": "GECTI",
-   "ms": 25455,
-   "not": ""
-  },
-  {
-   "ad": "market · BoJ",
-   "sonuc": "GECTI",
-   "ms": 1910,
-   "not": ""
-  },
-  {
-   "ad": "market · HKMA",
-   "sonuc": "GECTI",
-   "ms": 1014,
-   "not": ""
-  },
-  {
-   "ad": "evds2 · TÜFE endeksi",
-   "sonuc": "GECTI",
-   "ms": 1175,
-   "not": ""
-  },
-  {
-   "ad": "evds2 · getiri eğrisi (DİBS)",
-   "sonuc": "GECTI",
-   "ms": 3323,
-   "not": ""
-  },
-  {
-   "ad": "evds2 · getiri eğrisi (sukuk)",
-   "sonuc": "GECTI",
-   "ms": 3375,
-   "not": ""
-  },
-  {
-   "ad": "evds2 · TLREF",
-   "sonuc": "GECTI",
-   "ms": 552,
-   "not": ""
-  },
-  {
-   "ad": "evds2 · kart harcamaları",
-   "sonuc": "GECTI",
-   "ms": 1114,
-   "not": ""
-  },
-  {
-   "ad": "evds2 · rezerv",
-   "sonuc": "GECTI",
-   "ms": 894,
-   "not": ""
-  },
-  {
-   "ad": "evds2 · yabancı akış",
-   "sonuc": "GECTI",
-   "ms": 389,
-   "not": ""
-  },
-  {
-   "ad": "evds2 · ECB (HICP + GSYH)",
    "sonuc": "HATA",
    "ms": 30000,
    "not": "The operation was aborted due to timeout"
   },
   {
+   "ad": "market · BoJ",
+   "sonuc": "GECTI",
+   "ms": 1718,
+   "not": ""
+  },
+  {
+   "ad": "market · HKMA",
+   "sonuc": "GECTI",
+   "ms": 1129,
+   "not": ""
+  },
+  {
+   "ad": "evds2 · TÜFE endeksi",
+   "sonuc": "GECTI",
+   "ms": 1332,
+   "not": ""
+  },
+  {
+   "ad": "evds2 · getiri eğrisi (DİBS)",
+   "sonuc": "GECTI",
+   "ms": 3139,
+   "not": ""
+  },
+  {
+   "ad": "evds2 · getiri eğrisi (sukuk)",
+   "sonuc": "GECTI",
+   "ms": 3510,
+   "not": ""
+  },
+  {
+   "ad": "evds2 · TLREF",
+   "sonuc": "GECTI",
+   "ms": 574,
+   "not": ""
+  },
+  {
+   "ad": "evds2 · kart harcamaları",
+   "sonuc": "GECTI",
+   "ms": 1371,
+   "not": ""
+  },
+  {
+   "ad": "evds2 · rezerv",
+   "sonuc": "GECTI",
+   "ms": 415,
+   "not": ""
+  },
+  {
+   "ad": "evds2 · yabancı akış",
+   "sonuc": "GECTI",
+   "ms": 414,
+   "not": ""
+  },
+  {
+   "ad": "evds2 · ECB (HICP + GSYH)",
+   "sonuc": "HATA",
+   "ms": 30001,
+   "not": "The operation was aborted due to timeout"
+  },
+  {
    "ad": "kap · bildirim akışı",
    "sonuc": "GECTI",
-   "ms": 1452,
+   "ms": 740,
    "not": ""
   },
   {
    "ad": "kap · sukuk akışı",
    "sonuc": "GECTI",
-   "ms": 2372,
+   "ms": 1097,
    "not": ""
   },
   {
    "ad": "katfon · TEFAS",
    "sonuc": "GECTI",
-   "ms": 639,
+   "ms": 218,
    "not": ""
   },
   {
    "ad": "tefas · AUM/pay (mod=gnl)",
    "sonuc": "GECTI",
-   "ms": 1243,
+   "ms": 732,
    "not": ""
   },
   {
    "ad": "edgar · ABD bilanço (§398)",
    "sonuc": "GECTI",
-   "ms": 1055,
+   "ms": 885,
    "not": ""
   },
   {
    "ad": "tcmb · TR 5Y CDS",
    "sonuc": "GECTI",
-   "ms": 8978,
+   "ms": 465,
    "not": ""
   },
   {
    "ad": "tcmb · kurlar",
    "sonuc": "GECTI",
-   "ms": 3434,
+   "ms": 3413,
    "not": ""
   },
   {
    "ad": "data · bulut depo (KV)",
    "sonuc": "GECTI",
-   "ms": 822,
+   "ms": 292,
    "not": ""
   },
   {
    "ad": "ajanktp · KV sağlık",
    "sonuc": "GECTI",
-   "ms": 719,
+   "ms": 237,
    "not": ""
   },
   {
    "ad": "usnews · AV haber akışı",
    "sonuc": "GECTI",
-   "ms": 1382,
+   "ms": 644,
    "not": ""
   },
   {
    "ad": "usnews · Finnhub kazanç",
    "sonuc": "GECTI",
-   "ms": 1185,
+   "ms": 540,
    "not": ""
   },
   {
    "ad": "usnews · kripto",
    "sonuc": "GECTI",
-   "ms": 319,
+   "ms": 328,
    "not": ""
   },
   {
    "ad": "bddk · panel",
    "sonuc": "GECTI",
-   "ms": 1723,
+   "ms": 1199,
    "not": ""
   },
   {
    "ad": "bddk · sahiplik",
    "sonuc": "GECTI",
-   "ms": 3511,
+   "ms": 3099,
    "not": ""
   },
   {
    "ad": "dosya · fon-akis.json",
    "sonuc": "GECTI",
-   "ms": 209,
+   "ms": 227,
    "not": ""
   }
  ],
@@ -1323,9 +1333,7 @@
    "t10·FIX INCOME › İhraç Takvimi": [],
    "t15·COMMODITY": [],
    "t16·Asya-Pasifik": [],
-   "t18·Avrupa": [
-    "HICP serisi alınamadı. ECB Data Portal yanıt vermiyor olabilir."
-   ],
+   "t18·Avrupa": [],
    "t17·ABD": [],
    "t7·Haberler": [],
    "t27·Sektörel Veriler": [],
@@ -1629,6 +1637,11 @@
   },
   {
    "tarih": "2026-12-22",
+   "kritik": 0,
+   "uyari": 2
+  },
+  {
+   "tarih": "2026-12-23",
    "kritik": 0,
    "uyari": 2
   }
