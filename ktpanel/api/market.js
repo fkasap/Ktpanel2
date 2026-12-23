@@ -621,15 +621,22 @@ async function ecbModu(req, res){
     /* §246e: kırılım SUNUCUDAN. Client'ın ECB fetch'i tarayıcı ortamına
        bağımlı (CORS/engelleyici) ve sahada iki gündür doğrulanamadı; Vercel
        çıkışı bu bağımlılıkların hiçbirine takılmaz. */
-    let [dfr, bilanco, manset, cekirdek, enerji, gida, hizmet, sanayi, bund, btp, oat] = await Promise.all([
-      cekCsv('FM','B.U2.EUR.4F.KR.DFR.LEV',3),
-      cekCsv('ILM','W.U2.C.T000000.Z5.Z01',6),
-      hicpCek('000000'), hicpCek('XEF000'), hicpCek('NRGY00'),
-      hicpCek('FOOD00'), hicpCek('SERV00'), hicpCek('IGXE00'),
-      cekCsv('IRS','M.DE.L.L40.CI.0000.EUR.N.Z',3),  // Almanya 10Y (Maastricht, aylık)
-      cekCsv('IRS','M.IT.L.L40.CI.0000.EUR.N.Z',3),  // İtalya 10Y
-      cekCsv('IRS','M.FR.L.L40.CI.0000.EUR.N.Z',3)   // Fransa 10Y
-    ]);
+    /* §591 (23 Ara): 11 İSTEK AYNI ANDA → ÜÇERLİ. Canlı tanı (debug=1): eşzamanlı 11 istekten ilk 3'ü 200 döndü, kalan 8'i 8 sn'de
+       zaman aşımına düştü — ECB portalı aynı anda yaklaşık üç bağlantıya yanıt veriyor (evds2.js §275b aynı dersi Ağustos'ta almıştı).
+       Sıra korunur; üçerli gruplar art arda çekilir. Toplam süre Vercel bütçesinin içinde kalır. */
+    const ISLER=[
+      ()=>cekCsv('FM','B.U2.EUR.4F.KR.DFR.LEV',3),
+      ()=>cekCsv('ILM','W.U2.C.T000000.Z5.Z01',6),
+      ()=>hicpCek('000000'), ()=>hicpCek('XEF000'), ()=>hicpCek('NRGY00'),
+      ()=>hicpCek('FOOD00'), ()=>hicpCek('SERV00'), ()=>hicpCek('IGXE00'),
+      ()=>cekCsv('IRS','M.DE.L.L40.CI.0000.EUR.N.Z',3),  // Almanya 10Y (Maastricht, aylık)
+      ()=>cekCsv('IRS','M.IT.L.L40.CI.0000.EUR.N.Z',3),  // İtalya 10Y
+      ()=>cekCsv('IRS','M.FR.L.L40.CI.0000.EUR.N.Z',3)   // Fransa 10Y
+    ];
+    const SON=new Array(ISLER.length).fill(null);
+    const BAS=Date.now();   /* işlev bütçesi 45 sn: 28 sn'yi geçtiyse kalan gruplar denenmez (eksik yanıt, zaman aşımından iyidir) */
+    for(let b=0;b<ISLER.length;b+=3){ if(Date.now()-BAS>28000){ TANI.push({asama:'butce',atlanan:ISLER.length-b}); break; } const dilim=ISLER.slice(b,b+3); const r=await Promise.all(dilim.map(f=>f().catch(()=>null))); r.forEach((x,k)=>{ SON[b+k]=x; }); }
+    let [dfr, bilanco, manset, cekirdek, enerji, gida, hizmet, sanayi, bund, btp, oat] = SON;
     /* §586 (22 Ara): KARIŞIK DÖNEM YASAK. Yeni 'HICP' akışı bir kalemde zaman aşımına düşünce o kalem 'ICP' arşivine
        (son 2025-12) düşüyor, ötekiler 2026-11 geliyordu: kart "manşet çekirdeğin altında" diye BİR YIL ARAYLA iki rakamı
        kıyaslıyordu. Kural: kalemlerden biri taze akıştan geldiyse arşivden gelenler ATILIR (boş satır, yanlış kıyastan iyidir). */

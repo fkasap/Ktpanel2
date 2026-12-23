@@ -153,9 +153,12 @@ async function ecbModu(req, res){
       const u = 'https://data-api.ecb.europa.eu/service/data/' + yol
         + '?lastNObservations=' + n + '&format=jsondata';
       const r = await fetch(u, { headers:{ 'Accept':'application/json' }, signal: AbortSignal.timeout(20000) });
-      if(!r.ok){ hata.push(ad + ':HTTP' + r.status); return; }
+      /* §591 (23 Ara): burada 'return' vardı — döngünün içinden İŞLEYİCİDEN çıkıyor, yanıt hiç gönderilmiyordu; tek bir seri
+         HTTP hatası ya da boş dönünce istek askıda kalıp istemcide 'operation was aborted due to timeout' oluyordu (bekçinin
+         'evds2 · ECB (HICP + GSYH) — hata' uyarısı). Doğrusu: o seriyi atla, ötekilere devam et. */
+      if(!r.ok){ hata.push(ad + ':HTTP' + r.status); continue; }
       const seri = coz(await r.json());
-      if(!seri || !seri.length){ hata.push(ad + ':boş'); return; }
+      if(!seri || !seri.length){ hata.push(ad + ':boş'); continue; }
       const son = seri[seri.length-1], onc = seri.length > 1 ? seri[seri.length-2] : null;
       sonuc[ad] = { ad:aciklama, deger:son[1], tarih:son[0],
         onceki: onc ? onc[1] : null,
