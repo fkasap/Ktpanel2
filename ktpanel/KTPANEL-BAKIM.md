@@ -16245,3 +16245,14 @@ Ayrıca: BOK satırı %3,00 → %3,25 (26 Kas artırımı tabloda işlenmemişti
 SÖKME: index.html'de #rezervGrafik, #mbGrafik, #fonGrafik satırları silinir; init listesinden 'Grafik katmanı' çıkarılır;
 stresGrafik fonksiyonu silinirse stres kartı kendiliğinden eski tabloya döner.
 Sürüm 20261223a.
+
+## §588 — 23 Ara 2026 · GRAFİK KATMANI 2. grup
+5) Kredi büyümesi (Makro › Bankacılık, #nplKredi): tablo üstüne 8 haftalık büyüme çubukları + TCMB sınır çizgisi (krediGrafik).
+6) NPL kırılımı (#nplBody): eski mini grafik (iki seri tek kutuda, farklı ölçek) yerine dört küçük panel — toplam, kart, ihtiyaç, ticari (nplGrafik).
+7) Enflasyon (Makro › Enflasyon, yeni kart #enfGrafikKart): TÜFE, çekirdek B, Yİ-ÜFE yıllık %, 24 ay; EVDS endekslerinden hesaplanır
+   (TP.TUKFIY2025.GENEL · TP.FE25.OKTG03 · TP.YURTICIUFE.BE36). Okuma cümlesi TÜFE−ÜFE makasını yazar.
+8) Toparlanma (Piyasa, #tpGrafik): üç aşama kutusu + genişlik çizgisi (50g üstü ve 6A dip, toparlanma.json).
+grfCizgi: veri eksiye inmiyorsa eksen 0'dan başlar; ay etiketleri Ocak'a hizalı.
+Yerel test: kredi/NPL/enflasyon SENTETİK veriyle, toparlanma gerçek dosyayla; sayfa hatası 0. Canlı doğrulama yüklemeden sonra.
+SÖKME: #enfGrafikKart ve #tpGrafik satırları silinir; nplGrafik/krediGrafik fonksiyonları silinirse kartlar eski görünüme düşer.
+Sürüm 20261223b.

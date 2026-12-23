@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261223a';
+const KTP_SURUM = '20261223b';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -4606,7 +4606,8 @@ async function nplInit(){
     kutu('TAKİPTEKİ TUTAR',trN(J.takip,0)+' mlr ₺','hafta '+(J.haftalikArtis>=0?'+':'−')+trN(Math.abs(J.haftalikArtis),1)+' mlr ₺'+(J.artis13Ort!=null?' · 13h ort. '+trN(J.artis13Ort,1):''))+
     kutu('13 HAFTALIK BÜYÜME (YILLIKLANDIRILMIŞ)',(J.buyume13Yillik!=null?'%'+trN(J.buyume13Yillik,0):'—')+' <span class="thin" style="font-size:10px">takip</span>','kredi '+(J.krediBuyume13Yillik!=null?'%'+trN(J.krediBuyume13Yillik,0):'—')+' — takip krediden hızlı büyüyorsa oran payda etkisiyle değil gerçek bozulmayla yükselir')+'</div>';
   /* mini grafik: toplam + kart */
-  const S=J.seri||[]; if(S.length>8){ const W=640,Hh=70,pad=4; const ciz=(f,renk)=>{ const v=S.map(x=>x[f]).filter(x=>x!=null); if(v.length<2) return ''; const mn=Math.min(...v),mx=Math.max(...v),ar=(mx-mn)||1;
+  const S=J.seri||[]; const nplG=(S.length>8&&typeof nplGrafik==='function')?nplGrafik(S):'';   /* §588: küçük çoklu grafik; yoksa eski mini grafik */
+  if(nplG) h+=nplG; else if(S.length>8){ const W=640,Hh=70,pad=4; const ciz=(f,renk)=>{ const v=S.map(x=>x[f]).filter(x=>x!=null); if(v.length<2) return ''; const mn=Math.min(...v),mx=Math.max(...v),ar=(mx-mn)||1;
       const pts=S.map((x,i)=>x[f]==null?null:(pad+i*(W-2*pad)/(S.length-1)).toFixed(1)+','+(Hh-pad-(x[f]-mn)/ar*(Hh-2*pad)).toFixed(1)).filter(Boolean).join(' ');
       return '<polyline fill="none" stroke="'+renk+'" stroke-width="1.6" points="'+pts+'"/>'; };
     h+='<div style="margin:2px 0 8px"><svg viewBox="0 0 '+W+' '+Hh+'" style="width:100%;height:70px" preserveAspectRatio="none" role="img" aria-label="Takip oranı son '+S.length+' hafta">'+ciz('toplam','var(--down)')+ciz('kart','#E8933B')+'</svg>'+
@@ -4623,7 +4624,7 @@ async function nplInit(){
      (sınır banka bazında uygulanır; burada SEKTÖR toplamı gösterilir — sınıra yakınlık, kuralın ne kadar bağlayıcı olduğunun ölçüsüdür). */
   const ke=$('nplKredi'); if(ke&&J.krediler&&J.krediler.length){
     const yz=(v,d)=>v==null?'<span class="thin">—</span>':'<span class="'+(v>0?'up':v<0?'down':'thin')+'">'+(v>0?'+':v<0?'−':'')+'%'+trN(Math.abs(v),d==null?1:d)+'</span>';
-    ke.innerHTML='<div style="overflow-x:auto"><table aria-label="Kredi ivmesi"><thead><tr><th>Defter</th><th class="num">Stok (mlr ₺)</th><th class="num">8 hafta</th><th class="num">TCMB sınırı (8h)</th><th class="num">Sınırın kullanımı</th><th class="num">13 hafta yıllıkl.</th><th class="num">Yıllık</th></tr></thead><tbody>'+
+    ke.innerHTML=((typeof krediGrafik==='function')?krediGrafik(J.krediler):'')+'<div style="overflow-x:auto"><table aria-label="Kredi ivmesi"><thead><tr><th>Defter</th><th class="num">Stok (mlr ₺)</th><th class="num">8 hafta</th><th class="num">TCMB sınırı (8h)</th><th class="num">Sınırın kullanımı</th><th class="num">13 hafta yıllıkl.</th><th class="num">Yıllık</th></tr></thead><tbody>'+
       J.krediler.map(x=>{ const kul=(x.sinir&&x.b8!=null)?Math.round(x.b8/x.sinir*100):null; return '<tr'+(x.k==='toplam'?' style="font-weight:600"':'')+'><td>'+esc(x.ad)+'</td><td class="num">'+trN(x.stok,0)+'</td><td class="num">'+yz(x.b8)+'</td><td class="num thin">'+(x.sinir?'%'+trN(x.sinir,1):'—')+'</td><td class="num">'+(kul==null?'<span class="thin">—</span>':'<span style="color:'+(kul>=90?'var(--down)':kul>=60?'#E8933B':'var(--muted)')+'">%'+kul+'</span>')+'</td><td class="num">'+yz(x.b13y,0)+'</td><td class="num">'+yz(x.yy,0)+'</td></tr>'; }).join('')+'</tbody></table></div>'+
       '<div class="note" style="margin-top:8px;font-size:10.5px"><b>Okuma:</b> Kredi stokundaki büyüme hızı, iç talebin ve banka kârının öncü göstergesidir; yıllık enflasyonun altında büyüyen defter reel olarak küçülüyor demektir. <b>8 hafta</b> sütunu TCMB\'nin büyüme sınırlarının ölçüsüdür (11 Kas 2026: ihtiyaç ve taşıt %3,5 · KOBİ TL %5,5). Sınır banka bazındadır; sektör toplamı sınırın %90\'ını aşıyorsa kural bağlayıcıdır ve bir sonraki gevşeme doğrudan hacme dönüşür, %60\'ın altındaysa kredi talebi zaten zayıftır — gevşeme etkisiz kalır. %100\'ün üstü mümkündür: sınır banka bazındadır ve muaf kalemler (ihracat, yatırım, tarım, kamu; ihtiyaç satırında KMH) sektör toplamına dahildir. '+
       '<span class="thin">Toplam ve ticari satırları YP krediyi TL karşılığıyla içerir; kur artışı bu satırları şişirir. Tüketici satırları TL\'dir, kur etkisi yoktur. Yurt içi şubeler.</span></div>'; }
@@ -9297,7 +9298,8 @@ async function boot(){
     ['Risk barometresi ek veriler', ()=>setTimeout(riskBaroEkYukle,2000)],
     ['Toparlanma monitörü', ()=>setTimeout(toparlanmaInit,2600)],   /* §530 */
     ['Stres termometresi', ()=>setTimeout(stresInit,5200)],
-    ['Grafik katmanı', ()=>setTimeout(grafikInit,3600)],   /* §587 */   /* §578 */
+    ['Grafik katmanı', ()=>setTimeout(grafikInit,3600)],   /* §587 */
+    ['Grafik katmanı 2', ()=>setTimeout(grafikInit2,4400)],   /* §588 */   /* §578 */
     ['Taktik duruş modeli (kurallı)', ()=>setTimeout(taktikModel,4500)],
     /* §353 YARIŞ DURUMU (20 Ağu, canlı): boot PARALEL koşuyor (§310) ve
        takvimSatirlari (§245) elle satırları YENİDEN YAZIYOR. makroTakvimRender
@@ -14949,13 +14951,13 @@ function grfCizgi(el,o){
   const hep=[]; S.forEach(s=>s.pts.forEach(p=>hep.push(p))); if(o.bant){ o.bant.alt.forEach(p=>hep.push(p)); o.bant.ust.forEach(p=>hep.push(p)); }
   const x0=o.x0!=null?o.x0:Math.min.apply(null,hep.map(p=>p[0])), x1=o.x1!=null?o.x1:Math.max.apply(null,hep.map(p=>p[0]));
   let y0=Math.min.apply(null,hep.map(p=>p[1])), y1=Math.max.apply(null,hep.map(p=>p[1])); if(o.sifir){ y0=Math.min(y0,0); y1=Math.max(y1,0); }
-  const ad=grfAdim(y0,y1); y0=Math.floor((y0-ad*0.15)/ad)*ad; y1=Math.ceil((y1+ad*0.15)/ad)*ad;
+  const ad=grfAdim(y0,y1); y0=(o.sifir&&y0>=0)?0:Math.floor((y0-ad*0.15)/ad)*ad; y1=Math.ceil((y1+ad*0.15)/ad)*ad;   /* §588: veri eksiye inmiyorsa eksen 0'dan başlar */
   const X=t=>m.l+(t-x0)/((x1-x0)||1)*(W-m.l-m.r), Y=v=>m.t+(y1-v)/((y1-y0)||1)*(H-m.t-m.b), fmt=o.fmt||(v=>trN(v,0));
   const yol=(pts,adim)=>{ let d=''; pts.forEach((p,i)=>{ const x=X(Math.max(x0,p[0])).toFixed(1), y=Y(p[1]).toFixed(1); d+= i===0?('M'+x+','+y):(adim?('H'+x+'V'+y):('L'+x+','+y)); }); if(adim) d+='H'+X(x1).toFixed(1); return d; };
   let g='';
   for(let v=y0; v<=y1+ad*1e-6; v+=ad){ const y=Y(v).toFixed(1); g+='<line class="'+(o.sifir&&Math.abs(v)<ad*1e-6?'sifir':'ek')+'" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(m.l-5)+'" y="'+(+y+3)+'" text-anchor="end">'+fmt(v)+'</text>'; }
   { const d=new Date(x0); let a=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)); const ayS=(x1-x0)/(30.4*864e5), atla=ayS>14?3:ayS>7?2:1; let k=0;
-    while(+a<=x1){ if(k%atla===0){ const x=X(+a).toFixed(1); g+='<line class="ek" x1="'+x+'" x2="'+x+'" y1="'+(H-m.b)+'" y2="'+(H-m.b+3)+'"/><text x="'+x+'" y="'+(H-6)+'" text-anchor="middle">'+GRF_AY[a.getUTCMonth()]+(a.getUTCMonth()===0?' '+String(a.getUTCFullYear()).slice(2):'')+'</text>'; } k++; a=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+1,1)); } }
+    while(+a<=x1){ if(a.getUTCMonth()%atla===0){ const x=X(+a).toFixed(1); g+='<line class="ek" x1="'+x+'" x2="'+x+'" y1="'+(H-m.b)+'" y2="'+(H-m.b+3)+'"/><text x="'+x+'" y="'+(H-6)+'" text-anchor="middle">'+GRF_AY[a.getUTCMonth()]+(a.getUTCMonth()===0?' '+String(a.getUTCFullYear()).slice(2):'')+'</text>'; } k++; a=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+1,1)); } }
   if(o.bant){ const u=o.bant.ust, a=o.bant.alt; let d=''; u.forEach((p,i)=>{ const x=X(Math.max(x0,p[0])).toFixed(1), y=Y(p[1]).toFixed(1); d+=i?('H'+x+'V'+y):('M'+x+','+y); }); d+='H'+X(x1).toFixed(1);
     const ar=a.slice().reverse(); d+='V'+Y(ar[0][1]).toFixed(1); ar.forEach((p,i)=>{ const x=X(Math.max(x0,p[0])).toFixed(1); d+='H'+x; if(ar[i+1]) d+='V'+Y(ar[i+1][1]).toFixed(1); }); d+='Z';
     g+='<path d="'+d+'" style="fill:var(--muted);opacity:.13"/>'; }
@@ -15065,3 +15067,68 @@ async function fonGrafik(){
   grfCizgi(document.getElementById('fonGrafikS'),{seriler,bant,x0,x1,h:210,sag:96,baslik:'Fonlama koridoru',fmt:v=>'%'+trN(v,v%1?2:1)});
 }
 function grafikInit(){ try{ mbGrafik(); }catch(e){} rezervGrafik().catch(()=>{}); fonGrafik().catch(()=>{}); }
+
+/* ═══ §588 (23 Ara 2026) GRAFİK KATMANI · 2. grup — kredi büyümesi · NPL kırılımı · enflasyon · toparlanma. Veri kaynağı değişmedi.
+   SÖKME: index.html'de #enfGrafikKart ve #tpGrafik silinir; nplInit içindeki nplGrafik / krediGrafik çağrıları fonksiyon yoksa kendiliğinden eski görünüme düşer. ═══ */
+/* ── 5 · KREDİ BÜYÜMESİ: 8 haftalık büyüme çubuğu; TCMB sınırı olan defterde sınır çizgisi. Tek ölçek (%). ── */
+function krediGrafik(K){
+  const L=(K||[]).filter(x=>x.b8!=null&&isFinite(x.b8)); if(L.length<2) return '';
+  const mx=Math.max.apply(null,L.map(x=>Math.max(x.b8,x.sinir||0,0)))*1.12||1, mn=Math.min(0,Math.min.apply(null,L.map(x=>x.b8))), ar=mx-mn, P=v=>((v-mn)/ar*100).toFixed(1);
+  return '<div class="grfBas">8 haftalık kredi büyümesi ve TCMB sınırı <span class="thin" style="font-weight:400">(% · sektör toplamı)</span></div>'+
+    '<div class="grfLej"><span><i style="background:var(--g1)"></i>8 haftalık büyüme</span><span><i style="background:var(--text);width:3px"></i>TCMB büyüme sınırı (olan defterlerde)</span></div>'+
+    '<div class="strG" style="grid-template-columns:150px 1fr 170px;margin-bottom:8px">'+L.map(x=>{ const kul=(x.sinir&&x.b8>0)?Math.round(x.b8/x.sinir*100):null; const a=Math.min(+P(0),+P(x.b8)), w=Math.abs(+P(x.b8)-+P(0));
+      return '<div class="ad" style="font-weight:'+(x.k==='toplam'?600:500)+'">'+esc(x.ad)+'</div>'+
+        '<div style="position:relative;height:12px;background:var(--line);border-radius:3px" title="'+esc(x.ad)+': 8 hafta %'+trN(x.b8,1)+(x.sinir?' · sınır %'+trN(x.sinir,1):'')+'">'+
+          '<div style="position:absolute;left:'+a+'%;width:'+Math.max(0.6,w).toFixed(1)+'%;top:0;height:12px;border-radius:3px;background:var(--g1)"></div>'+
+          (x.sinir?'<div style="position:absolute;left:'+P(x.sinir)+'%;top:-3px;width:2px;height:18px;background:var(--text)"></div>':'')+'</div>'+
+        '<div class="dg">'+(x.b8>=0?'+':'−')+'%'+trN(Math.abs(x.b8),1)+(kul!=null?'<small>sınırın %'+kul+'\'i'+(kul>=100?' ⚠':'')+'</small>':'')+'</div>'; }).join('')+'</div>';
+}
+/* ── 6 · NPL KIRILIMI: küçük çoklu grafik — her defter KENDİ panelinde ve kendi ölçeğinde (eski mini grafik iki seriyi tek kutuda
+      farklı ölçekle çiziyordu; seviye kıyası yanıltıcıydı). Burada okunan şey yön ve ivmedir, seviye rakamla yazılır. ── */
+function nplGrafik(S){
+  const D=[['toplam','Toplam'],['kart','Bireysel kart'],['ihtiyac','İhtiyaç'],['ticari','Ticari']];
+  const W=200,H=64,p=5; const kutu=D.map(([f,ad])=>{ const pts=S.map((x,i)=>[i,x[f]]).filter(q=>q[1]!=null&&isFinite(q[1])); if(pts.length<8) return '';
+    const v=pts.map(q=>q[1]), mn=Math.min.apply(null,v), mx=Math.max.apply(null,v), ar=(mx-mn)||1, X=i=>p+i*(W-2*p-6)/(S.length-1), Y=y=>H-p-(y-mn)/ar*(H-2*p);
+    const son=pts[pts.length-1], o13=pts.length>13?pts[pts.length-14]:null, d13=o13?Math.round((son[1]-o13[1])*100):null;
+    return '<div style="flex:1;min-width:150px;border:1px solid var(--line);border-radius:6px;padding:6px 8px" title="'+esc(ad)+': son '+pts.length+' hafta · en düşük %'+trN(mn,2)+' · en yüksek %'+trN(mx,2)+'">'+
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:10px;color:var(--muted)"><span>'+ad+'</span><span style="color:var(--text);font-weight:600;font-size:12px">%'+trN(son[1],2)+'</span></div>'+
+      '<svg viewBox="0 0 '+W+' '+H+'" style="display:block;width:100%;height:auto"><polyline fill="none" style="stroke:var(--g1)" stroke-width="2" stroke-linejoin="round" points="'+pts.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')+'"/><circle cx="'+X(son[0]).toFixed(1)+'" cy="'+Y(son[1]).toFixed(1)+'" r="3.5" style="fill:var(--g1);stroke:var(--card)" stroke-width="2"/></svg>'+
+      '<div style="font-size:9.5px;color:var(--muted)">13 haftada '+(d13==null?'—':((d13>0?'+':d13<0?'−':'')+Math.abs(d13)+' bp'))+'</div></div>'; }).join('');
+  if(!kutu) return '';
+  return '<div class="grfBas">Takip oranı: son '+S.length+' hafta</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 4px">'+kutu+'</div>'+
+    '<div class="grfAlt" style="margin-bottom:8px">Her panel kendi ölçeğindedir: çizginin eğimi o defterin kendi geçmişine göre ivmesini gösterir, seviyeler rakamla yazılıdır (EVDS kapsamı).</div>';
+}
+/* ── 7 · ENFLASYON: TÜFE, çekirdek (B) ve Yİ-ÜFE yıllık %, son 24 ay. Endeksten hesaplanır (EVDS). Tek eksen. ── */
+async function enfGrafik(){
+  const el=document.getElementById('enfGrafik'); if(!el||typeof mkSeriKod!=='function') return;
+  const ayMs=t=>{ const s=String(t); let m=s.match(/^(\d{4})-(\d{1,2})$/); if(m) return Date.UTC(+m[1],+m[2]-1,1); m=s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/); if(m) return Date.UTC(+m[3],+m[2]-1,1); m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); return m?Date.UTC(+m[1],+m[2]-1,1):NaN; };
+  const yy=async kod=>{ const s=await mkSeriKod(kod,1500); const M=new Map(); ((s&&s.items)||[]).forEach(x=>{ const ms=ayMs(x.t); if(isFinite(ms)&&x.v>0) M.set(ms,x.v); });
+    const out=[]; [...M.keys()].sort((a,b)=>a-b).forEach(ms=>{ const d=new Date(ms), once=Date.UTC(d.getUTCFullYear()-1,d.getUTCMonth(),1); if(M.has(once)) out.push([ms,+((M.get(ms)/M.get(once)-1)*100).toFixed(2)]); }); return out.slice(-24); };
+  const [tufe,cek,ufe]=await Promise.all([yy('TP.TUKFIY2025.GENEL').catch(()=>[]), yy('TP.FE25.OKTG03').catch(()=>[]), yy('TP.YURTICIUFE.BE36').catch(()=>[])]);
+  const seriler=[]; if(tufe.length>5) seriler.push({ad:'TÜFE',renk:'var(--g1)',pts:tufe}); if(cek.length>5) seriler.push({ad:'Çekirdek B',renk:'var(--g2)',pts:cek}); if(ufe.length>5) seriler.push({ad:'Yİ-ÜFE',renk:'var(--g3)',pts:ufe});
+  if(seriler.length<2) return;
+  const sonT=tufe.length?tufe[tufe.length-1]:null, sonU=ufe.length?ufe[ufe.length-1]:null, sonC=cek.length?cek[cek.length-1]:null; let oku='';
+  if(sonT&&sonU&&sonT[0]===sonU[0]){ const mk=+(sonT[1]-sonU[1]).toFixed(1); oku='TÜFE − Yİ-ÜFE makası <b>'+(mk>=0?'+':'−')+trN(Math.abs(mk),1)+' puan</b>: '+(mk>0?'üretici maliyeti tüketici fiyatından yavaş artıyor; marj baskısı maliyet kanalından gelmiyor.':'üretici maliyeti tüketici fiyatından hızlı artıyor; fiyata yansıtamayan sektörde marj daralır.'); }
+  if(sonT&&sonC&&sonT[0]===sonC[0]) oku+=(oku?' ':'')+'Çekirdek manşetin '+(sonC[1]<sonT[1]?trN(sonT[1]-sonC[1],1)+' puan altında':trN(sonC[1]-sonT[1],1)+' puan üstünde')+'.';
+  const d=new Date((sonT||sonU||sonC)[0]);
+  el.className='grf'; el.innerHTML='<div class="grfBas">Yıllık enflasyon: son 24 ay <span class="thin" style="font-weight:400">(% · EVDS endekslerinden · son '+GRF_AY[d.getUTCMonth()]+' '+d.getUTCFullYear()+')</span></div>'+
+    '<div class="grfLej">'+seriler.map(s=>'<span><i style="background:'+s.renk+'"></i>'+s.ad+'</span>').join('')+'</div><div id="enfGrafikS"></div>'+(oku?'<div class="grfAlt"><b>Okuma:</b> '+oku+'</div>':'');
+  grfCizgi(document.getElementById('enfGrafikS'),{seriler,h:220,sag:104,baslik:'Yıllık enflasyon',fmt:v=>'%'+trN(v,1)});
+}
+/* ── 8 · TOPARLANMA: üç basamak (toparlanma.json aşamaları) + genişlik çizgisi (50g ort. üstü ve 6 aylık dip yapan hisse oranı, %). ── */
+async function tpGrafik(){
+  const el=document.getElementById('tpGrafik'); if(!el) return;
+  let j; try{ j=await (await fetch('/toparlanma.json',{cache:'no-store'})).json(); }catch(e){ return; }
+  const A=j.asamalar||[], S=(j.seri||[]).filter(x=>x.d); if(!A.length||S.length<10) return;
+  const basamak='<div style="display:flex;gap:6px;align-items:flex-end;margin:4px 0 8px">'+A.map((a,i)=>{ const sn=(a.sinyaller||[]).filter(s=>s.tamam!==null&&s.tamam!==undefined), ok=sn.filter(s=>s.tamam).length; const rk=a.tamam?'var(--up)':'var(--line2)';
+      return '<div style="flex:1;border:1px solid '+rk+';border-top:4px solid '+rk+';border-radius:6px;padding:6px 8px;margin-top:'+((A.length-1-i)*10)+'px" title="'+esc((a.sinyaller||[]).map(s=>(s.tamam?'✓ ':s.tamam===false?'✗ ':'· ')+s.ad+': '+s.deger+(s.birim?' '+s.birim:'')).join(' | '))+'">'+
+        '<div style="font-size:9px;color:var(--muted);letter-spacing:.04em">AŞAMA '+a.no+'</div><div style="font-size:11px;font-weight:600;color:var(--text);margin:1px 0">'+esc(a.ad)+'</div>'+
+        '<div style="font-size:10px;color:var(--muted)">'+(a.tamam?'✓ tamam':'✗ henüz değil')+' · '+ok+'/'+sn.length+' sinyal</div></div>'; }).join('')+'</div>';
+  const ms=d=>Date.parse(d+'T00:00:00Z'); const ab=S.filter(x=>x.ab50!=null).map(x=>[ms(x.d),x.ab50]), dip=S.filter(x=>x.dip!=null).map(x=>[ms(x.d),x.dip]);
+  const son=S[S.length-1];
+  el.className='grf'; el.innerHTML=basamak+'<div class="grfBas">Piyasa genişliği: son '+S.length+' iş günü <span class="thin" style="font-weight:400">(hisselerin yüzdesi · son '+grfTarih(ms(son.d))+')</span></div>'+
+    '<div class="grfLej"><span><i style="background:var(--g1)"></i>50 günlük ortalamasının üstünde</span><span><i style="background:var(--g2)"></i>6 aylık dip yapan</span></div><div id="tpGrafikS"></div>'+
+    '<div class="grfAlt"><b>Okuma:</b> mavi çizgi yükselirken turuncu sönüyorsa dönüş tabana yayılıyor demektir; turuncu sıçrıyorsa satış hâlâ geniş. Teyit eşiği: 50 günlük ortalama üstündeki hisse oranının %20\'nin altından %50\'nin üstüne çıkması.</div>';
+  grfCizgi(document.getElementById('tpGrafikS'),{seriler:[{ad:'50g üstü',renk:'var(--g1)',pts:ab},{ad:'6A dip',renk:'var(--g2)',pts:dip}],sifir:true,h:200,sag:96,baslik:'Piyasa genişliği',fmt:v=>'%'+trN(v,0)});
+}
+function grafikInit2(){ enfGrafik().catch(()=>{}); tpGrafik().catch(()=>{}); }
