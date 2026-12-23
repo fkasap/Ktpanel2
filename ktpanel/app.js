@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261223c';
+const KTP_SURUM = '20261223d';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -2227,6 +2227,7 @@ async function stresInit(){
   window.STRES_SON={G,duzey,ts:Date.now()};
   try{ await stresPortfoy(G); }catch(e){}
   try{ degisimKart(G,duzey,top); }catch(e){}
+  try{ if(typeof tabNokta==='function') tabNokta(G); }catch(e){}   /* §590 */
 }
 /* ═══ §581 STRES → PORTFÖY ÇEVİRİSİ ═══ Termometrede yanan (gergin/stres) her gösterge bir AKTARIM KANALI açar; kanal açıksa o kanala duyarlı
    pozisyon bayrak alır. Kanal kapalıyken bayrak verilmez — kart "her zaman riskli" hisseleri değil, BU rejimde kırılgan olanları gösterir.
@@ -9299,7 +9300,8 @@ async function boot(){
     ['Toparlanma monitörü', ()=>setTimeout(toparlanmaInit,2600)],   /* §530 */
     ['Stres termometresi', ()=>setTimeout(stresInit,5200)],
     ['Grafik katmanı', ()=>setTimeout(grafikInit,3600)],   /* §587 */
-    ['Grafik katmanı 2', ()=>setTimeout(grafikInit2,4400)],   /* §588 */   /* §578 */
+    ['Grafik katmanı 2', ()=>setTimeout(grafikInit2,4400)],   /* §588 */
+    ['Görsel katman 3', ()=>setTimeout(grafikInit3,6200)],   /* §590 */   /* §578 */
     ['Taktik duruş modeli (kurallı)', ()=>setTimeout(taktikModel,4500)],
     /* §353 YARIŞ DURUMU (20 Ağu, canlı): boot PARALEL koşuyor (§310) ve
        takvimSatirlari (§245) elle satırları YENİDEN YAZIYOR. makroTakvimRender
@@ -15132,3 +15134,180 @@ async function tpGrafik(){
   grfCizgi(document.getElementById('tpGrafikS'),{seriler:[{ad:'50g üstü',renk:'var(--g1)',pts:ab},{ad:'6A dip',renk:'var(--g2)',pts:dip}],sifir:true,h:200,sag:96,baslik:'Piyasa genişliği',fmt:v=>'%'+trN(v,0)});
 }
 function grafikInit2(){ enfGrafik().catch(()=>{}); tpGrafik().catch(()=>{}); }
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   §590 (23 Ara 2026) GÖRSEL KATMAN · 3. grup — kullanıcı: "yap bakalım hepsini". Hepsi BAĞIMSIZ ve mevcut kartlara dokunmaz
+   (çoğu, çizilmiş kartı okuyup yanına görsel ekleyen süsleyicidir). Her biri try/catch içinde; biri düşerse ötekiler çalışır.
+     a) Sekme düğmesinde durum noktası (tabNokta)        e) Varlık dağılımı: hedef–bant–gerçek çubukları (alokGrafik)
+     b) Büyük rakam şeridi — Piyasa ve Makro (seritKur)   f) Katkı şelalesi (selaleGrafik)
+     c) Sektör ısı haritası (isiHarita)                   g) Katılım fonu satırlarında mini fiyat çizgisi (fonMini)
+     d) Takvim şeridi — 8 hafta (takvimSerit)             h) Sunum modu (sunumKur) · i) Grafiği PNG indir (grfIndirKur)
+   SÖKME: init listesinden 'Görsel katman 3' satırını sil → hepsi kapanır. Tek tek: grafikInit3 içindeki ilgili satırı sil.
+   index.html'deki #isiKart, #takvimSerit, #alokGrafik, #selaleKart boş kalır (istersen silinir). */
+(function(){ try{ const st=document.createElement('style'); st.textContent=
+  ':root{--isiN:#E2EBE6;--isiU:#0FA26B;--isiD:#DE4B5E;--uyari:#E8933B}html[data-tema="koyu"]{--isiN:#2B3B35;--isiU:#2ECC8F;--isiD:#F27A88}'+
+  'nav.tabs button{position:relative}.tabNk{position:absolute;top:3px;right:5px;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}'+
+  '.srt{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:0 0 12px}.srt>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}'+
+  '.srt .a{font-size:8.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700}.srt .v{font-size:19px;font-weight:700;color:var(--text);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+  '.srt .s{font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+  '.isi text{font-family:var(--sans,inherit);pointer-events:none}.isi rect.h{stroke:var(--card);stroke-width:1.5}.isi rect.h:hover{stroke:var(--text)}'+
+  '.grfDug{position:absolute;right:0;top:0;font-size:9px;padding:2px 6px;border:1px solid var(--line2);border-radius:5px;background:var(--card);color:var(--muted);cursor:pointer;opacity:0;transition:opacity .15s}.grf{position:relative}.grf:hover .grfDug{opacity:1}'+
+  'svg.mini{width:44px;height:13px;vertical-align:-2px;margin-left:6px}'+
+  'body.sunum .note,body.sunum .grfAlt,body.sunum details,body.sunum [data-ebu="1"],body.sunum .sub,body.sunum table.cal,body.sunum #ajanTrigger,body.sunum #yardimTrigger,body.sunum #drawerTrigger{display:none!important}'+
+  'body.sunum{zoom:1.12}body.sunum .card{box-shadow:none}#sunumDug.akt{background:var(--mm2);color:#fff;border-color:var(--mm2)}';
+  document.head.appendChild(st); }catch(e){} })();
+
+/* ── a · SEKME NOKTASI: stres termometresinde yanan göstergenin ait olduğu sekmenin düğmesine nokta. Kaynak tek: STRES göstergeleri. ── */
+function tabNokta(G){
+  const es={'Piyasa':'t1','Makro':'t2','Sektörel':'t27'}, RK=['','var(--uyari)','var(--down)'], enK={};
+  (G||[]).forEach(x=>{ const ana=String(x.sekme||'').split('›')[0].trim(); const t=es[ana]; if(t) enK[t]=Math.max(enK[t]||0,x.durum||0); });
+  document.querySelectorAll('nav.tabs:not(#pySubnav) button[data-tab] .tabNk').forEach(n=>n.remove());
+  Object.keys(enK).forEach(t=>{ if(!enK[t]) return; const b=document.querySelector('nav.tabs:not(#pySubnav) button[data-tab="'+t+'"]'); if(!b) return;
+    const ad=(G||[]).filter(x=>es[String(x.sekme||'').split('›')[0].trim()]===t&&x.durum>0).map(x=>x.ad+' '+(x.durum===2?'stres':'gergin')).join(' · ');
+    const n=document.createElement('span'); n.className='tabNk'; n.style.background=RK[enK[t]]; n.title=ad; b.appendChild(n); });
+}
+/* ── b · BÜYÜK RAKAM ŞERİDİ: sekmenin tepesinde 5-6 kutu. Değerler YENİDEN HESAPLANMAZ — sayfadaki canlı öğelerden okunur (tek kaynak);
+      kaynak öğe boşsa kutu "—" gösterir. 20 sn'de bir tazelenir. ── */
+function seritKur(tabId, kalemler){
+  const tab=document.getElementById(tabId); if(!tab||document.getElementById('srt_'+tabId)) return;
+  const d=document.createElement('div'); d.className='srt'; d.id='srt_'+tabId; tab.insertBefore(d,tab.firstChild);
+  const oku=()=>{ d.innerHTML=kalemler.map(k=>{ const e=document.getElementById(k.id); let t=e?(e.innerText||'').replace(/\s+/g,' ').replace(/·\s*canlı/gi,'').trim():''; if(!t||/yükleniyor|bekleniyor/i.test(t)) t='—';
+      const p=t.split(/\s·\s|\s\(|\s—\s/); let v=p[0].trim(), s=t.slice(p[0].length).replace(/^\s*[·—]\s*/,'').trim(); if(v.length>13){ const q=v.split(' '); v=q.shift(); s=(q.join(' ')+' '+s).trim(); }
+      return '<div title="'+esc(k.ad+': '+t+(k.yer?' · '+k.yer:''))+'"><div class="a">'+esc(k.ad)+'</div><div class="v">'+esc(v)+'</div><div class="s">'+esc(s||k.yer||'')+'</div></div>'; }).join(''); };
+  oku(); setInterval(oku,20000); [3000,8000,14000].forEach(ms=>setTimeout(oku,ms));
+}
+/* ── c · SEKTÖR ISI HARİTASI: kutu alanı = XKTUM endeks ağırlığı (xktum.json), renk = günlük değişim (Yahoo; /api/market?mod=fiyat 'degisim').
+      Renk iki uçlu: kırmızı ← nötr gri → yeşil, ±%4'te doyar. Sektör: fm.json. İlk 110 hisse çizilir (kapsam kartta yazar). ── */
+function grfKareler(items,x,y,w,h){
+  const out=[]; let rest=items.filter(r=>r.v>0); const tot=rest.reduce((a,b)=>a+b.v,0); if(tot<=0||w<=0||h<=0) return out; const sc=w*h/tot; let X=x,Y=y,Wd=w,Hd=h;
+  const kotu=(row,side)=>{ const s=row.reduce((a,b)=>a+b.v*sc,0); let mx=0,mn=Infinity; row.forEach(r=>{ const a=r.v*sc; if(a>mx)mx=a; if(a<mn)mn=a; }); return Math.max(side*side*mx/(s*s), s*s/(side*side*mn)); };
+  while(rest.length){ const side=Math.min(Wd,Hd); let row=[rest[0]], i=1; while(i<rest.length && kotu(row.concat([rest[i]]),side)<=kotu(row,side)){ row.push(rest[i]); i++; }
+    const s=row.reduce((a,b)=>a+b.v*sc,0), th=s/side; let off=0;
+    row.forEach(r=>{ const len=r.v*sc/th; out.push(Object.assign({},r, Wd>=Hd?{x:X,y:Y+off,w:th,h:len}:{x:X+off,y:Y,w:len,h:th})); off+=len; });
+    if(Wd>=Hd){ X+=th; Wd-=th; } else { Y+=th; Hd-=th; } rest=rest.slice(row.length); }
+  return out;
+}
+async function isiHarita(){
+  const el=document.getElementById('isiBody'); if(!el) return;
+  const J=async u=>{ try{ return await (await fetch(u,{signal:AbortSignal.timeout(45000)})).json(); }catch(e){ return null; } };
+  const [xk,fm]=await Promise.all([J('/xktum.json'),J('/fm.json')]); if(!xk||!xk.uyeler){ el.innerHTML='<span class="thin">Endeks ağırlıkları okunamadı.</span>'; return; }
+  const sek={}; ((fm&&fm.data)||[]).forEach(r=>{ sek[r.t]=r.s; });
+  const hep=Object.entries(xk.uyeler).map(([k,a])=>({k,v:+a,s:sek[k]||'Diğer'})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v), L=hep.slice(0,110);
+  const kaps=L.reduce((a,b)=>a+b.v,0), top=hep.reduce((a,b)=>a+b.v,0);
+  const fy=await J('/api/market?mod=fiyat&kodlar='+encodeURIComponent(L.map(r=>r.k).join(','))); const dg=(fy&&fy.degisim)||null;
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(), hex=h=>{ h=h.replace('#',''); return [0,2,4].map(i=>parseInt(h.substr(i,2),16)); };
+  const N=hex(css('--isiN')||'#E2EBE6'), U=hex(css('--isiU')||'#0FA26B'), D=hex(css('--isiD')||'#DE4B5E');
+  const renk=d=>{ if(d==null||!isFinite(d)) return {f:'rgb('+N.join(',')+')',ink:'var(--muted)'}; const t=Math.max(-1,Math.min(1,d/4)), a=Math.pow(Math.abs(t),0.75), P=t>=0?U:D; const c=N.map((n,i)=>Math.round(n+(P[i]-n)*a));
+    const lum=(0.299*c[0]+0.587*c[1]+0.114*c[2]); return {f:'rgb('+c.join(',')+')',ink:lum<150?'#fff':'#152720'}; };
+  const W=640,H=360; const G={}; L.forEach(r=>{ (G[r.s]=G[r.s]||[]).push(r); });
+  const sekt=Object.keys(G).map(s=>({s,v:G[s].reduce((a,b)=>a+b.v,0),uye:G[s]})).sort((a,b)=>b.v-a.v);
+  let g=''; const ozet=[];
+  grfKareler(sekt,0,0,W,H).forEach(S=>{ const bas=(S.w>70&&S.h>40)?13:0; const tr=(typeof SEKTOR_TR!=='undefined'&&SEKTOR_TR[S.s])||S.s;
+    const sd=dg? S.uye.reduce((a,r)=>a+(isFinite(dg[r.k])?dg[r.k]*r.v:0),0)/(S.uye.reduce((a,r)=>a+(isFinite(dg[r.k])?r.v:0),0)||1) : null; ozet.push({tr,v:S.v,d:sd});
+    if(bas) g+='<text x="'+(S.x+4).toFixed(1)+'" y="'+(S.y+10).toFixed(1)+'" style="fill:var(--muted);font-size:9px;font-weight:700;letter-spacing:.5px">'+esc(((tr.toLocaleUpperCase('tr'))+(sd!=null?' '+(sd>=0?'+':'−')+'%'+trN(Math.abs(sd),1):'')).slice(0,Math.max(3,Math.floor((S.w-8)/6.4))))+'</text>';
+    grfKareler(S.uye,S.x+1,S.y+bas+1,S.w-2,S.h-bas-2).forEach(r=>{ const d=dg?dg[r.k]:null, c=renk(d);
+      g+='<rect class="h" data-k="'+r.k+'" x="'+r.x.toFixed(1)+'" y="'+r.y.toFixed(1)+'" width="'+Math.max(0,r.w).toFixed(1)+'" height="'+Math.max(0,r.h).toFixed(1)+'" rx="2" style="fill:'+c.f+'"/>';
+      if(r.w>30&&r.h>15){ const fs=Math.max(8,Math.min(15,r.w/4.6,r.h/2.4)); g+='<text x="'+(r.x+r.w/2).toFixed(1)+'" y="'+(r.y+r.h/2+(r.h>30&&d!=null?-1:fs*0.35)).toFixed(1)+'" text-anchor="middle" style="fill:'+c.ink+';font-size:'+fs.toFixed(1)+'px;font-weight:700">'+r.k+'</text>';
+        if(r.h>30&&d!=null&&isFinite(d)) g+='<text x="'+(r.x+r.w/2).toFixed(1)+'" y="'+(r.y+r.h/2+fs*0.95).toFixed(1)+'" text-anchor="middle" style="fill:'+c.ink+';font-size:'+Math.max(7.5,fs*0.72).toFixed(1)+'px">'+(d>=0?'+':'−')+'%'+trN(Math.abs(d),1)+'</text>'; } }); });
+  const var_=dg?L.filter(r=>isFinite(dg[r.k])):[]; const end=var_.length? var_.reduce((a,r)=>a+dg[r.k]*r.v,0)/var_.reduce((a,r)=>a+r.v,0):null, art=var_.filter(r=>dg[r.k]>0).length;
+  const ol='<span style="display:inline-flex;align-items:center;gap:4px">−%4<span style="display:inline-block;width:110px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--isiD),var(--isiN),var(--isiU))"></span>+%4</span>';
+  if(document.getElementById('isiTag')) document.getElementById('isiTag').textContent=dg?((fy.tarih||'')+' · '+var_.length+' hisse'):'ağırlık haritası';
+  el.className='grf isi'; el.innerHTML='<div class="grfLej"><span>Kutu alanı = endeks ağırlığı</span><span>Renk = günlük değişim '+ol+'</span><span>ilk '+L.length+' hisse · endeksin %'+trN(kaps/top*100,0)+'\'i</span></div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="BIST Katılım Tüm sektör ısı haritası">'+g+'</svg>'+
+    '<div class="grfAlt">'+(dg? '<b>Okuma:</b> ağırlıklı ortalama '+(end>=0?'+':'−')+'%'+trN(Math.abs(end),2)+' · '+art+'/'+var_.length+' hisse artıda. '+ozet.filter(o=>o.d!=null).sort((a,b)=>b.d-a.d).map(o=>o.tr+' '+(o.d>=0?'+':'−')+'%'+trN(Math.abs(o.d),1)).join(' · ')+'. Endeks artıdayken hisselerin çoğu ekside ise yükseliş birkaç büyük kutuya dayanıyor demektir.'
+        : 'Günlük değişim bu turda alınamadı; kutular yalnız ağırlığı gösteriyor (renk nötr).')+'</div>';
+  el.querySelectorAll('rect.h').forEach(q=>{ q.addEventListener('mousemove',e=>{ const k=q.dataset.k, r=L.find(x=>x.k===k); const d=dg?dg[k]:null;
+      grfIpucu('<b>'+k+'</b> · '+esc((typeof SEKTOR_TR!=='undefined'&&SEKTOR_TR[r.s])||r.s)+'<br>Endeks ağırlığı: %'+trN(r.v,2)+(d!=null&&isFinite(d)?'<br>Günlük: <b>'+(d>=0?'+':'−')+'%'+trN(Math.abs(d),2)+'</b>'+(fy.fiyat&&fy.fiyat[k]?' · '+trN(fy.fiyat[k],2)+' ₺':''):''),e); }); q.addEventListener('mouseleave',()=>grfIpucu(null)); });
+}
+/* ── d · TAKVİM ŞERİDİ: önümüzdeki 8 hafta. Kaynak YALNIZ koddaki resmî takvim dizileri (PPK_VARSAYILAN, FOMC_2026, ECB_TAKVIM,
+      BOJ_TAKVIM) + kural (TCMB haftalık rezerv bülteni: her Perşembe). Dizide olmayan olay çizilmez — tarih uydurulmaz. ── */
+function takvimSerit(){
+  const el=document.getElementById('takvimSerit'); if(!el) return;
+  const b=new Date(); const t0=Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()), t1=t0+56*864e5, ms=s=>Date.parse(s+'T00:00:00Z');
+  const sat=[['TCMB PPK','var(--g1)',[]],['Fed','var(--g2)',[]],['ECB','var(--g3)',[]],['BoJ','var(--g4)',[]],['Rezerv bülteni','var(--muted)',[]]];
+  try{ PPK_VARSAYILAN.forEach(x=>sat[0][2].push(ms(x.tarih))); }catch(e){} try{ FOMC_2026.forEach(x=>sat[1][2].push(ms(x[1]))); }catch(e){}
+  try{ ECB_TAKVIM.forEach(x=>sat[2][2].push(ms(x))); }catch(e){} try{ BOJ_TAKVIM.forEach(x=>sat[3][2].push(ms(x[1]))); }catch(e){}
+  for(let t=t0;t<=t1;t+=864e5){ if(new Date(t).getUTCDay()===4) sat[4][2].push(t); }
+  const W=640,rh=17,m={l:92,r:14,t:18}, H=m.t+sat.length*rh+6, X=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r); let g='', say=0;
+  for(let t=t0;t<=t1;t+=864e5){ const d=new Date(t); if(d.getUTCDay()===1||t===t0){ const x=X(t).toFixed(1); g+='<line class="ek" x1="'+x+'" x2="'+x+'" y1="'+(m.t-3)+'" y2="'+(H-4)+'"/><text x="'+x+'" y="10" text-anchor="'+(t===t0?'start':'middle')+'">'+(t===t0?'bugün':d.getUTCDate()+' '+GRF_AY[d.getUTCMonth()])+'</text>'; } }
+  sat.forEach((s,i)=>{ const y=m.t+i*rh+rh/2; g+='<text x="'+(m.l-8)+'" y="'+(y+3.5)+'" text-anchor="end" class="et">'+s[0]+'</text><line class="ek" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y+'" y2="'+y+'"/>';
+    s[2].filter(t=>t>=t0&&t<=t1).forEach(t=>{ say++; const d=new Date(t), kalan=Math.round((t-t0)/864e5); g+='<circle cx="'+X(t).toFixed(1)+'" cy="'+y+'" r="'+(i===4?3.5:5.5)+'" style="fill:'+s[1]+';stroke:var(--card)" stroke-width="2"><title>'+s[0]+' · '+d.getUTCDate()+' '+GRF_AY[d.getUTCMonth()]+' '+d.getUTCFullYear()+(kalan?' · '+kalan+' gün sonra':' · bugün')+'</title></circle>'+
+      (i<4?'<text x="'+(X(t)+8).toFixed(1)+'" y="'+(y+3.5)+'">'+d.getUTCDate()+' '+GRF_AY[d.getUTCMonth()]+'</text>':''); }); });
+  if(!say) return;
+  el.className='grf'; el.innerHTML='<div class="grfBas">Önümüzdeki 8 hafta <span class="thin" style="font-weight:400">(merkez bankası karar günleri · TCMB haftalık rezerv bülteni her Perşembe)</span></div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Takvim şeridi">'+g+'</svg>';
+}
+/* ── e · VARLIK DAĞILIMI: alokBody tablosu okunur (Sınıf · Hedef · Bant · Gerçek) ve her sınıf için 0–100 çubuğu çizilir:
+      gölge = bant, çizgi = hedef, nokta = gerçek. Hesap yok; tablo ne diyorsa o. ── */
+function alokGrafik(){
+  const src=document.getElementById('alokBody'), el=document.getElementById('alokGrafik'); if(!src||!el) return;
+  const n=s=>{ const m=String(s).replace(/−/g,'-').match(/-?\d+(?:,\d+)?/g); return m?m.map(x=>parseFloat(x.replace(',','.'))):[]; };
+  const R=[...src.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>c.innerText.trim())).filter(c=>c.length>=6&&/%/.test(c[5])&&!/^SINIF$/i.test(c[0]));
+  const L=R.map(c=>({ad:c[0],hedef:n(c[3])[0],bant:n(c[4]),gercek:n(c[5])[0]})).filter(x=>isFinite(x.hedef)&&isFinite(x.gercek)&&x.bant.length===2); if(L.length<2){ el.innerHTML=''; return; }
+  const imza=JSON.stringify(L); if(el.dataset.imza===imza) return; el.dataset.imza=imza;
+  el.className='grf'; el.innerHTML='<div class="grfLej"><span><i style="background:var(--muted);opacity:.3"></i>Bant</span><span><i style="background:var(--text);width:3px"></i>Hedef</span><span><i style="background:var(--g1);border-radius:50%"></i>Gerçek</span></div>'+
+    '<div class="strG" style="grid-template-columns:130px 1fr 170px">'+L.map(x=>{ const dis=x.gercek<x.bant[0]||x.gercek>x.bant[1];
+      return '<div class="ad">'+esc(x.ad)+'</div><div style="position:relative;height:12px;background:var(--line);border-radius:3px" title="'+esc(x.ad+': hedef %'+trN(x.hedef,1)+' · bant %'+trN(x.bant[0],1)+'–'+trN(x.bant[1],1)+' · gerçek %'+trN(x.gercek,1))+'">'+
+        '<div style="position:absolute;left:'+x.bant[0]+'%;width:'+Math.max(0.5,x.bant[1]-x.bant[0])+'%;top:0;height:12px;background:var(--muted);opacity:.3;border-radius:2px"></div>'+
+        '<div style="position:absolute;left:'+x.hedef+'%;top:-3px;width:2px;height:18px;background:var(--text)"></div>'+
+        '<div style="position:absolute;left:'+Math.max(1,Math.min(99,x.gercek))+'%;top:-2px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--g1);border:2px solid var(--card);box-sizing:border-box"></div></div>'+
+        '<div class="dg">%'+trN(x.gercek,1)+'<small>hedef %'+trN(x.hedef,1)+(dis?' · bant dışı ⚠':'')+'</small></div>'; }).join('')+'</div>';
+}
+/* ── f · KATKI ŞELALESİ: her pozisyonun maliyete göre kâr/zararı (adet × (güncel fiyat − maliyet)), toplam sonda. Kaynak: poz + CANLI_FIYAT. ── */
+function selaleGrafik(){
+  const el=document.getElementById('selaleGrafik'); if(!el) return; let P=[]; try{ P=poz; }catch(e){ return; }
+  const L=(P||[]).filter(p=>p&&p.kod&&isFinite(+p.adet)&&isFinite(+p.maliyet)&&+p.adet>0).map(p=>{ let f=null; try{ f=CANLI_FIYAT[p.kod]; }catch(e){} f=isFinite(+f)&&+f>0?+f:+p.fiyat; return {k:p.kod,kz:isFinite(f)?+p.adet*(f-+p.maliyet):null,mal:+p.adet*+p.maliyet}; }).filter(x=>x.kz!=null);
+  if(L.length<2){ el.innerHTML='<span class="thin" style="font-size:11px">Şelale için en az iki fiyatlı pozisyon gerekir.</span>'; return; }
+  L.sort((a,b)=>b.kz-a.kz); let ust=L.slice(0,12); if(L.length>12){ const d=L.slice(12); ust.push({k:'diğer',kz:d.reduce((a,b)=>a+b.kz,0),mal:d.reduce((a,b)=>a+b.mal,0)}); }
+  const top=ust.reduce((a,b)=>a+b.kz,0), malT=L.reduce((a,b)=>a+b.mal,0); const imza=JSON.stringify(ust.map(x=>[x.k,Math.round(x.kz)])); if(el.dataset.imza===imza) return; el.dataset.imza=imza;
+  let kum=0; const B=ust.map(x=>{ const a=kum; kum+=x.kz; return {k:x.k,a,b:kum,kz:x.kz}; }); B.push({k:'TOPLAM',a:0,b:top,kz:top,top:true});
+  const W=640,H=210,m={l:46,r:8,t:16,b:22}; let y0=Math.min(0,Math.min.apply(null,B.map(q=>Math.min(q.a,q.b)))), y1=Math.max(0,Math.max.apply(null,B.map(q=>Math.max(q.a,q.b))));
+  const ad=grfAdim(y0,y1); y0=y0<0?Math.floor(y0/ad)*ad:0; y1=Math.ceil((y1+ad*0.2)/ad)*ad; const Y=v=>m.t+(y1-v)/((y1-y0)||1)*(H-m.t-m.b), gw=(W-m.l-m.r)/B.length, bw=Math.min(34,gw-8);
+  const kis=v=>{ const a=Math.abs(v); return (v<0?'−':'')+(a>=1e6?trN(a/1e6,2)+' mn':a>=1e3?trN(a/1e3,1)+' bin':trN(a,0)); };
+  let g=''; for(let v=y0; v<=y1+ad*1e-6; v+=ad){ const y=Y(v).toFixed(1); g+='<line class="'+(Math.abs(v)<ad*1e-6?'sifir':'ek')+'" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(m.l-5)+'" y="'+(+y+3)+'" text-anchor="end">'+kis(v)+'</text>'; }
+  B.forEach((q,i)=>{ const x=m.l+i*gw+(gw-bw)/2, ya=Y(Math.max(q.a,q.b)), yb=Y(Math.min(q.a,q.b)), h=Math.max(1.5,yb-ya);
+    g+='<rect x="'+x.toFixed(1)+'" y="'+ya.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" style="fill:'+(q.top?'var(--g1)':q.kz>=0?'var(--up)':'var(--down)')+'"><title>'+q.k+': '+kis(q.kz)+' ₺</title></rect>'+
+      '<text class="et" x="'+(x+bw/2).toFixed(1)+'" y="'+(ya-4).toFixed(1)+'" text-anchor="middle" style="font-size:9px">'+(q.kz>0&&!q.top?'+':'')+kis(q.kz)+'</text><text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle" style="font-size:9px'+(q.top?';font-weight:700;fill:var(--text)':'')+'">'+q.k+'</text>';
+    if(i<B.length-2){ const yk=Y(q.b).toFixed(1); g+='<line x1="'+(x+bw).toFixed(1)+'" x2="'+(x+gw).toFixed(1)+'" y1="'+yk+'" y2="'+yk+'" style="stroke:var(--line2)" stroke-dasharray="2 2"/>'; } });
+  el.className='grf'; el.innerHTML='<div class="grfLej"><span><i style="background:var(--up)"></i>Kâr</span><span><i style="background:var(--down)"></i>Zarar</span><span><i style="background:var(--g1)"></i>Toplam</span><span>₺ · maliyete göre · güncel fiyatla</span></div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Pozisyon katkı şelalesi">'+g+'</svg>'+
+    '<div class="grfAlt"><b>Okuma:</b> toplam '+(top>=0?'+':'')+kis(top)+' ₺'+(malT>0?' (maliyete göre '+(top>=0?'+':'−')+'%'+trN(Math.abs(top/malT*100),1)+')':'')+'. En büyük katkı <b>'+ust[0].k+'</b> ('+(ust[0].kz>=0?'+':'')+kis(ust[0].kz)+' ₺)'+(ust[ust.length-1].kz<0?', en büyük kayıp <b>'+ust[ust.length-1].k+'</b> ('+kis(ust[ust.length-1].kz)+' ₺)':'')+'. Getiri tek pozisyona dayanıyorsa toplam rakam çeşitlendirmeyi olduğundan iyi gösterir.</div>';
+}
+/* ── g · FON MİNİ ÇİZGİ: Katılım Fonları tablosunda fon kodunun yanına ~25 günlük fiyat çizgisi (fon-akis.json). Tabloya sütun eklemez. ── */
+let _FONMINI=null;
+async function fonMini(){
+  const kok=document.getElementById('katfonBody'); if(!kok) return;
+  if(!_FONMINI){ try{ const j=await (await fetch('/fon-akis.json',{signal:AbortSignal.timeout(45000)})).json(); const gn=j.gunler||{}, gl=Object.keys(gn).sort(); _FONMINI={}; gl.forEach(g=>{ const o=gn[g]; for(const k in o){ const f=o[k]&&+o[k][1]; if(isFinite(f)&&f>0) (_FONMINI[k]=_FONMINI[k]||[]).push(f); } }); }catch(e){ return; } }
+  const ciz=()=>{ kok.querySelectorAll('td,th,b,span,a').forEach(e=>{ if(e.children.length||e.dataset.mini) return; const k=(e.textContent||'').trim(); if(!/^[A-Z0-9]{3}$/.test(k)) return; const v=_FONMINI[k]; if(!v||v.length<6) return; e.dataset.mini='1';
+      const mn=Math.min.apply(null,v), mx=Math.max.apply(null,v), ar=(mx-mn)||1, pts=v.map((y,i)=>(1+i*42/(v.length-1)).toFixed(1)+','+(12-(y-mn)/ar*11).toFixed(1)).join(' '), dg=(v[v.length-1]/v[0]-1)*100;
+      e.insertAdjacentHTML('beforeend','<svg class="mini" viewBox="0 0 44 13"><title>'+k+': son '+v.length+' iş günü '+(dg>=0?'+':'−')+'%'+trN(Math.abs(dg),1)+'</title><polyline fill="none" style="stroke:var(--g1)" stroke-width="1.4" stroke-linejoin="round" points="'+pts+'"/></svg>'); }); };
+  ciz(); let bek=null; new MutationObserver(()=>{ clearTimeout(bek); bek=setTimeout(ciz,300); }).observe(kok,{childList:true,subtree:true});
+}
+/* ── h · SUNUM MODU: açıklama, not, yöntem ve yorumları gizler; grafik ve rakamlar kalır. Esc ile çıkılır. Tercih bu oturumla sınırlı. ── */
+function sunumKur(){
+  const t=document.getElementById('temaBtn'); if(!t||document.getElementById('sunumDug')) return;
+  const b=document.createElement('button'); b.id='sunumDug'; b.className='dtrig'; b.style.marginTop='4px'; b.textContent='▣ Sunum'; b.title='Sunum modu: açıklamaları gizle, grafik ve rakamları bırak (Esc ile çık)';
+  const ac=d=>{ document.body.classList.toggle('sunum',d); b.classList.toggle('akt',d); };
+  b.addEventListener('click',()=>ac(!document.body.classList.contains('sunum'))); document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('sunum')) ac(false); });
+  (document.getElementById('yardimTrigger')||t).insertAdjacentElement('afterend',b);
+}
+/* ── i · PNG İNDİR: .grf içindeki her SVG grafiğe üstüne gelince görünen düğme. Hesaplanmış stiller kopyaya gömülür (tema renkleriyle). ── */
+function grfIndirKur(){
+  const stilAl=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','opacity','font-family','font-size','font-weight','letter-spacing','text-anchor','display'];
+  const indir=(svg,ad)=>{ try{ const vb=svg.viewBox.baseVal, W=vb.width||640, H=vb.height||220, k=svg.cloneNode(true); const A=svg.querySelectorAll('*'), B=k.querySelectorAll('*');
+      A.forEach((e,i)=>{ const cs=getComputedStyle(e); let s=''; stilAl.forEach(p=>{ const v=cs.getPropertyValue(p); if(v) s+=p+':'+v+';'; }); B[i].setAttribute('style',s); });
+      k.querySelectorAll('.alan,.imlec').forEach(e=>e.remove()); const zemin=getComputedStyle(document.documentElement).getPropertyValue('--card').trim()||'#fff';
+      k.setAttribute('xmlns','http://www.w3.org/2000/svg'); k.setAttribute('width',W*2); k.setAttribute('height',H*2); k.insertAdjacentHTML('afterbegin','<rect x="'+(vb.x-20)+'" y="'+(vb.y-20)+'" width="'+(W+40)+'" height="'+(H+40)+'" fill="'+zemin+'"/>');
+      const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=W*2; c.height=H*2; c.getContext('2d').drawImage(im,0,0,W*2,H*2); c.toBlob(bl=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=ad+'.png'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); },'image/png'); };
+      im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(k)); }catch(e){} };
+  document.addEventListener('mouseover',e=>{ const g=e.target.closest&&e.target.closest('.grf'); if(!g||g.querySelector(':scope > .grfDug')) return; const svg=g.querySelector('svg:not(.mini)'); if(!svg) return;
+    const b=document.createElement('button'); b.className='grfDug'; b.type='button'; b.textContent='⤓ PNG'; b.title='Grafiği resim olarak indir';
+    b.addEventListener('click',ev=>{ ev.stopPropagation(); const bas=(g.querySelector('.grfBas')||{}).textContent||svg.getAttribute('aria-label')||'grafik'; indir(svg,'ktpanel-'+bas.toLocaleLowerCase('tr').replace(/[^a-z0-9çğıöşü]+/g,'-').replace(/^-|-$/g,'').slice(0,50)+'-'+new Date().toISOString().slice(0,10)); }); g.appendChild(b); });
+}
+function grafikInit3(){
+  const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} };
+  d(()=>seritKur('t1',[{ad:'Stres durumu',id:'stresTag',yer:'termometre'},{ad:'TR 5Y CDS',id:'glbCds'},{ad:'2Y gösterge',id:'gosterge2y'},{ad:'XKTUM haftalık',id:'yXKTUM'},{ad:'USD/TRY',id:'usdtry'}]));
+  d(()=>seritKur('t2',[{ad:'Politika faizi',id:'polLive'},{ad:'AOFM',id:'aofmLive'},{ad:'TÜFE yıllık',id:'tufeVal'},{ad:'Net rezerv (mlr $)',id:'karneNet'},{ad:'Swap hariç net',id:'karneSwapHaric'},{ad:'2Y gösterge',id:'gosterge2y'}]));
+  d(isiHarita); d(takvimSerit); d(sunumKur); d(grfIndirKur); d(fonMini);
+  d(()=>{ const cz=()=>{ d(alokGrafik); d(selaleGrafik); }; cz(); setInterval(cz,15000); [4000,9000].forEach(ms=>setTimeout(cz,ms)); });
+  d(()=>{ if(window.STRES_SON&&window.STRES_SON.G) tabNokta(window.STRES_SON.G); });
+}

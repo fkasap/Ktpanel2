@@ -332,6 +332,10 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
   <div id="stresBody" class="thin" style="font-size:11px;margin-top:6px">yükleniyor…</div>
   <div id="stresPoz" style="margin-top:10px"></div>
 </div>
+<div class="card" style="margin-top:10px" id="isiKart"><!-- §590 -->
+  <div class="lbl">SEKTÖR ISI HARİTASI <span class="thin">(BIST Katılım Tüm · alan = ağırlık · renk = günlük değişim)</span> <span class="tag" id="isiTag">—</span></div>
+  <div id="isiBody" class="thin" style="font-size:11px;margin-top:6px">yükleniyor…</div>
+</div>
 <div class="card" style="margin-top:10px">
   <div class="lbl">RİSK İŞTAHI BAROMETRESİ <span class="tag snap">CANLI</span></div>
   <div id="riskBaroSkor" style="margin:6px 0 10px">—</div>
@@ -453,6 +457,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 <div class="grid g2" style="align-items:stretch;grid-template-columns:0.85fr 1.15fr">
   <div class="card" id="kritikTakvimKart" style="padding:8px 12px">
     <div class="lbl">TAKVİM <span class="thin" style="font-weight:400">· 1 aylık pencere</span></div>
+    <div id="takvimSerit"></div><!-- §590 -->
     <table class="cal"><tbody>
       <tr><td><b>~14 Eki</b></td><td><b style="color:var(--blue)">ABD TÜFE</b> (Eyl) 15:30 · <span class="sub">Fed 27–28 Eki öncesi tek manşet · ABD büyük banka 3Ç bilançoları aynı hafta</span></td></tr>
       <tr><td>~15 Eki</td><td><b style="color:var(--mm2)">TCMB haftalık rezerv</b> (9 Eki haftası) — <span class="sub">7. hafta düşüş mü? swap hariç 37,9'dan nereye</span></td></tr>
@@ -948,7 +953,12 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 <div style="margin-top:10px">
   <div class="card" data-ebu="hayir" style="border-color:var(--mm2);margin-bottom:10px">
     <div class="lbl">VARLIK DAĞILIMI — HEDEF vs GERÇEK <span class="thin" style="font-weight:400">(stratejik × kurallı taktik duruş → bant → eylem · §549)</span></div>
+    <div id="alokGrafik"></div><!-- §590 -->
     <div id="alokBody" style="margin-top:6px"><div class="sub">taktik model ve portföy okunuyor…</div></div>
+  </div>
+  <div class="card" id="selaleKart"><!-- §590 -->
+    <div class="lbl">KATKI ŞELALESİ <span class="thin" style="font-weight:400">(pozisyon bazında kâr / zarar · maliyete göre)</span></div>
+    <div id="selaleGrafik"></div>
   </div>
   <div class="card" data-ebu="hayir" style="border-color:var(--mm2)">
     <div class="lbl">SEÇİM HUNİSİ — YERLİ HİSSE <span class="thin" style="font-weight:400">(XKTUM evreni · faktör · değerleme · kazanç · analist · toparlanma · likidite · §549)</span></div>
@@ -2084,7 +2094,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261223c"></script>
+<script src="/app.js?v=20261223d"></script>
 <script src="/ajan.js?v=20261027c"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden

@@ -16261,3 +16261,21 @@ Sürüm 20261223b.
 .arzTbl hücreleri nowrap; 'İleri (3 gerçek + gerçekleşen 3Ç26 · …)' etiketi tabloyu 729 px'e açıp 271 px sütundan taşırıyordu (sayfa yatay kayıyordu: 1041/614).
 Düzeltme index.html CSS: yalnız #kararFiyat içinde ilk/son sütun ve başlık satır kırar; ızgara hücresi min-width:0. Canlıda geçici stil ile doğrulandı: tablo 271/271, sayfa taşması yok, Muhakeme'de başka taşan öğe yok.
 Sürüm 20261223c (k588 içeriğini de kapsar).
+
+## §590 — 23 Ara 2026 · GÖRSEL KATMAN 3. grup (kullanıcı: "yap bakalım hepsini")
+Kod app.js sonunda tek blok; hepsi bağımsız, çoğu çizilmiş kartı okuyan süsleyici (mevcut hesaplara dokunmaz).
+a) tabNokta: stres termometresinde yanan göstergenin sekmesine nokta (turuncu gergin · kırmızı stres).
+b) seritKur: Piyasa ve Makro tepesinde büyük rakam şeridi; değerler sayfadaki canlı öğelerden OKUNUR (yeniden hesap yok).
+c) isiHarita (#isiKart, Piyasa): alan = XKTUM ağırlığı (xktum.json), renk = günlük değişim, sektör = fm.json, ilk 110 hisse.
+   api/market.js fiyatModu GERİYE UYUMLU genişledi: yanıta 'degisim' eklendi (Yahoo chartPreviousClose). market.js yüklenmezse harita nötr renkte çizilir.
+d) takvimSerit (#takvimSerit): 8 hafta; yalnız koddaki takvim dizileri + Perşembe rezerv bülteni kuralı.
+e) alokGrafik (#alokGrafik): alokBody tablosundan hedef–bant–gerçek çubukları.
+f) selaleGrafik (#selaleKart): poz + CANLI_FIYAT'tan pozisyon kâr/zarar şelalesi.
+g) fonMini: Katılım Fonları tablosunda fon kodunun yanına ~25 günlük fiyat çizgisi (fon-akis.json).
+h) sunumKur: başlıkta "▣ Sunum" düğmesi; not/açıklama/yorum gizlenir, Esc ile çıkılır.
+i) grfIndirKur: SVG grafiklerin üstüne gelince "⤓ PNG" düğmesi.
+YAPILMADI: (1) hisse tablolarında mini çizgi — istemcide hisse fiyat SERİSİ yok, yalnız son fiyat; kaynak eklenmeden çizilemez.
+(2) renk dili birliği — 70 yerde sabit renk kodu var, kart kart canlıda bakılarak yapılmalı; körlemesine değiştirilmedi.
+BİLİNEN: Piyasa'daki elle TAKVİM tablosu (kritikTakvimKart) hâlâ Ekim satırlarını taşıyor — şerit canlı, tablo eski.
+Yerel test (Playwright, açık+koyu): hata 0; ısı haritası sentetik değişimle, fon çizgisi gerçek dosyayla (51 fon), PNG indirildi.
+Sürüm 20261223d.
