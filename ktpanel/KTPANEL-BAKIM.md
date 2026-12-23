@@ -16279,3 +16279,14 @@ YAPILMADI: (1) hisse tablolarında mini çizgi — istemcide hisse fiyat SERİS�
 BİLİNEN: Piyasa'daki elle TAKVİM tablosu (kritikTakvimKart) hâlâ Ekim satırlarını taşıyor — şerit canlı, tablo eski.
 Yerel test (Playwright, açık+koyu): hata 0; ısı haritası sentetik değişimle, fon çizgisi gerçek dosyayla (51 fon), PNG indirildi.
 Sürüm 20261223d.
+
+## §591 — 23 Ara 2026 · bekçinin iki ECB uyarısı (kök neden bulundu)
+1) evds2.js ecbModu: seri döngüsünde `return` vardı (HTTP hatası / boş seri) — işleyiciden yanıt göndermeden çıkıyor, istek askıda kalıp
+   istemcide zaman aşımına düşüyordu. `continue` yapıldı. Bekçinin "evds2 · ECB (HICP + GSYH) — hata · operation aborted" uyarısı buydu.
+2) market.js mod=ecb: 11 istek aynı anda gidiyordu. Canlı tanı (debug=1, 23 Ara): ilk 3'ü 200, kalan 8'i 8 sn zaman aşımı — portal
+   eşzamanlı ~3 bağlantıya yanıt veriyor. Üçerli gruplar art arda; 28 sn bütçe sınırı. "t18 · HICP serisi alınamadı" uyarısı buydu.
+Canlı doğrulama yüklemeden sonra (ECB'ye bu ortamdan erişim yok). Sürüm 20261223d (k590 ile aynı; k591 = k590 + bu iki dosya).
+
+## §592 — 23 Ara 2026 · Nöbet 'tazelenmeli' listesi
+Fon krizi kartı: 'Son durum' satırı (27 Kas ara ödeme tamamlandı, 199,55 mlr ₺; 1 Ara; 3 Ara AYM). guncelleme-plani.json: Fonlama Rejimi son=2026-12-21 (kart §585'te güncellenmişti, plan tarihi unutulmuştu), Fon krizi son=2026-12-23.
+Enflasyon Patikası (71 gün) AÇIK: Eki–Kas TÜFE, PKA, politika %36 ve senaryo patikaları birlikte devredilmeli.

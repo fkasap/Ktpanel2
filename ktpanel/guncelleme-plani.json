@@ -357,11 +357,12 @@
    "ad": "TCMB Fonlama Rejimi kartı (damgalı satırlar)",
    "dosya": "index.html",
    "siklik": "olay",
-   "son": "2026-11-26",
+   "son": "2026-12-21",
    "limit_gun": 21,
-   "kaynak": "PPK takvimi: 22 Eki −100bp %36 → 10 Aralık. Karar sonrası satırlar/etiket tazelenir",
+   "kaynak": "PPK takvimi: 10 Ara sabit %36 (fiilî %39) → 21 Ocak 2027. Karar sonrası satırlar/etiket tazelenir",
    "borc": "metin",
-   "_573": "26 Kas taraması (§573)"
+   "_573": "26 Kas taraması (§573)",
+   "_585": "21 Ara: 10 Ara kararı işlendi (§585); etiket artık son toplantıyla başlıyor (§586)"
   },
   {
    "ad": "Haberler Gündem Özeti kartı (damgalı)",
@@ -416,12 +417,13 @@
    "ad": "Fon krizi kartı (damgalı, SPK tasfiye)",
    "dosya": "index.html",
    "siklik": "olay",
-   "son": "2026-11-26",
+   "son": "2026-12-23",
    "limit_gun": 14,
    "kaynak": "SPK bültenleri + tasfiye bankası duyuruları; ödeme turları, yeni tedbir, evren fonlarının akıbeti (§452)",
    "_460": "12 Eki: 5 Eki tasfiye baslangici (A1/Bulls/Pardus 17 fon), 8 Eki ilk odemeler, Tera/Pusula/Hedef/Atlas tarih yok; panel izleri (CDS 247,8 · 9-12 Eki akis −7,1) islendi. Sonraki: ara odeme tarihi aciklaninca.",
    "borc": "metin",
-   "_573": "26 Kas taraması (§573)"
+   "_573": "26 Kas taraması (§573)",
+   "_592": "23 Ara: 27 Kas ara ödeme tamamlandı (199,55 mlr ₺ · 122 fon), 1 Ara bilgi merkezi, 3 Ara AYM esas inceleme. Sonraki: nihai tasfiye takvimi / AYM kararı."
   },
   {
    "ad": "Enflasyon Patikası modeli — girdiler (PKA · TÜFE · DİBS)",
