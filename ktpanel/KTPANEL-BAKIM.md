@@ -16230,3 +16230,18 @@ Sürüm 20261221a.
 AÇIK (karar/girdi bekliyor): API bakiyesi (Ebu) · depo görünürlüğü · Enflasyon Patikası devri (senaryolar) ·
 PPK olasılıkları (2027 satırları yer tutucu) · SPK PYŞ kaynağı · GYO NAV 2026/09 · Alpha Vantage kotası.
 Sürüm 20261222a.
+
+## §587 — 23 Ara 2026 · GRAFİK KATMANI (kullanıcı: "hep yazı var, grafiğe dökebileceklerimiz var mı")
+Dört kart yazıdan grafiğe çevrildi; veri kaynağı değişmedi. Kod app.js'in SONUNDA tek blokta (§587).
+1) Stres termometresi: tablo yerine yedi gösterge çubuğu (stresGrafik). Tablo <details> altında duruyor.
+   G kayıtlarına sayi / e:[gergin,stres] / kb (kötü-büyük) alanları eklendi. İğne konumu eşiklere göre ölçekli (doğrusal değil).
+2) Rezerv karnesi: #rezervGrafik — rezerv.json'dan haftalık net ve swap hariç net çubukları (fark = swap stoku).
+3) Merkez bankaları: #mbGrafik — 2026 kümülatif faiz değişimi (bp), basamak çizgi. VERİ ELLE: MB_ADIM_2026.
+   Yeni karar gelince ilgili bankaya ['YYYY-AA-GG', bp] eklenir. 2027'de sabit adı ve x0 yılı güncellenmeli (BORÇ).
+4) Fonlama rejimi: #fonGrafik — koridor bandı + politika (kesikli) + AOFM + TLREF, son 150 gün, EVDS.
+Kurallar: tek y ekseni · seri rengi kuruma sabit (--g1..--g6, açık/koyu tema ayrı) · durum renkleri yalnız durum için.
+Yerel test: Playwright, /api stub; açık ve koyu temada dört grafik çizildi, sayfa hatası 0, ipucu çalışıyor.
+Ayrıca: BOK satırı %3,00 → %3,25 (26 Kas artırımı tabloda işlenmemişti).
+SÖKME: index.html'de #rezervGrafik, #mbGrafik, #fonGrafik satırları silinir; init listesinden 'Grafik katmanı' çıkarılır;
+stresGrafik fonksiyonu silinirse stres kartı kendiliğinden eski tabloya döner.
+Sürüm 20261223a.

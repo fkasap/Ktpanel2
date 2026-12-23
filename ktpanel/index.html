@@ -401,9 +401,10 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 <tr data-mb="fed"><td>Fed</td><td class="num">%4,00–4,25</td><td class="down">▲ +25bp (9 Ara, 12-0)</td><td>26–27 Oca</td></tr>
       <tr data-mb="ecb"><td>ECB</td><td class="num">%2,75</td><td class="down">▲ +25bp (17 Ara · yürürlük 23 Ara)</td><td>4 Şub</td></tr>
       <tr data-mb="boj"><td>BoJ</td><td class="num">%1,50</td><td class="down">▲ +25bp (18 Ara, 7–2) · 31 yılın zirvesi</td><td>21–22 Oca</td></tr>
-      <tr data-mb="bok"><td>BOK</td><td class="num">%3,00</td><td class="down">▲ +25bp (27 Ağu) · 22 Eki sabit</td><td><span class="sub">takvim teyitsiz</span></td></tr>
+      <tr data-mb="bok"><td>BOK</td><td class="num">%3,25</td><td class="down">▲ +25bp (26 Kas, 5–2)</td><td><span class="sub">takvim teyitsiz</span></td></tr>
       <tr data-mb="boe"><td>BoE</td><td class="num">%4,00</td><td>Sabit (17 Ara, 5–4) · son değişim <span class="down">▲ +25bp (5 Kas)</span></td><td>4 Şub</td></tr>
     </tbody></table>
+    <div id="mbGrafik"></div><!-- §587 -->
     <div class="kv" style="margin-top:6px"><span class="k">TCMB koridor / AOFM</span><span id="mbKoridor">%34,50–39,00 / AOFM ≈%36</span></div>
     <div class="kv"><span class="k">Karahan 2026 sonu TÜFE öngörüsü</span><span>%26</span></div>
     <div class="note" style="font-size:9px"><b>Koro:</b> 2026'da BoJ, ECB ve BOK üçer, Fed iki (16 Eyl · 9 Ara), BoE bir kez (5 Kas) artırdı; TCMB 22 Eki'de −100bp indirdi, 10 Ara'da bekledi. Aralık'ta BoE'de 4 üye artırım istedi (5–4) — koro 2027'ye de taşınıyor. <span class="thin">Kaynak: federalreserve.gov · ecb.europa.eu · BOK ECOS · bankofengland.co.uk — 25 Eki doğrulandı.</span></div>
@@ -500,6 +501,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 <div class="grid g2">
   <div class="card">
     <div class="lbl">FONLAMA REJİMİ <span class="tag">SIKI DURUŞ</span> <span class="tag snap" id="polTag">10 ARA: SABİT %36 · SON DEĞİŞİM 22 EKİ −100BP · SIRADAKİ 21 OCA</span></div>
+    <div id="fonGrafik"></div><!-- §587 -->
     <div class="kv"><span class="k">Politika faizi (1 hafta repo)</span><span id="polLive">%36,00</span></div>
     <div class="kv"><span class="k">Koridor (borç alma – verme)</span><span id="koridorLive">%34,50 – %39,00</span></div>
     <div class="kv"><span class="k">AOFM — efektif fonlama</span><span class="down" style="font-weight:600" id="aofmLive">≈%40,00</span></div>
@@ -525,6 +527,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
   </div>
   <div class="card">
     <div class="lbl">REZERV KARNESİ <span class="tag" id="karneTag">mlr $ · EVDS bekleniyor</span></div>
+    <div id="rezervGrafik"></div><!-- §587 grafik katmanı: silinirse kart eski haline döner -->
     <!-- §245k SABİT YEDEKLER KALDIRILDI. Bu üç hücrede 16 Tem'in sayıları
          (163,3 · 56,3 · 42,5) SABİT duruyordu; karneRezervCanli() EVDS'den
          canlı değeri ÜZERİNE yazıyordu. EVDS düşerse eski sayılar bugünmüş
@@ -2077,7 +2080,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261222a"></script>
+<script src="/app.js?v=20261223a"></script>
 <script src="/ajan.js?v=20261027c"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden
