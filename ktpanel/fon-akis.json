@@ -207063,13 +207063,13 @@
  "pys": {
   "gun": "2026-12-24",
   "onceki": "2026-12-23",
-  "adet": 63,
-  "eslesmeyen": 162,
+  "adet": 69,
+  "eslesmeyen": 8,
   "liste": [
    {
     "ad": "ZİRAAT",
-    "net": 3251333712,
-    "fon": 70
+    "net": 3216882107,
+    "fon": 78
    },
    {
     "ad": "İŞ",
@@ -207078,8 +207078,8 @@
    },
    {
     "ad": "TEB",
-    "net": 1141936084,
-    "fon": 60
+    "net": 1072761917,
+    "fon": 66
    },
    {
     "ad": "ALBARAKA",
@@ -207097,19 +207097,19 @@
     "fon": 51
    },
    {
-    "ad": "EMAA BLUE",
+    "ad": "EMAA BLUE ANONİM ŞİRKETİ",
     "net": 75614335,
     "fon": 16
+   },
+   {
+    "ad": "HSBC",
+    "net": 61241831,
+    "fon": 28
    },
    {
     "ad": "ÜNLÜ",
     "net": 61101780,
     "fon": 16
-   },
-   {
-    "ad": "HSBC",
-    "net": 58105018,
-    "fon": 26
    },
    {
     "ad": "OYAK",
@@ -207127,9 +207127,9 @@
     "fon": 18
    },
    {
-    "ad": "PİRAMİT",
+    "ad": "PİRAMİT ANONİM ŞİRKETİ",
     "net": 10052288,
-    "fon": 10
+    "fon": 7
    },
    {
     "ad": "DESTEK",
@@ -207138,8 +207138,8 @@
    },
    {
     "ad": "SPARTA",
-    "net": 5722520,
-    "fon": 1
+    "net": 4517326,
+    "fon": 4
    },
    {
     "ad": "RE-PIE",
@@ -207147,24 +207147,34 @@
     "fon": 21
    },
    {
-    "ad": "VEGA",
+    "ad": "VEGA ANONİM ŞİRKETİ",
     "net": 939500,
     "fon": 4
    },
    {
-    "ad": "BTCTURK",
+    "ad": "BTCTURK ANONİM ŞİRKETİ",
     "net": 10573,
     "fon": 2
    },
    {
     "ad": "ATL",
     "net": 0,
-    "fon": 28
+    "fon": 29
+   },
+   {
+    "ad": "ALLBATROSS",
+    "net": 0,
+    "fon": 10
+   },
+   {
+    "ad": "BULLS",
+    "net": 0,
+    "fon": 18
    },
    {
     "ad": "TRİVE",
     "net": 0,
-    "fon": 3
+    "fon": 2
    },
    {
     "ad": "HEDEF",
@@ -207172,9 +207182,24 @@
     "fon": 54
    },
    {
+    "ad": "TERA",
+    "net": 0,
+    "fon": 4
+   },
+   {
     "ad": "LOGOS",
     "net": 0,
     "fon": 1
+   },
+   {
+    "ad": "PİRAMİT",
+    "net": 0,
+    "fon": 3
+   },
+   {
+    "ad": "MT",
+    "net": 0,
+    "fon": 10
    },
    {
     "ad": "PUSULA",
@@ -207182,14 +207207,14 @@
     "fon": 14
    },
    {
-    "ad": "AZIMUT",
+    "ad": "AHLATCI",
     "net": 0,
     "fon": 1
    },
    {
-    "ad": "TERA",
+    "ad": "AZIMUT",
     "net": 0,
-    "fon": 2
+    "fon": 1
    },
    {
     "ad": "A1 CAPİTAL",
@@ -207207,28 +207232,28 @@
     "fon": 6
    },
    {
-    "ad": "KARE",
-    "net": -117244,
-    "fon": 2
-   },
-   {
     "ad": "TRIVE",
     "net": -159335,
-    "fon": 7
+    "fon": 8
    },
    {
-    "ad": "İNCİR",
+    "ad": "İNCİR ANONİM ŞİRKETİ",
     "net": -206322,
     "fon": 3
    },
    {
-    "ad": "MT",
+    "ad": "MT ANONİM ŞİRKETİ",
     "net": -469372,
-    "fon": 19
+    "fon": 11
    },
    {
-    "ad": "FONMAP",
+    "ad": "FONMAP ANONİM ŞİRKETİ",
     "net": -475747,
+    "fon": 5
+   },
+   {
+    "ad": "V ANONİM ŞİRKETİ",
+    "net": -573025,
     "fon": 5
    },
    {
@@ -207237,19 +207262,14 @@
     "fon": 19
    },
    {
-    "ad": "ALLBATROSS",
+    "ad": "ALLBATROSS ANONİM ŞİRKETİ",
     "net": -1992357,
-    "fon": 29
+    "fon": 19
    },
    {
-    "ad": "MARMARA CAPİTAL",
-    "net": -2374715,
-    "fon": 2
-   },
-   {
-    "ad": "AHLATCI",
+    "ad": "AHLATCI ANONİM ŞİRKETİ",
     "net": -2438655,
-    "fon": 8
+    "fon": 7
    },
    {
     "ad": "STATECH",
@@ -207257,19 +207277,29 @@
     "fon": 2
    },
    {
-    "ad": "BULLS",
+    "ad": "BULLS ANONİM ŞİRKETİ",
     "net": -3491658,
-    "fon": 27
+    "fon": 9
    },
    {
-    "ad": "MARMARA CAPITAL",
-    "net": -3569850,
-    "fon": 1
+    "ad": "KARE",
+    "net": -5081452,
+    "fon": 15
+   },
+   {
+    "ad": "MARMARA CAPİTAL",
+    "net": -5944565,
+    "fon": 3
    },
    {
     "ad": "GOLDEN GLOBAL",
     "net": -6473942,
     "fon": 3
+   },
+   {
+    "ad": "VAKIF KATILIM ANONİM ŞİRKETİ",
+    "net": -7048603,
+    "fon": 5
    },
    {
     "ad": "PERFORM",
@@ -207287,14 +207317,14 @@
     "fon": 64
    },
    {
-    "ad": "İSTANBUL",
-    "net": -26118746,
-    "fon": 44
-   },
-   {
     "ad": "STRATEJİ",
     "net": -26224716,
     "fon": 15
+   },
+   {
+    "ad": "İSTANBUL",
+    "net": -26237660,
+    "fon": 46
    },
    {
     "ad": "PHİLLİP",
@@ -207312,14 +207342,14 @@
     "fon": 21
    },
    {
+    "ad": "VAKIF KATILIM",
+    "net": -76989103,
+    "fon": 2
+   },
+   {
     "ad": "GLOBAL MD",
     "net": -81098101,
     "fon": 16
-   },
-   {
-    "ad": "VAKIF KATILIM",
-    "net": -84037706,
-    "fon": 7
    },
    {
     "ad": "ATA",
@@ -207337,19 +207367,19 @@
     "fon": 30
    },
    {
-    "ad": "AZİMUT",
-    "net": -530511761,
-    "fon": 120
+    "ad": "NEO",
+    "net": -540947100,
+    "fon": 45
    },
    {
-    "ad": "NEO",
-    "net": -540920365,
-    "fon": 39
+    "ad": "AZİMUT",
+    "net": -544082669,
+    "fon": 124
    },
    {
     "ad": "YAPI KREDİ",
-    "net": -558202912,
-    "fon": 104
+    "net": -604827551,
+    "fon": 112
    },
    {
     "ad": "AKTİF",
@@ -207363,8 +207393,8 @@
    },
    {
     "ad": "GARANTİ",
-    "net": -1136650638,
-    "fon": 44
+    "net": -1206752079,
+    "fon": 126
    },
    {
     "ad": "DENİZ",
@@ -207372,14 +207402,14 @@
     "fon": 127
    },
    {
-    "ad": "AK",
-    "net": -2636620117,
-    "fon": 113
+    "ad": "KUVEYT TÜRK",
+    "net": -3060329444,
+    "fon": 62
    },
    {
-    "ad": "KUVEYT TÜRK",
-    "net": -3060773776,
-    "fon": 61
+    "ad": "AK",
+    "net": -3172946609,
+    "fon": 122
    }
   ]
  },
@@ -207391,23 +207421,23 @@
    "pys": [
     {
      "ad": "KUVEYT TÜRK",
-     "net": 16028950453,
-     "fon": 61
+     "net": 16023714612,
+     "fon": 62
     },
     {
      "ad": "AK",
-     "net": 11126848805,
-     "fon": 113
-    },
-    {
-     "ad": "GARANTİ",
-     "net": 1240765935,
-     "fon": 44
+     "net": 10516416910,
+     "fon": 122
     },
     {
      "ad": "ALBARAKA",
      "net": 764143971,
      "fon": 19
+    },
+    {
+     "ad": "GARANTİ",
+     "net": 733949085,
+     "fon": 126
     },
     {
      "ad": "TACİRLER",
@@ -207430,7 +207460,7 @@
      "fon": 16
     },
     {
-     "ad": "EMAA BLUE",
+     "ad": "EMAA BLUE ANONİM ŞİRKETİ",
      "net": 74765783,
      "fon": 16
     },
@@ -207450,19 +207480,44 @@
      "fon": 51
     },
     {
-     "ad": "PİRAMİT",
-     "net": 10327158,
-     "fon": 10
+     "ad": "PİRAMİT ANONİM ŞİRKETİ",
+     "net": 10343582,
+     "fon": 7
+    },
+    {
+     "ad": "VAKIF KATILIM ANONİM ŞİRKETİ",
+     "net": 4170586,
+     "fon": 5
     },
     {
      "ad": "TRIVE",
-     "net": 170265,
-     "fon": 7
+     "net": 169433,
+     "fon": 8
     },
     {
      "ad": "ATL",
      "net": 0,
-     "fon": 28
+     "fon": 29
+    },
+    {
+     "ad": "ALLBATROSS",
+     "net": 0,
+     "fon": 10
+    },
+    {
+     "ad": "BULLS",
+     "net": 0,
+     "fon": 18
+    },
+    {
+     "ad": "TRİVE",
+     "net": 0,
+     "fon": 2
+    },
+    {
+     "ad": "TERA",
+     "net": 0,
+     "fon": 4
     },
     {
      "ad": "PUSULA",
@@ -207470,18 +207525,18 @@
      "fon": 14
     },
     {
+     "ad": "AHLATCI",
+     "net": 0,
+     "fon": 1
+    },
+    {
      "ad": "AZIMUT",
      "net": 0,
      "fon": 1
     },
     {
-     "ad": "TERA",
-     "net": 0,
-     "fon": 2
-    },
-    {
-     "ad": "TRİVE",
-     "net": -832,
+     "ad": "PİRAMİT",
+     "net": -16424,
      "fon": 3
     },
     {
@@ -207490,12 +207545,12 @@
      "fon": 19
     },
     {
-     "ad": "BTCTURK",
+     "ad": "BTCTURK ANONİM ŞİRKETİ",
      "net": -339716,
      "fon": 2
     },
     {
-     "ad": "FONMAP",
+     "ad": "FONMAP ANONİM ŞİRKETİ",
      "net": -470565,
      "fon": 5
     },
@@ -207525,19 +207580,19 @@
      "fon": 10
     },
     {
-     "ad": "MARMARA CAPİTAL",
-     "net": -4807636,
-     "fon": 2
+     "ad": "V ANONİM ŞİRKETİ",
+     "net": -3877601,
+     "fon": 5
     },
     {
-     "ad": "MARMARA CAPITAL",
-     "net": -6598626,
-     "fon": 1
+     "ad": "MT ANONİM ŞİRKETİ",
+     "net": -6232557,
+     "fon": 11
     },
     {
-     "ad": "KARE",
-     "net": -9663640,
-     "fon": 2
+     "ad": "MT",
+     "net": -8149575,
+     "fon": 10
     },
     {
      "ad": "HEDEF",
@@ -207545,19 +207600,19 @@
      "fon": 54
     },
     {
-     "ad": "İNCİR",
+     "ad": "İNCİR ANONİM ŞİRKETİ",
      "net": -10438883,
      "fon": 3
     },
     {
-     "ad": "AHLATCI",
-     "net": -12588491,
-     "fon": 8
+     "ad": "MARMARA CAPİTAL",
+     "net": -11406262,
+     "fon": 3
     },
     {
-     "ad": "MT",
-     "net": -14382132,
-     "fon": 19
+     "ad": "AHLATCI ANONİM ŞİRKETİ",
+     "net": -12588491,
+     "fon": 7
     },
     {
      "ad": "ATA",
@@ -207565,14 +207620,19 @@
      "fon": 22
     },
     {
-     "ad": "BULLS",
+     "ad": "BULLS ANONİM ŞİRKETİ",
      "net": -20248191,
-     "fon": 27
+     "fon": 9
     },
     {
      "ad": "SPARTA",
-     "net": -24398041,
-     "fon": 1
+     "net": -26171860,
+     "fon": 4
+    },
+    {
+     "ad": "KARE",
+     "net": -29613685,
+     "fon": 15
     },
     {
      "ad": "OSMANLI",
@@ -207580,14 +207640,14 @@
      "fon": 19
     },
     {
-     "ad": "VEGA",
+     "ad": "VEGA ANONİM ŞİRKETİ",
      "net": -43210000,
      "fon": 4
     },
     {
      "ad": "VAKIF KATILIM",
-     "net": -52027365,
-     "fon": 7
+     "net": -56197951,
+     "fon": 2
     },
     {
      "ad": "STRATEJİ",
@@ -207605,9 +207665,9 @@
      "fon": 18
     },
     {
-     "ad": "ALLBATROSS",
+     "ad": "ALLBATROSS ANONİM ŞİRKETİ",
      "net": -69226360,
-     "fon": 29
+     "fon": 19
     },
     {
      "ad": "PERFORM",
@@ -207626,8 +207686,8 @@
     },
     {
      "ad": "İSTANBUL",
-     "net": -191155576,
-     "fon": 44
+     "net": -191071537,
+     "fon": 46
     },
     {
      "ad": "INVEO",
@@ -207645,14 +207705,19 @@
      "fon": 30
     },
     {
-     "ad": "NEO",
-     "net": -539145857,
-     "fon": 39
-    },
-    {
      "ad": "EMLAK KATILIM",
      "net": -596680694,
      "fon": 6
+    },
+    {
+     "ad": "NEO",
+     "net": -667613216,
+     "fon": 45
+    },
+    {
+     "ad": "ZİRAAT",
+     "net": -833246341,
+     "fon": 78
     },
     {
      "ad": "TRA",
@@ -207661,18 +207726,13 @@
     },
     {
      "ad": "HSBC",
-     "net": -1105356477,
-     "fon": 26
+     "net": -1169305216,
+     "fon": 28
     },
     {
      "ad": "AKTİF",
      "net": -1246761590,
      "fon": 35
-    },
-    {
-     "ad": "ZİRAAT",
-     "net": -1470050227,
-     "fon": 70
     },
     {
      "ad": "İŞ",
@@ -207681,8 +207741,8 @@
     },
     {
      "ad": "TEB",
-     "net": -1952839041,
-     "fon": 60
+     "net": -2083339222,
+     "fon": 66
     },
     {
      "ad": "QNB",
@@ -207691,8 +207751,8 @@
     },
     {
      "ad": "AZİMUT",
-     "net": -2526932545,
-     "fon": 120
+     "net": -2689093971,
+     "fon": 124
     },
     {
      "ad": "DENİZ",
@@ -207701,8 +207761,8 @@
     },
     {
      "ad": "YAPI KREDİ",
-     "net": -8578972167,
-     "fon": 104
+     "net": -8804042176,
+     "fon": 112
     }
    ],
    "fon": [
@@ -207875,13 +207935,13 @@
    "pys": [
     {
      "ad": "YAPI KREDİ",
-     "net": 32463463519,
-     "fon": 104
+     "net": 31893072014,
+     "fon": 112
     },
     {
      "ad": "AK",
-     "net": 20964955577,
-     "fon": 113
+     "net": 20169762467,
+     "fon": 122
     },
     {
      "ad": "GLOBAL MD",
@@ -207894,6 +207954,11 @@
      "fon": 19
     },
     {
+     "ad": "VAKIF KATILIM ANONİM ŞİRKETİ",
+     "net": 58350505,
+     "fon": 5
+    },
+    {
      "ad": "RE-PIE",
      "net": 47764139,
      "fon": 21
@@ -207901,7 +207966,27 @@
     {
      "ad": "ATL",
      "net": 0,
-     "fon": 28
+     "fon": 29
+    },
+    {
+     "ad": "ALLBATROSS",
+     "net": 0,
+     "fon": 10
+    },
+    {
+     "ad": "BULLS",
+     "net": 0,
+     "fon": 18
+    },
+    {
+     "ad": "TRİVE",
+     "net": 0,
+     "fon": 2
+    },
+    {
+     "ad": "TERA",
+     "net": 0,
+     "fon": 4
     },
     {
      "ad": "PUSULA",
@@ -207909,42 +207994,37 @@
      "fon": 12
     },
     {
+     "ad": "AHLATCI",
+     "net": 0,
+     "fon": 1
+    },
+    {
      "ad": "AZIMUT",
      "net": 0,
      "fon": 1
     },
     {
-     "ad": "TERA",
-     "net": 0,
-     "fon": 2
-    },
-    {
-     "ad": "TRİVE",
-     "net": -2561,
+     "ad": "PİRAMİT",
+     "net": -16424,
      "fon": 3
     },
     {
      "ad": "TRIVE",
-     "net": -610538,
-     "fon": 7
+     "net": -613099,
+     "fon": 8
     },
     {
-     "ad": "MARMARA CAPİTAL",
-     "net": -1145629,
-     "fon": 2
-    },
-    {
-     "ad": "BTCTURK",
+     "ad": "BTCTURK ANONİM ŞİRKETİ",
      "net": -3811991,
      "fon": 2
     },
     {
-     "ad": "AHLATCI",
+     "ad": "AHLATCI ANONİM ŞİRKETİ",
      "net": -6938030,
-     "fon": 8
+     "fon": 7
     },
     {
-     "ad": "İNCİR",
+     "ad": "İNCİR ANONİM ŞİRKETİ",
      "net": -8150815,
      "fon": 3
     },
@@ -207954,14 +208034,14 @@
      "fon": 9
     },
     {
-     "ad": "FONMAP",
+     "ad": "FONMAP ANONİM ŞİRKETİ",
      "net": -13506382,
      "fon": 5
     },
     {
-     "ad": "MARMARA CAPITAL",
-     "net": -20818186,
-     "fon": 1
+     "ad": "MARMARA CAPİTAL",
+     "net": -21963815,
+     "fon": 3
     },
     {
      "ad": "LOGOS",
@@ -207974,9 +208054,9 @@
      "fon": 2
     },
     {
-     "ad": "ALLBATROSS",
+     "ad": "ALLBATROSS ANONİM ŞİRKETİ",
      "net": -32609144,
-     "fon": 29
+     "fon": 19
     },
     {
      "ad": "MEKSA",
@@ -207984,14 +208064,14 @@
      "fon": 6
     },
     {
-     "ad": "SPARTA",
-     "net": -79110384,
-     "fon": 1
+     "ad": "V ANONİM ŞİRKETİ",
+     "net": -89736501,
+     "fon": 5
     },
     {
-     "ad": "KARE",
-     "net": -93750692,
-     "fon": 2
+     "ad": "SPARTA",
+     "net": -97971878,
+     "fon": 4
     },
     {
      "ad": "INVEO",
@@ -207999,9 +208079,9 @@
      "fon": 32
     },
     {
-     "ad": "PİRAMİT",
-     "net": -138062578,
-     "fon": 10
+     "ad": "PİRAMİT ANONİM ŞİRKETİ",
+     "net": -138046154,
+     "fon": 7
     },
     {
      "ad": "PHİLLİP",
@@ -208014,7 +208094,7 @@
      "fon": 21
     },
     {
-     "ad": "EMAA BLUE",
+     "ad": "EMAA BLUE ANONİM ŞİRKETİ",
      "net": -153497786,
      "fon": 16
     },
@@ -208029,6 +208109,16 @@
      "fon": 15
     },
     {
+     "ad": "MT ANONİM ŞİRKETİ",
+     "net": -175935738,
+     "fon": 11
+    },
+    {
+     "ad": "KARE",
+     "net": -181831298,
+     "fon": 15
+    },
+    {
      "ad": "AURA",
      "net": -245635194,
      "fon": 10
@@ -208039,7 +208129,7 @@
      "fon": 23
     },
     {
-     "ad": "VEGA",
+     "ad": "VEGA ANONİM ŞİRKETİ",
      "net": -274625321,
      "fon": 4
     },
@@ -208075,13 +208165,13 @@
     },
     {
      "ad": "VAKIF KATILIM",
-     "net": -956352059,
-     "fon": 7
+     "net": -1014702564,
+     "fon": 2
     },
     {
      "ad": "İSTANBUL",
-     "net": -1098782049,
-     "fon": 44
+     "net": -1102052052,
+     "fon": 46
     },
     {
      "ad": "ROTA",
@@ -208089,9 +208179,9 @@
      "fon": 51
     },
     {
-     "ad": "BULLS",
+     "ad": "BULLS ANONİM ŞİRKETİ",
      "net": -1446438226,
-     "fon": 27
+     "fon": 9
     },
     {
      "ad": "NUROL",
@@ -208114,14 +208204,14 @@
      "fon": 21
     },
     {
-     "ad": "AZİMUT",
-     "net": -3853269882,
-     "fon": 120
+     "ad": "NEO",
+     "net": -3488282984,
+     "fon": 44
     },
     {
-     "ad": "HSBC",
-     "net": -3961546140,
-     "fon": 26
+     "ad": "AZİMUT",
+     "net": -3734270221,
+     "fon": 124
     },
     {
      "ad": "FİBA",
@@ -208130,13 +208220,13 @@
     },
     {
      "ad": "MT",
-     "net": -4610579103,
-     "fon": 19
+     "net": -4434643365,
+     "fon": 10
     },
     {
-     "ad": "NEO",
-     "net": -5377905941,
-     "fon": 38
+     "ad": "HSBC",
+     "net": -4476255494,
+     "fon": 28
     },
     {
      "ad": "AKTİF",
@@ -208145,8 +208235,8 @@
     },
     {
      "ad": "TEB",
-     "net": -7603037152,
-     "fon": 60
+     "net": -8110548177,
+     "fon": 66
     },
     {
      "ad": "PARDUS",
@@ -208165,13 +208255,13 @@
     },
     {
      "ad": "GARANTİ",
-     "net": -26652494336,
-     "fon": 44
+     "net": -28123959739,
+     "fon": 126
     },
     {
      "ad": "KUVEYT TÜRK",
-     "net": -28221323739,
-     "fon": 61
+     "net": -28280035771,
+     "fon": 62
     },
     {
      "ad": "DENİZ",
@@ -208180,8 +208270,8 @@
     },
     {
      "ad": "ZİRAAT",
-     "net": -44361404139,
-     "fon": 70
+     "net": -45627956828,
+     "fon": 78
     },
     {
      "ad": "İŞ",
