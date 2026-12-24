@@ -144,7 +144,7 @@
  },
  "_not": "§533 kamu yatırım nabzı: merkezi yönetim sermaye giderleri (yıl içi kümülatif, milyon ₺) · kaynak HMB, SBB haftalık raporu üzerinden; bütçe çerçevesi 2027 Bütçe Gerekçesi.",
  "son": "2026-11",
- "guncelleme": "2026-12-23",
+ "guncelleme": "2026-12-24",
  "ima": {
   "yil": 2026,
   "kalan_ay": 1,
@@ -152,5 +152,5 @@
   "aylik_kalan": 600949,
   "aylik_gerceklesen": 107397.54545454546
  },
- "kontrol": "2026-12-23"
+ "kontrol": "2026-12-24"
 }

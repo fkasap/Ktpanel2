@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23 20:36 UTC — otomatik (§319)",
+ "guncelleme": "2026-12-24 05:46 UTC — otomatik (§319)",
  "kaynak": "ForexFactory/FairEconomy haftalık takvim JSON",
  "olaylar": [
   {
@@ -43,7 +43,7 @@
    "onceki": "1.9%"
   },
   {
-   "t": "2026-12-24T01:05:00.000Z",
+   "t": "2026-12-24T03:44:00.000Z",
    "ulke": "JPY",
    "olay": "BOJ Gov Ueda Speaks",
    "etki": "High",
