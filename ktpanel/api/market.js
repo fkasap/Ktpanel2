@@ -561,26 +561,32 @@ async function ecbModu(req, res){
   res.setHeader('Cache-Control', 's-maxage=10800, stale-while-revalidate=21600');
   res.setHeader('Access-Control-Allow-Origin', '*');
   const TANI=[];
+  /* §593 (25 Ara): KESİN SÜRE SINIRI. Bekçi bu ucu 45 sn bekliyor; ECB portalı Vercel'den yavaş yanıt verdiğinde (her istek 8 sn + yedek 8 sn
+     + tekrar) toplam süre 45 sn'yi aşıp 'operation aborted' uyarısı üretiyordu. Artık işlev 33 sn'de eldekiyle DÖNER: her isteğin zaman aşımı
+     kalan süreye göre kısalır, süre bitince yeni istek açılmaz. Eksik yanıt zaten 120 sn önbelleğe alınıyor (§553). */
+  const SON_AN=Date.now()+33000; const kalan=()=>SON_AN-Date.now(); const zs=()=>Math.max(500,Math.min(8000,kalan()));
   /* §553 (5 Kas, canlı tarama): ECB data-api tek tek serilerde rastgele düşüyor (8 sn zaman aşımı) — bilanço ve DFR bir çağrıda geldi,
      bir sonrakinde gelmedi; ok:true döndüğü için EKSİK yanıt CDN'de 3 saat kaldı → kart "Bilanço verisi alınamadı". İki önlem:
      (1) seri düşerse 600 ms sonra TEK tekrar; (2) çekirdek seriler (DFR, bilanço, manşet) eksikse önbellek 120 sn'ye iner. */
   const cekCsv = async (flow, key, n, tekrar)=>{
     const r0 = await cekCsv1(flow, key, n);
-    if(r0 || tekrar) return r0;
+    if(r0 || tekrar || kalan()<4000) return r0;
     await new Promise(x=>setTimeout(x,600)); TANI.push({flow, key, asama:'tekrar'});
     return cekCsv1(flow, key, n);
   };
   const cekCsv1 = async (flow, key, n)=>{
+    if(kalan()<1500){ TANI.push({flow, key, asama:'sure-bitti'}); return null; }
     try{
       const u='https://data-api.ecb.europa.eu/service/data/'+flow+'/'+key+'?lastNObservations='+n+'&format=csvdata';
       const bas={ 'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
                   'Accept':'text/csv,application/vnd.sdmx.data+csv,*/*' };
       const yedekU='https://sdw-wsrest.ecb.europa.eu/service/data/'+flow+'/'+key+'?lastNObservations='+n+'&format=csvdata';
       let r=null;
-      try{ r=await fetch(u,{headers:bas, signal:AbortSignal.timeout(8000)}); }
+      try{ r=await fetch(u,{headers:bas, signal:AbortSignal.timeout(zs())}); }
       catch(e1){ TANI.push({flow, asama:'ana', hata:String(e1.name||'')+': '+String(e1.message||e1).slice(0,70)}); }
+      if((!r||!r.ok) && kalan()<1500) return null;
       if(!r||!r.ok){                                // YEDEK UÇ (legacy SDW host)
-        try{ r=await fetch(yedekU,{headers:bas, signal:AbortSignal.timeout(8000)}); TANI.push({flow, asama:'yedek', durum:r.status}); }
+        try{ r=await fetch(yedekU,{headers:bas, signal:AbortSignal.timeout(zs())}); TANI.push({flow, asama:'yedek', durum:r.status}); }
         catch(e2){ TANI.push({flow, asama:'yedek', hata:String(e2.name||'')+': '+String(e2.message||e2).slice(0,70)}); return null; }
       }
       if(!r) return null;
@@ -635,7 +641,7 @@ async function ecbModu(req, res){
     ];
     const SON=new Array(ISLER.length).fill(null);
     const BAS=Date.now();   /* işlev bütçesi 45 sn: 28 sn'yi geçtiyse kalan gruplar denenmez (eksik yanıt, zaman aşımından iyidir) */
-    for(let b=0;b<ISLER.length;b+=3){ if(Date.now()-BAS>28000){ TANI.push({asama:'butce',atlanan:ISLER.length-b}); break; } const dilim=ISLER.slice(b,b+3); const r=await Promise.all(dilim.map(f=>f().catch(()=>null))); r.forEach((x,k)=>{ SON[b+k]=x; }); }
+    for(let b=0;b<ISLER.length;b+=3){ if(kalan()<3000){ TANI.push({asama:'butce',atlanan:ISLER.length-b}); break; } const dilim=ISLER.slice(b,b+3); const r=await Promise.all(dilim.map(f=>f().catch(()=>null))); r.forEach((x,k)=>{ SON[b+k]=x; }); }
     let [dfr, bilanco, manset, cekirdek, enerji, gida, hizmet, sanayi, bund, btp, oat] = SON;
     /* §586 (22 Ara): KARIŞIK DÖNEM YASAK. Yeni 'HICP' akışı bir kalemde zaman aşımına düşünce o kalem 'ICP' arşivine
        (son 2025-12) düşüyor, ötekiler 2026-11 geliyordu: kart "manşet çekirdeğin altında" diye BİR YIL ARAYLA iki rakamı

@@ -147,12 +147,17 @@ async function ecbModu(req, res){
      hicpCekirdek HTTP 504 verdi, oysa ikisi de tarayıcıdan TEK TEK çalışıyor.
      ECB portalı eşzamanlı isteklerde yavaşlıyor. Sıralı çekim + 20 sn ile
      dördü de geçiyor; toplam süre yine Vercel bütçesinin altında. */
+  /* §593 (25 Ara): KESİN SÜRE SINIRI — seriler sıralı ve her biri 20 sn bekleyebiliyordu; ECB yavaşken toplam süre bekçinin 45 sn'sini aşıyordu.
+     İşlev 36 sn'de eldeki serilerle döner; kalan süre azaldıkça istek zaman aşımı kısalır. */
+  const SON_AN = Date.now() + 36000;
   for(const ad of Object.keys(ECB_SERI)){
     const [yol, aciklama] = ECB_SERI[ad];
+    const kalan = SON_AN - Date.now();
+    if(kalan < 2000){ hata.push(ad + ':süre'); continue; }
     try{
       const u = 'https://data-api.ecb.europa.eu/service/data/' + yol
         + '?lastNObservations=' + n + '&format=jsondata';
-      const r = await fetch(u, { headers:{ 'Accept':'application/json' }, signal: AbortSignal.timeout(20000) });
+      const r = await fetch(u, { headers:{ 'Accept':'application/json' }, signal: AbortSignal.timeout(Math.min(12000, kalan)) });
       /* §591 (23 Ara): burada 'return' vardı — döngünün içinden İŞLEYİCİDEN çıkıyor, yanıt hiç gönderilmiyordu; tek bir seri
          HTTP hatası ya da boş dönünce istek askıda kalıp istemcide 'operation was aborted due to timeout' oluyordu (bekçinin
          'evds2 · ECB (HICP + GSYH) — hata' uyarısı). Doğrusu: o seriyi atla, ötekilere devam et. */
