@@ -16290,3 +16290,11 @@ Canlı doğrulama yüklemeden sonra (ECB'ye bu ortamdan erişim yok). Sürüm 20
 ## §592 — 23 Ara 2026 · Nöbet 'tazelenmeli' listesi
 Fon krizi kartı: 'Son durum' satırı (27 Kas ara ödeme tamamlandı, 199,55 mlr ₺; 1 Ara; 3 Ara AYM). guncelleme-plani.json: Fonlama Rejimi son=2026-12-21 (kart §585'te güncellenmişti, plan tarihi unutulmuştu), Fon krizi son=2026-12-23.
 Enflasyon Patikası (71 gün) AÇIK: Eki–Kas TÜFE, PKA, politika %36 ve senaryo patikaları birlikte devredilmeli.
+
+## §593 — 25 Ara 2026 · rezerv bülteni (18 Ara haftası) + ECB uçlarına kesin süre sınırı
+rezerv.json: 18 Ara haftası eklendi — brüt 143,26 · net 34,33 · swap hariç 3,9 · swap stoku 30,43.
+KÖPRÜ DERSİ: 11 Ara çapasıyla köprü 18 Ara için ≈1,7 diyordu, bülten 3,9 geldi (2,2 mlr $ sapma). Neden: analitik net −1,4 düştü ama
+swap stoku da 1,65 azaldı; köprü swap stokunu sabit varsayıyor. Köprü yön için kullanılır, seviye için bülten beklenir.
+ECB: §591'den sonra bekçide iki uyarı sürdü (evds2·ECB ve market·ECB 'operation aborted'). Kök: bekçi 45 sn bekliyor; portal yavaşken
+işlevler 45 sn'yi aşıyordu (market: üçerli grup + yedek + tekrar; evds2: seri başına 20 sn). Artık market 33 sn, evds2 36 sn'de eldekiyle döner.
+Canlı doğrulama yüklemeden sonra. 25 Ara'da yerleşik tarayıcı bağlı değildi; tarama repo + bekçi çıktısı + EVDS üzerinden yapıldı.
