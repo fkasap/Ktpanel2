@@ -3643,6 +3643,43 @@ function kardemirHurdaCoz(j) {
   while ((m = re.exec(t))) { const key = ad[m[1]] || (/^1/.test(m[1]) ? 's1' : 's2'); const v = kardemirSayi(m[2]); if (v != null && o[key] == null) o[key] = v; }
   return Object.keys(o).length ? o : { bos: 1 };
 }
+/* ── §594 (25 Ara 2026) EIA HAFTALIK PETROL → ktpanel/eia.json ───────────────────────────────────────────────────
+   ABD sekmesindeki "Ham petrol stoku" ve "Rafineri kapasite kullanımı" satırları Ağustos'tan beri boştu: bu kodlar FRED'de seri değil,
+   §582'de eklenen EIA yedeği ise Vercel'den (fra1) EIA sitesine ulaşamıyor (25 Ara canlı ölçüm: üç seri de null). Çözüm panelin kendi
+   yolu: veriyi Actions çeker, dosyaya yazar, panel dosyadan okur. Kaynak EIA'nın anahtarsız geçmiş sayfası (dnav LeafHandler, haftalık).
+   Ayıklama api/market.js eiaAyikla ile AYNI kalıp. Kaynak düşerse dosyaya DOKUNULMAZ (eski hafta kalır, tarihi kartta yazar); uydurma yok. */
+const EIA_SERILER = { WCESTUS1: 'Ham petrol stoku (SPR hariç, bin varil)', WGTSTUS1: 'Benzin stoku (bin varil)', WPULEUS3: 'Rafineri kapasite kullanımı (%)' };
+function eiaAyikla(html) {
+  const G = []; const reSatir = /<td class='B6'>(?:&nbsp;|\s)*(\d{4})-[A-Za-z]{3}<\/td>([\s\S]*?)<\/tr>/g; let m;
+  while ((m = reSatir.exec(html))) { const yil = m[1]; const reCift = /<td class='B5'>\s*(\d{2})\/(\d{2})(?:&nbsp;|\s)*<\/td>\s*<td class='B3'>\s*([\d,.\-]+)(?:&nbsp;|\s)*<\/td>/g; let c;
+    while ((c = reCift.exec(m[2]))) { const v = parseFloat(c[3].replace(/,/g, '')); if (isFinite(v)) G.push([yil + '-' + c[1] + '-' + c[2], v]); } }
+  G.sort((x, y) => x[0] < y[0] ? -1 : 1);
+  if (G.length < 2) return null;
+  const son = G[G.length - 1], once = G[G.length - 2];
+  return { deger: son[1], fark: +(son[1] - once[1]).toFixed(3), tarih: son[0], kaynak: 'EIA', seri: G.slice(-26) };
+}
+async function eiaPetrol() {
+  const dosya = 'eia.json'; const bugun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+  let D = { seriler: {} }; if (await varMi(dosya)) { try { D = await oku(dosya); D.seriler = D.seriler || {}; } catch (e) {} }
+  const notlar = []; let yeni = 0, gelen = 0;
+  for (const id of Object.keys(EIA_SERILER)) {
+    try {
+      const r = await fetch('https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=' + id + '&f=W', { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36', 'Accept': 'text/html' }, signal: AbortSignal.timeout(25000) });
+      if (!r.ok) { notlar.push(id + ': HTTP ' + r.status); continue; }
+      const v = eiaAyikla(await r.text());
+      if (!v) { notlar.push(id + ': ayıklanamadı'); continue; }
+      gelen++;
+      const eski = D.seriler[id];
+      if (eski && eski.tarih && v.tarih < eski.tarih) { notlar.push(id + ': gelen ' + v.tarih + ' dosyadakinden eski, yazılmadı'); continue; }   /* §300 geri gitme koruması */
+      if (!eski || eski.tarih !== v.tarih || eski.deger !== v.deger) yeni++;
+      D.seriler[id] = { ad: EIA_SERILER[id], ...v };
+    } catch (e) { notlar.push(id + ': ' + String(e.message || e).slice(0, 60)); }
+  }
+  if (!gelen) { raporlar.push('### EIA haftalık petrol (§594) — ✗ kaynak yanıt vermedi (' + notlar.join(' · ') + '); eia.json değişmedi'); return; }
+  D.guncelleme = bugun; D.kaynak = 'EIA dnav LeafHandler (haftalık, anahtarsız)';
+  if (yeni) { await yaz(dosya, D); degisenler.push('EIA haftalık petrol (' + yeni + ' seri)'); } else nabiz(dosya);   /* içerik aynıysa commit olmaz; nabız "denedim, değişmedi" der (§582) */
+  raporlar.push('### EIA haftalık petrol (§594) — ✓ ' + gelen + '/' + Object.keys(EIA_SERILER).length + ' seri · ' + Object.keys(D.seriler).map(k => k + ' ' + D.seriler[k].tarih).join(' · ') + (notlar.length ? ' · ⚠ ' + notlar.join(' · ') : ''));
+}
 async function kardemirFiyat() {
   const dosya = 'sektor-surucu.json';
   if (!(await varMi(dosya))) { raporlar.push('### Kardemir fiyatları (§472) — ⏭ sektor-surucu.json yok'); return; }
@@ -7729,6 +7766,7 @@ async function bultenKesif() {
     await olcKos('EPİAŞ PTF (§466)', ()=>epiasPtf()); await olcKos('EPİAŞ üretim (§546)', ()=>epiasUretim());   /* §466: GÖP saatlik PTF → günlük ort. (TL ve $) — EPIAS_* secret; yoksa ⏭. Akşam koşusu yarının fiyatını da alır (GÖP ~14:00) */
     await olcKos('ASELSAN sözleşme akışı (§467)', ()=>aselsSiparis());   /* §467: aselsan.com KAP açıklamaları → açıklanan sözleşmeler (USD, çeyrek toplamı) + resmî backlog tohumu */
     await olcKos('KAP Yeni İş İlişkisi (§469)', ()=>kapYeniIs());   /* §469: KATMR/ALTNY/GLRMK (+ASELS çapraz) ÖDA 'Yeni İş İlişkisi' → sözleşme akışı; artımlı, koşu başına ≤40 sayfa/şirket */
+    await olcKos('EIA haftalık petrol (§594)', ()=>eiaPetrol());   /* §594: ABD ham petrol/benzin stoku + rafineri kullanımı → eia.json (panelin Vercel köprüsü EIA'ya ulaşamıyor) */
     await olcKos('Kardemir fiyatları (§472)', ()=>kardemirFiyat());   /* §472: kardemir.com açık API — kütük/nervürlü/profil/filmaşin liste ($,TL) + hurda alım (Özel Ekstra) 2014→; artımlı ≤100+100 sayfa/koşu; türetilmiş marj/spread */
     await olcKos('GES zinciri fiyatları (§483)', ()=>gesFiyat()); await olcKos('Elle çeyrek serileri (§484)', ()=>elleSeriler()); await olcKos('TÜİK İME (§486)', ()=>tuikIme()); await olcKos('TÜİK tablolar (§487)', ()=>tuikGenis()); await olcKos('PlasticPortal PE/PP (§488)', ()=>plasticPortal()); await olcKos('DCE polimer (§489)', ()=>dceFiyat());   /* §483: InfoLink haftalık spot (polisilikon/wafer/hücre/modül) + Wayback geriye doldurma ≤40 görüntü/koşu → CWENE/GESAN */
     await olcKos('SUT endeksi (§474)', ()=>sutEndeks());   /* §474: SUT/TTB adım tabloları → endeks + reel (÷TÜFE) · Resmî Gazete fihrist izleyici (son 14 gün) → MPARK */
@@ -7763,6 +7801,7 @@ async function bultenKesif() {
   if (KSET.has('tuik')) { await olcKos('TÜİK İME (§486)', ()=>tuikIme()); await olcKos('TÜİK tablolar (§487)', ()=>tuikGenis()); await olcKos('PlasticPortal PE/PP (§488)', ()=>plasticPortal()); await olcKos('DCE polimer (§489)', ()=>dceFiyat()); }   /* elle: --katman=tuik — TÜİK İME + geniş tablolar + PlasticPortal (Playwright yalnız hepsi/fon koşusunda kurulu) */
   if (KSET.has('kredinotu') && !ister('fiyat')) await olcKos('Ülke kredi notu (§515)', ()=>krediNotu());   /* elle: --katman=kredinotu */
   if (KSET.has('ges')) await olcKos('GES zinciri fiyatları (§483)', ()=>gesFiyat());   /* elle: --katman=ges — yalnız InfoLink + Wayback (geriye doldurma ~1,5 dk/koşu, 5 koşuda tamam) */
+  if (KSET.has('eia')) await olcKos('EIA haftalık petrol (§594)', ()=>eiaPetrol());   /* elle: --katman=eia */
   if (KSET.has('kardemir')) await olcKos('Kardemir fiyatları (§472)', ()=>kardemirFiyat());   /* elle: --katman=kardemir — yalnız Kardemir açık API (geriye doldurma ~2 dk/koşu) */
   if (KSET.has('fm')) await olcKos('Faktör skorları (§455)', ()=>fmHesapla());
   if (KSET.has('fm') || KSET.has('fmkarne')) await olcKos('Faktör karnesi (§529)', ()=>fmKarneUret(KSET.has('fm') ? FM_PX_SON : null));   /* elle: --katman=fmkarne (fiyatları kendisi çeker) */
