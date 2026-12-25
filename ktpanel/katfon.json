@@ -1,6 +1,6 @@
 {
  "fiyat_tarihi": "2026-12-25",
- "guncelleme": "2026-12-25 — otomatik (GitHub Actions · vercel-köprüsü (1957 fon fiyat + 1078 getiri): fiyat+AUM+yatırımcı+akış)",
+ "guncelleme": "2026-12-25 — otomatik (GitHub Actions · vercel-köprüsü (1976 fon fiyat + 1078 getiri): fiyat+AUM+yatırımcı+akış)",
  "kaynak": "Fintables MCP (getiri · AUM · akış · yatırımcı) · TEFAS (ünvan/ücret)",
  "kategoriler": [
   {
@@ -723,16 +723,16 @@
      "k": "TPZ",
      "u": "TEB",
      "t": "K",
-     "yu": 30.723119,
+     "yu": 30.723181,
      "g": [
       0.098,
-      1.7312,
-      6.0563,
-      24.2128,
-      24.7049,
-      117.2045
+      1.7314,
+      6.0565,
+      24.2131,
+      24.7051,
+      117.2049
      ],
-     "b": 192855252,
+     "b": 192855645,
      "ys": 1629,
      "a": 201636
     },

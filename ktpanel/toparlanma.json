@@ -1185,25 +1185,25 @@
   {
    "k": "EUPWR",
    "s": "Industrials",
-   "w": 0.35,
+   "w": 0.36,
    "r3": -55.7,
    "dd": -74.7,
    "dipten": 0,
    "beta": 1.47,
    "kalite": 0.01,
-   "skor": 4.04,
+   "skor": 4.06,
    "baski": false
   },
   {
    "k": "DAPGM",
    "s": "Real Estate",
-   "w": 0.11,
+   "w": 0.1,
    "r3": -52.8,
    "dd": -78.8,
    "dipten": 0,
    "beta": 1.46,
    "kalite": 0.43,
-   "skor": 3.85,
+   "skor": 3.87,
    "baski": false
   },
   {
@@ -1233,13 +1233,13 @@
   {
    "k": "GUBRF",
    "s": "Materials",
-   "w": 0.97,
+   "w": 0.96,
    "r3": -39.8,
    "dd": -49.4,
    "dipten": 0,
    "beta": 1.27,
    "kalite": 1.05,
-   "skor": 2.4,
+   "skor": 2.39,
    "baski": true
   },
   {
@@ -1251,7 +1251,7 @@
    "dipten": 0,
    "beta": 0.78,
    "kalite": -0.11,
-   "skor": 2.12,
+   "skor": 2.16,
    "baski": true
   },
   {
@@ -1263,7 +1263,7 @@
    "dipten": 13.6,
    "beta": 1.33,
    "kalite": 1.18,
-   "skor": 2,
+   "skor": 1.98,
    "baski": false
   },
   {
@@ -1275,7 +1275,7 @@
    "dipten": 0,
    "beta": 0.98,
    "kalite": 1.21,
-   "skor": 1.77,
+   "skor": 1.78,
    "baski": false
   },
   {
@@ -1299,7 +1299,7 @@
    "dipten": 0,
    "beta": 1.23,
    "kalite": 0.26,
-   "skor": 1.68,
+   "skor": 1.66,
    "baski": false
   },
   {
@@ -1311,13 +1311,13 @@
    "dipten": 0,
    "beta": 0.94,
    "kalite": -0.04,
-   "skor": 1.64,
+   "skor": 1.65,
    "baski": false
   },
   {
    "k": "KRDMA",
    "s": "Materials",
-   "w": 1.59,
+   "w": 1.61,
    "r3": -39.7,
    "dd": -61,
    "dipten": 0,
