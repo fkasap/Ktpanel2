@@ -1,105 +1,105 @@
 {
- "guncelleme": "2026-12-24",
+ "guncelleme": "2026-12-25",
  "kaynak": "Yahoo Finance 1y günlük kapanış (Actions §540: eski \"Fintables\" etiketi kaldırıldı — hesap zaten Yahoo serisinden)",
  "hisseler": [
   {
    "k": "AKFYE",
-   "vol": 57.9,
+   "vol": 57.8,
    "beta": 0.86
   },
   {
    "k": "ALCTL",
-   "vol": 52.7,
+   "vol": 52.6,
    "beta": 0.94
   },
   {
    "k": "ALKA",
-   "vol": 42.2,
+   "vol": 42.1,
    "beta": 0.92
   },
   {
    "k": "ALKIM",
-   "vol": 37.8,
+   "vol": 37.7,
    "beta": 0.89
   },
   {
    "k": "ALKLC",
-   "vol": 91.7,
+   "vol": 91.6,
    "beta": 0.84
   },
   {
    "k": "ALTNY",
-   "vol": 50.9,
+   "vol": 50.8,
    "beta": 1.05
   },
   {
    "k": "ALVES",
    "vol": 73.1,
-   "beta": 0.99
+   "beta": 1
   },
   {
    "k": "ANGEN",
-   "vol": 57.3,
-   "beta": 0.8
+   "vol": 58.2,
+   "beta": 0.79
   },
   {
    "k": "ARASE",
-   "vol": 47.4,
+   "vol": 47.3,
    "beta": 0.71
   },
   {
    "k": "ARDYZ",
-   "vol": 68.9,
+   "vol": 68.8,
    "beta": 1.38
   },
   {
    "k": "ASELS",
-   "vol": 49.1,
+   "vol": 48.9,
    "beta": 1.47
   },
   {
    "k": "ATAKP",
-   "vol": 40.3,
+   "vol": 40.2,
    "beta": 0.81
   },
   {
    "k": "AVPGY",
    "vol": 34.8,
-   "beta": 0.66
+   "beta": 0.67
   },
   {
    "k": "BAHKM",
    "vol": 77.3,
-   "beta": 0.79
+   "beta": 0.78
   },
   {
    "k": "BAKAB",
-   "vol": 55.2,
-   "beta": 0.7
+   "vol": 55.5,
+   "beta": 0.71
   },
   {
    "k": "BASGZ",
-   "vol": 35.6,
-   "beta": 0.66
+   "vol": 36.1,
+   "beta": 0.65
   },
   {
    "k": "BERA",
-   "vol": 45.5,
+   "vol": 45.4,
    "beta": 1.01
   },
   {
    "k": "BIENY",
-   "vol": 54.7,
-   "beta": 0.97
+   "vol": 54.6,
+   "beta": 0.96
   },
   {
    "k": "BIMAS",
-   "vol": 32.9,
+   "vol": 32.8,
    "beta": 0.79
   },
   {
    "k": "BMSTL",
-   "vol": 57.6,
+   "vol": 57.5,
    "beta": 0.33
   },
   {
@@ -109,7 +109,7 @@
   },
   {
    "k": "BOSSA",
-   "vol": 37.6,
+   "vol": 37.5,
    "beta": 0.63
   },
   {
@@ -119,62 +119,62 @@
   },
   {
    "k": "BRLSM",
-   "vol": 71,
-   "beta": 1.07
+   "vol": 71.2,
+   "beta": 1.08
   },
   {
    "k": "BSOKE",
-   "vol": 73.6,
-   "beta": 0.88
+   "vol": 73.5,
+   "beta": 0.87
   },
   {
    "k": "CANTE",
-   "vol": 44.9,
+   "vol": 44.8,
    "beta": 0.85
   },
   {
    "k": "CELHA",
-   "vol": 66.5,
+   "vol": 66.3,
    "beta": 0.44
   },
   {
    "k": "CEMTS",
-   "vol": 31.8,
+   "vol": 31.9,
    "beta": 0.81
   },
   {
    "k": "CEMZY",
-   "vol": 81.7,
-   "beta": 1.05
+   "vol": 81.5,
+   "beta": 1.04
   },
   {
    "k": "CIMSA",
-   "vol": 34.1,
+   "vol": 34.2,
    "beta": 0.83
   },
   {
    "k": "CMBTN",
-   "vol": 43.3,
+   "vol": 43.2,
    "beta": 0.71
   },
   {
    "k": "CVKMD",
-   "vol": 64.6,
+   "vol": 64.8,
    "beta": 1.23
   },
   {
    "k": "CWENE",
-   "vol": 66.9,
-   "beta": 1.35
+   "vol": 66.7,
+   "beta": 1.36
   },
   {
    "k": "DAPGM",
-   "vol": 69.6,
+   "vol": 69.4,
    "beta": 1.19
   },
   {
    "k": "DARDL",
-   "vol": 38.5,
+   "vol": 38.4,
    "beta": 0.93
   },
   {
@@ -184,77 +184,77 @@
   },
   {
    "k": "DYOBY",
-   "vol": 47.2,
+   "vol": 47.1,
    "beta": 0.79
   },
   {
    "k": "EBEBK",
-   "vol": 38.6,
+   "vol": 38.5,
    "beta": 0.72
   },
   {
    "k": "EDATA",
-   "vol": 87.1,
+   "vol": 86.9,
    "beta": 0.86
   },
   {
    "k": "EFOR",
-   "vol": 89.3,
+   "vol": 89.1,
    "beta": 0.32
   },
   {
    "k": "EGEPO",
-   "vol": 62.6,
-   "beta": 1
+   "vol": 62.7,
+   "beta": 0.99
   },
   {
    "k": "EGGUB",
    "vol": 51.6,
-   "beta": 0.74
+   "beta": 0.75
   },
   {
    "k": "EGPRO",
-   "vol": 53,
+   "vol": 52.9,
    "beta": 0.98
   },
   {
    "k": "EKGYO",
-   "vol": 43.6,
+   "vol": 43.5,
    "beta": 1.03
   },
   {
    "k": "EKSUN",
-   "vol": 46.6,
+   "vol": 46.5,
    "beta": 0.84
   },
   {
    "k": "ELITE",
-   "vol": 41.9,
+   "vol": 41.8,
    "beta": 0.9
   },
   {
    "k": "ENJSA",
-   "vol": 38.7,
+   "vol": 38.6,
    "beta": 0.8
   },
   {
    "k": "EREGL",
-   "vol": 43.5,
+   "vol": 43.4,
    "beta": 1.02
   },
   {
    "k": "EUPWR",
    "vol": 78.2,
-   "beta": 1.31
+   "beta": 1.32
   },
   {
    "k": "FONET",
-   "vol": 61.1,
+   "vol": 61,
    "beta": 1.02
   },
   {
    "k": "FORTE",
-   "vol": 55.7,
+   "vol": 55.6,
    "beta": 1.07
   },
   {
@@ -264,28 +264,28 @@
   },
   {
    "k": "GENTS",
-   "vol": 47.1,
+   "vol": 47,
    "beta": 0.9
   },
   {
    "k": "GEREL",
-   "vol": 79.2,
+   "vol": 79,
    "beta": 0.95
   },
   {
    "k": "GESAN",
-   "vol": 71.1,
-   "beta": 1.28
+   "vol": 71,
+   "beta": 1.29
   },
   {
    "k": "GLRMK",
-   "vol": 55.9,
+   "vol": 55.8,
    "beta": 1.24
   },
   {
    "k": "GOKNR",
-   "vol": 47.1,
-   "beta": 0.8
+   "vol": 47.9,
+   "beta": 0.79
   },
   {
    "k": "GOLTS",
@@ -299,22 +299,22 @@
   },
   {
    "k": "GRSEL",
-   "vol": 42.1,
+   "vol": 42,
    "beta": 0.73
   },
   {
    "k": "GRTHO",
-   "vol": 75.9,
+   "vol": 75.8,
    "beta": 1
   },
   {
    "k": "GUBRF",
-   "vol": 53.1,
+   "vol": 53,
    "beta": 1.24
   },
   {
    "k": "HATSN",
-   "vol": 76.5,
+   "vol": 76.3,
    "beta": 1.12
   },
   {
@@ -324,67 +324,67 @@
   },
   {
    "k": "HRKET",
-   "vol": 68.5,
-   "beta": 0.41
+   "vol": 69.2,
+   "beta": 0.42
   },
   {
    "k": "IMASM",
-   "vol": 48.5,
-   "beta": 1.05
+   "vol": 48.9,
+   "beta": 1.04
   },
   {
    "k": "INTEM",
-   "vol": 57.2,
+   "vol": 57.1,
    "beta": 1.07
   },
   {
    "k": "ISDMR",
-   "vol": 45,
+   "vol": 44.9,
    "beta": 0.98
   },
   {
    "k": "IZFAS",
-   "vol": 84.9,
-   "beta": 0.58
+   "vol": 85.2,
+   "beta": 0.59
   },
   {
    "k": "JANTS",
    "vol": 44.5,
-   "beta": 0.84
+   "beta": 0.83
   },
   {
    "k": "KARSN",
-   "vol": 57.7,
+   "vol": 57.6,
    "beta": 1.03
   },
   {
    "k": "KATMR",
-   "vol": 47.5,
-   "beta": 0.93
+   "vol": 47.4,
+   "beta": 0.92
   },
   {
    "k": "KBORU",
-   "vol": 64.4,
+   "vol": 64.3,
    "beta": 1.19
   },
   {
    "k": "KCAER",
-   "vol": 49.2,
-   "beta": 1.17
+   "vol": 49.1,
+   "beta": 1.18
   },
   {
    "k": "KCHOL",
-   "vol": 33,
+   "vol": 32.9,
    "beta": 0.81
   },
   {
    "k": "KIMMR",
-   "vol": 50,
+   "vol": 49.9,
    "beta": 0.86
   },
   {
    "k": "KLSYN",
-   "vol": 61.5,
+   "vol": 61.3,
    "beta": 0.97
   },
   {
@@ -394,17 +394,17 @@
   },
   {
    "k": "KOCMT",
-   "vol": 73.6,
-   "beta": 1.14
+   "vol": 73.5,
+   "beta": 1.15
   },
   {
    "k": "KONKA",
-   "vol": 47.4,
+   "vol": 47.3,
    "beta": 0.9
   },
   {
    "k": "KONYA",
-   "vol": 39.8,
+   "vol": 39.7,
    "beta": 0.78
   },
   {
@@ -414,37 +414,37 @@
   },
   {
    "k": "KOTON",
-   "vol": 34,
+   "vol": 33.9,
    "beta": 0.77
   },
   {
    "k": "KRDMD",
-   "vol": 47.9,
+   "vol": 47.8,
    "beta": 1.14
   },
   {
    "k": "KRONT",
-   "vol": 65.2,
+   "vol": 65.1,
    "beta": 0.92
   },
   {
    "k": "KRVGD",
-   "vol": 38.7,
+   "vol": 38.6,
    "beta": 0.72
   },
   {
    "k": "KUTPO",
-   "vol": 35.9,
-   "beta": 0.86
+   "vol": 35.8,
+   "beta": 0.87
   },
   {
    "k": "KZBGY",
-   "vol": 50.8,
+   "vol": 50.7,
    "beta": 0.98
   },
   {
    "k": "LKMNH",
-   "vol": 36.4,
+   "vol": 36.3,
    "beta": 0.66
   },
   {
@@ -454,22 +454,22 @@
   },
   {
    "k": "MAGEN",
-   "vol": 83.3,
+   "vol": 83.1,
    "beta": 0.99
   },
   {
    "k": "MAKIM",
-   "vol": 51.4,
+   "vol": 51.3,
    "beta": 0.78
   },
   {
    "k": "MARBL",
-   "vol": 41.7,
+   "vol": 41.6,
    "beta": 0.96
   },
   {
    "k": "MAVI",
-   "vol": 37.1,
+   "vol": 37,
    "beta": 0.77
   },
   {
@@ -479,22 +479,22 @@
   },
   {
    "k": "MERCN",
-   "vol": 61.4,
+   "vol": 61.2,
    "beta": 1.02
   },
   {
    "k": "MGROS",
-   "vol": 35.3,
+   "vol": 35.2,
    "beta": 0.69
   },
   {
    "k": "MNDTR",
-   "vol": 31.7,
+   "vol": 31.6,
    "beta": 0.72
   },
   {
    "k": "MOBTL",
-   "vol": 53.6,
+   "vol": 53.5,
    "beta": 0.53
   },
   {
@@ -504,38 +504,38 @@
   },
   {
    "k": "NETAS",
-   "vol": 61.8,
+   "vol": 61.7,
    "beta": 1.05
   },
   {
    "k": "NTGAZ",
-   "vol": 40.6,
+   "vol": 40.5,
    "beta": 0.66
   },
   {
    "k": "ONCSM",
-   "vol": 71.8,
+   "vol": 71.6,
    "beta": 1.06
   },
   {
    "k": "ORGE",
-   "vol": 49.8,
-   "beta": 0.73
+   "vol": 49.7,
+   "beta": 0.74
   },
   {
    "k": "OZYSR",
-   "vol": 46.2,
-   "beta": 0.42
+   "vol": 46.6,
+   "beta": 0.43
   },
   {
    "k": "PARSN",
-   "vol": 36.9,
+   "vol": 36.8,
    "beta": 0.88
   },
   {
    "k": "PASEU",
-   "vol": 106.1,
-   "beta": 0.74
+   "vol": 106.3,
+   "beta": 0.75
   },
   {
    "k": "PGSUS",
@@ -544,23 +544,23 @@
   },
   {
    "k": "PKART",
-   "vol": 74.7,
+   "vol": 74.5,
    "beta": 1.2
   },
   {
    "k": "PLTUR",
-   "vol": 48.4,
+   "vol": 48.3,
    "beta": 0.75
   },
   {
    "k": "POLHO",
-   "vol": 56.2,
-   "beta": 0.71
+   "vol": 57,
+   "beta": 0.7
   },
   {
    "k": "QUAGR",
-   "vol": 68.8,
-   "beta": 1.18
+   "vol": 68.7,
+   "beta": 1.19
   },
   {
    "k": "RGYAS",
@@ -569,7 +569,7 @@
   },
   {
    "k": "SAFKR",
-   "vol": 55,
+   "vol": 54.9,
    "beta": 0.49
   },
   {
@@ -579,28 +579,28 @@
   },
   {
    "k": "SARKY",
-   "vol": 56,
+   "vol": 55.9,
    "beta": 1.12
   },
   {
    "k": "SAYAS",
-   "vol": 62,
+   "vol": 61.9,
    "beta": 1.04
   },
   {
    "k": "SEKUR",
    "vol": 88.2,
-   "beta": 1.03
+   "beta": 1.02
   },
   {
    "k": "SELEC",
-   "vol": 84,
-   "beta": 1.06
+   "vol": 84.1,
+   "beta": 1.07
   },
   {
    "k": "SISE",
    "vol": 41.9,
-   "beta": 1.01
+   "beta": 1
   },
   {
    "k": "SNGYO",
@@ -609,32 +609,32 @@
   },
   {
    "k": "SNICA",
-   "vol": 50.2,
+   "vol": 50,
    "beta": 0.98
   },
   {
    "k": "SOKE",
-   "vol": 52.3,
+   "vol": 52.2,
    "beta": 0.98
   },
   {
    "k": "SUNTK",
-   "vol": 64.2,
-   "beta": 0.81
+   "vol": 64.4,
+   "beta": 0.82
   },
   {
    "k": "SUWEN",
-   "vol": 49,
+   "vol": 48.9,
    "beta": 0.77
   },
   {
    "k": "TARKM",
-   "vol": 50.3,
+   "vol": 50.2,
    "beta": 0.93
   },
   {
    "k": "TCELL",
-   "vol": 34.3,
+   "vol": 34.2,
    "beta": 0.69
   },
   {
@@ -649,27 +649,27 @@
   },
   {
    "k": "TKNSA",
-   "vol": 53.6,
-   "beta": 0.84
+   "vol": 53.7,
+   "beta": 0.83
   },
   {
    "k": "TOASO",
-   "vol": 43.3,
+   "vol": 43.2,
    "beta": 0.91
   },
   {
    "k": "TUKAS",
    "vol": 41.3,
-   "beta": 0.74
+   "beta": 0.75
   },
   {
    "k": "TUPRS",
-   "vol": 40.8,
+   "vol": 40.7,
    "beta": 0.78
   },
   {
    "k": "TUREX",
-   "vol": 49.3,
+   "vol": 49.2,
    "beta": 0.95
   },
   {
@@ -679,34 +679,34 @@
   },
   {
    "k": "ULUSE",
-   "vol": 67.3,
-   "beta": 0.83
+   "vol": 67.8,
+   "beta": 0.84
   },
   {
    "k": "USAK",
-   "vol": 53.6,
+   "vol": 53.5,
    "beta": 0.85
   },
   {
    "k": "VAKKO",
-   "vol": 45.2,
+   "vol": 45.1,
    "beta": 0.77
   },
   {
    "k": "YATAS",
-   "vol": 40,
+   "vol": 39.9,
    "beta": 0.82
   },
   {
    "k": "YEOTK",
-   "vol": 71.7,
+   "vol": 71.6,
    "beta": 1.35
   },
   {
    "k": "YUNSA",
-   "vol": 47.7,
+   "vol": 47.6,
    "beta": 1.02
   }
  ],
- "yontem": "vol = günlük getiri std × √252 · beta = kov(hisse, XKTUM (BIST resmî arşiv)) / var(XKTUM (BIST resmî arşiv)) · ortalama 219 ortak işlem günü · kaynak Yahoo 1y"
+ "yontem": "vol = günlük getiri std × √252 · beta = kov(hisse, XKTUM (BIST resmî arşiv)) / var(XKTUM (BIST resmî arşiv)) · ortalama 220 ortak işlem günü · kaynak Yahoo 1y"
 }
