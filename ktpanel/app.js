@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261223d';
+const KTP_SURUM = '20261225a';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -709,6 +709,8 @@ async function abdSekme(){
     const d=r.ok?await r.json():null;
     if(d&&d.ok&&d.seriler&&Object.values(d.seriler).some(v=>v)&&$('usFredBody')){
         const S=d.seriler;
+        /* §594: EIA haftalık serileri FRED'de yok, Vercel köprüsü de EIA'ya ulaşamıyor → Actions'ın yazdığı eia.json'dan tamamlanır */
+        try{ if(!S.WCESTUS1||!S.WPULEUS3||!S.WGTSTUS1){ const ej=await (await fetch('/eia.json',{cache:'no-store'})).json(); Object.keys((ej&&ej.seriler)||{}).forEach(k=>{ const v=ej.seriler[k]; if(!S[k]&&v&&v.deger!=null) S[k]={deger:v.deger,fark:v.fark,tarih:v.tarih,kaynak:'EIA · Actions'}; }); } }catch(e){}
         window.US_FRED=S;   /* SS320: egri gorseli ayni veriyi OKUR - DOM kazimaz (SS304) */
         const satir=(id,ad,vurgu)=>{
           const v=S[id];
@@ -778,7 +780,7 @@ async function abdSekme(){
           rh+=rSatir('JTSQUR','İstifa oranı — işçi güveni','%',true,false);
           /* §572: bu iki seri canlıda HİÇ gelmedi (FRED yanıtı null — EIA kodları FRED'de seri değil) ve rSatir boş satırı
              SESSİZCE atladığı için eksik görünmüyordu. Boşluk artık yazılır; kaynak borcu (EIA API anahtarı gerekir). */
-          const rEksik=(id,ad)=>S[id]?'':'<div class="kv"><span class="k">'+ad+'</span><span class="thin" style="color:var(--muted)">EIA kaynağına bu turda ulaşılamadı</span></div>';
+          const rEksik=(id,ad)=>S[id]?'':'<div class="kv"><span class="k">'+ad+'</span><span class="thin" style="color:var(--muted)">EIA verisi henüz yok (eia.json Veri Tazele koşusunda oluşur)</span></div>';
           rh+=rSatir('WCESTUS1','Ham petrol stoku (EIA, haftalık · varil)','mnK',true,false)||rEksik('WCESTUS1','Ham petrol stoku (EIA, haftalık)');
           rh+=rSatir('WPULEUS3','Rafineri kapasite kullanımı','%',true,false)||rEksik('WPULEUS3','Rafineri kapasite kullanımı');
           rh+=rSatir('DCOILWTICO','WTI spot','puan1',true,false);
@@ -1169,7 +1171,7 @@ async function krMakro(){
     if(S.ihracat){ hh+='<div class="kv"><span class="k">İhracat (gümrük)</span><span class="'+(S.ihracat.yoy>0?'up':'down')+'">'+(S.ihracat.yoy>0?'+':'')+'%'+S.ihracat.yoy.toLocaleString('tr-TR')+' yıllık'+(S.ihracat.mlrUsd?' · '+S.ihracat.mlrUsd.toLocaleString('tr-TR')+' mlr $':'')+(S.ihracat.dengeMlr!=null?' · denge '+(S.ihracat.dengeMlr>0?'+':'')+S.ihracat.dengeMlr.toLocaleString('tr-TR'):'')+' <span class="thin">'+ayF(S.ihracat.ay)+' — küresel talep kanaryası</span></span></div>'; }
     if(S.cip){ hh+='<div class="kv"><span class="k">Çip ihracatı ('+S.cip.etiket+')</span><span class="'+(S.cip.yoy>0?'up':'down')+'">'+(S.cip.yoy>0?'+':'')+'%'+S.cip.yoy.toLocaleString('tr-TR')+' yıllık <span class="thin">'+ayF(S.cip.ay)+'</span></span></div>'; }
     if(S.rezerv){ hh+='<div class="kv"><span class="k">Döviz rezervi</span><span>'+S.rezerv.mlrUsd.toLocaleString('tr-TR')+' mlr $ <span class="'+(S.rezerv.aylikFark>=0?'up':'down')+'">('+(S.rezerv.aylikFark>0?'+':'')+S.rezerv.aylikFark.toLocaleString('tr-TR')+' aylık)</span> <span class="thin">'+ayF(S.rezerv.ay)+'</span></span></div>'; }
-    hh+='<div class="note" style="font-size:10px;margin-top:6px">Canlı · BOK ECOS'+(d.tani?' · eksik: '+d.tani.join(' | '):'')+'</div>';
+    hh+='<div class="note" style="font-size:10px;margin-top:6px">Canlı · BOK ECOS'+(d.tani&&d.tani.length?' · <span title="'+esc(d.tani.join(' | '))+'" style="cursor:help;border-bottom:1px dotted var(--muted)">'+d.tani.length+' seri bu ay yayımlanmadı</span>':'')+'</div>';
     el.innerHTML=hh;
   }catch(e){ el.innerHTML='<div class="sub">ECOS hatası: '+String((e&&e.message)||e).slice(0,80)+'</div>'; }
 }
@@ -1588,10 +1590,12 @@ async function marketCek(){
       for(const [sem,ad,pb] of AV){
         const d=mk.data[sem]; if(!d||d.p==null) continue;
         const sn=(d.chg>=0?'up':'down');
+        /* §594: not arşiv (27 Tem) — yerine canlı ölçü: gün, 1 ay, 3 ay getirisi (Yahoo serisinden; yoksa yazılmaz) */
+        const dz=(v,et)=>Number.isFinite(v)?' · '+et+' <span class="'+(v>=0?'up':'down')+'">'+(v>=0?'+':'')+trN(v,1)+'%</span>':'';
         par.push('<b>'+ad+'</b> '+pb+trN(d.p,d.p<100?2:0)
-          +' <span class="'+sn+'">'+(d.chg>=0?'+':'')+trN(d.chg,1)+'%</span>');
+          +' <span class="'+sn+'">'+(d.chg>=0?'+':'')+trN(d.chg,1)+'%</span>'+dz(d.a1,'1A')+dz(d.q3,'3A'));
       }
-      if(par.length&&$('avMegaFiyat')) $('avMegaFiyat').innerHTML=par.join(' · ')+' <span class="thin">· canlı</span>';
+      if(par.length&&$('avMegaFiyat')) $('avMegaFiyat').innerHTML=par.join('<br>')+' <span class="thin">· canlı (gün · 1 ay · 3 ay)</span>';
     }catch(e){}
     try{ const br=mk.data.brent;
       if(br && br.p!=null){
@@ -10919,10 +10923,18 @@ async function mbKartCanli(){
       (bosDamga?'':'<div class="sub" style="font-size:9.5px;font-weight:400;margin-top:2px">önceki not (elle): '+eskiMetin+'</div>');
     const tg=$(tagId); if(tg) tg.textContent=canliEtiket+(bosDamga?' ✓':' · ⚠ METİN ESKİ');
   };
-  try{ const j=await (await fetch('/api/market?mod=ecb')).json(); const d=j&&j.seriler&&j.seriler.dfr;
-    if(d&&Number.isFinite(d.deger)) uygula('ecbSonHamle','ecbTag',d.deger,Number.isFinite(d.fark)?+(d.deger-d.fark).toFixed(2):null,d.tarih,'ECB SDW DFR (yürürlük tarihi)'); }catch(e){}
+  /* §594 (25 Ara): ECB kartı canlıda '—' kalıyordu (25 Ara taraması) — faiz satırı market köprüsünden, HICP satırı evds2 köprüsünden
+     geliyordu; biri yavaş kalınca satır boş kalıp bir daha denenmiyordu. Artık ikisi de TEK kaynaktan (market mod=ecb; aynı yanıtta
+     dfr + hicpManset + hicpCekirdek var) dolar; boş kalırsa 45 sn ve 2 dk sonra yeniden denenir. evds2 yalnız yedek. */
+  const ecbDoldur=async()=>{ let tam=true;
+    try{ const j=await (await fetch('/api/market?mod=ecb',{signal:AbortSignal.timeout(50000)})).json(); const S=(j&&j.seriler)||{}; const d=S.dfr;
+      if(d&&Number.isFinite(d.deger)) uygula('ecbSonHamle','ecbTag',d.deger,Number.isFinite(d.fark)?+(d.deger-d.fark).toFixed(2):null,d.tarih,'ECB SDW DFR (yürürlük tarihi)'); else tam=false;
+      const e=$('ecbHicpCanli'), h=S.hicpManset, c=S.hicpCekirdek;
+      if(e&&h&&Number.isFinite(h.deger)) e.innerHTML='manşet %'+trN(h.deger,1)+(Number.isFinite(h.fark)&&h.fark!==0?' ('+(h.fark>0?'+':'')+trN(h.fark,1)+' p)':'')+(c&&Number.isFinite(c.deger)?' · çekirdek %'+trN(c.deger,1):'')+' <span class="thin" style="font-size:9px">'+esc(String(h.tarih||''))+' · canlı · ECB</span>'; else tam=false;
+    }catch(e){ tam=false; } return tam; };
+  ecbDoldur().then(ok=>{ if(!ok) setTimeout(()=>ecbDoldur().then(ok2=>{ if(!ok2) setTimeout(ecbDoldur,75000); }),45000); });
   /* §568: HICP satırı canlı (ECB veri portalı, evds2 mod=ecb) */
-  try{ const e=$('ecbHicpCanli'); if(e){ const j=await (await fetch('/api/evds2?mod=ecb')).json(); const h=j&&j.veri&&j.veri.hicp, c=j&&j.veri&&j.veri.hicpCekirdek;
+  try{ const e=$('ecbHicpCanli'); if(e && /^[\s—-]*$/.test(e.textContent||'')){ const j=await (await fetch('/api/evds2?mod=ecb',{signal:AbortSignal.timeout(45000)})).json(); const h=j&&j.veri&&j.veri.hicp, c=j&&j.veri&&j.veri.hicpCekirdek;
     if(h&&Number.isFinite(h.deger)) e.innerHTML='manşet %'+trN(h.deger,1)+(Number.isFinite(h.fark)&&h.fark!==0?' ('+(h.fark>0?'+':'')+trN(h.fark,1)+' p)':'')+(c&&Number.isFinite(c.deger)?' · çekirdek %'+trN(c.deger,1):'')+' <span class="thin" style="font-size:9px">'+esc(String(h.tarih||''))+' · canlı · ECB</span>'; } }catch(e){}
   try{ const j=await (await fetch('/api/market?mod=ecos')).json(); const f=j&&j.seriler&&j.seriler.faiz;
     if(f&&Number.isFinite(f.deger)) uygula('bokPolitika','bokTag',f.deger,Number.isFinite(f.oncekiSeviye)?f.oncekiSeviye:null,f.sonDegisimTarihi,'BOK ECOS'); }catch(e){}

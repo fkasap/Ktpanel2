@@ -16298,3 +16298,18 @@ swap stoku da 1,65 azaldı; köprü swap stokunu sabit varsayıyor. Köprü yön
 ECB: §591'den sonra bekçide iki uyarı sürdü (evds2·ECB ve market·ECB 'operation aborted'). Kök: bekçi 45 sn bekliyor; portal yavaşken
 işlevler 45 sn'yi aşıyordu (market: üçerli grup + yedek + tekrar; evds2: seri başına 20 sn). Artık market 33 sn, evds2 36 sn'de eldekiyle döner.
 Canlı doğrulama yüklemeden sonra. 25 Ara'da yerleşik tarayıcı bağlı değildi; tarama repo + bekçi çıktısı + EVDS üzerinden yapıldı.
+
+## §594 — 25 Ara 2026 · ABD / Asya / Avrupa taraması: eski bilgi temizliği + otomasyon
+CANLI TARAMA (yerleşik tarayıcı, 20261223d). Otomasyona alınanlar:
+1) EIA haftalık petrol → Actions. ABD'de ham petrol stoku ve rafineri kullanımı Ağustos'tan beri boştu (FRED'de seri yok; §582 EIA yedeği
+   Vercel'den ulaşamıyor — canlıda üç seri null). tazele.mjs eiaPetrol(): EIA dnav sayfasından 3 seri → ktpanel/eia.json (26 hafta seri dahil).
+   Panel FRED boşsa eia.json'dan tamamlar. Elle: --katman=eia. DİKKAT: Actions'tan EIA erişimi ilk koşuda doğrulanacak (yerelde denenemedi).
+2) ECB & Politika kartı: faiz ve HICP tek kaynaktan (market mod=ecb) + boş kalırsa 45 sn / 2 dk sonra yeniden dener. Kart '—' kalıyordu.
+3) Avrupa mega-cap: canlı satıra 1 ay ve 3 ay getirisi eklendi (Yahoo serisi); 27 Tem notu <details> altında arşive indi.
+4) BOK canlı kartı: ham tanı metni (Korece hata dahil) ipucuna alındı.
+Eski metin temizliği (index.html): Fed kartı notu ("dünya gevşerken", "Eylül ≈%82") rakamsız çerçeveye çevrildi; yaş etiketi doğru yere alındı;
+Fed bilançosu "27 TEM" damgası kalktı (rakamlar zaten canlı); HK okuması (28 Eki Fed sabit → baz faiz %4,25) kurala bağlandı;
+BOK etiketi 26 EKİ → 26 KAS; Kore okuma etiketi 21 ARA. guncelleme-plani.json: 6 kartın 'son' tarihi + EIA satırı.
+OTOMASYONA ALINAMAYANLAR: merkez bankası karar kartlarının metni (oy dağılımı, gerekçe, nokta grafiği) — kaynak veri akışı değil, karar metni.
+Faiz seviyesi ve son değişim günü zaten canlı (FRED / ECB / BoJ / ECOS); elle kalan yalnız yorum satırı.
+Sürüm 20261225a.

@@ -316,42 +316,46 @@
    "ad": "BoJ Politika kartı (damgalı)",
    "dosya": "index.html",
    "siklik": "olay",
-   "son": "2026-11-26",
+   "son": "2026-12-21",
    "limit_gun": 30,
    "kaynak": "BoJ toplantı takvimi (~6 haftada bir) — canlı satırlar /api/market?mod=boj; bu kart POLİTİKA anlatısı · 30 Eki: SABİT %1,25, 8-1 (§573) → 17-18 Ara",
    "_433": "§433: Asya damgalı kartları nöbete alındı — eskime artık otomatik görünür. Sıradaki basamak: koro satırının canlı hesaplanması.",
    "borc": "metin",
-   "_573": "26 Kas taraması (§573)"
+   "_573": "26 Kas taraması (§573)",
+   "_594": "25 Ara taraması (§594)"
   },
   {
    "ad": "HKMA Okuma & Bölge Bağı kartı (damgalı)",
    "dosya": "index.html",
    "siklik": "olay",
-   "son": "2026-11-26",
+   "son": "2026-12-25",
    "limit_gun": 45,
    "kaynak": "Rejim anlatısı (currency board) — yavaş eskir; HIBOR/AB canlı",
    "borc": "metin",
-   "_573": "26 Kas taraması (§573)"
+   "_573": "26 Kas taraması (§573)",
+   "_594": "25 Ara taraması (§594)"
   },
   {
    "ad": "Kore BOK & Piyasa kartı (damgalı)",
    "dosya": "index.html",
    "siklik": "olay",
-   "son": "2026-11-26",
+   "son": "2026-12-25",
    "limit_gun": 30,
    "kaynak": "BOK toplantı takvimi + KOSPI olayları — faiz satırı/etiket CANLI (§520/§535, ECOS); anlatı satırları elle. 22 Eki: %3,00 sabit (§544) · 26 Kas: +25bp %3,25, 5-2 (§573)",
    "borc": "metin",
-   "_573": "26 Kas taraması (§573)"
+   "_573": "26 Kas taraması (§573)",
+   "_594": "25 Ara taraması (§594)"
   },
   {
    "ad": "Kore Okuma & Bağlar kartı (koro dahil, damgalı)",
    "dosya": "index.html",
    "siklik": "olay",
-   "son": "2026-11-26",
+   "son": "2026-12-21",
    "limit_gun": 30,
    "kaynak": "Küresel koro + Kore rolü anlatısı — §433 basamak 2'de koro satırı canlıya taşınacak",
    "borc": "metin",
-   "_573": "26 Kas taraması (§573)"
+   "_573": "26 Kas taraması (§573)",
+   "_594": "25 Ara taraması (§594)"
   },
   {
    "ad": "TCMB Fonlama Rejimi kartı (damgalı satırlar)",
@@ -387,21 +391,23 @@
    "ad": "ECB & Politika kartı (damgalı)",
    "dosya": "index.html",
    "siklik": "olay",
-   "son": "2026-11-26",
+   "son": "2026-12-22",
    "limit_gun": 30,
    "kaynak": "ECB takvimi: 10 Eyl +25bp %2,50 → 29 Eki. DFR satırı/etiket CANLI (§520/§535); koro metni 26 Eki düzeltildi (§540). 29 Eki sonrası anlatı tazelenir · 29 Eki: SABİT %2,50 (§573) → 17 Ara",
    "borc": "metin",
-   "_573": "26 Kas taraması (§573)"
+   "_573": "26 Kas taraması (§573)",
+   "_594": "25 Ara taraması (§594)"
   },
   {
    "ad": "Fed & Politika kartı (damgalı)",
    "dosya": "index.html",
    "siklik": "olay",
-   "son": "2026-11-25",
+   "son": "2026-12-25",
    "limit_gun": 30,
    "kaynak": "FOMC 28 Eki SABİT %3,75–4,00 (10-2) → 8-9 Ara (§572)",
    "borc": "metin",
-   "_573": "26 Kas taraması (§573)"
+   "_573": "26 Kas taraması (§573)",
+   "_594": "25 Ara taraması (§594)"
   },
   {
    "ad": "Makroihtiyati & Kredi Koşulları kartı (damgalı)",
@@ -513,6 +519,13 @@
    ],
    "ritüel": "MLP Care 3Ç bilançosu (5 Kas) ve yıl sonu bilgilendirme notu (Mart): 'SUT fiyat listesine yaklaşık %X' cümlesi → SUT_ADIMLAR; 'TTB ÖHU katsayıları %Y' → TTB_ADIMLAR",
    "_475": "Chrome ölçümü: Ara 2025 artışı EK-2B medyan +%20 (MLP: ≈%30 — liste karması). İleri tarihli yürürlük desteklenir. İlk koşu tohum: 25.11.2025 + 10.12.2025 + güncel (3 zip). sut-ek2b.json YÜKLENMEZ."
+  },
+  {
+   "ad": "EIA haftalık petrol (ABD · ham petrol stoku, benzin stoku, rafineri kullanımı)",
+   "dosya": "eia.json",
+   "siklik": "haftalik",
+   "son": "otomatik",
+   "kaynak": "EIA dnav LeafHandler — Actions (tazele.mjs eiaPetrol, §594); Vercel köprüsü EIA'ya ulaşamadığı için dosyadan okunur"
   }
  ],
  "bilanco_sezonu_aylar": [
