@@ -81,7 +81,7 @@
     "artis": 35.1,
     "oran": 91.4
    },
-   "kaynak": "SBB haftalık (HMB) Turkiye-Ekonomisinde-Haftalik-Gelismeler-ve-Genel-Gorunum-Raporu_18-Aralik-2026.pdf",
+   "kaynak": "SBB haftalık (HMB) Turkiye-Ekonomisinde-Haftalik-Gelismeler-ve-Genel-Gorunum_25-12-2026.pdf",
    "tufe_yy": 30.1
   }
  },
@@ -144,7 +144,7 @@
  },
  "_not": "§533 kamu yatırım nabzı: merkezi yönetim sermaye giderleri (yıl içi kümülatif, milyon ₺) · kaynak HMB, SBB haftalık raporu üzerinden; bütçe çerçevesi 2027 Bütçe Gerekçesi.",
  "son": "2026-11",
- "guncelleme": "2026-12-25",
+ "guncelleme": "2026-12-26",
  "ima": {
   "yil": 2026,
   "kalan_ay": 1,
@@ -152,5 +152,5 @@
   "aylik_kalan": 600949,
   "aylik_gerceklesen": 107397.54545454546
  },
- "kontrol": "2026-12-25"
+ "kontrol": "2026-12-26"
 }
