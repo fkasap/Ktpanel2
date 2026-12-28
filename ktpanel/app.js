@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261225a';
+const KTP_SURUM = '20261228a';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -780,7 +780,7 @@ async function abdSekme(){
           rh+=rSatir('JTSQUR','İstifa oranı — işçi güveni','%',true,false);
           /* §572: bu iki seri canlıda HİÇ gelmedi (FRED yanıtı null — EIA kodları FRED'de seri değil) ve rSatir boş satırı
              SESSİZCE atladığı için eksik görünmüyordu. Boşluk artık yazılır; kaynak borcu (EIA API anahtarı gerekir). */
-          const rEksik=(id,ad)=>S[id]?'':'<div class="kv"><span class="k">'+ad+'</span><span class="thin" style="color:var(--muted)">EIA verisi henüz yok (eia.json Veri Tazele koşusunda oluşur)</span></div>';
+          const rEksik=(id,ad)=>S[id]?'':'<div class="kv"><span class="k">'+ad+'</span><span class="thin" style="color:var(--muted)">EIA verisi yok — kaynak anahtarsız erişimi engelliyor; ücretsiz EIA anahtarı (EIA_KEY) eklenince dolar</span></div>';
           rh+=rSatir('WCESTUS1','Ham petrol stoku (EIA, haftalık · varil)','mnK',true,false)||rEksik('WCESTUS1','Ham petrol stoku (EIA, haftalık)');
           rh+=rSatir('WPULEUS3','Rafineri kapasite kullanımı','%',true,false)||rEksik('WPULEUS3','Rafineri kapasite kullanımı');
           rh+=rSatir('DCOILWTICO','WTI spot','puan1',true,false);

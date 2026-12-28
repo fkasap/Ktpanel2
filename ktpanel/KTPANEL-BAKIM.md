@@ -16313,3 +16313,11 @@ BOK etiketi 26 EKİ → 26 KAS; Kore okuma etiketi 21 ARA. guncelleme-plani.json
 OTOMASYONA ALINAMAYANLAR: merkez bankası karar kartlarının metni (oy dağılımı, gerekçe, nokta grafiği) — kaynak veri akışı değil, karar metni.
 Faiz seviyesi ve son değişim günü zaten canlı (FRED / ECB / BoJ / ECOS); elle kalan yalnız yorum satırı.
 Sürüm 20261225a.
+
+## §595 — 28 Ara 2026 · tarama + EIA için resmî API yolu
+TARAMA (canlı, 20261225a): bekçi 0K/0U (ECB uyarıları kapandı), ECB kartı dolu, ısı haritası/şerit/grafikler çalışıyor, taşma yok.
+EIA: §594 adımı çalıştı ama kaynak GitHub'dan da HTTP 403 döndü (rapor: üç seri 403). Anahtarsız yol kapalı.
+ÇÖZÜM: tazele.mjs eiaPetrol artık EIA_KEY secret'ı varsa EIA Açık Veri API v2'yi (/v2/seriesid/PET.<kod>.W) kullanır; yoksa eski yolu dener.
+tazele.yml: EIA_KEY env satırı eklendi. KULLANICI ADIMI: eia.gov/opendata → Register (ücretsiz, e-postayla gelir) → repo Settings → Secrets → Actions → EIA_KEY.
+API yanıt biçimi belgeden (response.data[].period/value); gerçek anahtarla ilk koşuda doğrulanacak.
+Açık kalanlar: Enflasyon Patikası devri · Makroihtiyati Ebu yorumu 63 gün · Alpha Vantage kotası · toparlanma monitörü 1 gün geride.
