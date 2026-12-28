@@ -16412,3 +16412,13 @@ KURAL: durum rengi üçtür ve yalnız durum için kullanılır — iyi `var(--u
 - anket sıfırlandı (21 Oca için ekonomist anketi yok — uydurulmadı); model_olas Sabit 0,85 (PKA ilk toplantı ortalaması 36,00).
 - epYukle: kayıtlı sürüm ≠ varsayılan sürüm ise kayıt yok sayılır (eski çapa yeni varsayılanı ezmesin).
 - YENİDEN DEVİR (5 Oca Aralık TÜFE'si sonrası): tufe_2026 12 ay olur → epIlkAy '2026-12'de kalır (min 12); o zaman tufe_2027 alanı gerekir — epIlkAy/gecmisTum 2027'ye genişletilmeli.
+
+## §609 (29 Ara 2026) — Veri doğruluk taraması (ekrandaki rakam ↔ bağımsız kaynak) ve bulunan 4 hata
+YÖNTEM: sekmelerdeki satırlar toplandı; Türkiye makro serileri EVDS'e DOĞRUDAN (panelin API'sinden bağımsız yol) soruldu; türetilmiş rakamlar elle yeniden hesaplandı.
+DOĞRU ÇIKANLAR (EVDS ile birebir): politika %36 · koridor · AOFM %39 · TLREF %38,99 · TÜFE a/a 1,11, y/y 30,08 · Yİ-ÜFE a/a 1,31, y/y 28,00 · REK 107,3 · tüketici güveni 85,6 · reel kesim güveni 94,5 · YP mevduat 260,1 mlr $ · kredi hacmi 28,97 trl ₺ · brüt rezerv 143,3 · PKA (yıl sonu 29,93 · 12a 24,11 · 24a 18,58 · kur 51,68/61,89) · reel sektör 31,5 · hane halkı 43,4. Dış teyit: Fed efektif faiz %4,14 (Newsquawk), S&P 500 ve Brent düzeyleri 21 Ara basın kapanışlarıyla tutarlı.
+HATALAR (düzeltildi):
+1. KKO kartı — "Tüketim malları" satırı DAYANIKLI tüketimin değerini (%67,9) gösteriyordu (regex listede önce geleni yakalıyordu); "Genel — imalat sanayi" satırı HİÇ çıkmıyordu (JS /i Türkçe İ'yi eşlemez). api/evds2.js kkoModu adları baştan çapalandı.
+2. Yabancı akışı kartı — "Swap hariç net rezerv ~39,9 mlr $ · eriyor": kart yeniden çizilince yabanci.json'daki eski değer canlı değerin üstüne yazılıyordu (gerçek ≈6,1). Canlı değer saklanıp her çizimde yeniden uygulanıyor.
+3. Carry satırı — ex-ante politika faiziyle (%36), ex-post AOFM ile (%39) hesaplanıyordu; "açıklık" 2,7 puan görünüyordu, aynı bazda 5,1. AOFM politika faizinden ayrıştığında ikisi de AOFM bazlı.
+4. Kore kartı — faiz değişim tarihi ham "20261126" biçimindeydi → "26 Kas 2026".
+DOĞRULANAMAYAN / KULLANICIYA SORULAN: (a) "Karahan 2026 sonu TÜFE öngörüsü %26" (index.html, elle) ↔ Enflasyon Patikası'nda tcmb_tahmin_2026: 28 — iki kart çelişiyor; (b) ABD kartı WTI spot 86,6 (22 Ara) ↔ Emtia WTI vadeli 80,1 (28 Ara) — dört işlem gününde %7,5 fark, ikinci kaynakla teyit edilemedi; (c) piyasa fiyatlarının (endeks, emtia, kur) tam ikinci kaynak karşılaştırması yapılamadı (TradingView günlük kotası doldu, Financial AI deneme hakkı bitti); (d) ECB kartı "son değişim 23 Ara" yürürlük tarihidir, karar 17 Ara.

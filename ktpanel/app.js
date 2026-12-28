@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229e';
+const KTP_SURUM = '20261229f';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -1165,7 +1165,7 @@ async function krMakro(){
     if(!(d&&d.ok&&d.seriler)){ el.innerHTML='<div class="sub">ECOS: '+((d&&(d.err||'veri alınamadı'))||'veri alınamadı')+(d&&d.tani?' · '+d.tani.join(' | '):'')+'</div>'; return; }
     const S=d.seriler; let hh='';
     if(S.faiz){ hh+='<div class="kv"><span class="k">Politika faizi</span><span style="font-weight:600">%'+S.faiz.deger.toLocaleString('tr-TR')+
-      (S.faiz.oncekiSeviye!=null?' <span class="thin">(önceki %'+S.faiz.oncekiSeviye.toLocaleString('tr-TR')+' · değişim '+String(S.faiz.sonDegisimTarihi||'').slice(0,8)+')</span>':'')+'</span></div>'; }
+      (S.faiz.oncekiSeviye!=null?' <span class="thin">(önceki %'+S.faiz.oncekiSeviye.toLocaleString('tr-TR')+' · değişim '+(function(t){ t=String(t||''); const m=t.match(/^(\d{4})-?(\d{2})-?(\d{2})/); return m?(+m[3])+' '+['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'][+m[2]-1]+' '+m[1]:t.slice(0,10); })(S.faiz.sonDegisimTarihi)+')</span>':'')+'</span></div>'; }
     if(S.usdkrw){ hh+='<div class="kv"><span class="k">USD/KRW</span><span>'+S.usdkrw.deger.toLocaleString('tr-TR',{maximumFractionDigits:1})+
       ' <span class="'+(S.usdkrw.aylikYuzde>0?'down':'up')+'">('+(S.usdkrw.aylikYuzde>0?'+':'')+S.usdkrw.aylikYuzde+'% aylık'+(S.usdkrw.aylikYuzde>0?' — won zayıflıyor':'')+')</span></span></div>'; }
     if(S.tufe){ hh+='<div class="kv"><span class="k">TÜFE (yıllık)</span><span>%'+S.tufe.yoy.toLocaleString('tr-TR')+' <span class="thin">('+String(S.tufe.ay).slice(0,4)+'/'+String(S.tufe.ay).slice(4)+')</span></span></div>'; }
@@ -1276,7 +1276,7 @@ async function dvzPozKart(){
 async function kkoKart(){
   const el=$('kkoBody'); if(!el)return;
   try{
-    const r=await fetch('/api/evds2?mod=kko');
+    const r=await fetch('/api/evds2?mod=kko&v=609');
     const d=r.ok?await r.json():null;
     if(!(d&&d.ok&&d.veri)){el.innerHTML='<div class="sub">KKO: '+(d&&d.err?d.err:'veri alınamadı')+'</div>';return;}
     const V=d.veri;
@@ -4057,6 +4057,7 @@ function yabanciRender(){
      zinciri kullanıcı Tahminler sekmesini açınca tetikleniyor ve canlı akış
      yazımını SİLERDİ — panel sessizce 17 Tem'e ("+278 giriş") dönerdi. */
   try{ if(YAB_CANLI) yabHaftaCanliYaz(); }catch(e){}
+  try{ const c=window.YAB_REZ_CANLI, e=$('yabRezervVal'); if(c&&e){ e.innerHTML=c.h; e.className=c.c; } }catch(e){}   /* §609 */
 }
 
 /* ---- Yurt İçi Yatırımcı Rotasyonu (EVDS · haftalık) ---- */
@@ -7808,7 +7809,10 @@ function reelFaizler(){
   const exante = (X && X.canli && Number.isFinite(X.deger)) ? X.deger : null;
   const aofm = Number.isFinite(AOFM_SON)?AOFM_SON:null, tufe = Number.isFinite(TUFE_YILLIK)?TUFE_YILLIK:null;
   const expost = fisher(aofm, tufe);
-  return {exante, expost, aofm, tufe,
+  /* §609: carry satırında iki bakış AYNI nominal faizle ölçülür. Fiilî fonlama (AOFM) politika faizinden ayrıştığında (Ara 2026: %39 / %36)
+     ex-ante politika faiziyle, ex-post AOFM ile hesaplanıyor ve 'açıklık = fiyatlanan dezenflasyon' 2,7 puan çıkıyordu; doğrusu 5,1. */
+  const exanteFon = (X && Number.isFinite(X.beklenti)) ? fisher(aofm, X.beklenti) : null;
+  return {exante, expost, aofm, tufe, exanteFon,
           politika: X?X.politika:null, beklenti: X?X.beklenti:null,
           kaynak: exante!=null ? 'canlı' : (expost!=null ? 'kısmi' : 'yok')};
 }
@@ -7820,10 +7824,12 @@ function reelFaizSatiri(RF){
   const p = (v,renk)=> Number.isFinite(v)
     ? '<b class="'+(v>0?'up':'down')+'">'+(v>0?'+':'')+'%'+trN(v,1)+'</b>'
     : '<span class="thin">—</span>';
-  const ipucu = Number.isFinite(R.exante)&&Number.isFinite(R.expost)
-    ? ' <span class="thin" style="font-size:9px">· açıklık '+trN(R.exante-R.expost,1)+'p = fiyatlanan dezenflasyon</span>'
+  const ayri = Number.isFinite(R.exanteFon) && Number.isFinite(R.exante) && Math.abs(R.exanteFon-R.exante)>0.2;
+  const ea = ayri ? R.exanteFon : R.exante;
+  const ipucu = Number.isFinite(ea)&&Number.isFinite(R.expost)
+    ? ' <span class="thin" style="font-size:9px"'+(ayri?' title="İkisi de fiilî fonlama faiziyle (AOFM %'+trN(R.aofm,2)+') ölçüldü. Politika faiziyle ex-ante: %'+trN(R.exante,1)+'"':'')+'>· açıklık '+trN(ea-R.expost,1)+'p = fiyatlanan dezenflasyon'+(ayri?' · AOFM %'+trN(R.aofm,0)+' bazlı':'')+'</span>'
     : (R.exante==null ? ' <span class="thin" style="font-size:9px;color:var(--down)">· ex-ante için Tahminler sekmesini aç</span>' : '');
-  return '<span style="font-size:11px">ex-ante '+p(R.exante)+
+  return '<span style="font-size:11px">ex-ante '+p(ea)+
          ' <span class="thin">·</span> ex-post '+p(R.expost)+ipucu+'</span>';
 }
 
@@ -12096,6 +12102,7 @@ async function loadYabanciCanli(){
         const ek=(sy!=null&&sy>10)?' <span style="color:var(--uyari);font-size:9px">stok '+sy+'g</span>':'';
         $('yabRezervVal').innerHTML='~'+trN(shNet,1)+' mlr $ · '+trend+' <span class="thin" style="font-size:9px">· canlı</span>'+ek;
         $('yabRezervVal').className=shNet>=35?'up':'down';
+        window.YAB_REZ_CANLI={h:$('yabRezervVal').innerHTML,c:$('yabRezervVal').className};   /* §609: kart yeniden çizilince dosyadaki eski değer (39,9) geri geliyordu */
       }
     }
   }catch(e){}

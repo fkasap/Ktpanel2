@@ -261,11 +261,13 @@ async function kkoModu(req, res, cfg){
   if(!(cfg&&cfg.key)) return res.status(200).json({ ok:false, err:'EVDS_KEY yok' });
   try{
     const r = await cozCek(cfg.key, /kapasite kullanım/i, [
-      { ad:'genel',    rx:/imalat sanayi.*genel|genel.*imalat|^toplam|^imalat sanayi$/i },
-      { ad:'tuketim',  rx:/tüketim mal/i },
-      { ad:'ara',      rx:/ara mal|girdi mal/i },
-      { ad:'yatirim',  rx:/yatırım mal/i },
-      { ad:'dayanikli',rx:/dayanıklı tüketim/i },
+      /* §609: (1) JS /i Türkçe İ'yi i ile eşlemez → 'İmalat Sanayi…' hiç tutmuyordu, GENEL satırı yoktu. (2) /tüketim mal/ listede önce gelen
+         'Dayanıklı Tüketim Malları'nı yakalıyordu → 'Tüketim malları' satırı dayanıklının değerini gösteriyordu. Adlar baştan çapalandı. */
+      { ad:'genel',    rx:/^.malat sanayi kapasite kullan.m oran.$/i },
+      { ad:'tuketim',  rx:/^tüketim mal/i },
+      { ad:'ara',      rx:/^ara mal|^girdi mal/i },
+      { ad:'yatirim',  rx:/^yat.r.m mal/i },
+      { ad:'dayanikli',rx:/^dayan.kl. tüketim/i },
       { ad:'gida',     rx:/gıda/i }
     ], 200);
     return res.status(200).json(r);
