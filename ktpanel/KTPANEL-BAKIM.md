@@ -16334,3 +16334,11 @@ b) kureselIsi (#kureselIsiKart, Piyasa): 8 grup × 4 vade ısı tablosu; kaynak 
 c) emtiaCubuk (#emtiaGrafikKart, Emtia): 1 aylık getiri sıralı çubuklar, renk = grup (enerji/metal/tarım).
 NOT: /api/market'te xktum bilerek XU100.IS vekili (market.js ~772; Yahoo'da XKTUM serisi yok). Isı tablosuna yalnız BIST 100 satırı kondu.
 Yerel test: Playwright, canlıdan alınan değerlerle; sayfa hatası 0. Sürüm 20261228b.
+
+## §598 — 28 Ara 2026 · GÖRSEL KATMAN 5. grup
+a) satirMini: title'ında "EVDS3 · TP.xxx" bulunan kv satırlarına ~2 yıllık mini çizgi (mkSeriKod, en çok 16 seri, ikişerli). Güven endeksleri, REK, brüt rezerv vb.
+b) faktorCubuk (#rlFaktor): z-skor satırlarına sıfır merkezli çubuk, ölçek ±2σ.
+c) sektorEndeks (#rlSektor): çubuklara XKTUM endeks ağırlığı çizgisi + aktif ağırlık (xktum.json × fm.json sektörleri; fm dışı hisseler 'Sınıflanmamış').
+d) usEgriGrafik: ABD Hazine kartının başına getiri eğrisi (FRED; yanıtta olan vadeler).
+Yerel test: Playwright stub; hata 0. Fix Income ve Faktör Model bu grupta YOK (Getiri Eğrisi alt sekmesi zaten grafikli; karne için seri verisi incelenecek).
+Sürüm 20261228c.

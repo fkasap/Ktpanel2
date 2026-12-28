@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261228b';
+const KTP_SURUM = '20261228c';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -722,6 +722,7 @@ async function abdSekme(){
             ' <span style="color:var(--muted);font-size:9px">'+v.tarih+'</span></span></div>';
         };
         let fh='';
+        try{ if(typeof usEgriGrafik==='function') fh+=usEgriGrafik(S); }catch(e){}   /* §598 */
         fh+=satir('DGS2','2 yıllık — Fed beklentisi',false);
         fh+=satir('DGS5','5 yıllık',false);
         fh+=satir('DGS10','10 yıllık — küresel iskonto oranı',true);
@@ -9306,7 +9307,8 @@ async function boot(){
     ['Grafik katmanı', ()=>setTimeout(grafikInit,3600)],   /* §587 */
     ['Grafik katmanı 2', ()=>setTimeout(grafikInit2,4400)],   /* §588 */
     ['Görsel katman 3', ()=>setTimeout(grafikInit3,6200)],   /* §590 */
-    ['Görsel katman 4', ()=>setTimeout(grafikInit4,7000)],   /* §597 */   /* §578 */
+    ['Görsel katman 4', ()=>setTimeout(grafikInit4,7000)],   /* §597 */
+    ['Görsel katman 5', ()=>setTimeout(grafikInit5,8200)],   /* §598 */   /* §578 */
     ['Taktik duruş modeli (kurallı)', ()=>setTimeout(taktikModel,4500)],
     /* §353 YARIŞ DURUMU (20 Ağu, canlı): boot PARALEL koşuyor (§310) ve
        takvimSatirlari (§245) elle satırları YENİDEN YAZIYOR. makroTakvimRender
@@ -15400,3 +15402,59 @@ async function emtiaCubuk(){
     '<div class="grfAlt" style="margin-top:6px"><b>Okuma:</b> '+L.filter(x=>x.v>0).length+'/'+L.length+' emtia son bir ayda artıda; en güçlü '+L[0].ad+', en zayıf '+L[L.length-1].ad+'. Enerji ekside, metaller artıda ise tablo "enflasyon baskısı azalıyor, büyüme beklentisi sürüyor" der; ikisi birlikte düşüyorsa talep korkusu fiyatlanıyordur.</div>';
 }
 function grafikInit4(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(veriCubugu); d(kureselIsi); d(emtiaCubuk); setInterval(()=>{ d(kureselIsi); d(emtiaCubuk); },300000); }
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   §598 (28 Ara 2026) GÖRSEL KATMAN · 5. grup — "devam et".
+     a) satirMini  — değeri EVDS'ten gelen tek satırlık göstergelerin yanına ~24 aylık mini çizgi. Kaynak: satırın kendi title'ındaki
+        seri kodu ("EVDS3 · TP.xxx · tarih"); kod yoksa dokunulmaz. En çok 16 seri, ikişerli çekilir.
+     b) faktorCubuk — Portföy › Faktör kimliği: z-skor satırlarına sıfır merkezli çubuk (ölçek ±2σ).
+     c) sektorEndeks — Portföy › Sektör konsantrasyonu: her çubuğa XKTUM endeks ağırlığı çizgisi + aktif ağırlık (portföy − endeks).
+     d) usEgriGrafik — ABD › Hazine tahvilleri: getiri eğrisi (3A · 2Y · 5Y · 10Y · 30Y), FRED verisinden.
+   SÖKME: init listesinden 'Görsel katman 5' satırı; usEgriGrafik için fredModu çiziminde tek satır (fonksiyon yoksa çizilmez). */
+(function(){ try{ const st=document.createElement('style'); st.textContent=
+  'svg.mini2{width:58px;height:15px;vertical-align:-3px;margin-left:7px}'+
+  '.fkC{display:inline-block;position:relative;width:120px;height:9px;margin-right:9px;vertical-align:0;background:var(--line);border-radius:2px}.fkC i{position:absolute;top:0;height:9px;border-radius:2px}.fkC b{position:absolute;left:50%;top:-2px;width:1px;height:13px;background:var(--muted)}'+
+  '.bt{position:relative}.btE{position:absolute;top:-3px;width:2px;height:calc(100% + 6px);background:var(--text);border-radius:1px}';
+  document.head.appendChild(st); }catch(e){} })();
+
+/* ── a · SATIR MİNİ ÇİZGİ ── */
+async function satirMini(){
+  if(typeof mkSeriKod!=='function') return; const gorulen=new Set(); let adet=0;
+  const tara=()=>{ const is=[]; document.querySelectorAll('[title*="EVDS"]').forEach(e=>{ if(e.dataset.mini2||adet+is.length>=16) return; const m=(e.getAttribute('title')||'').match(/EVDS3?\s*·\s*(TP\.[A-Z0-9.]+[A-Z0-9])/); if(!m) return; if(!e.closest('.kv')||e.querySelector('svg')) return; if(gorulen.has(m[1])) return; gorulen.add(m[1]); e.dataset.mini2='1'; is.push([e,m[1]]); }); return is; };
+  const ciz=async(e,kod)=>{ try{ const s=await mkSeriKod(kod,820); let v=((s&&s.items)||[]).map(x=>x.v).filter(x=>isFinite(x)); if(v.length<8) return; if(v.length>90){ const ad=Math.ceil(v.length/60), y=[]; for(let i=v.length-1;i>=0;i-=ad) y.unshift(v[i]); v=y; }
+      const mn=Math.min.apply(null,v), mx=Math.max.apply(null,v), ar=(mx-mn)||1, W=58, pts=v.map((y,i)=>(2+i*(W-6)/(v.length-1)).toFixed(1)+','+(13-(y-mn)/ar*11).toFixed(1)).join(' '), son=v[v.length-1], ilk=v[0];
+      e.insertAdjacentHTML('beforeend','<svg class="mini2" viewBox="0 0 '+W+' 15"><title>'+kod+' · son ~2 yıl · en düşük '+trN(mn,1)+' · en yüksek '+trN(mx,1)+' · dönem başı '+trN(ilk,1)+' → '+trN(son,1)+'</title><polyline fill="none" style="stroke:var(--g1)" stroke-width="1.4" stroke-linejoin="round" points="'+pts+'"/><circle cx="'+(W-4)+'" cy="'+(13-(son-mn)/ar*11).toFixed(1)+'" r="2" style="fill:var(--g1)"/></svg>'); adet++; }catch(err){} };
+  const tur=async()=>{ const is=tara(); for(let i=0;i<is.length;i+=2) await Promise.all(is.slice(i,i+2).map(([e,k])=>ciz(e,k))); };
+  await tur(); [15000,40000].forEach(ms=>setTimeout(()=>tur().catch(()=>{}),ms));
+  document.addEventListener('click',()=>setTimeout(()=>tur().catch(()=>{}),3500),true);
+}
+/* ── b · FAKTÖR KİMLİĞİ ÇUBUKLARI ── */
+function faktorCubuk(){
+  const k=document.getElementById('rlFaktor'); if(!k) return;
+  k.querySelectorAll('.kv').forEach(r=>{ const d=r.lastElementChild; if(!d||d.querySelector('.fkC')) return; const m=(d.textContent||'').replace(/−/g,'-').match(/([+\-]?\d+[.,]\d+)\s*σ/); if(!m) return; const z=parseFloat(m[1].replace(',','.')); if(!isFinite(z)) return;
+    const w=Math.min(50,Math.abs(z)/2*50).toFixed(1); d.insertAdjacentHTML('afterbegin','<span class="fkC" title="ölçek ±2σ · sıfır = evren ortalaması"><i style="'+(z>=0?'left:50%':'right:50%')+';width:'+w+'%;background:'+(z>=0?'var(--up)':'var(--down)')+'"></i><b></b></span>'); });
+}
+/* ── c · SEKTÖR: ENDEKS AĞIRLIĞI ÇİZGİSİ ── */
+let _SEKEND=null;
+async function sektorEndeks(){
+  const k=document.getElementById('rlSektor'); if(!k||!k.querySelector('.bar')) return;
+  if(!_SEKEND){ try{ const [xk,fm]=await Promise.all([fetch('/xktum.json').then(r=>r.json()), fetch('/fm.json').then(r=>r.json())]); const sek={}; (fm.data||[]).forEach(r=>{ sek[r.t]=r.s; }); const T={}; let top=0;
+      Object.entries(xk.uyeler||{}).forEach(([kod,a])=>{ const s=sek[kod]; const ad=s?((typeof SEKTOR_TR!=='undefined'&&SEKTOR_TR[s])||s):'Sınıflanmamış'; T[ad]=(T[ad]||0)+(+a||0); top+=(+a||0); }); Object.keys(T).forEach(a=>T[a]=T[a]/top*100); _SEKEND=T; }catch(e){ return; } }
+  k.querySelectorAll('.bar').forEach(b=>{ if(b.querySelector('.btE')) return; const ad=(b.querySelector('.bn')||{}).textContent, bt=b.querySelector('.bt'), bv=b.querySelector('.bv'), bk=b.querySelector('.bk'); if(!ad||!bt) return; const e=_SEKEND[ad.trim()]; if(e==null) return;
+    const p=parseFloat(String((bv||{}).textContent||'').replace('%','').replace(',','.')); bt.insertAdjacentHTML('beforeend','<span class="btE" style="left:'+Math.min(99,e).toFixed(1)+'%" title="XKTUM endeks ağırlığı %'+trN(e,1)+'"></span>');
+    if(bk&&isFinite(p)&&!bk.textContent.trim()){ const f=p-e; bk.innerHTML='<span class="thin" style="font-size:9px;white-space:nowrap">endeks %'+trN(e,0)+' · <span class="'+(f>=0?'up':'down')+'">'+(f>=0?'+':'−')+trN(Math.abs(f),0)+' pp</span></span>'; } });
+  const n=document.getElementById('rlSektorNote'); if(n&&!n.dataset.end){ n.dataset.end='1'; n.insertAdjacentHTML('beforeend',' <span class="thin">Dikey çizgi = BIST Katılım Tüm endeks ağırlığı; sağdaki fark aktif ağırlıktır (portföy − endeks).</span>'); }
+}
+/* ── d · ABD GETİRİ EĞRİSİ (HTML döndürür; fredModu çizimine eklenir) ── */
+function usEgriGrafik(S){
+  const N=[['DGS3MO','3A'],['DGS2','2Y'],['DGS5','5Y'],['DGS10','10Y'],['DGS30','30Y']].map(([k,ad])=>S[k]&&isFinite(S[k].deger)?{ad,v:S[k].deger,o:isFinite(S[k].fark)?S[k].deger-S[k].fark:null,t:S[k].tarih}:null).filter(Boolean); if(N.length<3) return '';
+  const W=640,H=150,m={l:34,r:20,t:22,b:24}, vs=N.map(n=>n.v); let y0=Math.min.apply(null,vs), y1=Math.max.apply(null,vs); const pad=Math.max(0.08,(y1-y0)*0.25); y0-=pad; y1+=pad;
+  const X=i=>m.l+22+i*(W-m.l-m.r-22)/(N.length-1), Y=v=>m.t+(y1-v)/(y1-y0)*(H-m.t-m.b); let g='';
+  for(let i=0;i<=2;i++){ const v=y0+(y1-y0)*i/2, y=Y(v).toFixed(1); g+='<line class="ek" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(m.l-5)+'" y="'+(+y+3)+'" text-anchor="end">%'+trN(v,2)+'</text>'; }
+  g+='<polyline fill="none" style="stroke:var(--g1)" stroke-width="2" stroke-linejoin="round" points="'+N.map((n,i)=>X(i).toFixed(1)+','+Y(n.v).toFixed(1)).join(' ')+'"/>';
+  N.forEach((n,i)=>{ g+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(n.v).toFixed(1)+'" r="4" style="fill:var(--g1);stroke:var(--card)" stroke-width="2"><title>'+n.ad+': %'+trN(n.v,2)+' · '+n.t+'</title></circle><text class="et" x="'+X(i).toFixed(1)+'" y="'+(Y(n.v)-8).toFixed(1)+'" text-anchor="middle">%'+trN(n.v,2)+'</text><text x="'+X(i).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle">'+n.ad+'</text>'; });
+  const kisa=N[0], uzun=N[N.length-1], egim=Math.round((uzun.v-kisa.v)*100);
+  return '<div class="grf" style="margin-bottom:8px"><div class="grfBas">ABD getiri eğrisi <span class="thin" style="font-weight:400">(% · FRED · '+esc(String(N[N.length-1].t||''))+')</span></div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="ABD Hazine getiri eğrisi">'+g+'</svg>'+
+    '<div class="grfAlt"><b>Okuma:</b> '+kisa.ad+' → '+uzun.ad+' eğim '+(egim>=0?'+':'−')+Math.abs(egim)+' bp ('+(egim>40?'dik: piyasa uzun vadede daha yüksek faiz ve enflasyon primi istiyor':egim>=0?'yatay: büyüme ve faiz beklentisi dengede':'ters: piyasa ileride faiz indirimi, yani yavaşlama fiyatlıyor')+'). Uzun uç yükseldikçe küresel iskonto oranı artar; uzun vadeli hisse ve EM varlıkları baskılanır.</div></div>';
+}
+function grafikInit5(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(satirMini); const cz=()=>{ d(faktorCubuk); d(sektorEndeks); }; cz(); setInterval(cz,12000); }
