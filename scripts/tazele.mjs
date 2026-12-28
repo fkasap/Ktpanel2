@@ -3664,10 +3664,11 @@ async function eiaPetrol() {
   const notlar = []; let yeni = 0, gelen = 0;
   /* §595 (28 Ara): anahtarsız sayfa GitHub'dan da HTTP 403 döndü (26 ve 28 Ara koşuları). Resmî yol EIA Açık Veri API v2:
      /v2/seriesid/PET.<kod>.W — eski seri kimliğiyle sorgu; ücretsiz anahtar ister (secret EIA_KEY). Anahtar varsa ÖNCE o denenir. */
-  const KEY = process.env.EIA_KEY || '';
+  const KEY = String(process.env.EIA_KEY || '').trim().replace(/^["']|["']$/g, '');   /* §596: yapıştırılan anahtarın başındaki/sonundaki boşluk, satır sonu ve tırnak temizlenir */
   const apiCek = async id => {
     const r = await fetch('https://api.eia.gov/v2/seriesid/PET.' + id + '.W?api_key=' + encodeURIComponent(KEY), { headers: { 'Accept': 'application/json' }, signal: AbortSignal.timeout(25000) });
-    if (!r.ok) throw new Error('API HTTP ' + r.status);
+    /* §596: 403'ün NEDENİ gövdede yazar (API_KEY_INVALID / API_KEY_MISSING / OVER_RATE_LIMIT …) — rapora o yazılır; anahtarın kendisi ASLA yazılmaz */
+    if (!r.ok) { let kod = ''; try { const t = await r.text(); const m = t.match(/"code"\s*:\s*"([A-Z_]+)"/) || t.match(/"message"\s*:\s*"([^"]{0,60})/); kod = m ? ' ' + m[1] : (/<html|<!doctype/i.test(t) ? ' (HTML yanıt — erişim engeli)' : ''); } catch (e) {} throw new Error('API HTTP ' + r.status + kod + ' [anahtar ' + KEY.length + ' karakter]'); }
     const j = await r.json(); const A = ((j && j.response && j.response.data) || []).map(x => [String(x.period || '').slice(0, 10), parseFloat(x.value)]).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x[0]) && isFinite(x[1]));
     A.sort((x, y) => x[0] < y[0] ? -1 : 1); if (A.length < 2) throw new Error('API boş');
     const son = A[A.length - 1], once = A[A.length - 2];
@@ -3679,7 +3680,7 @@ async function eiaPetrol() {
         if (eski && eski.tarih && v.tarih < eski.tarih) { notlar.push(id + ': gelen ' + v.tarih + ' dosyadakinden eski, yazılmadı'); continue; }
         if (!eski || eski.tarih !== v.tarih || eski.deger !== v.deger) yeni++;
         D.seriler[id] = { ad: EIA_SERILER[id], ...v }; continue;
-      } catch (e) { notlar.push(id + ': ' + String(e.message || e).slice(0, 50) + ' → sayfa yedeği'); } }
+      } catch (e) { notlar.push(id + ': ' + String(e.message || e).slice(0, 110) + ' → sayfa yedeği'); } }
     try {
       const r = await fetch('https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=' + id + '&f=W', { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36', 'Accept': 'text/html' }, signal: AbortSignal.timeout(25000) });
       if (!r.ok) { notlar.push(id + ': HTTP ' + r.status); continue; }
