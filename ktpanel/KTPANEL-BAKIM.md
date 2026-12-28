@@ -16395,3 +16395,10 @@ KURAL: durum rengi üçtür ve yalnız durum için kullanılır — iyi `var(--u
 - index.html: ZAYIFLIYOR etiketi (2) ve Fonzi düğmesi → `var(--uyari)`.
 - BİLEREK DOKUNULMADI: (a) SVG `fill=`/`stroke=` ÖZNİTELİĞİNE akan renkler (öznitelikte var() çalışmaz): seri nesneleri `{renk:…}`, 2342/10859 çizgileri, index.html eğri SVG'leri; (b) kütüphaneye giden renkler (Teknik sekmesi mum grafiği 7582–7634); (c) posta HTML'i (5267, 5345); (d) beyaz yazılı dolgu zeminler (3653 tasfiye etiketi, 5900 skorRenk, 10824 rozet, 12884–12973 not ölçeği) — koyu temada açık ton beyaz yazının kontrastını düşürür.
 - AÇIK BORÇ (2. tur, görünüm değiştirir → kullanıcı onayı ister): durum renginin KATEGORİ olarak kullanıldığı grafikler — enflasyon beklentileri (4140–4142: yeşil/kırmızı/turuncu seri), brüt/FAVÖK/net marj (14238), JP/DE eğrileri (11367), hareketli ortalamalar (7594), katılım fonu paleti (3642), merkez bankası adları (index.html BOK/BoJ turuncu).
+
+## §607 (29 Ara 2026) — Renk dili birliği (2. tur: seri kimliği durum renginden ayrıldı)
+- Enflasyon beklentileri grafiği: gerçekleşen g1 (mavi, kalın) · hane halkı g2 · piyasa g3 · reel sektör g4. Eskiden yeşil/kırmızı/turuncu idi; hane halkı "kötü" gibi okunuyordu.
+- Marj bandı (bilanço kartı): brüt g1 · FAVÖK g2 · net g3; lejant renkli kare + düz metin.
+- Katılım fonu kategori şeridi: altı kategori rengi `--g1..--g6`.
+- `gR(n)`: paletin o temadaki onaltılık değeri (SVG özniteliği için).
+- DOKUNULMADI: Teknik sekmesi hareketli ortalamaları (kullanıcı: "teknik kalsın"), DE/JP eğrileri (tek serili küçük grafikler), takvim tablosundaki bölge renkleri (TR yeşil · ABD/İngiltere mavi · Avrupa mor · Asya turuncu — tutarlı bir bölge kodu).

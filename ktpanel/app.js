@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229c';
+const KTP_SURUM = '20261229d';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -3639,7 +3639,7 @@ function katfonRender(){
     '<div class="card" style="padding:8px 12px"><div class="lbl">EN ÇOK GİREN</div><div class="val up">'+enGiris.k+'</div><div class="sub">+'+aumFmt(enGiris.a)+' ₺ · '+esc(enGiris.u)+'</div></div>'+
     '<div class="card" style="padding:8px 12px"><div class="lbl">EN ÇOK ÇIKAN</div><div class="val down">'+enCikis.k+'</div><div class="sub">−'+aumFmt(Math.abs(enCikis.a))+' ₺ · '+esc(enCikis.u)+'</div></div>'
     :'');
-  const renkler=['#128A66','#3D7BD9','#8B6FD8','#E8933B','#0FA26B','#DE4B5E'];
+  const renkler=['var(--g1)','var(--g2)','var(--g3)','var(--g4)','var(--g5)','var(--g6)'];   /* §607: kategori paleti (durum renkleri kategori olarak kullanılmaz) */
   let html='';
   KATFON.kategoriler.forEach((kat,ki)=>{
     const fs=kat.fonlar.slice().sort((a,b)=>{const ta=TASF.has(a.k),tb=TASF.has(b.k);if(ta!==tb)return ta?1:-1;const av=a.g[sIdx],bv=b.g[sIdx];if(av==null)return 1;if(bv==null)return -1;return bv-av;});   /* §460: tasfiye en alta */
@@ -4137,10 +4137,10 @@ async function loadEnflasyonBeklenti(){
     if(tarihler.length<2){el.innerHTML='<div class="sub">Yetersiz veri.</div>';return;}
     const val=(arr,t)=>{const f=arr.find(x=>x.t===t);return f?f.v:null;};
     const seriler=[
-      {ad:'Gerçekleşen TÜFE',renk:'#0FA26B',kal:2.5,d:tarihler.map(t=>tufeMap[t]!=null?tufeMap[t]:null)},
-      {ad:'Hane halkı bek.',renk:'#D64545',kal:1.5,d:tarihler.map(t=>val(hane,t))},
-      {ad:'Reel sektör bek.',renk:'#E8933B',kal:1.5,d:tarihler.map(t=>val(reel,t))},
-      {ad:'Piyasa bek.',renk:'#5B8DEF',kal:1.5,d:tarihler.map(t=>val(piya,t))}
+      {ad:'Gerçekleşen TÜFE',renk:gR(1),kal:2.5,d:tarihler.map(t=>tufeMap[t]!=null?tufeMap[t]:null)},
+      {ad:'Hane halkı bek.',renk:gR(2),kal:1.5,d:tarihler.map(t=>val(hane,t))},
+      {ad:'Reel sektör bek.',renk:gR(4),kal:1.5,d:tarihler.map(t=>val(reel,t))},
+      {ad:'Piyasa bek.',renk:gR(3),kal:1.5,d:tarihler.map(t=>val(piya,t))}
     ];
     // Eksen 12 ay ileri uzar: beklentiler HEDEF tarihinde de gösterilir (anketin kapsadığı dönem görünür)
     const sonrakiAy=(t,n)=>{const p=String(t).split('-').map(Number);let top=p[0]*12+(p[1]-1)+n;return Math.floor(top/12)+'-'+(top%12+1);};
@@ -14235,7 +14235,7 @@ function csGrafikler(kod, liste, veri, KAT){
     const Y=(v)=> ust+gH - ((v-mn)/ar)*gH;
     let o='';
     if(mn<0) o+='<line x1="'+sol+'" y1="'+Y(0).toFixed(1)+'" x2="'+(W-sag)+'" y2="'+Y(0).toFixed(1)+'" stroke="var(--line2)" stroke-dasharray="3,3" stroke-width="1"/>';
-    o+=cizgi(brutM,'var(--mm2)',1.4)+cizgi(favokM,'#E8933B',1.8)+cizgi(netM,'var(--up)',1.4);
+    o+=cizgi(brutM,gR(1),1.4)+cizgi(favokM,gR(2),1.8)+cizgi(netM,gR(3),1.4);
     o+='<text x="4" y="'+(ust+8)+'" font-size="8" fill="var(--muted)">%'+trN(mx,0)+'</text>';
     o+='<text x="4" y="'+(ust+gH)+'" font-size="8" fill="var(--muted)">%'+trN(mn,0)+'</text>';
     return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+o+eksenEt(favokM.length)+'</svg>';
@@ -14260,7 +14260,7 @@ function csGrafikler(kod, liste, veri, KAT){
   const kutu=(baslik,alt,svg)=> svg ? ('<div style="margin-top:14px"><div class="lbl" style="font-size:10px">'+baslik+
     ' <span class="thin" style="font-weight:400;text-transform:none">'+alt+'</span></div>'+svg+'</div>') : '';
   const hepsi = kutu('CİRO & FAVÖK','çeyreklik · açık: ciro · koyu: FAVÖK (geniş) · enflasyon endeksli', g1)+
-    kutu('MARJ BANDI','<span style="color:var(--mm2)">brüt</span> · <span style="color:#E8933B">FAVÖK</span> · <span style="color:var(--up)">net</span> — makas açılıyor mu', g2)+
+    kutu('MARJ BANDI','<span style="color:var(--g1)">■</span> brüt · <span style="color:var(--g2)">■</span> FAVÖK · <span style="color:var(--g3)">■</span> net — makas açılıyor mu', g2)+
     kutu('NET BORÇ / FAVÖK (TTM)','sıfırın altı = net nakit · yeşil borçsuz, kırmızı kaldıraçlı', g3);
   return hepsi ? ('<div style="margin-top:6px;border-top:1px solid var(--line);padding-top:4px">'+hepsi+'</div>') : '';
 }
@@ -15734,3 +15734,7 @@ function bugunKur(){
 }
 /* erken kurulum: sekme düğmesi sayfa açılır açılmaz gelsin (init listesi 7 sn sonra çalışıyor; o zaman sekme değiştirmek rahatsız eder) */
 try{ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>{ try{ bugunKur(); }catch(e){} }); else bugunKur(); }catch(e){}
+
+/* §607 gR(n): seri paletinin (--g1..--g6) o anki temadaki onaltılık değeri — SVG fill=/stroke= ÖZNİTELİĞİNE yazılacak renkler için
+   (öznitelikte var() çalışmaz). Palet stili henüz basılmadıysa açık tema değerine düşer. */
+function gR(n){ let v=''; try{ v=getComputedStyle(document.documentElement).getPropertyValue('--g'+n).trim(); }catch(e){} return v||['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17'][n-1]; }
