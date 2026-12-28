@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229f';
+const KTP_SURUM = '20261229g';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -1699,6 +1699,8 @@ function trkBazOku(){try{const b=JSON.parse(localStorage.getItem(TRK_BAZ)||'null
   return (b&&b.tarih&&b.p0)?b:null;}catch(e){return null;}}
 function trkBazUygula(){
   const b=trkBazOku(); if(!b||!TRK||!TRK.holdings) return false;
+  if(TRK.__k0==null){ TRK.__k0=TRK.endeks_kapanis; TRK.__s0=(TRK.series||[]).slice(); }   /* §610: dosyanın HAM hali (ilk çağrıda saklanır; sıfırlama ikinci kez çağırır) */
+  const k0=TRK.__k0;
   TRK.inception=b.tarih; TRK.endeks_kapanis=b.endeks0; TRK.fiyat_tarihi=b.tarih;
   TRK.holdings.forEach(h=>{ if(b.p0[h.t]!=null) h.p0=b.p0[h.t]; });
   /* SS329b: sicil sifirlandiginda dosyadaki noktalar ESKI tabanli yuzdelerdi
@@ -1710,6 +1712,9 @@ function trkBazUygula(){
   const yenidenTaban=(v,v0)=>(v==null||v0==null)?null:+(((1+v/100)/(1+v0/100)-1)*100).toFixed(3);
   TRK.__statik=bazN?ham.map(p=>({d:p.d,model:yenidenTaban(p.model,bazN.model),endeks:yenidenTaban(p.endeks,bazN.endeks)})):ham;
   TRK.series=TRK.__statik.length?TRK.__statik.slice():[{d:b.tarih,model:0,endeks:0}];
+  /* §610: kartta 'referans: 15.953,33' yazıyordu (sıfırlama anındaki gün içi değer) ama gösterilen getiri taban gününün KAPANIŞINA göre
+     yeniden tabanlanmış seriden geliyor (8 Eki kapanışı 16.113,45). Etiket, rakamın gerçekten ölçüldüğü düzeyi göstermeli. */
+  { const h0=(TRK.__s0||[]).find(p=>p&&p.d===b.tarih); TRK.__refEtiket=(bazN&&h0&&h0.endeks!=null&&isFinite(k0))?(trN(k0*(1+h0.endeks/100))+' ('+b.tarih+' kapanışı)'):null; }
   const el=$('trkKurulus');
   if(el){ const [y,m,g]=b.tarih.split('-');
     const AY=['','OCA','ŞUB','MAR','NİS','MAY','HAZ','TEM','AĞU','EYL','EKİ','KAS','ARA'];
@@ -1766,7 +1771,7 @@ function trackRender(){
   const ewSon=EW?ewAl(son.d):null;
   $('trkSum').innerHTML=
     '<div class="card"><div class="lbl">Model (kuruluştan)</div><div class="val '+(son.model>=0?'up':'down')+'">'+fmtP(son.model)+'</div><div class="sub">'+(TRK.sepet||(TRK.holdings.length+' hisse'))+'</div></div>'+
-    '<div class="card"><div class="lbl">'+TRK.endeks+' (kuruluştan)</div><div class="val '+(eSon==null?'':(eSon>=0?'up':'down'))+'">'+fmtP(son.endeks)+'</div><div class="sub">referans: '+trN(TRK.endeks_kapanis)+' ('+TRK.fiyat_tarihi+')</div></div>'+
+    '<div class="card"><div class="lbl">'+TRK.endeks+' (kuruluştan)</div><div class="val '+(eSon==null?'':(eSon>=0?'up':'down'))+'">'+fmtP(son.endeks)+'</div><div class="sub">referans: '+(TRK.__refEtiket||(trN(TRK.endeks_kapanis)+' ('+TRK.fiyat_tarihi+')'))+'</div></div>'+
     '<div class="card"><div class="lbl">Fark (alfa)</div><div class="val '+(fark==null?'':(fark>=0?'up':'down'))+'">'+fmtP(fark)+'</div><div class="sub">model − endeks</div></div>'+
     (ewSon!=null
       ?'<div class="card"><div class="lbl">Eşit ağ. evren (aynı taban)</div><div class="val '+(ewSon>=0?'up':'down')+'">'+fmtP(ewSon)+'</div><div class="sub">model − evren: '+fmtP(son.model-ewSon)+' · seçim etkisi</div></div>'

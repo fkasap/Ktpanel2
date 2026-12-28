@@ -241,6 +241,17 @@ async function katmanEkran(onceki, seriler) {
         }
       } catch (e) { sonuc.sekmeler[s.tab + '·' + s.ad] = ['(bekçi: sekme açılamadı — ' + String(e.message || e).slice(0, 60) + ')']; }
     }
+    /* ── §610 DOĞRULUK ÇİFTLERİ: aynı büyüklüğü gösteren iki kart aynı rakamı yazmalı. Liste genişletilebilir: {ad, a, b, tol}. */
+    try { sonuc.ciftler = await sayfa.evaluate(() => {
+        const sayi = sel => { const e = document.querySelector(sel); if (!e) return null; const m = (e.textContent || '').replace(/\s+/g, ' ').match(/-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\d+(?:,\d+)?/); return m ? parseFloat(m[0].replace(/\./g, '').replace(',', '.')) : null; };
+        const out = [];
+        [{ ad: 'Swap hariç net rezerv (Rezerv Karnesi ↔ Yabancı Akışı kartı)', a: '#karneSwapHaric', b: '#yabRezervVal', tol: 0.6 },
+         { ad: 'Politika faizi (Piyasa şeridi ↔ Enflasyon Patikası girdisi)', a: '#srt_t0 div:nth-child(5) .v', b: null, tol: 0 }
+        ].forEach(c => { if (!c.b) return; const x = sayi(c.a), y = sayi(c.b); if (x != null && y != null) out.push({ ad: c.ad, a: x, b: y, tol: c.tol }); });
+        /* KKO: alt kırılım üst kırılımla birebir aynıysa satır yanlış seriden besleniyordur */
+        const kko = {}; document.querySelectorAll('#kkoBody .kv').forEach(k => { const t = (k.textContent || '').replace(/\s+/g, ' '); const m = t.match(/%(\d+,\d)/); if (m) kko[t.split('%')[0].trim().slice(0, 30)] = parseFloat(m[1].replace(',', '.')); });
+        return { ciftler: out, kko };
+      }); } catch (e) { sonuc.ciftler = null; }
     /* ── §517 DAMGA ↔ CANLI: tüm sekmeler gezildikten sonra DOM'un TAMAMI (gizli sekmeler dahil — elle damga HTML'de durur) taranır.
        Canlı serisi olan büyüklük bir satırda/cümlede başka değerle yazılmışsa uyarı. Bugün üç kart bu sınıftan çıktı (§459a · §493 · §514).
        Kurallar serilerden kurulur; seri yoksa kural düşer (uydurma kıyas yok). */
@@ -351,6 +362,37 @@ async function mailAt(rapor, yeniKritik, duzelen) {
     const j = await r.json().catch(() => null); return j && j.ok ? 'gönderildi' : ('gönderilemedi: ' + ((j && j.err) || r.status)); } catch (e) { return 'gönderilemedi: ' + String(e.message || e).slice(0, 80); }
 }
 
+/* ── §610 DOĞRULUK KATMANI: "veri taze mi" değil "veri DOĞRU mu". Kullanıcı (29 Ara): "veriler doğru mu ona bak, kontrole çevir".
+   Bekçinin diğer katmanları bayatlığı yakalar; bu katman YANLIŞ rakamı yakalar. Altı kural, her biri gerçek bir vakadan:
+   (1) kendini çözen API modlarında iki satır aynı seriden besleniyor mu (KKO: 'Tüketim' = 'Dayanıklı' vakası),
+   (2) iki kart aynı büyüklüğü farklı mı yazıyor (swap hariç net 39,9 ↔ 6,1 vakası),
+   (3) elle girilen iki rakam çelişiyor mu (TCMB 2026 tahmini %26 ↔ %28 vakası),
+   (4) endeks günlük değişimi eksik bar yüzünden boşaltıldı mı / seri-meta ayrışıyor mu (XU030 −0,62 ↔ −0,27 vakası),
+   (5) aynı varlığın iki kaynağı makul aralıkta mı (WTI spot ↔ vadeli),
+   (6) XKTUM: canlı endeks ↔ sicil dosyası aynı gün aynı düzeyi mi veriyor.
+   Yeni kural eklemek = buraya bir blok. Hiçbir kural veri YAZMAZ. */
+async function katmanDogruluk(appSrc, ekran) {
+  const t = Date.now(); let n = 0; const yuz = (a, b) => Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1e-9) * 100;
+  /* (1) çift seri */
+  if (SIR) for (const mod of ['kko', 'dvz']) { try { n++; const { j } = await jget(KOK_URL + '/api/evds2?mod=' + mod + '&bekci=1'); const V = j && j.ok && j.veri; if (!V) continue;
+      const gor = new Map(); for (const [k, v] of Object.entries(V)) { const ad = v && v.seriAd; if (!ad) continue; if (gor.has(ad)) ekle('kritik', 'dogruluk', 'cift-seri|' + mod + '|' + k, 'Yanlış seri: ' + mod + ' › "' + k + '" ve "' + gor.get(ad) + '" aynı seriden besleniyor (' + ad + ')', 'api/evds2.js ' + mod + ' modundaki ad eşleşmesi iki satırı aynı seriye bağlıyor — biri yanlış rakam gösteriyor.'); else gor.set(ad, k); } } catch (e) {} }
+  /* (2) kart çiftleri */
+  const C = ekran && ekran.ciftler; if (C && C.ciftler) for (const c of C.ciftler) { n++; if (Math.abs(c.a - c.b) > c.tol) ekle(yuz(c.a, c.b) > 25 ? 'kritik' : 'uyari', 'dogruluk', 'cift|' + c.ad.slice(0, 40), 'İki kart çelişiyor: ' + c.ad + ' — ' + c.a + ' ↔ ' + c.b, 'Aynı büyüklük iki yerde farklı yazıyor; biri eski ya da yanlış kaynaktan.'); }
+  if (C && C.kko) { n++; const E = Object.entries(C.kko), tuk = E.find(([k]) => /^Tüketim mal/i.test(k)), day = E.find(([k]) => /dayanıklı/i.test(k)); if (tuk && day && tuk[1] === day[1]) ekle('uyari', 'dogruluk', 'kko-ayni', 'KKO: "Tüketim malları" ile "dayanıklı tüketim" aynı değeri gösteriyor (%' + tuk[1] + ')', 'İki ayrı seri tesadüfen eşit olabilir; iki tur üst üste sürerse satır yanlış seriden besleniyordur.'); if (E.length && !E.some(([k]) => /^Genel/i.test(k))) ekle('uyari', 'dogruluk', 'kko-genel', 'KKO kartında "Genel — imalat sanayi" satırı yok', 'Seri adı eşleşmiyor (§609 vakası).'); }
+  /* (3) elle girilen çelişen rakamlar */
+  try { n++; const html = await fs.readFile(path.join(DIZIN, 'index.html'), 'utf8'); const a = html.match(/2026 sonu TÜFE öngörüsü<\/span><span>%\s*([\d.,]+)/), b = appSrc.match(/tcmb_tahmin_2026\s*:\s*([\d.]+)/);
+    if (a && b && Math.abs(parseFloat(a[1].replace(',', '.')) - +b[1]) > 0.01) ekle('uyari', 'dogruluk', 'tcmb-tahmin', 'TCMB 2026 sonu TÜFE tahmini iki kartta farklı: Piyasa %' + a[1] + ' ↔ Enflasyon Patikası %' + b[1], 'İkisi de elle girilmiş; biri eski Enflasyon Raporu\'ndan. index.html ve app.js EP_VARSAYILAN.tcmb_tahmin_2026.'); } catch (e) {}
+  /* (4)+(5)+(6) piyasa */
+  if (SIR) { try { const { j: m } = await jget(KOK_URL + '/api/market'); const D = (m && m.data) || {};
+      for (const [grup, G] of [['endeks', D.end || {}], ['sektör', D.sec || {}]]) { const eks = Object.entries(G).filter(([, v]) => v && v.kaynak === 'eksik').map(([k]) => k); n++; if (eks.length) ekle('bilgi', 'dogruluk', 'eksik-bar|' + grup, eks.length + ' ' + grup + ' günlük değişimi boş bırakıldı (önceki seans barı eksik): ' + eks.slice(0, 8).join(', '), 'Yanlış rakam yerine boş gösteriliyor; Yahoo barı tamamlayınca kendiliğinden düzelir.'); }
+      try { n++; const tr = JSON.parse(await fs.readFile(path.join(DIZIN, 'track.json'), 'utf8')), son = tr.series[tr.series.length - 1], x = D.end && D.end.XKTUM;
+        if (x && x.p && son && son.endeks != null && x.gun === son.d) { const dosya = tr.endeks_kapanis * (1 + son.endeks / 100); if (yuz(dosya, x.p) > 0.5) ekle('uyari', 'dogruluk', 'xktum', 'XKTUM iki kaynakta farklı (' + son.d + '): canlı ' + x.p + ' ↔ sicil dosyası ' + dosya.toFixed(2), 'track.json ile /api/market aynı gün için %0,5\'ten fazla ayrışıyor.'); } } catch (e) {}
+      try { n++; const { j: f } = await jget(KOK_URL + '/api/market?mod=fred'); const sp = f && f.seriler && f.seriler.DCOILWTICO, vd = D.wti;
+        if (sp && vd && isFinite(sp.deger) && isFinite(vd.p) && sp.tarih && vd.gun && Math.abs(Date.parse(vd.gun) - Date.parse(sp.tarih)) / 864e5 <= 7 && yuz(sp.deger, vd.p) > 6) ekle('uyari', 'dogruluk', 'wti', 'WTI iki kaynakta %' + yuz(sp.deger, vd.p).toFixed(1) + ' ayrışıyor: spot ' + sp.deger + ' (' + sp.tarih + ') ↔ vadeli ' + vd.p + ' (' + vd.gun + ')', 'Bir haftadan kısa sürede %6\'dan büyük fark: ya sert fiyat hareketi ya da kaynaklardan biri hatalı — elle bak.'); } catch (e) {}
+    } catch (e) {} }
+  katmanDurum.dogruluk = { sure: Math.round((Date.now() - t) / 1000), not: n + ' kural' };
+}
+
 /* ── §605 EŞİK ALARMI (piyasa): stres düzeyi değişti ya da bir gösterge STRES bölgesine girdi/çıktı → ayrı mail ──────────────────
    Kural: yalnız iki turda da ÖLÇÜLEN göstergeler kıyaslanır (veri gelmeyen gösterge "düzeldi" sayılmaz). Bileşik düzey kıyası
    için iki turda da en az 5 gösterge şart. Aynı durum sürerken tekrar mail atılmaz. Kapatma: --alarm=0. */
@@ -388,6 +430,7 @@ async function alarmMail(fark, yeni) {
   const kopru = (await guvenli('kopruler', () => katmanKopruler(onceki))) || [];
   await guvenli('tutarlilik', () => katmanTutarlilik(appSrc, seriler));
   const ekran = await guvenli('ekran', () => katmanEkran(onceki, seriler));
+  await guvenli('dogruluk', () => katmanDogruluk(appSrc, ekran));   /* §610 */
 
   /* Koşmayan katmanın (seçilmedi/atlandı/çöktü) önceki bulguları TAŞINIR — yoksa bir sonraki turda hepsi "yeni" ve
      "düzeldi" diye sahte bildirim üretirdi (ör. Playwright kurulamayan turda ekran bulguları). */

@@ -921,6 +921,13 @@ module.exports = async (req, res) => {
        Çekiliyordu, sonuç ATILIYORDU: panel `ASML.AS: YOK` gösterdi.
        "Kod var, teslim yok" — bu oturumda yedinci vaka. */
     AVMEGA.forEach((k, i) => { data[k] = vals[keys.length + SEC.length + END.length + HIS2.length + i]; });
+    /* §610 EKSİK ÖNCEKİ BAR: Yahoo bazı endekslerde bir önceki seansın barını vermiyor (28 Ara: XU030 ve XUSIN'de 25 Ara barı yok).
+       1G değişim o zaman İKİ seans önceki kapanışa göre hesaplanıp yanlış çıkıyordu (XU030 −0,62 gösterildi, doğrusu −0,27; XUSIN −0,29 / +0,25).
+       Aynı gruptaki endeksler aynı takvimde işlem görür: grubun en yeni 'son bar' günü, bu endeksinkinden yeniyse bar eksiktir →
+       yanlış rakam yerine BOŞ (chg null, supheli yazılır). Haftalık/aylık getiriler bir bar kaymasından az etkilenir, dokunulmadı. */
+    for (const grup of [sec, end]) { const L = Object.values(grup).filter(v => v && v.kaynak === 'seri' && v.barGun && v.gun);
+      const enYeni = L.reduce((a, v) => (v.barGun < v.gun && v.barGun > a ? v.barGun : a), '');
+      L.forEach(v => { if (enYeni && v.barGun < enYeni && v.gun > enYeni) { v.chgHam = v.chg; v.chg = null; v.kaynak = 'eksik'; v.supheli = 'önceki seans barı eksik (' + v.barGun + ')'; } }); }
     data.sec = sec; data.end = end; data.his = his;
     res.status(200).json({ t: Date.now(), tarih: new Date().toISOString().slice(0, 10),
       hisAdet: HIS2.length, hisKirpildi: kirpildi || undefined, data });
