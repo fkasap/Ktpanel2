@@ -289,7 +289,7 @@ async function fredModu(req, res){
     /* §582 (4 Ara) EIA YEDEĞİ. WCESTUS1 / WPULEUS3 FRED'de seri DEĞİL — Ağustos'tan beri null dönüyordu, §572'de "veri yok" satırı yazdırdım,
        bekçi bunu 7 gündür ekran uyarısı sayıyor. EIA'nın anahtarsız geçmiş sayfası (dnav LeafHandler) ölçüldü: haftalık değerler
        <td class='B5'>AA/GG</td><td class='B3'>değer</td> çiftleri hâlinde, ay satırı <td class='B6'>YYYY-Ay</td>. Son iki gözlem alınır. */
-    await Promise.all(['WCESTUS1','WPULEUS3'].map(async id=>{ if(sonuc[id]) return; try{ const v=await eiaLeaf(id); if(v) sonuc[id]=v; }catch(e){} }));
+    await Promise.all(['WCESTUS1','WPULEUS3','WGTSTUS1'].map(async id=>{ if(sonuc[id]) return; try{ const v=(await eiaApi(id).catch(()=>null)) || (await eiaLeaf(id)); if(v) sonuc[id]=v; }catch(e){} }));
     /* §272: ?hamSeri=<ID> verilirse o serinin ham gözlemleri de döner */
   const _ham = globalThis.__hamGozlem; globalThis.__hamGozlem = null;
   return res.status(200).json({ ok:true, kaynak:'FRED (St. Louis Fed)', alinma:new Date().toISOString(),
@@ -308,6 +308,16 @@ function eiaAyikla(html){
   if(G.length<2) return null;
   const son=G[G.length-1], once=G[G.length-2];
   return { deger:son[1], fark:+(son[1]-once[1]).toFixed(3), tarih:son[0], kaynak:'EIA' };
+}
+/* §601 (28 Ara): EIA GitHub Actions'ı engelliyor (rapor: 'API HTTP 403 — HTML yanıt', anahtar 40 karakter = geçerli uzunluk; engel IP düzeyinde).
+   Son deneme Vercel üzerinden resmî API: ortam değişkeni EIA_KEY varsa api.eia.gov/v2/seriesid kullanılır. Yanıt 'kaynak' alanıyla işaretlenir. */
+async function eiaApi(id){
+  const KEY=String(process.env.EIA_KEY||'').trim(); if(!KEY) return null;
+  const r=await fetch('https://api.eia.gov/v2/seriesid/PET.'+encodeURIComponent(id)+'.W?api_key='+encodeURIComponent(KEY), { headers:{'Accept':'application/json'}, signal:AbortSignal.timeout(9000) });
+  if(!r.ok) return null;
+  const j=await r.json(); const A=((j&&j.response&&j.response.data)||[]).map(x=>[String(x.period||'').slice(0,10),parseFloat(x.value)]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x[0])&&isFinite(x[1])).sort((x,y)=>x[0]<y[0]?-1:1);
+  if(A.length<2) return null; const son=A[A.length-1], once=A[A.length-2];
+  return { deger:son[1], fark:+(son[1]-once[1]).toFixed(3), tarih:son[0], kaynak:'EIA API v2' };
 }
 async function eiaLeaf(id){
   const r=await fetch('https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s='+encodeURIComponent(id)+'&f=W', { headers:{'User-Agent':'Mozilla/5.0 (KTPanel)','Accept':'text/html'}, signal:AbortSignal.timeout(9000) });
