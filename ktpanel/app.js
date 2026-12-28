@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261228f';
+const KTP_SURUM = '20261228g';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -711,6 +711,7 @@ async function abdSekme(){
         const S=d.seriler;
         /* §594: EIA haftalık serileri FRED'de yok, Vercel köprüsü de EIA'ya ulaşamıyor → Actions'ın yazdığı eia.json'dan tamamlanır */
         try{ if(!S.WCESTUS1||!S.WPULEUS3||!S.WGTSTUS1){ const ej=await (await fetch('/eia.json',{cache:'no-store'})).json(); Object.keys((ej&&ej.seriler)||{}).forEach(k=>{ const v=ej.seriler[k]; if(!S[k]&&v&&v.deger!=null) S[k]={deger:v.deger,fark:v.fark,tarih:v.tarih,kaynak:'EIA · Actions'}; }); } }catch(e){}
+        try{ if(!S.WCESTUS1||!S.WPULEUS3||!S.WGTSTUS1){ const ee=await eiaTarayici(); Object.keys(ee).forEach(k=>{ if(!S[k]&&ee[k]) S[k]=ee[k]; }); } }catch(e){}   /* §603 */
         window.US_FRED=S;   /* SS320: egri gorseli ayni veriyi OKUR - DOM kazimaz (SS304) */
         const satir=(id,ad,vurgu)=>{
           const v=S[id];
@@ -781,7 +782,7 @@ async function abdSekme(){
           rh+=rSatir('JTSQUR','İstifa oranı — işçi güveni','%',true,false);
           /* §572: bu iki seri canlıda HİÇ gelmedi (FRED yanıtı null — EIA kodları FRED'de seri değil) ve rSatir boş satırı
              SESSİZCE atladığı için eksik görünmüyordu. Boşluk artık yazılır; kaynak borcu (EIA API anahtarı gerekir). */
-          const rEksik=(id,ad)=>S[id]?'':'<div class="kv"><span class="k">'+ad+'</span><span class="thin" style="color:var(--muted)">EIA verisi yok — kaynak anahtarsız erişimi engelliyor; ücretsiz EIA anahtarı (EIA_KEY) eklenince dolar</span></div>';
+          const rEksik=(id,ad)=>S[id]?'':'<div class="kv"><span class="k">'+ad+'</span><span class="thin" style="color:var(--muted)">EIA sunuculardan (GitHub, Vercel) gelen istekleri engelliyor; veri bu tarayıcıdan çekilir.'+(id==='WCESTUS1'?' <input id="eiaKeyGir" type="password" placeholder="EIA anahtarı" autocomplete="off" style="width:150px;padding:2px 6px;font-size:10px;border:1px solid var(--line2);border-radius:5px"> <button class="btn mini2" id="eiaKeyKaydet" type="button">kaydet</button>':'')+'</span></div>';
           rh+=rSatir('WCESTUS1','Ham petrol stoku (EIA, haftalık · varil)','mnK',true,false)||rEksik('WCESTUS1','Ham petrol stoku (EIA, haftalık)');
           rh+=rSatir('WPULEUS3','Rafineri kapasite kullanımı','%',true,false)||rEksik('WPULEUS3','Rafineri kapasite kullanımı');
           rh+=rSatir('DCOILWTICO','WTI spot','puan1',true,false);
@@ -15531,3 +15532,27 @@ function aramaKur(){
   const t=document.getElementById('sunumDug')||document.getElementById('temaBtn'); if(t&&!document.getElementById('araDug')){ const b=document.createElement('button'); b.id='araDug'; b.className='dtrig'; b.textContent='⌕ Ara'; b.title='Kart, sekme ya da hisse ara (⌘K / Ctrl+K)'; b.addEventListener('click',ac); t.insertAdjacentElement('afterend',b); }
 }
 function grafikInit6(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(aramaKur); d(hisseMini); }
+
+/* ═══ §603 (28 Ara 2026) EIA — TARAYICIDAN ÇEKİM ═══════════════════════════════════════════════════════════════════
+   Ölçüm (28 Ara): EIA, GitHub Actions'a HTML engel sayfası (403) dönüyor; Vercel'den önce 'API_KEY_INVALID', sonra o da HTML engel.
+   Kullanıcının kendi tarayıcısında aynı anahtar ÇALIŞIYOR (2.308 haftalık kayıt indi) ve api.eia.gov tarayıcı isteklerine izin veriyor
+   (CORS açık — panel kökeninden doğrulandı). Bu yüzden haftalık üç seri doğrudan tarayıcıdan alınır.
+   ANAHTAR: yalnız bu tarayıcının localStorage'ında durur (ktp_eia_key); repoya, Vercel'e ya da panelin kendi sunucusuna GÖNDERİLMEZ,
+   yalnız api.eia.gov'a gider. Sonuç 12 saat önbelleğe alınır (seri başına ~700 KB yanıt her açılışta inmesin). */
+async function eiaTarayici(){
+  let KEY=''; try{ KEY=String(localStorage.getItem('ktp_eia_key')||'').trim(); }catch(e){} if(!KEY) return {};
+  try{ const c=JSON.parse(localStorage.getItem('ktp_eia_onbellek')||'null'); if(c&&c.t&&Date.now()-c.t<12*3600e3&&c.s&&Object.keys(c.s).length>=2) return c.s; }catch(e){}
+  const out={};
+  for(const id of ['WCESTUS1','WGTSTUS1','WPULEUS3']){ try{
+      const kok='https://api.eia.gov/v2/seriesid/PET.'+id+'.W?api_key='+encodeURIComponent(KEY);
+      let r=await fetch(kok+'&length=8&sort[0][column]=period&sort[0][direction]=desc',{signal:AbortSignal.timeout(40000)});
+      if(!r.ok&&r.status!==403) r=await fetch(kok,{signal:AbortSignal.timeout(60000)});   /* kısaltma parametreleri kabul edilmezse düz istek (yanıt ~700 KB) */
+      if(!r.ok){ if(r.status===403){ try{ const t=await r.text(); if(/API_KEY_INVALID/.test(t)){ window.EIA_ANAHTAR_HATA=true; break; } }catch(e){} } continue; }
+      const j=await r.json(); const A=((j&&j.response&&j.response.data)||[]).map(x=>[String(x.period||'').slice(0,10),parseFloat(x.value)]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x[0])&&isFinite(x[1])).sort((a,b)=>a[0]<b[0]?-1:1);
+      if(A.length<2) continue; const son=A[A.length-1], once=A[A.length-2]; out[id]={deger:son[1],fark:+(son[1]-once[1]).toFixed(3),tarih:son[0],kaynak:'EIA API · tarayıcı'};
+    }catch(e){} }
+  if(Object.keys(out).length){ try{ localStorage.setItem('ktp_eia_onbellek',JSON.stringify({t:Date.now(),s:out})); }catch(e){} }
+  return out;
+}
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('#eiaKeyKaydet'); if(!b) return; const g=document.getElementById('eiaKeyGir'); const v=g?String(g.value||'').trim():''; if(v.length<20){ if(g) g.style.borderColor='var(--down)'; return; }
+  try{ localStorage.setItem('ktp_eia_key',v); localStorage.removeItem('ktp_eia_onbellek'); }catch(err){} b.textContent='kaydedildi — yenileniyor…'; setTimeout(()=>location.reload(),600); });

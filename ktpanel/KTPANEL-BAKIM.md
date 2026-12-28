@@ -16363,3 +16363,10 @@ Taşma: Faktör tablosu dar pencerede çizgilerle 8 px taşıyordu → taşan ta
 EIA: tanı net — 'API HTTP 403 (HTML yanıt — erişim engeli) [anahtar 40 karakter]'. Anahtar geçerli uzunlukta; engel GitHub IP'lerine.
 Son yol: market.js eiaApi — Vercel ortam değişkeni EIA_KEY varsa api.eia.gov Vercel'den denenir. Vercel de engelliyse EIA satırları karttan kaldırılacak.
 Sürüm 20261228f.
+
+## §603 — 28 Ara 2026 · EIA: tarayıcıdan çekim
+Ölçümler: GitHub → HTML 403 (IP engeli). Vercel → 23:42 'API_KEY_INVALID' (eski anahtar), 23:45 'HTML engel sayfası' (IP engeli; tutarsız).
+Kullanıcının tarayıcısında anahtar çalışıyor (yanıt dosyası: 2.308 haftalık kayıt, son 2026-12-18 = 423.309 bin varil; alanlar period/value — ayrıştırıcı doğru).
+api.eia.gov CORS açık (panel kökeninden anahtarsız istek 403 JSON olarak OKUNDU). → eiaTarayici(): anahtar localStorage'da (ktp_eia_key), 12 saat önbellek.
+Kart boşken satırda anahtar kutusu çıkar (yalnız ham petrol satırında). SINIR: tarayıcı başına bir kez girilir; başka cihazda/gizli pencerede yeniden.
+Sunucu yolları (tazele eiaPetrol, market eiaApi) yerinde duruyor; engel kalkarsa kendiliğinden çalışır. Sürüm 20261228g.
