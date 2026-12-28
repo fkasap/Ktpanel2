@@ -16370,3 +16370,13 @@ Kullanıcının tarayıcısında anahtar çalışıyor (yanıt dosyası: 2.308 h
 api.eia.gov CORS açık (panel kökeninden anahtarsız istek 403 JSON olarak OKUNDU). → eiaTarayici(): anahtar localStorage'da (ktp_eia_key), 12 saat önbellek.
 Kart boşken satırda anahtar kutusu çıkar (yalnız ham petrol satırında). SINIR: tarayıcı başına bir kez girilir; başka cihazda/gizli pencerede yeniden.
 Sunucu yolları (tazele eiaPetrol, market eiaApi) yerinde duruyor; engel kalkarsa kendiliğinden çalışır. Sürüm 20261228g.
+
+## §604 — 29 Ara 2026 · KARAR DEFTERİ + benzin stoku satırı
+Equity › Yönetim'in başında #kararDefterKart. Alanlar (kullanıcı seçimi): tür, yön, varlık/hisse, karar, gerekçe, hedef, bozan koşul, gözden geçirme tarihi.
+Kayıtta otomatik FOTOĞRAF: stres etiketi, yanan göstergeler, CDS, 2Y, politika, AOFM, USD/TRY (sayfadaki canlı öğelerden) + BIST 100 seviyesi + hisse fiyatı.
+Sonuç: hisse %, BIST 100 %, göreli (ham fiyat). Değerlendirme kullanıcının: doğru / yanlış / erken + not; etikette isabet sayacı.
+Gözden geçirme günü gelince kart kenarı turuncu + EQUITY düğmesinde nokta. Silme iki tıklamalı (tarayıcı onay penceresi yok).
+Saklama: localStorage 'ktp_karar_v1' (yalnız o tarayıcı); dışa/içe aktar JSON. Arama eş anlamı: defter, günlük.
+ABD › Risk kartına benzin stoku satırı (WGTSTUS1; EIA tarayıcı yolundan).
+ECB bekçi uyarıları (28 Ara 21:07 turu): o tur §596/§597 yüklemesinden ÖNCE. 29 Ara 00:00 canlı ölçüm: market ecb 11,9 sn 13/13 seri, evds2 ecb 18,3 sn — ikisi de 45 sn'nin altında.
+Yerel test: kaydet, ölç (THYAO +%7,9 / endeks +%3,0 / göreli +4,9), değerlendir, sil; hata 0. Sürüm 20261229a.
