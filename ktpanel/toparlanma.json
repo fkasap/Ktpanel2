@@ -1191,19 +1191,19 @@
    "dipten": 0.5,
    "beta": 1.47,
    "kalite": 0.01,
-   "skor": 3.99,
+   "skor": 3.97,
    "baski": false
   },
   {
    "k": "DAPGM",
    "s": "Real Estate",
-   "w": 0.1,
+   "w": 0.11,
    "r3": -39.6,
    "dd": -78,
    "dipten": 3.8,
    "beta": 1.47,
    "kalite": 0.43,
-   "skor": 3.35,
+   "skor": 3.33,
    "baski": false
   },
   {
@@ -1215,7 +1215,7 @@
    "dipten": 2.5,
    "beta": 1.34,
    "kalite": -0.2,
-   "skor": 3.02,
+   "skor": 3,
    "baski": true
   },
   {
@@ -1227,7 +1227,7 @@
    "dipten": 0.6,
    "beta": 1.25,
    "kalite": 1.06,
-   "skor": 2.62,
+   "skor": 2.6,
    "baski": true
   },
   {
@@ -1239,7 +1239,7 @@
    "dipten": 3.2,
    "beta": 1.33,
    "kalite": -0.05,
-   "skor": 2.59,
+   "skor": 2.57,
    "baski": false
   },
   {
@@ -1251,19 +1251,31 @@
    "dipten": 22.4,
    "beta": 1.31,
    "kalite": 1.18,
-   "skor": 1.92,
+   "skor": 1.9,
+   "baski": false
+  },
+  {
+   "k": "VBTYZ",
+   "s": "Information Technology",
+   "w": 0.05,
+   "r3": -31.1,
+   "dd": -55.6,
+   "dipten": 11.9,
+   "beta": 1.21,
+   "kalite": 0.6,
+   "skor": 1.9,
    "baski": false
   },
   {
    "k": "KRDMA",
    "s": "Materials",
-   "w": 1.57,
+   "w": 1.56,
    "r3": -39.8,
    "dd": -60.8,
    "dipten": 0.6,
    "beta": 1.05,
    "kalite": 0,
-   "skor": 1.81,
+   "skor": 1.79,
    "baski": false
   },
   {
@@ -1275,7 +1287,7 @@
    "dipten": 3.9,
    "beta": 1.16,
    "kalite": 3,
-   "skor": 1.77,
+   "skor": 1.76,
    "baski": false
   },
   {
@@ -1287,7 +1299,7 @@
    "dipten": 3.9,
    "beta": 0.75,
    "kalite": -0.12,
-   "skor": 1.76,
+   "skor": 1.75,
    "baski": true
   },
   {
@@ -1299,7 +1311,7 @@
    "dipten": 0.2,
    "beta": 0.78,
    "kalite": 1.27,
-   "skor": 1.59,
+   "skor": 1.58,
    "baski": false
   },
   {
@@ -1311,18 +1323,6 @@
    "dipten": 3.6,
    "beta": 0.95,
    "kalite": -0.04,
-   "skor": 1.58,
-   "baski": false
-  },
-  {
-   "k": "LINK",
-   "s": "Information Technology",
-   "w": 0.07,
-   "r3": -39,
-   "dd": -68.3,
-   "dipten": 8.4,
-   "beta": 1,
-   "kalite": 1.22,
    "skor": 1.56,
    "baski": false
   }
