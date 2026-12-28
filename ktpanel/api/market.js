@@ -292,7 +292,7 @@ async function fredModu(req, res){
     await Promise.all(['WCESTUS1','WPULEUS3','WGTSTUS1'].map(async id=>{ if(sonuc[id]) return; try{ const v=(await eiaApi(id).catch(()=>null)) || (await eiaLeaf(id)); if(v) sonuc[id]=v; }catch(e){} }));
     /* §272: ?hamSeri=<ID> verilirse o serinin ham gözlemleri de döner */
   const _ham = globalThis.__hamGozlem; globalThis.__hamGozlem = null;
-  return res.status(200).json({ ok:true, kaynak:'FRED (St. Louis Fed)', alinma:new Date().toISOString(),
+  return res.status(200).json({ ok:true, kaynak:'FRED (St. Louis Fed)', alinma:new Date().toISOString(), eia:EIA_TANI,
     hamGozlem: (_ham && req.query && req.query.hamSeri) ? _ham : undefined, seriler:sonuc });
   }catch(e){
     return res.status(200).json({ ok:false, err:'FRED: '+String((e&&e.message)||e).slice(0,100), seriler:{} });
@@ -311,10 +311,12 @@ function eiaAyikla(html){
 }
 /* §601 (28 Ara): EIA GitHub Actions'ı engelliyor (rapor: 'API HTTP 403 — HTML yanıt', anahtar 40 karakter = geçerli uzunluk; engel IP düzeyinde).
    Son deneme Vercel üzerinden resmî API: ortam değişkeni EIA_KEY varsa api.eia.gov/v2/seriesid kullanılır. Yanıt 'kaynak' alanıyla işaretlenir. */
+const EIA_TANI={};   /* §602: anahtar görünüyor mu, servis ne döndü — değer ASLA yazılmaz; fred yanıtına 'eia' alanı olarak eklenir */
 async function eiaApi(id){
-  const KEY=String(process.env.EIA_KEY||'').trim(); if(!KEY) return null;
+  const KEY=String(process.env.EIA_KEY||'').trim(); if(!KEY){ EIA_TANI.anahtar=false; return null; } EIA_TANI.anahtar=true;
   const r=await fetch('https://api.eia.gov/v2/seriesid/PET.'+encodeURIComponent(id)+'.W?api_key='+encodeURIComponent(KEY), { headers:{'Accept':'application/json'}, signal:AbortSignal.timeout(9000) });
-  if(!r.ok) return null;
+  if(!r.ok){ let g=''; try{ const t=await r.text(); const m=t.match(/"code"\s*:\s*"([A-Z_]+)"/); g=m?m[1]:(/<html|<!doctype/i.test(t)?'HTML engel sayfası':''); }catch(e){} EIA_TANI.durum='HTTP '+r.status+(g?' '+g:''); return null; }
+  EIA_TANI.durum='200';
   const j=await r.json(); const A=((j&&j.response&&j.response.data)||[]).map(x=>[String(x.period||'').slice(0,10),parseFloat(x.value)]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x[0])&&isFinite(x[1])).sort((x,y)=>x[0]<y[0]?-1:1);
   if(A.length<2) return null; const son=A[A.length-1], once=A[A.length-2];
   return { deger:son[1], fark:+(son[1]-once[1]).toFixed(3), tarih:son[0], kaynak:'EIA API v2' };
