@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T17:49:37Z",
+ "guncelleme": "2026-12-28T06:54:56Z",
  "_surum": "§462 Actions sektorSurucu() · USDTRY Yahoo günlük",
  "kaynak": {
   "crack": "Neste Oyj · Market data · Oil products → ProductMargins monitörü (ir-service.appspot.com) · LSEG · 5 günlük hareketli ortalama · Brent’e fark (USD/bbl)",
@@ -320,8 +320,8 @@
    "n": 62,
    "ilk": "2026-10-01",
    "son": "2026-12-25",
-   "usdtry_ort": 50.316,
-   "usdtry_son": 51.6098,
+   "usdtry_ort": 50.317,
+   "usdtry_son": 51.6473,
    "tam": false
   }
  },
@@ -3205,7 +3205,7 @@
   "2026-09": 49.028,
   "2026-10": 49.9428,
   "2026-11": 50.7932,
-  "2026-12": 51.6098
+  "2026-12": 51.6473
  },
  "seriler": {
   "altin": {
@@ -5416,13 +5416,17 @@
     [
      "2026-12-24",
      3646.7
+    ],
+    [
+     "2026-12-28",
+     3621.3999
     ]
    ],
    "son": {
-    "tarih": "2026-12-24",
-    "deger": 3646.7
+    "tarih": "2026-12-28",
+    "deger": 3621.3999
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "gumus": {
    "ad": "Gümüş (COMEX SI=F)",
@@ -7632,13 +7636,17 @@
     [
      "2026-12-24",
      42.424
+    ],
+    [
+     "2026-12-28",
+     42.25
     ]
    ],
    "son": {
-    "tarih": "2026-12-24",
-    "deger": 42.424
+    "tarih": "2026-12-28",
+    "deger": 42.25
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "bakir": {
    "ad": "Bakır (COMEX HG=F)",
@@ -9848,13 +9856,17 @@
     [
      "2026-12-24",
      5.455
+    ],
+    [
+     "2026-12-28",
+     5.4945
     ]
    ],
    "son": {
-    "tarih": "2026-12-24",
-    "deger": 5.455
+    "tarih": "2026-12-28",
+    "deger": 5.4945
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "aluminyum": {
    "ad": "Alüminyum (CME ALI=F)",
@@ -12064,7 +12076,7 @@
     "tarih": "2026-12-24",
     "deger": 2735.5
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "hrc_abd": {
    "ad": "ABD Midwest HRC (CME HRC=F) — TR HRC vekili",
@@ -14278,7 +14290,7 @@
     "tarih": "2026-12-24",
     "deger": 1421
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ttf": {
    "ad": "TTF doğalgaz (TTF=F)",
@@ -16497,7 +16509,7 @@
     "tarih": "2026-12-24",
     "deger": 63.84
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "henryhub": {
    "ad": "Henry Hub doğalgaz (NG=F)",
@@ -18705,13 +18717,17 @@
     [
      "2026-12-24",
      3.444
+    ],
+    [
+     "2026-12-28",
+     2.934
     ]
    ],
    "son": {
-    "tarih": "2026-12-24",
-    "deger": 3.444
+    "tarih": "2026-12-28",
+    "deger": 2.934
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "bugday": {
    "ad": "Buğday CBOT (ZW=F)",
@@ -20913,13 +20929,17 @@
     [
      "2026-12-24",
      550.25
+    ],
+    [
+     "2026-12-28",
+     540
     ]
    ],
    "son": {
-    "tarih": "2026-12-24",
-    "deger": 550.25
+    "tarih": "2026-12-28",
+    "deger": 540
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "brent_yh": {
    "ad": "Brent (ICE BZ=F) — Neste çaprazı",
@@ -23129,13 +23149,17 @@
     [
      "2026-12-24",
      90.8
+    ],
+    [
+     "2026-12-28",
+     88.37
     ]
    ],
    "son": {
-    "tarih": "2026-12-24",
-    "deger": 90.8
+    "tarih": "2026-12-28",
+    "deger": 88.37
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "eurusd": {
    "ad": "EUR/USD",
@@ -25416,13 +25440,17 @@
     [
      "2026-12-25",
      1.0716
+    ],
+    [
+     "2026-12-28",
+     1.0696
     ]
    ],
    "son": {
-    "tarih": "2026-12-25",
-    "deger": 1.0716
+    "tarih": "2026-12-28",
+    "deger": 1.0696
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "usdtry": {
    "ad": "USD/TRY",
@@ -27712,13 +27740,17 @@
     [
      "2026-12-26",
      51.6098
+    ],
+    [
+     "2026-12-28",
+     51.6468
     ]
    ],
    "son": {
-    "tarih": "2026-12-26",
-    "deger": 51.6098
+    "tarih": "2026-12-28",
+    "deger": 51.6468
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ure": {
    "ad": "Üre, Karadeniz (WB)",
@@ -27940,7 +27972,7 @@
     "tarih": "2026-11",
     "deger": 414.4
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "dap": {
    "ad": "DAP (WB)",
@@ -28162,7 +28194,7 @@
     "tarih": "2026-11",
     "deger": 779.8
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "demir_cevheri": {
    "ad": "Demir cevheri cfr (WB)",
@@ -28384,7 +28416,7 @@
     "tarih": "2026-11",
     "deger": 90.6
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "komur_termal": {
    "ad": "Kömür, Avustralya termal (WB)",
@@ -28607,7 +28639,7 @@
     "tarih": "2026-11",
     "deger": 146.4
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "gaz_avrupa": {
    "ad": "Doğalgaz Avrupa TTF (WB)",
@@ -28831,7 +28863,7 @@
     "tarih": "2026-11",
     "deger": 28.37
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "altin_wb": {
    "ad": "Altın (WB)",
@@ -29052,7 +29084,7 @@
     "tarih": "2026-11",
     "deger": 3821
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "gumus_wb": {
    "ad": "Gümüş (WB)",
@@ -29273,7 +29305,7 @@
     "tarih": "2026-11",
     "deger": 47.4
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "cinko": {
    "ad": "Çinko LME (WB)",
@@ -29494,7 +29526,7 @@
     "tarih": "2026-11",
     "deger": 3735
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kursun": {
    "ad": "Kurşun LME (WB)",
@@ -29715,7 +29747,7 @@
     "tarih": "2026-11",
     "deger": 1837
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "bakir_wb": {
    "ad": "Bakır LME (WB)",
@@ -29936,7 +29968,7 @@
     "tarih": "2026-11",
     "deger": 13109
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "aluminyum_wb": {
    "ad": "Alüminyum LME (WB)",
@@ -30155,7 +30187,7 @@
     "tarih": "2026-11",
     "deger": 3093
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "bugday_wb": {
    "ad": "Buğday ABD HRW (WB)",
@@ -30376,7 +30408,7 @@
     "tarih": "2026-11",
     "deger": 281
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kakao": {
    "ad": "Kakao (WB)",
@@ -30595,7 +30627,7 @@
     "tarih": "2026-11",
     "deger": 5.34
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "seker_dunya": {
    "ad": "Şeker dünya (WB)",
@@ -30814,7 +30846,7 @@
     "tarih": "2026-11",
     "deger": 0.39
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "brent_wb": {
    "ad": "Brent (WB)",
@@ -31035,7 +31067,7 @@
     "tarih": "2026-11",
     "deger": 95.3
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "tufe": {
    "ad": "TÜFE genel (2025=100; 2025 öncesi 2003 bazından zincirli)",
@@ -31263,7 +31295,7 @@
     "tarih": "2026-11",
     "deger": 142.33
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_zincir": "yeni baz TP.TUKFIY2025.GENEL 2021-12'den; öncesi TP.FG.J0 × 0.031415"
   },
   "tufe_gida": {
@@ -31486,7 +31518,7 @@
     "tarih": "2026-11",
     "deger": 141.84
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_zincir": "yeni baz TP.TUKFIY2025.01 2022-01'den; öncesi TP.FG.J01 × 0.022319"
   },
   "tufe_giyim": {
@@ -31709,7 +31741,7 @@
     "tarih": "2026-11",
     "deger": 127.21
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_zincir": "yeni baz TP.TUKFIY2025.03 2015-01'den; öncesi TP.FG.J03 × 0.137065"
   },
   "yiufe": {
@@ -31930,7 +31962,7 @@
     "tarih": "2026-11",
     "deger": 6076.82
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "cimento_ufe": {
    "ad": "Yİ-ÜFE 3.14.5 çimento, kireç ve alçı (2003=100)",
@@ -32153,7 +32185,7 @@
     "tarih": "2026-11",
     "deger": 6717.34
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "celik_ufe": {
    "ad": "Yİ-ÜFE 3.15.1 ana demir-çelik ve ferro alaşımlar (2003=100)",
@@ -32377,7 +32409,7 @@
     "tarih": "2026-11",
     "deger": 7270.16
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "elektrik_ufe": {
    "ad": "Yİ-ÜFE 4.1.1 elektrik üretim-iletim-dağıtım (2003=100)",
@@ -32602,7 +32634,7 @@
     "tarih": "2026-11",
     "deger": 3280.07
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "gubre_ufe": {
    "ad": "Yİ-ÜFE 3.11.1 temel kimyasallar, gübre ve azot bileşikleri (2003=100)",
@@ -32825,7 +32857,7 @@
     "tarih": "2026-11",
     "deger": 10575.18
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kfe": {
    "ad": "Konut Fiyat Endeksi — TCMB KFE (aylık)",
@@ -33009,7 +33041,7 @@
     "tarih": "2026-11",
     "deger": 243.92
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "aofm": {
    "ad": "TCMB ağırlıklı ortalama fonlama maliyeti (AOFM, %)",
@@ -37066,7 +37098,7 @@
     "tarih": "2026-12-25",
     "deger": 39
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "tlref": {
    "ad": "BIST TLREF gecelik referans faiz (%)",
@@ -41051,7 +41083,7 @@
     "tarih": "2026-12-25",
     "deger": 38.9912
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "epdk_tarife": {
    "ad": "EPDK doğal gaz dağıtım tarifesi endeksi — SKB aylık TÜFE(z−2) güncellemesi, 2022-01=100 (türetilmiş)",
@@ -41243,13 +41275,13 @@
     "tarih": "2027-01",
     "deger": 749.0737
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_not": "Dönem içi kural: bedel(z) = bedel(z−1) × (1 + TÜFE aylık(z−2)). Son iki ay ileri taşındı (TÜFE açıklandı, tarife belli). 2027-01 dördüncü dönem başında EPDK seviyeyi yeniden kurar — kırılma notu o zaman eklenir. Şirket/bölge/kademe TL/Sm3 düzeyi değil, değişim okunur."
   },
   "ptf": {
    "kaynak": "EPİAŞ Şeffaflık · GÖP PTF saatlik → günlük ortalama (TGT)",
    "siklik": "gunluk",
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_not": "Saatlik piyasa takas fiyatının gün ortalaması (≥20 saat). Gün Öncesi Piyasası yarının fiyatını ~14:00 TR açıklar; akşam koşusu yarını da alır.",
    "ad": "PTF — gün öncesi piyasa takas fiyatı, günlük ort.",
    "birim": "TL/MWh",
@@ -47087,17 +47119,21 @@
     [
      "2026-12-27",
      1946
+    ],
+    [
+     "2026-12-28",
+     3326.4
     ]
    ],
    "son": {
-    "tarih": "2026-12-27",
-    "deger": 1946
+    "tarih": "2026-12-28",
+    "deger": 3326.4
    }
   },
   "ptf_usd": {
    "kaynak": "EPİAŞ Şeffaflık · GÖP PTF saatlik → günlük ortalama (TGT)",
    "siklik": "gunluk",
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_not": "Saatlik piyasa takas fiyatının gün ortalaması (≥20 saat). Gün Öncesi Piyasası yarının fiyatını ~14:00 TR açıklar; akşam koşusu yarını da alır.",
    "ad": "PTF — günlük ort., ABD doları (TCMB alış kuruyla, EPİAŞ)",
    "birim": "$/MWh",
@@ -52932,11 +52968,15 @@
     [
      "2026-12-27",
      37.82
+    ],
+    [
+     "2026-12-28",
+     64.64
     ]
    ],
    "son": {
-    "tarih": "2026-12-27",
-    "deger": 37.82
+    "tarih": "2026-12-28",
+    "deger": 64.64
    }
   },
   "asels_kap_siparis": {
@@ -53068,7 +53108,7 @@
     "2026-09": 1404.8,
     "2026-10": 5950.6,
     "2026-11": 2512.4,
-    "2026-12": 0
+    "2026-12": 549.3
    },
    "ceyreklik": {
     "2017Q1": 458.6,
@@ -53110,7 +53150,7 @@
     "2026Q1": 225.6,
     "2026Q2": 1826.3,
     "2026Q3": 3086.1,
-    "2026Q4": 8463
+    "2026Q4": 9012.3
    },
    "yillik": {
     "2017": 1755.9,
@@ -53122,7 +53162,7 @@
     "2023": 4449.5,
     "2024": 4365.3,
     "2025": 6394.8,
-    "2026": 13601
+    "2026": 14150.3
    },
    "adet_ceyrek": {
     "2017Q1": 5,
@@ -53163,17 +53203,27 @@
     "2026Q1": 2,
     "2026Q2": 5,
     "2026Q3": 2,
-    "2026Q4": 10
+    "2026Q4": 11
    },
    "son": {
-    "tarih": "2026-11-16",
-    "deger": 1412.4,
+    "tarih": "2026-12-28",
+    "deger": 549.3,
     "ay": "2026-12",
-    "ay_toplam": 0
+    "ay_toplam": 549.3
    },
-   "guncelleme": "2026-12-26",
-   "n": 215,
+   "guncelleme": "2026-12-28",
+   "n": 216,
    "sozlesmeler": [
+    {
+     "t": "2026-12-28",
+     "tur": "yeni",
+     "usd_mn": 549.3,
+     "usd": 549.29,
+     "eur": 0,
+     "tl": 0,
+     "ozet": "ASELSAN ve TUSAŞ arasında Aviyonik, Haberleşme, Radar, Elektro-Optik, Elektronik Harp, Seyrüsefer, Güdüm Sistemlerinin seri üretimine yönelik toplam tutarı 549.",
+     "slug": "sozlesme-imzalanmasi-7dd924"
+    },
     {
      "t": "2026-11-16",
      "tur": "yeni",
@@ -53283,16 +53333,6 @@
      "tl": 0,
      "ozet": "ASELSAN ile ROKETSAN arasında Hava Savunma Sistemlerine yönelik alt bileşenlerin tedariki kapsamında toplam tutarı 1.234.210.000,- Euro olan sözleşme imzalanmış",
      "slug": "sozlesme-imzalanmasi-2d8342"
-    },
-    {
-     "t": "2026-07-10",
-     "tur": "yeni",
-     "usd_mn": 1681.3,
-     "usd": 0,
-     "eur": 1470.5,
-     "tl": 0,
-     "ozet": "ASELSAN ile Türkiye Cumhuriyeti Cumhurbaşkanlığı Savunma Sanayii Başkanlığı arasında, Hava Savunma Sistemlerinin devam eden seri üretim projelerine ilave olarak",
-     "slug": "sozlesme-imzalanmasi-58fff3"
     }
    ],
    "_kapsam": "KAP eşiği üstü açıklanan sözleşmeler; resmî \"yeni iş alımı\"nın yaklaşık %45-70'i (2024: 4,4/6,5 · 2025: 6,4/9,6 · 1Y26: 2,05/4,9 mlr $). Büyük sözleşme akışının öncü göstergesi; seviye değil yön ve y/y okunur.",
@@ -53400,14 +53440,14 @@
       "toplam": 4365.3,
       "adet": 46,
       "tutarsiz": 0,
-      "ayni_tarih": 3991.4,
-      "ayni_tarih_adet": 43,
+      "ayni_tarih": 4217.8,
+      "ayni_tarih_adet": 44,
       "son": {
        "t": "2024-12-31",
        "usd_mn": 105.5,
        "ozet": "ASELSAN ile Türkiye Cumhuriyeti Cumhurbaşkanlığı Savunma Sanayii Başkanlığı arasında Petrol ve Doğal Gaz Boru Hatları Gü"
       },
-      "yy_ayni_tarih": -8.9,
+      "yy_ayni_tarih": -3.8,
       "yy_toplam": -1.9
      },
      "2025": {
@@ -53421,26 +53461,26 @@
        "usd_mn": 264.3,
        "ozet": "ASELSAN ile Askeri Fabrika ve Tersane İşletme A.Ş. (ASFAT) arasında deniz platformları savaş sistemlerine yönelik; Elekt"
       },
-      "yy_ayni_tarih": 53.6,
+      "yy_ayni_tarih": 45.3,
       "yy_toplam": 46.5
      },
      "2026": {
-      "toplam": 13601,
-      "adet": 19,
+      "toplam": 14150.3,
+      "adet": 20,
       "tutarsiz": 0,
-      "ayni_tarih": 13601,
-      "ayni_tarih_adet": 19,
+      "ayni_tarih": 14150.3,
+      "ayni_tarih_adet": 20,
       "son": {
-       "t": "2026-11-16",
-       "usd_mn": 1412.4,
-       "ozet": "ASELSAN ile ROKETSAN arasında Füze Veri Bağı ve Arayıcı Başlık Sistemlerinin tedariki kapsamında toplam tutarı 1.281.101"
+       "t": "2026-12-28",
+       "usd_mn": 549.3,
+       "ozet": "ASELSAN ve TUSAŞ arasında Aviyonik, Haberleşme, Radar, Elektro-Optik, Elektronik Harp, Seyrüsefer, Güdüm Sistemlerinin s"
       },
-      "yy_ayni_tarih": 121.9,
+      "yy_ayni_tarih": 130.8,
       "yy_toplam": null
      }
     },
-    "bugun": "2026-12-26",
-    "mmdd": "12-26"
+    "bugun": "2026-12-28",
+    "mmdd": "12-28"
    }
   },
   "asels_backlog": {
@@ -53571,7 +53611,7 @@
     "deger": 24.4,
     "ay": "2026-11"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 15,
    "sozlesmeler": [
     {
@@ -53743,8 +53783,8 @@
       "yy_toplam": null
      }
     },
-    "bugun": "2026-12-26",
-    "mmdd": "12-26"
+    "bugun": "2026-12-28",
+    "mmdd": "12-28"
    }
   },
   "kap_yeni_is_altny": {
@@ -53852,7 +53892,7 @@
     "deger": 3.7,
     "ay": "2026-11"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 29,
    "sozlesmeler": [
     {
@@ -54010,8 +54050,8 @@
       "yy_toplam": null
      }
     },
-    "bugun": "2026-12-26",
-    "mmdd": "12-26"
+    "bugun": "2026-12-28",
+    "mmdd": "12-28"
    }
   },
   "kap_yeni_is_glrmk": {
@@ -54116,7 +54156,7 @@
     "deger": 180.5,
     "ay": "2026-11"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 20,
    "sozlesmeler": [
     {
@@ -54262,8 +54302,8 @@
       "yy_toplam": null
      }
     },
-    "bugun": "2026-12-26",
-    "mmdd": "12-26"
+    "bugun": "2026-12-28",
+    "mmdd": "12-28"
    }
   },
   "kap_yeni_is_asels": {
@@ -54297,7 +54337,7 @@
     "2026-09": 1404.8,
     "2026-10": 5949.5,
     "2026-11": 2510.7,
-    "2026-12": 0
+    "2026-12": 549.3
    },
    "ceyreklik": {
     "2025Q1": 612.7,
@@ -54307,18 +54347,18 @@
     "2026Q1": 225.6,
     "2026Q2": 2731.9,
     "2026Q3": 3086.1,
-    "2026Q4": 8460.2
+    "2026Q4": 9009.5
    },
    "yillik": {
     "2025": 169730865.4,
-    "2026": 14503.8
+    "2026": 15053.1
    },
    "son": {
-    "tarih": "2026-11-16",
-    "deger": 1410.7
+    "tarih": "2026-12-28",
+    "deger": 549.3
    },
-   "guncelleme": "2026-12-26",
-   "n": 43,
+   "guncelleme": "2026-12-28",
+   "n": 44,
    "gizli": true
   },
   "kap_backlog_altny": {
@@ -54337,7 +54377,7 @@
     "tarih": "2026-07",
     "deger": 334
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 1,
    "_not": "Şirketin açıklama metninde beyan ettiği bakiye sipariş; seyrek (yalnız bahsedilen aylar)."
   },
@@ -54615,14 +54655,19 @@
      "2026-12-26",
      594.5,
      "24 Dec 2026"
+    ],
+    [
+     "2026-12-28",
+     594.5,
+     "24 Dec 2026"
     ]
    ],
    "son": {
-    "tarih": "2026-12-26",
+    "tarih": "2026-12-28",
     "deger": 594.5,
     "etiket": "24 Dec 2026"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_not": "Tarihçe LMElive üyeliği ister; seri bu koşularla birikir (ilk nokta 2026-10-20). Değer Month-2 kontrat kapanışı, spot Platts değil — seviye değil DEĞİŞİM okunur."
   },
   "hurda_lme": {
@@ -54900,14 +54945,19 @@
      "2026-12-26",
      384,
      "24 Dec 2026"
+    ],
+    [
+     "2026-12-28",
+     384,
+     "24 Dec 2026"
     ]
    ],
    "son": {
-    "tarih": "2026-12-26",
+    "tarih": "2026-12-28",
     "deger": 384,
     "etiket": "24 Dec 2026"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_not": "Tarihçe LMElive üyeliği ister; seri bu koşularla birikir (ilk nokta 2026-10-20). Değer Month-2 kontrat kapanışı, spot Platts değil — seviye değil DEĞİŞİM okunur."
   },
   "metal_marji_tr": {
@@ -55131,13 +55181,17 @@
     [
      "2026-12-26",
      210.5
+    ],
+    [
+     "2026-12-28",
+     210.5
     ]
    ],
    "son": {
-    "tarih": "2026-12-26",
+    "tarih": "2026-12-28",
     "deger": 210.5
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_not": "KRDMD/KCAER için birincil sürücü: kütük maliyeti hurda+enerji, satış inşaat demiri. Yassı (EREGL) için HRC=F − hurda/demir cevheri ayrı okunur."
   },
   "kardemir_kutuk_usd": {
@@ -55186,7 +55240,7 @@
     "2016-09": 339,
     "2016-10": 337.19,
     "2016-11": 372.67,
-    "2016-12": 385.44,
+    "2016-12": 385.33,
     "2017-01": 384.22,
     "2017-02": 392.88,
     "2017-03": 388.91,
@@ -55306,7 +55360,7 @@
     "2026-09": 535,
     "2026-10": 553.39,
     "2026-11": 567.33,
-    "2026-12": 568.65
+    "2026-12": 568.04
    },
    "son": {
     "tarih": "2026-12-16",
@@ -55376,7 +55430,7 @@
     ]
    ],
    "ilk": "2014-01-07",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kardemir_nervurlu_tl": {
    "ad": "Kardemir inşaat demiri liste fiyatı — Ø12-32 (TL/t, KDV hariç)",
@@ -55542,7 +55596,7 @@
     "2026-09": 29845,
     "2026-10": 30422.9,
     "2026-11": 30797.17,
-    "2026-12": 30920.38
+    "2026-12": 30863.57
    },
    "son": {
     "tarih": "2026-12-23",
@@ -55612,7 +55666,7 @@
     ]
    ],
    "ilk": "2014-01-07",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kardemir_nervurlu_usd": {
    "ad": "Kardemir inşaat demiri liste fiyatı — Ø12-32 ($/t, günün kuruyla)",
@@ -55659,7 +55713,7 @@
     "2016-09": 383.88,
     "2016-10": 388.38,
     "2016-11": 411.45,
-    "2016-12": 426.69,
+    "2016-12": 426.57,
     "2017-01": 424.49,
     "2017-02": 426.22,
     "2017-03": 450.82,
@@ -55779,7 +55833,7 @@
     "2026-09": 612.99,
     "2026-10": 614.77,
     "2026-11": 611.46,
-    "2026-12": 603.94
+    "2026-12": 602.48
    },
    "son": {
     "tarih": "2026-12-23",
@@ -55849,7 +55903,7 @@
     ]
    ],
    "ilk": "2014-01-07",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kardemir_profil_usd": {
    "ad": "Kardemir profil liste fiyatı — IPE/NPI/NPU 180-200 Std ($/t)",
@@ -55896,7 +55950,7 @@
     "2016-09": 409.64,
     "2016-10": 401.21,
     "2016-11": 426.47,
-    "2016-12": 460.42,
+    "2016-12": 460.29,
     "2017-01": 462.16,
     "2017-02": 484.12,
     "2017-03": 485.29,
@@ -56086,7 +56140,7 @@
     ]
    ],
    "ilk": "2014-01-07",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kardemir_filmasin_usd": {
    "ad": "Kardemir filmaşin liste fiyatı — Ø5.5 SAE1008 ($/t)",
@@ -56096,7 +56150,7 @@
    "siklik": "aylik",
    "aylik": {
     "2016-11": 465,
-    "2016-12": 453.4,
+    "2016-12": 453.27,
     "2017-01": 451.67,
     "2017-02": 457.53,
     "2017-03": 478.9,
@@ -56216,7 +56270,7 @@
     "2026-09": 638.33,
     "2026-10": 647.9,
     "2026-11": 635,
-    "2026-12": 640.38
+    "2026-12": 638.93
    },
    "son": {
     "tarih": "2026-12-23",
@@ -56286,7 +56340,7 @@
     ]
    ],
    "ilk": "2016-11-14",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kardemir_hurda_tl": {
    "ad": "Kardemir hurda alım fiyatı — Özel Ekstra (TL/t)",
@@ -56452,7 +56506,7 @@
     "2026-09": 19123.33,
     "2026-10": 20120,
     "2026-11": 20406.67,
-    "2026-12": 21935.38
+    "2026-12": 21948.57
    },
    "son": {
     "tarih": "2026-12-16",
@@ -56522,7 +56576,7 @@
     ]
    ],
    "ilk": "2014-02-11",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kardemir_hurda_usd": {
    "ad": "Kardemir hurda alım fiyatı — Özel Ekstra ($/t, günün kuruyla)",
@@ -56568,7 +56622,7 @@
     "2016-09": 235.01,
     "2016-10": 222.23,
     "2016-11": 253.81,
-    "2016-12": 252.62,
+    "2016-12": 252.55,
     "2017-01": 260.98,
     "2017-02": 267.54,
     "2017-03": 279.93,
@@ -56688,7 +56742,7 @@
     "2026-09": 392.76,
     "2026-10": 406.57,
     "2026-11": 405.14,
-    "2026-12": 428.41
+    "2026-12": 428.42
    },
    "son": {
     "tarih": "2026-12-16",
@@ -56758,7 +56812,7 @@
     ]
    ],
    "ilk": "2014-02-11",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kardemir_marj_hurda_usd": {
    "ad": "Kardemir yurt içi metal marjı — kütük liste − hurda Özel Ekstra ($/t)",
@@ -56804,7 +56858,7 @@
     "2016-09": 103.99,
     "2016-10": 114.96,
     "2016-11": 118.86,
-    "2016-12": 132.82,
+    "2016-12": 132.78,
     "2017-01": 123.24,
     "2017-02": 125.34,
     "2017-03": 108.98,
@@ -56924,14 +56978,14 @@
     "2026-09": 142.24,
     "2026-10": 146.82,
     "2026-11": 162.19,
-    "2026-12": 140.24
+    "2026-12": 139.62
    },
    "son": {
     "tarih": "2026-12-16",
     "deger": 128.26,
     "bilesen": "560 − 431.74"
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kardemir_spread_cevher_usd": {
    "ad": "Kardemir kütük − demir cevheri (1,6 t) — kok hariç kısmi spread ($/t)",
@@ -56966,7 +57020,7 @@
     "2016-09": 246.52,
     "2016-10": 242.63,
     "2016-11": 255.71,
-    "2016-12": 257.44,
+    "2016-12": 257.33,
     "2017-01": 255.58,
     "2017-02": 249.84,
     "2017-03": 248.59,
@@ -57092,7 +57146,7 @@
     "deger": 415.04,
     "bilesen": "560 − 1.6×90.6"
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kcaer_hadde_spread_usd": {
    "ad": "Haddeleme spread'i — Kardemir profil − kütük ($/t)",
@@ -57139,7 +57193,7 @@
     "2016-09": 70.64,
     "2016-10": 64.02,
     "2016-11": 53.8,
-    "2016-12": 74.98,
+    "2016-12": 74.96,
     "2017-01": 77.94,
     "2017-02": 91.24,
     "2017-03": 96.38,
@@ -57259,14 +57313,14 @@
     "2026-09": 135,
     "2026-10": 116.61,
     "2026-11": 102.67,
-    "2026-12": 116.35
+    "2026-12": 116.96
    },
    "son": {
     "tarih": "2026-12-16",
     "deger": 125,
     "bilesen": "685 − 560"
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "sut_endeks": {
    "ad": "SUT fiyat endeksi — SGK Sağlık Uygulama Tebliği genel fiyat artışları (2020-12=100)",
@@ -57394,7 +57448,7 @@
      "kaynak": "OTOMATİK: SGK İşlenmiş Güncel SUT 2025-12-10 — EK2B medyan +%19.98 · EK2C medyan +%30"
     }
    ],
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_not": "SGK'nın özel hastanelere ödediği fiyat listesinin (EK-2/A muayene · EK-2/B hizmet başı · EK-2/C paket) GENEL artışlarından kurulan basamak endeksi; kalem bazlı SHFK düzeltmeleri alınmaz. Oran RG metninde yazmaz → 2026'dan itibaren SGK'nın yayımladığı EK-2B/EK-2C listeleri sürüm sürüm kıyaslanır (medyan değişim, §475); öncesi MLP Care'in açıkladığı etkin oran. İlave ücret tavanı SUT'un %200'ü → SUT artışı SGK ödemesini ve hastadan alınabilecek farkı birlikte yükseltir. Son artıştan (2026-01-01, +%25) bu yana TÜFE +%28.9 (2026-11) → SUT reel %-22.4.",
    "erozyon": {
     "ay": "2026-11",
@@ -57488,7 +57542,7 @@
     "tarih": "2026-11",
     "deger": 66.53
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_not": "SGK hastasının özel hastane için reel fiyatı: 100'ün altı = SUT, 2020 sonuna göre enflasyonun gerisinde. Artış ayında sıçrar, aylar geçtikçe erir (testere dişi) — çeyrek ortalaması okunur. MLP'de SGK payı hasılatın küçük kısmı; asıl marj sürücüsü ödeme tipi miksi (özel sigortaya kayış)."
   },
   "ttb_endeks": {
@@ -57599,7 +57653,7 @@
      "kaynak": "TTB Ara 2025 kararı (MLP 2025 notu)"
     }
    ],
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_not": "Türk Tabipleri Birliği Özel Hekimlik Uygulamaları katsayısı: özel sağlık sigortası ve cepten ödemelerde hekim ücretinin çapası → MLP yurt içi özel fiyatlamasının vekili. TÜFE'nin üstünde arttı (2023–26). Son artıştan (2026-01-01) bu yana TÜFE +%28.9."
   },
   "ttb_reel": {
@@ -57664,7 +57718,7 @@
     "tarih": "2026-11",
     "deger": 136.59
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "_not": "Özel fiyatlamanın reel seyri; 100'ün üstü = TTB tarifesi enflasyonun önünde."
   },
   "ges_polisilikon_rmb": {
@@ -58155,7 +58209,7 @@
     "yillik_degisim": -26.9
    },
    "ilk": "2022-07-20",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_polisilikon_usd": {
    "ad": "Polisilikon — Çin dışı menşe ($/kg)",
@@ -58628,7 +58682,7 @@
     "yillik_degisim": 2.8
    },
    "ilk": "2024-01-03",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_wafer_rmb": {
    "ad": "Wafer — n-tipi 182 mm (RMB/adet)",
@@ -59116,7 +59170,7 @@
     "yillik_degisim": -34.4
    },
    "ilk": "2022-07-20",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_hucre_usd": {
    "ad": "Hücre — TOPCon 182 mm, Çin ihraç ($/W)",
@@ -59606,7 +59660,7 @@
     "yillik_degisim": -2.4
    },
    "ilk": "2022-07-20",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_hucre_rmb": {
    "ad": "Hücre — TOPCon 182 mm, Çin iç piyasa (RMB/W)",
@@ -60094,7 +60148,7 @@
     "yillik_degisim": -23.5
    },
    "ilk": "2022-07-20",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_modul_usd": {
    "ad": "Modül — TOPCon çift yüzlü, Çin dışı piyasalar ($/W)",
@@ -60582,7 +60636,7 @@
     "yillik_degisim": 27.3
    },
    "ilk": "2022-07-20",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_modul_rmb": {
    "ad": "Modül — TOPCon çift yüzlü, Çin iç piyasa (RMB/W)",
@@ -61070,7 +61124,7 @@
     "yillik_degisim": 1.9
    },
    "ilk": "2022-07-20",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_modul_avrupa_usd": {
    "ad": "Modül — TOPCon, Avrupa projeleri, Çin üretimi ($/W)",
@@ -61560,7 +61614,7 @@
     "yillik_degisim": 30.2
    },
    "ilk": "2022-07-20",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_modul_abd_usd": {
    "ad": "Modül — TOPCon, ABD projeleri ($/W)",
@@ -62049,7 +62103,7 @@
     "yillik_degisim": 14.8
    },
    "ilk": "2022-07-20",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_modul_cin_usd": {
    "ad": "Modül — TOPCon, Çin iç piyasa ($/W, RMB ÷ USD/CNY)",
@@ -62538,7 +62592,7 @@
     "yillik_degisim": 7.4
    },
    "ilk": "2022-07-20",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_montaj_makasi_usd": {
    "ad": "GES montaj makası — modül − hücre ($/W)",
@@ -63026,7 +63080,7 @@
     "yillik_degisim": 53.2
    },
    "ilk": "2022-07-20",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_pvi_polisilikon_usd": {
    "ad": "Polisilikon PV grade 9N — PVinsights ($/kg)",
@@ -63402,7 +63456,7 @@
     "yillik_degisim": -28.6
    },
    "ilk": "2022-01-12",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_pvi_wafer_usd": {
    "ad": "Wafer N-mono 182,2×183,75 mm — PVinsights ($/adet)",
@@ -63780,7 +63834,7 @@
     "yillik_degisim": -25.7
    },
    "ilk": "2022-01-12",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_pvi_hucre_usd": {
    "ad": "Hücre N-mono 182 mm — PVinsights ($/W)",
@@ -64158,7 +64212,7 @@
     "yillik_degisim": 3
    },
    "ilk": "2022-01-12",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_pvi_modul_usd": {
    "ad": "Modül N-mono 182 mm 580/625Wp — PVinsights ($/W)",
@@ -64536,7 +64590,7 @@
     "yillik_degisim": 9.1
    },
    "ilk": "2022-01-12",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ges_pvi_montaj_makasi_usd": {
    "ad": "GES montaj makası — modül − hücre, PVinsights ($/W)",
@@ -64913,7 +64967,7 @@
     "yillik_degisim": 13.6
    },
    "ilk": "2022-01-12",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "tkfen_backlog": {
    "ad": "Tekfen taahhüt bakiye iş (backlog) — kalan işlerin parasal toplamı (mn $, çeyrek sonu; elle)",
@@ -67151,7 +67205,7 @@
     "tarih": "2026-12-24",
     "deger": 88.19
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "plastik_uretim": {
    "ad": "Sanayi üretim endeksi — C20.16 birincil formda plastik hammadde (2021=100, takvim etkisinden arındırılmış) §485",
@@ -67372,7 +67426,7 @@
     "tarih": "2026-10",
     "deger": 99.8131
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "konut_ilk_el": {
    "ad": "Konut satışı — ilk el, Türkiye (TÜİK, adet/ay) §485",
@@ -67594,7 +67648,7 @@
     "tarih": "2026-11",
     "deger": 48716
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "konut_toplam": {
    "ad": "Konut satışı — toplam, Türkiye (TÜİK, adet/ay) §485",
@@ -67816,7 +67870,7 @@
     "tarih": "2026-11",
     "deger": 130167
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "konut_ipotekli": {
    "ad": "Konut satışı — ipotekli (krediyle), Türkiye (TÜİK, adet/ay) §485",
@@ -68038,7 +68092,7 @@
     "tarih": "2026-11",
     "deger": 23454
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "katilim_kar_payi": {
    "ad": "TL katılma hesapları kâr payı oranı — toplam, akım (%, haftalık Cuma) §485",
@@ -69303,7 +69357,7 @@
     "tarih": "2026-12-18",
     "deger": 43.28
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "asgari_ucret": {
    "ad": "Asgari ücret — brüt aylık (TL, yürürlükteki tutar; adım)",
@@ -69816,7 +69870,7 @@
     "tarih": "2026-10",
     "deger": 2519.12
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ime_konut_malzeme": {
    "ad": "İnşaat maliyet endeksi — ikamet amaçlı binalar, malzeme (2015=100)",
@@ -70037,7 +70091,7 @@
     "tarih": "2026-10",
     "deger": 2303.85
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ime_konut_iscilik": {
    "ad": "İnşaat maliyet endeksi — ikamet amaçlı binalar, işçilik (2015=100)",
@@ -70258,7 +70312,7 @@
     "tarih": "2026-10",
     "deger": 3001.22
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ime_insaat": {
    "ad": "İnşaat maliyet endeksi — inşaat toplam (bina + bina dışı, 2015=100)",
@@ -70481,7 +70535,7 @@
     "tarih": "2026-10",
     "deger": 2593.47
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ekgyo_kfe_ime": {
    "ad": "Konut fiyatı ÷ konut inşaat maliyeti (KFE ÷ İME ikamet, 2021-01=100)",
@@ -70600,7 +70654,7 @@
     "tarih": "2026-10",
     "deger": 149.7672
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ufe_plastik": {
    "ad": "Yİ-ÜFE 20.16 birincil formda plastik (TÜİK, 2003=100)",
@@ -71026,7 +71080,7 @@
     "tarih": "2026-11",
     "deger": 7571.45
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ufe_cimento": {
    "ad": "Yİ-ÜFE 23.51 çimento (TÜİK)",
@@ -71453,7 +71507,7 @@
     "tarih": "2026-11",
     "deger": 6774.95
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ufe_makarna": {
    "ad": "Yİ-ÜFE 10.73 makarna, şehriye, kuskus (TÜİK)",
@@ -71879,7 +71933,7 @@
     "tarih": "2026-11",
     "deger": 5482.42
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ufe_celik_2410": {
    "ad": "Yİ-ÜFE 24.10 ana demir-çelik ürünleri (TÜİK)",
@@ -72307,7 +72361,7 @@
     "tarih": "2026-11",
     "deger": 7270.16
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ufe_kumas": {
    "ad": "Yİ-ÜFE 13.20 dokuma kumaş (TÜİK)",
@@ -72733,7 +72787,7 @@
     "tarih": "2026-11",
     "deger": 3844.01
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ufe_gubre_2015": {
    "ad": "Yİ-ÜFE 20.15 kimyasal gübre ve azot bileşikleri (TÜİK)",
@@ -73160,7 +73214,7 @@
     "tarih": "2026-11",
     "deger": 10688.24
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ydufe_plastik": {
    "ad": "YD-ÜFE 20.16 plastik — ihracat fiyatı (TÜİK)",
@@ -73467,7 +73521,7 @@
     "tarih": "2026-11",
     "deger": 3972.67
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ydufe_cimento": {
    "ad": "YD-ÜFE 23.51 çimento — ihracat fiyatı (TÜİK)",
@@ -73775,7 +73829,7 @@
     "tarih": "2026-11",
     "deger": 3319.31
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ydufe_makarna": {
    "ad": "YD-ÜFE 10.73 makarna — ihracat fiyatı (TÜİK)",
@@ -74082,7 +74136,7 @@
     "tarih": "2026-11",
     "deger": 2873.25
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ydufe_celik": {
    "ad": "YD-ÜFE 24.10 demir-çelik — ihracat fiyatı (TÜİK)",
@@ -74391,7 +74445,7 @@
     "tarih": "2026-11",
     "deger": 5786.29
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "bugday_tl": {
    "ad": "Buğday — çiftçi satış fiyatı (TÜİK tarım ÜFE madde fiyatı, TL/kg)",
@@ -74460,7 +74514,7 @@
     "tarih": "2026-11",
     "deger": 16.58
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "gubre_girdi": {
    "ad": "Tarımsal girdi fiyat endeksi — gübre ve toprak geliştiriciler (TÜİK, 2020=100)",
@@ -74597,7 +74651,7 @@
     "tarih": "2026-10",
     "deger": 1447.78
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "perakende_gida_hacim": {
    "ad": "Perakende satış hacim endeksi — gıda, içecek, tütün (TÜİK, takvim arındırılmış)",
@@ -74682,7 +74736,7 @@
     "tarih": "2026-10",
     "deger": 164.3312
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "perakende_giyim_hacim": {
    "ad": "Perakende satış hacim endeksi — tekstil, giyim, ayakkabı (TÜİK, takvim arındırılmış)",
@@ -74767,7 +74821,7 @@
     "tarih": "2026-10",
     "deger": 153.691
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "insaat_uretim_bina": {
    "ad": "İnşaat üretim endeksi — binalar (TÜİK, takvim arındırılmış)",
@@ -74854,7 +74908,7 @@
     "tarih": "2026-10",
     "deger": 136.7268
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "insaat_uretim_toplam": {
    "ad": "İnşaat üretim endeksi — toplam (TÜİK)",
@@ -74940,7 +74994,7 @@
     "tarih": "2026-10",
     "deger": 122.5684
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "kara_tasima_hacim": {
    "ad": "Hizmet üretim endeksi — kara taşımacılığı H49 (TÜİK)",
@@ -75026,7 +75080,7 @@
     "tarih": "2026-10",
     "deger": 126.4293
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "obams_makas": {
    "ad": "Makarna fiyatı ÷ buğday fiyatı — Yİ-ÜFE 10.73 ÷ buğday TL/kg (2024-01=100)",
@@ -75095,7 +75149,7 @@
     "tarih": "2026-11",
     "deger": 89.5916
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "petkm_ufe_makas": {
    "ad": "Plastik yurt içi fiyatı ÷ Brent (TL) — Yİ-ÜFE 20.16 ÷ (Brent $ × USDTRY) (2021-09=100)",
@@ -75203,7 +75257,7 @@
     "tarih": "2026-11",
     "deger": 90.3741
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "pp_hdpe_film_eur": {
    "ad": "HDPE film — Orta Avrupa ortalama reçine fiyatı (€/kg, aylık)",
@@ -75554,7 +75608,7 @@
     "tarih": "2026-10",
     "deger": 1.43
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "pp_ldpe_film_eur": {
    "ad": "LDPE film — Orta Avrupa ortalama reçine fiyatı (€/kg, aylık)",
@@ -75905,7 +75959,7 @@
     "tarih": "2026-10",
     "deger": 1.63
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "pp_lldpe_eur": {
    "ad": "LLDPE standart — Orta Avrupa ortalama reçine fiyatı (€/kg, aylık)",
@@ -76256,7 +76310,7 @@
     "tarih": "2026-10",
     "deger": 1.48
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "pp_pp_homo_eur": {
    "ad": "PP homo — Orta Avrupa ortalama reçine fiyatı (€/kg, aylık)",
@@ -76607,7 +76661,7 @@
     "tarih": "2026-10",
     "deger": 1.61
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "pe_pp": {
    "ad": "PE/PP Avrupa reçine fiyatı — HDPE film, LDPE film, LLDPE, PP homo ortalaması ($/t)",
@@ -76959,7 +77013,7 @@
     "tarih": "2026-10",
     "deger": 1723.0902
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "petkm_polimer_makas_usd": {
    "ad": "Polimer − ham petrol makası — PE/PP Avrupa − 7,5 × Brent ($/t)",
@@ -77164,7 +77218,7 @@
     "tarih": "2026-10",
     "deger": 785.5902
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "dce_lldpe_cny": {
    "ad": "DCE LLDPE sürekli vadeli — Çin iç piyasa (CNY/t, ay ort.)",
@@ -77518,7 +77572,7 @@
     "gun": "2026-12-25",
     "kapanis": 8212
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "dce_lldpe_usd": {
    "ad": "DCE LLDPE sürekli vadeli — Çin iç piyasa ($/t, ay ort.)",
@@ -77763,7 +77817,7 @@
     "2026-09": 1253.587,
     "2026-10": 1341.611,
     "2026-11": 1267.9,
-    "2026-12": 1269.4848
+    "2026-12": 1268.4606
    },
    "ceyreklik": {
     "2007Q3": 1672.0354,
@@ -77843,7 +77897,7 @@
     "2026Q1": 1057.0443,
     "2026Q2": 1175.1341,
     "2026Q3": 1175.6256,
-    "2026Q4": 1292.9986
+    "2026Q4": 1292.6572
    },
    "yillik": {
     "2008": 1793.1093,
@@ -77864,15 +77918,15 @@
     "2023": 1139.388,
     "2024": 1152.3159,
     "2025": 1015.6254,
-    "2026": 1175.2006
+    "2026": 1175.1153
    },
    "son": {
     "tarih": "2026-12",
-    "deger": 1269,
+    "deger": 1268,
     "gun": "2026-12-25",
     "kapanis": 8212
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "dce_pp_cny": {
    "ad": "DCE PP sürekli vadeli — Çin iç piyasa (CNY/t, ay ort.)",
@@ -78113,7 +78167,7 @@
     "gun": "2026-12-25",
     "kapanis": 8623
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "dce_pp_usd": {
    "ad": "DCE PP sürekli vadeli — Çin iç piyasa ($/t, ay ort.)",
@@ -78279,7 +78333,7 @@
     "2026-09": 1301.4777,
     "2026-10": 1447.4156,
     "2026-11": 1379.366,
-    "2026-12": 1343.9752
+    "2026-12": 1342.891
    },
    "ceyreklik": {
     "2014Q2": 1759.4096,
@@ -78332,7 +78386,7 @@
     "2026Q1": 1053.5869,
     "2026Q2": 1251.6767,
     "2026Q3": 1232.55,
-    "2026Q4": 1390.2523
+    "2026Q4": 1389.8909
    },
    "yillik": {
     "2015": 1211.5623,
@@ -78346,15 +78400,15 @@
     "2023": 1059.661,
     "2024": 1049.1369,
     "2025": 974.9472,
-    "2026": 1232.0165
+    "2026": 1231.9261
    },
    "son": {
     "tarih": "2026-12",
-    "deger": 1344,
+    "deger": 1343,
     "gun": "2026-12-25",
     "kapanis": 8623
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "dce_pvc_cny": {
    "ad": "DCE PVC sürekli vadeli — Çin iç piyasa (CNY/t, ay ort.)",
@@ -78676,7 +78730,7 @@
     "gun": "2026-12-25",
     "kapanis": 5147
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "dce_pvc_usd": {
    "ad": "DCE PVC sürekli vadeli — Çin iç piyasa ($/t, ay ort.)",
@@ -78899,7 +78953,7 @@
     "2026-09": 736.619,
     "2026-10": 754.3118,
     "2026-11": 744.9337,
-    "2026-12": 762.3739
+    "2026-12": 761.7589
    },
    "ceyreklik": {
     "2009Q3": 1036.8848,
@@ -78971,7 +79025,7 @@
     "2026Q1": 745.3526,
     "2026Q2": 732.3732,
     "2026Q3": 696.8051,
-    "2026Q4": 753.8731
+    "2026Q4": 753.6681
    },
    "yillik": {
     "2010": 1141.1238,
@@ -78990,7 +79044,7 @@
     "2023": 858.5203,
     "2024": 797.3152,
     "2025": 687.8207,
-    "2026": 732.101
+    "2026": 732.0498
    },
    "son": {
     "tarih": "2026-12",
@@ -78998,7 +79052,7 @@
     "gun": "2026-12-25",
     "kapanis": 5147
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "petkm_asya_makas_usd": {
    "ad": "Asya polimer − ham petrol makası — DCE (LLDPE+PP)/2 KDV hariç − 7,5×Brent ($/t)",
@@ -79153,7 +79207,7 @@
     "2026-09": 254.5596,
     "2026-10": 296.5826,
     "2026-11": 456.6066,
-    "2026-12": 481.5024
+    "2026-12": 481.2074
    },
    "ceyreklik": {
     "2015Q1": 780.0415,
@@ -79203,7 +79257,7 @@
     "2026Q1": 329.9076,
     "2026Q2": 290.5601,
     "2026Q3": 337.8144,
-    "2026Q4": 411.5639
+    "2026Q4": 411.4655
    },
    "yillik": {
     "2015": 764.2717,
@@ -79217,13 +79271,13 @@
     "2023": 353.343,
     "2024": 368.7816,
     "2025": 362.9093,
-    "2026": 342.4615
+    "2026": 342.4369
    },
    "son": {
     "tarih": "2026-12",
-    "deger": 482
+    "deger": 481
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "eregl_favok_ton_usd": {
    "ad": "EREGL FAVÖK / ton ($/t) — çekirdek FAVÖK ÷ satış tonajı (yassı + uzun mamul satışı (pelet/cevher hariç))",
@@ -79252,7 +79306,7 @@
    },
    "kaynak": "türetilmiş: KAP finansal tablo arşivi (çekirdek FAVÖK, çeyrek ort. kuru) ÷ EREGL faaliyet raporları (KAP) — \"Yassı/Uzun Mamul Satışları\" tablosu, kümülatif (§499)",
    "_not": "Hacimden arındırılmış kârlılık: bu çeyrek iyi mi sorusunun ton başına cevabı. Tek çeyrek stok/hedge etkisiyle oynar — eğilime bak.",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "eregl_ciro_ton_usd": {
    "ad": "EREGL gerçekleşen ort. satış fiyatı ($/t) — ciro ÷ ton",
@@ -79281,7 +79335,7 @@
    },
    "kaynak": "türetilmiş: KAP finansal tablo arşivi (çekirdek FAVÖK, çeyrek ort. kuru) ÷ EREGL faaliyet raporları (KAP) — \"Yassı/Uzun Mamul Satışları\" tablosu, kümülatif (§499)",
    "_not": "Liste fiyatı değil GERÇEKLEŞEN: ürün karması + iskonto + ihracat payı dahil. Vekil fiyat serilerinden (HRC, kütük listesi) sapması karma/iskonto bilgisidir.",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "eregl_maliyet_ton_usd": {
    "ad": "EREGL ton başına maliyet+gider ($/t) — (ciro − FAVÖK) ÷ ton",
@@ -79310,7 +79364,7 @@
    },
    "kaynak": "türetilmiş: KAP finansal tablo arşivi (çekirdek FAVÖK, çeyrek ort. kuru) ÷ EREGL faaliyet raporları (KAP) — \"Yassı/Uzun Mamul Satışları\" tablosu, kümülatif (§499)",
    "_not": "Hammadde (cevher, kok, hurda) + enerji + işçilik + genel giderler (amortisman hariç). Sabit gider payı hacim artınca düşer.",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "eregl_satis_ton": {
    "ad": "EREGL satış tonajı (bin ton, çeyreklik) — yassı + uzun mamul satışı (pelet/cevher hariç)",
@@ -79339,7 +79393,7 @@
    },
    "kaynak": "türetilmiş: KAP finansal tablo arşivi (çekirdek FAVÖK, çeyrek ort. kuru) ÷ EREGL faaliyet raporları (KAP) — \"Yassı/Uzun Mamul Satışları\" tablosu, kümülatif (§499)",
    "_not": "Faaliyet raporundaki kümülatif tonajın çeyrek farkı. ELLE: tazele.mjs TON_KUM (her bilanço haftası).",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "krdmd_favok_ton_usd": {
    "ad": "KRDMD FAVÖK / ton ($/t) — çekirdek FAVÖK ÷ satış tonajı (esas ürünler (ham çelik + haddelenmiş çelik))",
@@ -79367,7 +79421,7 @@
    },
    "kaynak": "türetilmiş: KAP finansal tablo arşivi (çekirdek FAVÖK, TMS 29 · dönem sonu kuru) ÷ KRDMD faaliyet raporları (KAP) — \"Satış Miktar ve Tutarları · Esas Ürünler\", kümülatif (§499)",
    "_not": "Hacimden arındırılmış kârlılık: bu çeyrek iyi mi sorusunun ton başına cevabı. Tek çeyrek stok/hedge etkisiyle oynar — eğilime bak.",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "krdmd_ciro_ton_usd": {
    "ad": "KRDMD gerçekleşen ort. satış fiyatı ($/t) — ciro ÷ ton",
@@ -79395,7 +79449,7 @@
    },
    "kaynak": "türetilmiş: KAP finansal tablo arşivi (çekirdek FAVÖK, TMS 29 · dönem sonu kuru) ÷ KRDMD faaliyet raporları (KAP) — \"Satış Miktar ve Tutarları · Esas Ürünler\", kümülatif (§499)",
    "_not": "Liste fiyatı değil GERÇEKLEŞEN: ürün karması + iskonto + ihracat payı dahil. Vekil fiyat serilerinden (HRC, kütük listesi) sapması karma/iskonto bilgisidir.",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "krdmd_maliyet_ton_usd": {
    "ad": "KRDMD ton başına maliyet+gider ($/t) — (ciro − FAVÖK) ÷ ton",
@@ -79423,7 +79477,7 @@
    },
    "kaynak": "türetilmiş: KAP finansal tablo arşivi (çekirdek FAVÖK, TMS 29 · dönem sonu kuru) ÷ KRDMD faaliyet raporları (KAP) — \"Satış Miktar ve Tutarları · Esas Ürünler\", kümülatif (§499)",
    "_not": "Hammadde (cevher, kok, hurda) + enerji + işçilik + genel giderler (amortisman hariç). Sabit gider payı hacim artınca düşer.",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "krdmd_satis_ton": {
    "ad": "KRDMD satış tonajı (bin ton, çeyreklik) — esas ürünler (ham çelik + haddelenmiş çelik)",
@@ -79451,7 +79505,7 @@
    },
    "kaynak": "türetilmiş: KAP finansal tablo arşivi (çekirdek FAVÖK, TMS 29 · dönem sonu kuru) ÷ KRDMD faaliyet raporları (KAP) — \"Satış Miktar ve Tutarları · Esas Ürünler\", kümülatif (§499)",
    "_not": "Faaliyet raporundaki kümülatif tonajın çeyrek farkı. ELLE: tazele.mjs TON_KUM (her bilanço haftası).",
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "tuketici_guveni": {
    "ad": "Tüketici güven endeksi (TÜİK-TCMB, aylık) §545",
@@ -79679,7 +79733,7 @@
     "tarih": "2026-12",
     "deger": 85.5791
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "reel_kesim_guveni": {
    "ad": "Reel kesim güven endeksi (TCMB İYA, aylık) §545",
@@ -79906,7 +79960,7 @@
     "tarih": "2026-12",
     "deger": 94.5
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "ticari_kredi_faiz": {
    "ad": "Ticari kredi faizi — TL, akım, KMH ve kurumsal kart HARİÇ (%, haftalık) §545",
@@ -81171,7 +81225,7 @@
     "tarih": "2026-12-18",
     "deger": 47.18
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "mevduat_3ay": {
    "ad": "TL mevduat faizi — 3 aya kadar vadeli, akım (%, haftalık) §545",
@@ -82436,12 +82490,12 @@
     "tarih": "2026-12-18",
     "deger": 44.97
    },
-   "guncelleme": "2026-12-26"
+   "guncelleme": "2026-12-28"
   },
   "hidro_uretim_gwh": {
    "kaynak": "EPİAŞ Şeffaflık · gerçek zamanlı üretim, saatlik → günlük toplam (TGT) — §546",
    "siklik": "gunluk",
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "ad": "Hidroelektrik üretim — barajlı + akarsu, Türkiye günlük (GWh) §546",
    "birim": "GWh/gün",
    "hisse": [
@@ -86088,18 +86142,26 @@
     [
      "2026-12-25",
      371
+    ],
+    [
+     "2026-12-26",
+     350.1
+    ],
+    [
+     "2026-12-27",
+     291.2
     ]
    ],
    "son": {
-    "tarih": "2026-12-25",
-    "deger": 371
+    "tarih": "2026-12-27",
+    "deger": 291.2
    },
    "_not": "Ülke toplamı; hidrolojik rejimin (kar erimesi, yağış, baraj doluluğu) vekili. Yıllık karşılaştırma: aynı takvim penceresi."
   },
   "ruzgar_uretim_gwh": {
    "kaynak": "EPİAŞ Şeffaflık · gerçek zamanlı üretim, saatlik → günlük toplam (TGT) — §546",
    "siklik": "gunluk",
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "ad": "Rüzgâr üretimi — Türkiye günlük (GWh) §546",
    "birim": "GWh/gün",
    "hisse": [
@@ -89745,18 +89807,26 @@
     ],
     [
      "2026-12-25",
-     151.7
+     151.8
+    ],
+    [
+     "2026-12-26",
+     200.5
+    ],
+    [
+     "2026-12-27",
+     241.8
     ]
    ],
    "son": {
-    "tarih": "2026-12-25",
-    "deger": 151.7
+    "tarih": "2026-12-27",
+    "deger": 241.8
    }
   },
   "yenilenebilir_pay": {
    "kaynak": "EPİAŞ Şeffaflık · gerçek zamanlı üretim, saatlik → günlük toplam (TGT) — §546",
    "siklik": "gunluk",
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "ad": "Yenilenebilir payı — hidro+rüzgâr+güneş+jeotermal ÷ toplam üretim (%) §546",
    "birim": "%",
    "hisse": [
@@ -93399,16 +93469,24 @@
     ],
     [
      "2026-12-24",
-     54.6
+     54.5
     ],
     [
      "2026-12-25",
-     57.8
+     57.7
+    ],
+    [
+     "2026-12-26",
+     62.4
+    ],
+    [
+     "2026-12-27",
+     66.4
     ]
    ],
    "son": {
-    "tarih": "2026-12-25",
-    "deger": 57.8
+    "tarih": "2026-12-27",
+    "deger": 66.4
    },
    "_not": "Pay yükselince PTF düşer (merit order): üretici için hacim lehte, fiyat aleyhte."
   },
@@ -93501,7 +93579,7 @@
     "deger": 0,
     "ay": "2026-11"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 16,
    "sozlesmeler": [
     {
@@ -93658,8 +93736,8 @@
       "yy_toplam": null
      }
     },
-    "bugun": "2026-12-26",
-    "mmdd": "12-26"
+    "bugun": "2026-12-28",
+    "mmdd": "12-28"
    },
    "_kapsam": "KAP ÖDA \"Yeni İş İlişkisi\" bildirimleri; tutarı açıklanmayan ya da teklif/iptal niteliğindeki bildirimler 0 sayılır (adet ayrı). Konsorsiyum toplamları şirket payı belirtilmemişse TAM sayılır ve işaretlenir. PLN/GBP kur yaklaşık. Metinde beyan edilen backlog ayrı seviye serisidir. Öncü gösterge; seviye değil yön/y/y okunur."
   },
@@ -93747,7 +93825,7 @@
     "deger": 5.2,
     "ay": "2026-12"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 42,
    "sozlesmeler": [
     {
@@ -93904,8 +93982,8 @@
       "yy_toplam": null
      }
     },
-    "bugun": "2026-12-26",
-    "mmdd": "12-26"
+    "bugun": "2026-12-28",
+    "mmdd": "12-28"
    },
    "_kapsam": "KAP ÖDA \"Yeni İş İlişkisi\" bildirimleri; tutarı açıklanmayan ya da teklif/iptal niteliğindeki bildirimler 0 sayılır (adet ayrı). Konsorsiyum toplamları şirket payı belirtilmemişse TAM sayılır ve işaretlenir. PLN/GBP kur yaklaşık. Metinde beyan edilen backlog ayrı seviye serisidir. Öncü gösterge; seviye değil yön/y/y okunur."
   },
@@ -93999,7 +94077,7 @@
     "deger": 31.2,
     "ay": "2026-12"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 38,
    "sozlesmeler": [
     {
@@ -94157,8 +94235,8 @@
       "yy_toplam": null
      }
     },
-    "bugun": "2026-12-26",
-    "mmdd": "12-26"
+    "bugun": "2026-12-28",
+    "mmdd": "12-28"
    },
    "_kapsam": "KAP ÖDA \"Yeni İş İlişkisi\" bildirimleri; tutarı açıklanmayan ya da teklif/iptal niteliğindeki bildirimler 0 sayılır (adet ayrı). Konsorsiyum toplamları şirket payı belirtilmemişse TAM sayılır ve işaretlenir. PLN/GBP kur yaklaşık. Metinde beyan edilen backlog ayrı seviye serisidir. Öncü gösterge; seviye değil yön/y/y okunur."
   },
@@ -94238,7 +94316,7 @@
     "deger": 0.6,
     "ay": "2026-11"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 23,
    "sozlesmeler": [
     {
@@ -94367,8 +94445,8 @@
       "yy_toplam": null
      }
     },
-    "bugun": "2026-12-26",
-    "mmdd": "12-26"
+    "bugun": "2026-12-28",
+    "mmdd": "12-28"
    },
    "_kapsam": "KAP ÖDA \"Yeni İş İlişkisi\" bildirimleri; tutarı açıklanmayan ya da teklif/iptal niteliğindeki bildirimler 0 sayılır (adet ayrı). Konsorsiyum toplamları şirket payı belirtilmemişse TAM sayılır ve işaretlenir. PLN/GBP kur yaklaşık. Metinde beyan edilen backlog ayrı seviye serisidir. Öncü gösterge; seviye değil yön/y/y okunur."
   },
@@ -94388,7 +94466,7 @@
     "tarih": "2025-10",
     "deger": 150
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 1,
    "_not": "Şirketin açıklama metninde beyan ettiği bakiye sipariş; seyrek (yalnız bahsedilen aylar)."
   },
@@ -94474,7 +94552,7 @@
     "deger": 2.4,
     "ay": "2026-12"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 46,
    "sozlesmeler": [
     {
@@ -94617,8 +94695,8 @@
       "yy_toplam": null
      }
     },
-    "bugun": "2026-12-26",
-    "mmdd": "12-26"
+    "bugun": "2026-12-28",
+    "mmdd": "12-28"
    },
    "_kapsam": "KAP ÖDA \"Yeni İş İlişkisi\" bildirimleri; tutarı açıklanmayan ya da teklif/iptal niteliğindeki bildirimler 0 sayılır (adet ayrı). Konsorsiyum toplamları şirket payı belirtilmemişse TAM sayılır ve işaretlenir. PLN/GBP kur yaklaşık. Metinde beyan edilen backlog ayrı seviye serisidir. Öncü gösterge; seviye değil yön/y/y okunur."
   },
@@ -94708,7 +94786,7 @@
     "deger": 15.8,
     "ay": "2026-12"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 44,
    "sozlesmeler": [
     {
@@ -94851,8 +94929,8 @@
       "yy_toplam": null
      }
     },
-    "bugun": "2026-12-26",
-    "mmdd": "12-26"
+    "bugun": "2026-12-28",
+    "mmdd": "12-28"
    },
    "_kapsam": "KAP ÖDA \"Yeni İş İlişkisi\" bildirimleri; tutarı açıklanmayan ya da teklif/iptal niteliğindeki bildirimler 0 sayılır (adet ayrı). Konsorsiyum toplamları şirket payı belirtilmemişse TAM sayılır ve işaretlenir. PLN/GBP kur yaklaşık. Metinde beyan edilen backlog ayrı seviye serisidir. Öncü gösterge; seviye değil yön/y/y okunur."
   },
@@ -94933,7 +95011,7 @@
     "deger": 0,
     "ay": "2026-12"
    },
-   "guncelleme": "2026-12-26",
+   "guncelleme": "2026-12-28",
    "n": 3,
    "sozlesmeler": [
     {
@@ -94981,8 +95059,8 @@
       "yy_toplam": null
      }
     },
-    "bugun": "2026-12-26",
-    "mmdd": "12-26"
+    "bugun": "2026-12-28",
+    "mmdd": "12-28"
    },
    "_kapsam": "KAP ÖDA \"Yeni İş İlişkisi\" bildirimleri; tutarı açıklanmayan ya da teklif/iptal niteliğindeki bildirimler 0 sayılır (adet ayrı). Konsorsiyum toplamları şirket payı belirtilmemişse TAM sayılır ve işaretlenir. PLN/GBP kur yaklaşık. Metinde beyan edilen backlog ayrı seviye serisidir. Öncü gösterge; seviye değil yön/y/y okunur."
   }
@@ -94990,16 +95068,16 @@
  "wb": {
   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
   "guncel": "Updated on December 02, 2026",
-  "guncelleme": "2026-12-26",
+  "guncelleme": "2026-12-28",
   "sutun": 15,
   "satir": 803,
   "ilk": "1960M01",
   "son": "2026M11",
   "_not": "Monthly Prices sayfası: satır 5 adlar, 6 birimler, 7+ aylık veri; eksik \"…\". 2015-01 sonrası saklanır; çeyreklik = 3 tam ayın ortalaması, yıllık = 12 ay."
  },
- "seriler_guncelleme": "2026-12-26",
+ "seriler_guncelleme": "2026-12-28",
  "evds": {
-  "guncelleme": "2026-12-26",
+  "guncelleme": "2026-12-28",
   "seriler": 21,
   "kaynak": "evds3.tcmb.gov.tr/igmevdsms-dis",
   "kodlar": {
@@ -95026,10 +95104,10 @@
   }
  },
  "epias": {
-  "guncelleme": "2026-12-26",
-  "gun": 1457,
+  "guncelleme": "2026-12-28",
+  "gun": 1458,
   "ilk": "2023-01-01",
-  "son": "2026-12-27",
+  "son": "2026-12-28",
   "kimlik_adlari": "EPIAS_ID+EPIAS_KEY",
   "kaynak": "seffaflik.epias.com.tr/electricity-service/v1/markets/dam/data/mcp"
  },
@@ -98368,6 +98446,16 @@
     "baslik": "Hücre, Alüminyum Çerçeve ve Eva satışı hk.",
     "usd_mn": 15.8,
     "usd": 15.76,
+    "eur": 0,
+    "tl": 0
+   },
+   "1717528": {
+    "kod": "ASELS",
+    "t": "2026-12-28",
+    "ozet": "ASELSAN ve TUSAŞ arasında Aviyonik, Haberleşme, Radar, Elektro-Optik, Elektronik Harp, Seyrüsefer, Güdüm Sistemlerinin seri üretimine yönelik toplam tutarı 549.",
+    "baslik": "Sözleşme İmzalanması",
+    "usd_mn": 549.3,
+    "usd": 549.29,
     "eur": 0,
     "tl": 0
    }
@@ -107812,13 +107900,13 @@
   "rg_olaylar": [
    {
     "t": "2026-12-12",
-    "baslik": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
-    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-3.pdf"
+    "baslik": "Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-4.pdf"
    },
    {
     "t": "2026-12-12",
-    "baslik": "Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
-    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-4.pdf"
+    "baslik": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-3.pdf"
    }
   ],
   "sepet": {
@@ -108054,7 +108142,7 @@
     "kaynak": "TTB Ara 2025 kararı (MLP 2025 notu)"
    }
   ],
-  "son_tarama": "2026-12-26"
+  "son_tarama": "2026-12-28"
  },
  "ges": {
   "surum": "483",
@@ -114849,7 +114937,7 @@
   }
  },
  "plastik": {
-  "son_deneme": "2026-12-26",
+  "son_deneme": "2026-12-28",
   "yollar": {
    "tohum": 4
   },
