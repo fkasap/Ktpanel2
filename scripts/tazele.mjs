@@ -5297,6 +5297,11 @@ async function toparlanmaUret(PXgelen) {
     _yontem: '§530 aşamalar: 1 baskı (kapitülasyon | dip daralması, tasfiye listesi göreli ≥0) · 2 oynaklık (RV20 ≤ 60g tepe ×0,75, CDS 2h ≤0) · 3 katılım (Zweig itkisi | %>50g ≤%20 → ≥%50). Sepet: likidite ≥%0,05 XKTUM, z(−3A)+z(beta), kalite z ≥ −0,25.',
     ...C, eksik_gun: eksikGun, geride_gun: gerideGun, onceki_asama: eski ? eski.asama : null, asama_degisim: degisti ? (eski.son + ' → ' + C.son) : (eski && eski.asama_degisim) || null, gecmis: gecmis.slice(-260) };
   await yaz(dosya, out); degisenler.push('toparlanma' + (degisti ? ' (AŞAMA ' + eski.asama + '→' + C.asama + ')' : ''));
+  /* §600 (28 Ara): FİYAT ARŞİVİ → fiyat-seri.json. Bu adımın zaten çektiği XKTUM üye serilerinden son 60 işlem günü (yeni istek YOK).
+     Panel tablolardaki hisse kodlarının yanına mini çizgi çizer (hisseMini). Düzeltilmiş kapanış (adjclose); 5 anlamlı hane. */
+  try { const G = takvim.slice(-60); const seriF = {}; kodL.forEach(k => { const m = new Map(PX[k].t.map((d, i) => [d, PX[k].c[i]])); const a = G.map(d => { const v = m.get(d); return (typeof v === 'number' && v > 0) ? +v.toPrecision(5) : null; }); if (a.filter(x => x != null).length >= 20) seriF[k] = a; });
+    if (Object.keys(seriF).length >= 100) { await yaz('fiyat-seri.json', { guncelleme: bugun, kaynak: 'Yahoo adjclose · XKTUM üyeleri (toparlanma adımının serileri)', gunler: G, seri: seriF }); raporlar.push('### Fiyat arşivi (§600) — ✓ ' + Object.keys(seriF).length + ' hisse × ' + G.length + ' gün · son ' + G[G.length - 1]); }
+    else raporlar.push('### Fiyat arşivi (§600) — ✗ kapsam yetersiz (' + Object.keys(seriF).length + ' hisse) — dosya yazılmadı'); } catch (e) { raporlar.push('### Fiyat arşivi (§600) — ✗ ' + String(e.message || e).slice(0, 80)); }
   const ad = ['düşüş sürüyor', 'baskı tükeniyor', 'oynaklık sakinleşiyor', 'dönüş teyitli'];
   raporlar.push('### Toparlanma monitörü (§530) — ✓ aşama ' + C.asama + ' (' + ad[C.asama] + ')' + (degisti ? ' · ⚑ DEĞİŞTİ (' + eski.asama + '→' + C.asama + ')' : '') + ' · son ' + C.son + ' · evren ' + C.evren +
     ' · %>50g ' + sG[1].deger + ' · 6a dip ' + C.asamalar[0].sinyaller[1].deger + '% · RV20 ' + C.asamalar[1].sinyaller[0].deger + '% · Zweig ' + sG[0].deger + ' · momentum riski ' + (C.momentum_riski.yuksek ? 'YÜKSEK' : 'normal') + ' · sepet ' + C.sepet.length +
