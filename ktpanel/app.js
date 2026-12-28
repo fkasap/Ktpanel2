@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261228d';
+const KTP_SURUM = '20261228e';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -9308,7 +9308,8 @@ async function boot(){
     ['Grafik katmanı 2', ()=>setTimeout(grafikInit2,4400)],   /* §588 */
     ['Görsel katman 3', ()=>setTimeout(grafikInit3,6200)],   /* §590 */
     ['Görsel katman 4', ()=>setTimeout(grafikInit4,7000)],   /* §597 */
-    ['Görsel katman 5', ()=>setTimeout(grafikInit5,8200)],   /* §598 */   /* §578 */
+    ['Görsel katman 5', ()=>setTimeout(grafikInit5,8200)],   /* §598 */
+    ['Görsel katman 6', ()=>setTimeout(grafikInit6,6800)],   /* §600 */   /* §578 */
     ['Taktik duruş modeli (kurallı)', ()=>setTimeout(taktikModel,4500)],
     /* §353 YARIŞ DURUMU (20 Ağu, canlı): boot PARALEL koşuyor (§310) ve
        takvimSatirlari (§245) elle satırları YENİDEN YAZIYOR. makroTakvimRender
@@ -15459,3 +15460,72 @@ function usEgriGrafik(S){
     '<div class="grfAlt"><b>Okuma:</b> '+kisa.ad+' → '+uzun.ad+' eğim '+(egim>=0?'+':'−')+Math.abs(egim)+' bp ('+(egim>40?'dik: piyasa uzun vadede daha yüksek faiz ve enflasyon primi istiyor':egim>=0?'yatay: büyüme ve faiz beklentisi dengede':'ters: piyasa ileride faiz indirimi, yani yavaşlama fiyatlıyor')+'). Uzun uç yükseldikçe küresel iskonto oranı artar; uzun vadeli hisse ve EM varlıkları baskılanır.</div></div>';
 }
 function grafikInit5(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(satirMini); const cz=()=>{ d(faktorCubuk); d(sektorEndeks); }; cz(); setInterval(cz,12000); }
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   §600 (28 Ara 2026) — a) HİSSE MİNİ ÇİZGİ: tablolarda hisse kodunun yanına 60 iş günlük fiyat çizgisi. Kaynak fiyat-seri.json (Actions;
+        toparlanma adımının zaten çektiği Yahoo serilerinden yazılır — yeni istek yok). Dosya yoksa hiçbir şey çizilmez.
+   b) ARAMA (Cmd/Ctrl+K ya da "/"): kart başlığı, sekme ve hisse kodu ara; seçince ilgili sekme + alt sekme açılır, kart öne gelir ve yanıp söner.
+   SÖKME: init listesinden 'Görsel katman 6' satırı. */
+(function(){ try{ const st=document.createElement('style'); st.textContent=
+  'svg.mini3{width:46px;height:13px;vertical-align:-2px;margin-left:6px}'+
+  '#araKat{position:fixed;inset:0;z-index:9998;background:rgba(10,20,16,.45);display:none;align-items:flex-start;justify-content:center;padding-top:11vh}'+
+  '#araKutu{width:min(620px,92vw);background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden}'+
+  '#araGir{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--line);padding:14px 16px;font-size:15px;background:transparent;color:var(--text);outline:none;font-family:inherit}'+
+  '#araList{max-height:56vh;overflow-y:auto}#araList div{padding:8px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--text)}'+
+  '#araList div small{color:var(--muted);font-size:10px;white-space:nowrap}#araList div.sec{background:var(--line)}#araAlt{padding:7px 16px;font-size:10px;color:var(--muted);border-top:1px solid var(--line)}'+
+  '@keyframes araYan{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 3px var(--mm2)}}.araYan{animation:araYan 1.1s ease 2}'+
+  '#araDug{margin-top:4px}';
+  document.head.appendChild(st); }catch(e){} })();
+
+/* ── a · HİSSE MİNİ ÇİZGİ ── */
+let _HSERI=null;
+async function hisseMini(){
+  if(!_HSERI){ try{ const j=await (await fetch('/fiyat-seri.json',{signal:AbortSignal.timeout(30000)})).json(); if(!j||!j.seri) return; _HSERI=j; }catch(e){ return; } }
+  const S=_HSERI.seri, n=(_HSERI.gunler||[]).length;
+  const ciz=()=>{ document.querySelectorAll('table').forEach(tb=>{ if(tb.offsetParent===null||tb.classList.contains('kisi')) return; const R=tb.rows; if(R.length<2||R.length>420) return;
+      for(const tr of R){ if(tr.dataset.m3) continue; let hedef=null; for(const td of tr.cells){ if(td.tagName!=='TD') continue; const adaylar=[td].concat([...td.querySelectorAll('b,a,span,strong')]);
+            for(const e of adaylar){ if(e.children.length) continue; const k=(e.textContent||'').trim(); if(/^[A-Z]{4,5}$/.test(k)&&S[k]){ hedef=[e,k]; break; } } if(hedef) break; }
+        tr.dataset.m3='1'; if(!hedef) continue; const [e,k]=hedef; const v=S[k].filter(x=>x!=null&&x>0); if(v.length<15) continue;
+        const mn=Math.min.apply(null,v), mx=Math.max.apply(null,v), ar=(mx-mn)||1, pts=v.map((y,i)=>(1+i*44/(v.length-1)).toFixed(1)+','+(12-(y-mn)/ar*11).toFixed(1)).join(' '), dg=(v[v.length-1]/v[0]-1)*100;
+        e.insertAdjacentHTML('afterend','<svg class="mini3" viewBox="0 0 46 13"><title>'+k+': son '+v.length+' iş günü '+(dg>=0?'+':'−')+'%'+trN(Math.abs(dg),1)+' (temettü/bölünme düzeltilmiş)</title><polyline fill="none" style="stroke:'+(dg>=0?'var(--up)':'var(--down)')+'" stroke-width="1.4" stroke-linejoin="round" points="'+pts+'"/></svg>'); } }); };
+  let bek=null; const tetik=()=>{ clearTimeout(bek); bek=setTimeout(()=>{ try{ ciz(); }catch(e){} },1100); };
+  tetik(); new MutationObserver(tetik).observe(document.body,{childList:true,subtree:true}); document.addEventListener('click',tetik,true);
+}
+/* ── b · ARAMA ── */
+function aramaKur(){
+  if(document.getElementById('araKat')) return;
+  const kat=document.createElement('div'); kat.id='araKat'; kat.innerHTML='<div id="araKutu"><input id="araGir" type="text" placeholder="Kart, sekme ya da hisse kodu ara…  (örn. npl, sukuk, rezerv, THYAO)" autocomplete="off" spellcheck="false"><div id="araList"></div><div id="araAlt">↑ ↓ gez · Enter git · Esc kapat · kısayol: ⌘K / Ctrl+K ya da /</div></div>'; document.body.appendChild(kat);
+  const gir=kat.querySelector('#araGir'), list=kat.querySelector('#araList'); let D=[], secili=0, sonuc=[];
+  const duz=s=>String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  /* eş anlam: kart başlığında geçmeyen ama aranacak sözcükler */
+  const ES={npl:'takip',temerrut:'takip',batik:'takip',enflasyon:'tufe',ufe:'yi ufe',ppk:'fonlama',tcmb:'fonlama',swap:'rezerv',tahvil:'getiri',dibs:'getiri',kira:'sukuk',halka:'arz',temettu:'temettu',bilanco:'bilanco',petrol:'emtia',altin:'emtia',risk:'stres'};
+  const sekmeAd=id=>{ const b=document.querySelector('button[data-tab="'+id+'"]'); return b?b.textContent.replace(/\s+/g,' ').trim():''; };
+  const altAd=id=>{ const b=document.querySelector('button.subtab-btn[data-subtab="'+id+'"]'); return b?b.textContent.replace(/\s+/g,' ').trim():''; };
+  const dizin=()=>{ D=[]; document.querySelectorAll('.tab[id]').forEach(tab=>{ const ta=sekmeAd(tab.id); if(!ta) return; D.push({ad:ta,yol:'sekme',el:tab,tab:tab.id,alt:null,ara:duz(ta)});
+      tab.querySelectorAll('.subtab-panel[id]').forEach(p=>{ const a=altAd(p.id); if(a) D.push({ad:a,yol:ta,el:p,tab:tab.id,alt:p.id,ara:duz(a+' '+ta)}); });
+      tab.querySelectorAll('h2').forEach(h=>{ const ad=(h.childNodes[0]&&h.childNodes[0].textContent||h.textContent).replace(/\s+/g,' ').replace(/^\d+\s+/,'').trim(); if(ad.length<4) return; const p=h.closest('.subtab-panel'); const a=p?altAd(p.id):''; D.push({ad:ad.slice(0,70),yol:ta+(a?' › '+a:'')+' · bölüm',el:h,tab:tab.id,alt:p?p.id:null,ara:duz(ad+' '+ta+' '+a)}); });
+      tab.querySelectorAll('.card').forEach(c=>{ const l=c.querySelector('.lbl'); let ad=(l?l.childNodes[0]&&l.childNodes[0].textContent||l.textContent:'').replace(/\s+/g,' ').trim(); if(!ad){ const h=c.querySelector('h2,h3,b'); ad=h?h.textContent.replace(/\s+/g,' ').trim():''; } if(!ad||ad.length<3) return;
+        const p=c.closest('.subtab-panel'); const a=p?altAd(p.id):''; D.push({ad:ad.slice(0,70),yol:ta+(a?' › '+a:''),el:c,tab:tab.id,alt:p?p.id:null,ara:duz(ad+' '+ta+' '+a+' '+((l?l.textContent:'')||'').slice(0,120))}); }); }); };
+  const hisse=q=>{ const k=q.toUpperCase().replace(/[^A-Z]/g,''); if(k.length<3) return []; const out=[]; const gor=new Set();
+    document.querySelectorAll('.tab[id] td, .tab[id] td b').forEach(e=>{ if(out.length>=6||e.children.length) return; const t=(e.textContent||'').trim(); if(t!==k&&!(t.startsWith(k)&&/^[A-Z]{4,5}$/.test(t))) return; const tab=e.closest('.tab'); const p=e.closest('.subtab-panel'); const c=e.closest('.card')||e.closest('table'); const an=tab.id+'|'+(p?p.id:'')+'|'+t+'|'+((c&&c.querySelector&&c.querySelector('.lbl'))?c.querySelector('.lbl').textContent.slice(0,30):''); if(gor.has(an)) return; gor.add(an);
+      out.push({ad:t+' — '+(((c&&c.querySelector&&c.querySelector('.lbl'))?c.querySelector('.lbl').textContent:'tablo').replace(/\s+/g,' ').trim().slice(0,46)),yol:sekmeAd(tab.id)+(p?' › '+altAd(p.id):''),el:e.closest('tr')||e,tab:tab.id,alt:p?p.id:null}); }); return out; };
+  const ciz=()=>{ const q=duz(gir.value); const P=q.split(' ').filter(Boolean);
+    sonuc=!P.length? D.filter(x=>x.yol==='sekme').slice(0,12) : D.map(x=>{ let s=0; for(const p of P){ let i=x.ara.indexOf(p); if(i<0&&ES[p]) i=x.ara.indexOf(ES[p]); if(i<0) return null; s+=(i===0?0:1)+(duz(x.ad).indexOf(p)<0?3:0); } return [s+(x.yol==='sekme'?-1:0),x]; }).filter(Boolean).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    if(P.length&&/^[a-z]{3,5}$/.test(q)) sonuc=hisse(q).concat(sonuc).slice(0,12);
+    secili=Math.min(secili,Math.max(0,sonuc.length-1));
+    list.innerHTML=sonuc.length? sonuc.map((x,i)=>'<div data-i="'+i+'" class="'+(i===secili?'sec':'')+'"><span>'+esc(x.ad)+'</span><small>'+esc(x.yol)+'</small></div>').join('') : '<div style="color:var(--muted);cursor:default">Eşleşme yok</div>'; };
+  const kapat=()=>{ kat.style.display='none'; };
+  const git=x=>{ if(!x) return; kapat(); const ana=document.querySelector('nav.tabs:not(#pySubnav) button[data-tab="'+x.tab+'"]');
+    if(ana) ana.click(); else { const e=document.querySelector('nav.tabs:not(#pySubnav) button[data-tab="t11"]'); if(e) e.click(); const s=document.querySelector('#pySubnav button[data-tab="'+x.tab+'"]'); if(s) setTimeout(()=>s.click(),60); }
+    setTimeout(()=>{ if(x.alt){ const b=document.querySelector('button.subtab-btn[data-subtab="'+x.alt+'"]'); if(b) b.click(); }
+      setTimeout(()=>{ const e=x.el; if(!e||!e.scrollIntoView) return; let d=e.closest('details'); while(d){ d.open=true; d=d.parentElement&&d.parentElement.closest('details'); } e.scrollIntoView({block:'start',behavior:'smooth'}); setTimeout(()=>window.scrollBy(0,-96),450); e.classList.remove('araYan'); void e.offsetWidth; e.classList.add('araYan'); setTimeout(()=>e.classList.remove('araYan'),2600); },220); },160); };
+  const ac=()=>{ dizin(); kat.style.display='flex'; gir.value=''; secili=0; ciz(); setTimeout(()=>gir.focus(),30); };
+  gir.addEventListener('input',()=>{ secili=0; ciz(); });
+  gir.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'){ secili=Math.min(sonuc.length-1,secili+1); ciz(); e.preventDefault(); } else if(e.key==='ArrowUp'){ secili=Math.max(0,secili-1); ciz(); e.preventDefault(); } else if(e.key==='Enter'){ git(sonuc[secili]); } else if(e.key==='Escape'){ kapat(); } const s=list.querySelector('.sec'); if(s&&s.scrollIntoView) s.scrollIntoView({block:'nearest'}); });
+  list.addEventListener('click',e=>{ const d=e.target.closest('div[data-i]'); if(d) git(sonuc[+d.dataset.i]); });
+  kat.addEventListener('mousedown',e=>{ if(e.target===kat) kapat(); });
+  document.addEventListener('keydown',e=>{ const yaz=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')||(e.target&&e.target.isContentEditable);
+    if((e.key==='k'||e.key==='K')&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); kat.style.display==='flex'?kapat():ac(); } else if(e.key==='/'&&!yaz&&kat.style.display!=='flex'){ e.preventDefault(); ac(); } });
+  const t=document.getElementById('sunumDug')||document.getElementById('temaBtn'); if(t&&!document.getElementById('araDug')){ const b=document.createElement('button'); b.id='araDug'; b.className='dtrig'; b.textContent='⌕ Ara'; b.title='Kart, sekme ya da hisse ara (⌘K / Ctrl+K)'; b.addEventListener('click',ac); t.insertAdjacentElement('afterend',b); }
+}
+function grafikInit6(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(aramaKur); d(hisseMini); }

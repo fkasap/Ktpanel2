@@ -16346,3 +16346,12 @@ Sürüm 20261228c.
 ## §599 — 28 Ara 2026 · sektör aktif ağırlık metni taşması
 Canlı kontrol (20261228c): Portföy'de sayfa 19 px yatay taşıyordu — §598'in .bk hücresine yazdığı 'endeks %29 · −2 pp' 97 px, sütun 52 px.
 Hücrede yalnız aktif ağırlık (pp) kaldı; endeks ağırlığı ipucunda ve dikey çizgide. Sürüm 20261228d.
+
+## §600 — 28 Ara 2026 · fiyat arşivi + hisse mini çizgi + arama
+1) tazele.mjs toparlanmaUret: XKTUM üye serilerinden son 60 işlem günü → ktpanel/fiyat-seri.json (yeni Yahoo isteği yok; aynı PX). Rapor satırı: "Fiyat arşivi (§600)".
+2) app.js hisseMini: görünür tablolarda satır başına ilk hisse kodunun yanına 60 günlük çizgi (yeşil = dönem artıda, kırmızı = ekside). Dosya yoksa çizmez.
+3) app.js aramaKur: ⌘K / Ctrl+K / "/" ya da başlıktaki "⌕ Ara". Dizin açılışta DOM'dan kurulur: sekmeler, alt sekmeler, bölüm başlıkları (h2), kart etiketleri;
+   3-5 harfli sorguda tablo hücrelerindeki hisse kodları da aranır. Eş anlam tablosu (npl→takip, ppk→fonlama …). Seçince sekme + alt sekme açılır, kart yanıp söner.
+   SINIR: yalnız o an DOM'da olan kartlar bulunur; ilk ziyarette çizilen kartlar sekmesi bir kez açıldıktan sonra dizine girer.
+Yerel test (Playwright): npl → Makro › Bankacılık; sukuk taktik → Fix Income › Değerleme; faktör kimliği → Portföy; hata 0. Mini çizgi sentetik dosyayla denendi.
+Sürüm 20261228e.
