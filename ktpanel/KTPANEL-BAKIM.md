@@ -16321,3 +16321,16 @@ EIA: §594 adımı çalıştı ama kaynak GitHub'dan da HTTP 403 döndü (rapor:
 tazele.yml: EIA_KEY env satırı eklendi. KULLANICI ADIMI: eia.gov/opendata → Register (ücretsiz, e-postayla gelir) → repo Settings → Secrets → Actions → EIA_KEY.
 API yanıt biçimi belgeden (response.data[].period/value); gerçek anahtarla ilk koşuda doğrulanacak.
 Açık kalanlar: Enflasyon Patikası devri · Makroihtiyati Ebu yorumu 63 gün · Alpha Vantage kotası · toparlanma monitörü 1 gün geride.
+
+## §596 — 28 Ara 2026 · EIA API 403 tanısı
+Anahtar eklendi, adım API'yi denedi ama üç seride 'API HTTP 403' (28 Ara 11:24 koşusu). Neden gövdede yazar, rapora alınmıyordu.
+tazele.mjs: anahtar trim + tırnak temizliği (yapıştırmada satır sonu olasılığı); hata gövdesindeki kod ve anahtar UZUNLUĞU rapora yazılır (değer yazılmaz).
+evds2.js ecbModu: süre sınırı 36 → 25 sn, istek başı 12 → 8 sn (28 Ara bekçi: 'evds2 · ECB' yine zaman aşımı; 0K/1U).
+
+## §597 — 28 Ara 2026 · GÖRSEL KATMAN 4. grup
+a) veriCubugu: tüm tablolarda td.num.up/down hücrelerine oransal arka plan çubuğu (ölçek: aynı tablo-sütunun %95'lik mutlak değeri).
+   Görünür tablolar, 0,9 sn gecikmeli; MutationObserver + tıklama. Yerelde 124 hücre işlendi.
+b) kureselIsi (#kureselIsiKart, Piyasa): 8 grup × 4 vade ısı tablosu; kaynak /api/market (gün/hafta/ay/3 ay alanları zaten yanıtta).
+c) emtiaCubuk (#emtiaGrafikKart, Emtia): 1 aylık getiri sıralı çubuklar, renk = grup (enerji/metal/tarım).
+NOT: /api/market'te xktum bilerek XU100.IS vekili (market.js ~772; Yahoo'da XKTUM serisi yok). Isı tablosuna yalnız BIST 100 satırı kondu.
+Yerel test: Playwright, canlıdan alınan değerlerle; sayfa hatası 0. Sürüm 20261228b.

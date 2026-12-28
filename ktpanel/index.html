@@ -336,6 +336,10 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
   <div class="lbl">SEKTÖR ISI HARİTASI <span class="thin">(BIST Katılım Tüm · alan = ağırlık · renk = günlük değişim)</span> <span class="tag" id="isiTag">—</span></div>
   <div id="isiBody" class="thin" style="font-size:11px;margin-top:6px">yükleniyor…</div>
 </div>
+<div class="card" style="margin-top:10px" id="kureselIsiKart"><!-- §597 -->
+  <div class="lbl">KÜRESEL ISI TABLOSU <span class="thin">(varlık × vade · getiri %)</span> <span class="tag" id="kureselIsiTag">—</span></div>
+  <div id="kureselIsiBody" class="thin" style="font-size:11px;margin-top:6px">yükleniyor…</div>
+</div>
 <div class="card" style="margin-top:10px">
   <div class="lbl">RİSK İŞTAHI BAROMETRESİ <span class="tag snap">CANLI</span></div>
   <div id="riskBaroSkor" style="margin:6px 0 10px">—</div>
@@ -1717,6 +1721,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 <div class="tab" id="t15"><h2>Emtia</h2>
 <div id="emtiaOzet" style="display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:8px;margin-bottom:6px"></div>
 <div id="emtiaOzetNot" class="sub" style="font-size:10px;margin-bottom:12px"></div>
+<div class="card" id="emtiaGrafikKart" style="margin-bottom:10px"><!-- §597 --><div class="lbl">EMTİA — 1 AYLIK GETİRİ SIRALAMASI</div><div id="emtiaGrafik"></div></div>
 <div id="emtiaBody"><div class="sub">yükleniyor…</div></div>
 <!-- §547b: bu not t15 DIŞINDA duruyordu (her sekmenin altında görünüyor, Ebu bölüm notu sanıp emtia listesiyle yeniden yazıyordu — "RSI/MACD" saçması). Sekmenin içine alındı, ders metni olduğu için Ebu dışı. -->
 <div class="note" style="margin-top:12px" data-ebu="hayir"><b>Fon yöneticisi için okuma:</b> Emtialar üç kanaldan portföyü etkiler. <b>Enflasyon kanalı</b> — enerji ve tarım fiyatları TÜFE'ye doğrudan geçer; petrol yükselişi TCMB'nin dezenflasyon patikasını zorlar (kritik takvimde İran/enerji şoku notu). <b>Kur kanalı</b> — Türkiye net enerji ithalatçısı; Brent yükselişi cari açığı ve TL üzerindeki baskıyı artırır. <b>Sektör kanalı</b> — altın kuyumcu/perakende (kart harcamasında korunma kalemi), bakır/çelik inşaat ve sanayi, tahıl gıda üreticileri için girdi. Değerler canlı vadeli sözleşme (futures) fiyatlarıdır; renkler günün yönünü gösterir. Kaynak: Yahoo Finance, 15 dk gecikmeli olabilir.</div>
@@ -2097,7 +2102,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261228a"></script>
+<script src="/app.js?v=20261228b"></script>
 <script src="/ajan.js?v=20261027c"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden

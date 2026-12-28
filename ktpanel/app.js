@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261228a';
+const KTP_SURUM = '20261228b';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -9305,7 +9305,8 @@ async function boot(){
     ['Stres termometresi', ()=>setTimeout(stresInit,5200)],
     ['Grafik katmanı', ()=>setTimeout(grafikInit,3600)],   /* §587 */
     ['Grafik katmanı 2', ()=>setTimeout(grafikInit2,4400)],   /* §588 */
-    ['Görsel katman 3', ()=>setTimeout(grafikInit3,6200)],   /* §590 */   /* §578 */
+    ['Görsel katman 3', ()=>setTimeout(grafikInit3,6200)],   /* §590 */
+    ['Görsel katman 4', ()=>setTimeout(grafikInit4,7000)],   /* §597 */   /* §578 */
     ['Taktik duruş modeli (kurallı)', ()=>setTimeout(taktikModel,4500)],
     /* §353 YARIŞ DURUMU (20 Ağu, canlı): boot PARALEL koşuyor (§310) ve
        takvimSatirlari (§245) elle satırları YENİDEN YAZIYOR. makroTakvimRender
@@ -15323,3 +15324,79 @@ function grafikInit3(){
   d(()=>{ const cz=()=>{ d(alokGrafik); d(selaleGrafik); }; cz(); setInterval(cz,15000); [4000,9000].forEach(ms=>setTimeout(cz,ms)); });
   d(()=>{ if(window.STRES_SON&&window.STRES_SON.G) tabNokta(window.STRES_SON.G); });
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   §597 (28 Ara 2026) GÖRSEL KATMAN · 4. grup — kullanıcı: "daha görsellik dolu panel istiyorum".
+     a) veriCubugu — TÜM tablolarda yüzde/değişim hücrelerinin arkasına oransal çubuk (yeşil artı, kırmızı eksi). Tek süsleyici, onlarca tablo.
+        Kural: yalnız `td.num.up / td.num.down` hücreleri; ölçek aynı tablonun aynı sütunundaki en büyük mutlak değerdir (sütunlar arası kıyas yapılmaz).
+     b) kureselIsi — Piyasa: 40'a yakın varlık × dört vade (gün · hafta · ay · 3 ay) ısı tablosu. Kaynak /api/market (yeni veri çekilmez, aynı yanıt).
+     c) emtiaCubuk — Emtia: 1 aylık getiriye göre sıralı çubuklar (aynı yanıt).
+   SÖKME: init listesinden 'Görsel katman 4' satırı silinir. Tek tek: grafikInit4 içindeki satır. #kureselIsiKart / #emtiaGrafikKart boş kalır. */
+(function(){ try{ const st=document.createElement('style'); st.textContent=
+  'td.vc{background-repeat:no-repeat;background-position:right center}'+
+  '.kisi{width:100%;border-collapse:separate;border-spacing:2px;font-size:10.5px}.kisi th{font-size:8.5px;letter-spacing:.6px;color:var(--muted);font-weight:700;text-align:center;padding:2px 4px;border:0}'+
+  '.kisi td{border:0;padding:3px 6px;border-radius:3px;text-align:center;font-family:var(--mono,inherit);white-space:nowrap}.kisi td.a{text-align:left;font-family:var(--sans,inherit);color:var(--text);font-weight:600;padding-left:2px}'+
+  '.kisi tr.g td{font-size:8.5px;letter-spacing:.8px;color:var(--muted);font-weight:700;text-align:left;padding:7px 2px 1px;font-family:var(--sans,inherit)}'+
+  '.kisiIki{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 18px}';
+  document.head.appendChild(st); }catch(e){} })();
+
+/* ── a · VERİ ÇUBUĞU ── */
+function veriCubugu(){
+  const say=t=>{ const m=String(t).replace(/−/g,'-').replace(/\s/g,'').match(/^[+\-]?%?(\d{1,6}(?:[.,]\d+)?)%?(?:bp|x|p)?$/); return m?parseFloat(m[1].replace(',','.')):NaN; };
+  const isle=()=>{ document.querySelectorAll('table').forEach(tb=>{ if(tb.offsetParent===null||tb.classList.contains('kisi')||tb.classList.contains('cal')) return;
+      const H=tb.querySelectorAll('td.num.up,td.num.down'); if(H.length<3||H.length>1600) return;
+      const imza=H.length+'|'+(H[0].textContent||'')+'|'+(H[H.length-1].textContent||''); if(tb.dataset.vc===imza) return; tb.dataset.vc=imza;
+      const S={}; H.forEach(td=>{ const v=say(td.textContent); if(!isFinite(v)) return; const i=td.cellIndex; (S[i]=S[i]||[]).push([td,v]); });
+      Object.keys(S).forEach(i=>{ const L=S[i]; if(L.length<3) return; const srt=L.map(x=>x[1]).sort((a,b)=>a-b), mx=srt[Math.min(srt.length-1,Math.floor(srt.length*0.95))]||srt[srt.length-1]; if(!(mx>0)) return;   /* %95'lik: tek uç değer sütunu ezmesin */
+        L.forEach(([td,v])=>{ const w=Math.max(4,Math.min(100,v/mx*100)).toFixed(0), up=td.classList.contains('up'); td.classList.add('vc');
+          td.style.backgroundImage='linear-gradient(to left,'+(up?'rgba(15,162,107,.20)':'rgba(222,75,94,.20)')+' '+w+'%,transparent '+w+'%)'; }); }); }); };
+  let bek=null; const tetik=()=>{ clearTimeout(bek); bek=setTimeout(()=>{ try{ isle(); }catch(e){} },900); };
+  tetik(); new MutationObserver(tetik).observe(document.body,{childList:true,subtree:true}); document.addEventListener('click',tetik,true);
+}
+/* ── b · KÜRESEL ISI TABLOSU ── */
+const KISI_GRUP=[
+  ['TÜRKİYE',[['xu100','BIST 100']]],   /* xktum yazılmaz: market.js'te bilerek XU100.IS'e yönlendirilmiş vekil (Yahoo'da XKTUM serisi yok) — aynı satırı iki kez göstermek yanıltır */
+  ['ABD',[['sp500','S&P 500'],['nasdaq','Nasdaq'],['dow','Dow Jones'],['russell','Russell 2000']]],
+  ['AVRUPA',[['eustoxx','Euro Stoxx 50'],['dax','DAX'],['ftse','FTSE 100'],['cac','CAC 40'],['ftsemib','FTSE MIB'],['ibex','IBEX 35']]],
+  ['ASYA',[['nikkei','Nikkei 225'],['kospi','KOSPI'],['hangseng','Hang Seng'],['shanghai','Şanghay'],['taiwan','Tayvan'],['nifty','Nifty 50'],['asx','ASX 200']]],
+  ['RİSK · KUR',[['vix','VIX'],['dxy','Dolar endeksi']]],
+  ['ENERJİ',[['brent','Brent'],['wti','WTI'],['dogalgaz','Doğal gaz'],['benzin','Benzin'],['isilyag','Isıtma yağı']]],
+  ['METAL',[['altin','Altın'],['gumus','Gümüş'],['platin','Platin'],['paladyum','Paladyum'],['bakir','Bakır']]],
+  ['TARIM',[['bugday','Buğday'],['misir','Mısır'],['soya','Soya'],['seker','Şeker'],['kahve','Kahve'],['pamuk','Pamuk'],['kakao','Kakao']]]
+];
+let _MKYANIT=null, _MKZAMAN=0;
+async function mkYanit(){ if(_MKYANIT&&Date.now()-_MKZAMAN<240000) return _MKYANIT; const j=await (await fetch('/api/market',{signal:AbortSignal.timeout(45000)})).json(); if(j&&j.data){ _MKYANIT=j; _MKZAMAN=Date.now(); } return j; }
+function isiRenk(v,olcek){
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(), hex=h=>{ h=h.replace('#',''); return [0,2,4].map(i=>parseInt(h.substr(i,2),16)); };
+  const N=hex(css('--isiN')||'#E2EBE6'), U=hex(css('--isiU')||'#0FA26B'), D=hex(css('--isiD')||'#DE4B5E');
+  if(v==null||!isFinite(v)) return {f:'transparent',ink:'var(--muted)'};
+  const t=Math.max(-1,Math.min(1,v/olcek)), a=Math.pow(Math.abs(t),0.8), P=t>=0?U:D, c=N.map((n,i)=>Math.round(n+(P[i]-n)*a)), lum=0.299*c[0]+0.587*c[1]+0.114*c[2];
+  return {f:'rgb('+c.join(',')+')',ink:lum<150?'#fff':'#152720'};
+}
+async function kureselIsi(){
+  const el=document.getElementById('kureselIsiBody'); if(!el) return; let j; try{ j=await mkYanit(); }catch(e){ return; } const d=(j&&j.data)||{}; if(Object.keys(d).length<10) return;
+  const K=[['chg','GÜN',3],['h1','HAFTA',6],['a1','AY',12],['q3','3 AY',25]];
+  const yuz=v=>v==null||!isFinite(v)?'—':(v>=0?'+':'−')+trN(Math.abs(v),1);
+  const tablo=G=>'<table class="kisi"><thead><tr><th></th>'+K.map(k=>'<th>'+k[1]+'</th>').join('')+'</tr></thead><tbody>'+G.map(([ad,L])=>{ const sat=L.filter(([k])=>d[k]&&K.some(q=>d[k][q[0]]!=null&&isFinite(d[k][q[0]]))); if(!sat.length) return '';
+      return '<tr class="g"><td colspan="5">'+ad+'</td></tr>'+sat.map(([k,isim])=>'<tr><td class="a">'+isim+'</td>'+K.map(q=>{ const v=d[k][q[0]], c=isiRenk((v!=null&&isFinite(v))?(k==='vix'?-v:v):null,k==='vix'?q[2]*5:q[2]); return '<td style="background:'+c.f+';color:'+c.ink+'" title="'+esc(isim+' · '+q[1].toLocaleLowerCase('tr')+': '+yuz(v)+'%')+'">'+yuz(v)+'</td>'; }).join('')+'</tr>').join(''); }).join('')+'</tbody></table>';
+  /* okuma: her vadede artıda olan pay (VIX ve dolar hariç — onlar ters okunur) */
+  const hep=[]; KISI_GRUP.forEach(([g,L])=>{ if(g==='RİSK · KUR') return; L.forEach(([k])=>{ if(d[k]) hep.push(d[k]); }); });
+  const pay=f=>{ const A=hep.filter(x=>x[f]!=null&&isFinite(x[f])); return A.length?Math.round(A.filter(x=>x[f]>0).length/A.length*100):null; };
+  if(document.getElementById('kureselIsiTag')) document.getElementById('kureselIsiTag').textContent=(j.tarih||'')+' · '+hep.length+' varlık';
+  el.className=''; el.innerHTML='<div class="grfLej"><span>Hücre rengi = getiri (%)</span><span style="display:inline-flex;align-items:center;gap:4px">eksi<span style="display:inline-block;width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--isiD),var(--isiN),var(--isiU))"></span>artı</span><span>her sütunun ölçeği ayrı (gün ±3 · hafta ±6 · ay ±12 · 3 ay ±25) · VIX ters renklenir</span></div>'+
+    '<div class="kisiIki"><div>'+tablo(KISI_GRUP.slice(0,4))+'</div><div>'+tablo(KISI_GRUP.slice(4))+'</div></div>'+
+    '<div class="grfAlt" style="margin-top:6px"><b>Okuma:</b> artıda olan varlık payı — gün %'+pay('chg')+' · hafta %'+pay('h1')+' · ay %'+pay('a1')+' · 3 ay %'+pay('q3')+'. Soldan sağa renk yeşilden kırmızıya dönüyorsa toparlanma yeni, eski kayıp henüz kapanmamış demektir; tersi (sağ yeşil, sol kırmızı) trendin yorulduğunu gösterir. Satırları bölgeler arası oku: ayrışan bölge alokasyon fikridir.</div>';
+}
+/* ── c · EMTİA 1 AYLIK GETİRİ ÇUBUKLARI ── */
+async function emtiaCubuk(){
+  const el=document.getElementById('emtiaGrafik'); if(!el) return; let j; try{ j=await mkYanit(); }catch(e){ return; } const d=(j&&j.data)||{};
+  const L=[]; KISI_GRUP.slice(5).forEach(([g,S])=>S.forEach(([k,ad])=>{ if(d[k]&&d[k].a1!=null&&isFinite(d[k].a1)) L.push({ad,g,v:d[k].a1,q:d[k].q3==null?NaN:d[k].q3});   /* null ≠ 0: isFinite(null) true döner */ })); if(L.length<5) return;
+  L.sort((a,b)=>b.v-a.v); const mx=Math.max.apply(null,L.map(x=>Math.abs(x.v)))||1, RK={'ENERJİ':'var(--g2)','METAL':'var(--g4)','TARIM':'var(--g3)'};
+  el.className='grf'; el.innerHTML='<div class="grfLej">'+Object.keys(RK).map(g=>'<span><i style="background:'+RK[g]+'"></i>'+g.charAt(0)+g.slice(1).toLocaleLowerCase('tr')+'</span>').join('')+'<span>çubuk = 1 aylık getiri (%) · sıfır ortada</span></div>'+
+    '<div class="strG" style="grid-template-columns:96px 1fr 120px;gap:4px 10px">'+L.map(x=>{ const w=(Math.abs(x.v)/mx*50).toFixed(1);
+      return '<div class="ad" style="font-weight:500">'+x.ad+'</div><div style="position:relative;height:12px" title="'+esc(x.ad+': 1 ay '+(x.v>=0?'+':'−')+'%'+trN(Math.abs(x.v),1)+(isFinite(x.q)?' · 3 ay '+(x.q>=0?'+':'−')+'%'+trN(Math.abs(x.q),1):''))+'"><div style="position:absolute;left:50%;top:-2px;width:1px;height:16px;background:var(--line2)"></div>'+
+        '<div style="position:absolute;'+(x.v>=0?'left:50%':'right:50%')+';top:0;width:'+w+'%;height:12px;border-radius:3px;background:'+RK[x.g]+'"></div></div>'+
+        '<div class="dg">'+(x.v>=0?'+':'−')+'%'+trN(Math.abs(x.v),1)+(isFinite(x.q)?'<small>3A '+(x.q>=0?'+':'−')+'%'+trN(Math.abs(x.q),0)+'</small>':'')+'</div>'; }).join('')+'</div>'+
+    '<div class="grfAlt" style="margin-top:6px"><b>Okuma:</b> '+L.filter(x=>x.v>0).length+'/'+L.length+' emtia son bir ayda artıda; en güçlü '+L[0].ad+', en zayıf '+L[L.length-1].ad+'. Enerji ekside, metaller artıda ise tablo "enflasyon baskısı azalıyor, büyüme beklentisi sürüyor" der; ikisi birlikte düşüyorsa talep korkusu fiyatlanıyordur.</div>';
+}
+function grafikInit4(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(veriCubugu); d(kureselIsi); d(emtiaCubuk); setInterval(()=>{ d(kureselIsi); d(emtiaCubuk); },300000); }
