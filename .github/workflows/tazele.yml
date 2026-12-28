@@ -158,6 +158,9 @@ jobs:
           # Tanımsızsa EVDS katmanı ⏭ atlanır (TÜFE gıda/giyim, çimento ÜFE, AOFM/TLREF, KFE serileri boş kalır).
           EVDS_KEY: ${{ secrets.EVDS_KEY }}
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+          # §595: EIA açık veri anahtarı (ücretsiz) — eia.gov/opendata → Register; Settings → Secrets → Actions → EIA_KEY.
+          # Yoksa EIA adımı anahtarsız sayfayı dener (GitHub'dan HTTP 403 dönüyor) ve eia.json oluşmaz; başka adımı etkilemez.
+          EIA_KEY: ${{ secrets.EIA_KEY }}
           # §466: EPİAŞ Şeffaflık kimliği (kayit.epias.com.tr e-posta + şifre). Script ilk DOLU çifti kullanır;
           # hangi adı bulduğunu raporda yazar (değeri asla). Secret'ı farklı adla girdiysen buradaki
           # eşlemeye o adı ekle — tanımsız secret boş string gelir, zarar vermez.
