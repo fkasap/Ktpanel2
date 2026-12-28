@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229b';
+const KTP_SURUM = '20261229c';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -2218,7 +2218,7 @@ async function stresInit(){
   if(!G.length){ el.innerHTML='<span class="thin">Göstergeler alınamadı.</span>'; if($('stresTag')) $('stresTag').textContent='veri yok'; return; }
   const nS=G.filter(x=>x.durum===2).length, nG=G.filter(x=>x.durum===1).length;
   /* §584: tek gösterge STRES'teyse bileşik en az GERGİN — 8 Ara'da TLREF politika +299 bp (üst bant) iken kart 'NORMAL · 1 stres · 2 gergin' diyordu */
-  const duzey=nS>=3?2:(nS>=1||nS+nG>=4)?1:0; const AD=['NORMAL','GERGİN','STRES'], RK=['var(--up)','#E8933B','var(--down)'];
+  const duzey=nS>=3?2:(nS>=1||nS+nG>=4)?1:0; const AD=['NORMAL','GERGİN','STRES'], RK=['var(--up)','var(--uyari)','var(--down)'];
   try{ window.KTP_STRES={duzey, ad:AD[duzey], g:G.map(x=>({ad:x.ad,durum:x.durum,deger:x.deger,esik:x.esik,tarih:x.tarih||null}))}; }catch(e){}   /* §605: bekçinin eşik alarmı buradan okur (scripts/saglik.mjs) */
   if($('stresTag')){ $('stresTag').textContent=AD[duzey]+' · '+nS+' stres · '+nG+' gergin · '+G.length+' gösterge'; $('stresTag').style.cssText='color:'+RK[duzey]+';background:transparent;border:1px solid '+RK[duzey]; }
   const cip=d=>'<span style="display:inline-block;min-width:54px;text-align:center;padding:1px 6px;border-radius:9px;font-size:9px;font-weight:600;letter-spacing:.04em;color:'+RK[d]+';border:1px solid '+RK[d]+'">'+AD[d]+'</span>';
@@ -2272,7 +2272,7 @@ async function stresPortfoy(G){
     return { kod, w:top?deg/top*100:0, s:d?(SEKTOR_TR[d.s]||d.s):'evren dışı', beta:r?r.beta:null, B, ac, olculemedi:!d&&!r, kismi:!d };
   }).sort((a,b)=>(b.B.length-a.B.length)||(b.w-a.w));
   const iki=S.filter(x=>x.B.length>=2).reduce((a,x)=>a+x.w,0), bir=S.filter(x=>x.B.length>=1).reduce((a,x)=>a+x.w,0);
-  const cip=k=>'<span style="display:inline-block;padding:0 6px;margin-right:3px;border-radius:8px;font-size:9px;border:1px solid '+(KAN[k]===2?'var(--down)':'#E8933B')+';color:'+(KAN[k]===2?'var(--down)':'#E8933B')+'">'+AD[k]+'</span>';
+  const cip=k=>'<span style="display:inline-block;padding:0 6px;margin-right:3px;border-radius:8px;font-size:9px;border:1px solid '+(KAN[k]===2?'var(--down)':'var(--uyari)')+';color:'+(KAN[k]===2?'var(--down)':'var(--uyari)')+'">'+AD[k]+'</span>';
   el.innerHTML='<div class="lbl" style="margin-bottom:4px">PORTFÖYÜNE ÇEVİRİSİ <span class="thin">(açık kanallar: '+acik.map(k=>AD[k]).join(' · ')+')</span></div>'+
     '<div style="overflow-x:auto"><table aria-label="Pozisyon kırılganlığı"><thead><tr><th>Pozisyon</th><th class="num">Ağırlık</th><th>Sektör</th><th class="num">Beta</th><th>Bu rejimde kırılgan olduğu kanallar</th><th>Dayanak</th></tr></thead><tbody>'+
     S.map(x=>'<tr><td><b>'+esc(x.kod)+'</b></td><td class="num">%'+trN(x.w,1)+'</td><td class="thin">'+esc(x.s)+'</td><td class="num">'+(x.beta!=null?trN(x.beta,2):'—')+'</td><td>'+(x.B.length?x.B.map(cip).join(''):'<span class="thin">'+(x.olculemedi?'ölçülemedi':x.kismi?'yalnız piyasa/satış ölçüldü':'bayrak yok')+'</span>')+'</td><td class="thin" style="font-size:9.5px">'+esc(x.ac.join(' · '))+'</td></tr>').join('')+'</tbody></table></div>'+
@@ -2288,7 +2288,7 @@ function degisimKart(G,duzey,top){
   const gz=$('degisimGizle'); if(gz&&!gz.__b){ gz.__b=1; gz.addEventListener('click',ev=>{ ev.preventDefault(); let g=false; try{ g=localStorage.getItem('ktp_degisim_gizli')==='1'; localStorage.setItem('ktp_degisim_gizli',g?'0':'1'); }catch(e){} el.style.display=g?'':'none'; gz.textContent=g?'gizle':'göster'; }); }
   if(gizli){ el.style.display='none'; if(gz) gz.textContent='göster'; }
   const ESK={cds:[10,'m'],vix:[3,'m'],politika:[0.01,'m'],aofm:[0.25,'m'],tufe:[0.05,'m'],pka12:[0.05,'m'],exante:[0.5,'m'],rek:[1,'m'],us10y:[0.10,'m'],usdtry:[1,'y'],brent:[4,'y'],altin:[3,'y'],dxy:[1,'y'],sp500:[2,'y'],xu100:[2.5,'y'],xktum:[2.5,'y']};
-  const AD=['NORMAL','GERGİN','STRES'], RK=['var(--up)','#E8933B','var(--down)'];
+  const AD=['NORMAL','GERGİN','STRES'], RK=['var(--up)','var(--uyari)','var(--down)'];
   const bugun=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
   const simdi={gun:bugun,ts:Date.now(),v:{},st:{},sd:{},dz:duzey,asama:(top&&top.asama!=null)?top.asama:null};
   try{ Object.keys(ESK).forEach(k=>{ const s=window.ESIK&&ESIK.seri[k]; if(!s) return; let v=null; try{ v=s.oku(); }catch(e){} if(v!=null&&isFinite(v)) simdi.v[k]=+v; }); }catch(e){}
@@ -2321,7 +2321,7 @@ async function toparlanmaInit(){
   let D=null; try{ const r=await fetch('/toparlanma.json',{cache:'no-store'}); D=r.ok?await r.json():null; }catch(e){}
   if(!D||!Array.isArray(D.asamalar)){ el.innerHTML='<div class="sub">Monitör henüz üretilmedi — Actions\'ın bir sonraki fiyat koşusu toparlanma.json\'u yazacak (§530).</div>'; return; }
   const tg=$('tpTag'); if(tg) tg.textContent='SON '+fmkTar(D.son).toLocaleUpperCase('tr-TR')+' · '+D.evren+' HİSSE';
-  const AD=['Düşüş sürüyor','Baskı tükeniyor','Oynaklık sakinleşiyor','Dönüş teyitli'], RENK=['var(--down)','#E8933B','#3D7BD9','var(--up)'];
+  const AD=['Düşüş sürüyor','Baskı tükeniyor','Oynaklık sakinleşiyor','Dönüş teyitli'], RENK=['var(--down)','var(--uyari)','#3D7BD9','var(--up)'];
   const serit='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 10px">'+AD.map((a,i)=>{ const akt=i===D.asama, gecti=i<D.asama;
     return '<div style="border-radius:6px;padding:6px 8px;font-size:10px;border:1px solid '+(akt?RENK[i]:'var(--line)')+';background:'+(akt?RENK[i]:(gecti?'var(--mmL)':'transparent'))+';color:'+(akt?'#fff':'var(--text)')+'"><b style="font-family:var(--mono)">'+i+'</b> · '+a+'</div>'; }).join('')+'</div>';
   const durum=t=>t===true?'<span class="up">✓</span>':(t===false?'<span class="thin">○</span>':'<span class="thin">—</span>');
@@ -2489,7 +2489,7 @@ function stresTest(){
   detay.sort((a,b)=>a.e-b.e);
   const cls=portEtki>=0?'up':'down',enKotu=detay.slice(0,2),enIyi=detay.slice(-2).reverse();
   el.innerHTML='<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><span class="lbl" style="margin:0">TAHMİNİ PORTFÖY ETKİSİ</span><span class="val '+cls+'" style="font-size:22px">'+(portEtki>=0?'+':'')+portEtki.toFixed(2)+'%</span></div><div class="kv"><span class="k">En olumsuz</span><span>'+enKotu.map(d=>d.kod+' ('+(d.e>=0?'+':'')+d.e.toFixed(1)+'%)').join(' · ')+'</span></div><div class="kv"><span class="k">En olumlu</span><span>'+enIyi.map(d=>d.kod+' ('+(d.e>=0?'+':'')+d.e.toFixed(1)+'%)').join(' · ')+'</span></div>'+(disi.length?'<div class="kv"><span class="k">Kapsam dışı</span><span>'+disi.join(', ')+'</span></div>':'')
-    +(FONZI?'<div class="kv" style="border-top:1px dashed var(--line);margin-top:6px;padding-top:6px"><span class="k" style="color:#E8933B">Fonzi bileşeni</span><span>'+fonziEtki.toFixed(2)+' puan'
+    +(FONZI?'<div class="kv" style="border-top:1px dashed var(--line);margin-top:6px;padding-top:6px"><span class="k" style="color:var(--uyari)">Fonzi bileşeni</span><span>'+fonziEtki.toFixed(2)+' puan'
       +(FONZI_VERI&&FONZI_VERI.endeks?' · gerçekleşen '+(FONZI_VERI.pencere?FONZI_VERI.pencere.bas.slice(5)+'→'+FONZI_VERI.pencere.dip.slice(5):'')+': '+Object.entries(FONZI_VERI.endeks).map(([k,v])=>k+' '+v).join(' · '):' · <b>gerçekleşen hisse verisi henüz yok</b> (fon-portfoy.json/tasfiye.gerceklesen — Actions yazar) — model: taban −6 + tasfiye oranı')
       +'<br>'+detay.slice().sort((x,y)=>x.fz.e-y.fz.e).map(d=>d.kod+' '+d.fz.e.toFixed(1)+(d.fz.kaynak==='gerçekleşen'?(typeof d.fz.dip==='number'?' (dip '+d.fz.dip.toFixed(1)+')':''):' <span class="sub">model'+(d.fz.oran!=null?' · tasfiye %'+(d.fz.oran*100).toFixed(2):'')+'</span>')).join(' · ')+'</span></div>':'');
 }
@@ -3629,7 +3629,7 @@ function katfonRender(){
   const enGiris=(akisli.length?akisli:aumlu).slice().sort((a,b)=>(b.a||0)-(a.a||0))[0];
   const enCikis=(akisli.length?akisli:aumlu).slice().sort((a,b)=>(a.a||0)-(b.a||0))[0];
   $('katfonOzet').innerHTML=
-    '<div class="card" style="padding:8px 12px"><div class="lbl">TOPLAM FON</div><div class="val">'+tum.length+'</div><div class="sub">6 kategori · '+(KATFON.canli||('fiyat: '+(KATFON.fiyat_tarihi||'')))+(TASF.size?(' · <span style="color:#E8933B">'+tum.filter(f=>TASF.has(f.k)).length+' tasfiye</span>'):'')+'</div></div>'+
+    '<div class="card" style="padding:8px 12px"><div class="lbl">TOPLAM FON</div><div class="val">'+tum.length+'</div><div class="sub">6 kategori · '+(KATFON.canli||('fiyat: '+(KATFON.fiyat_tarihi||'')))+(TASF.size?(' · <span style="color:var(--uyari)">'+tum.filter(f=>TASF.has(f.k)).length+' tasfiye</span>'):'')+'</div></div>'+
     '<div class="card" style="padding:8px 12px"><div class="lbl">EN YÜKSEK YTD</div><div class="val up">'+enIyi.k+'</div><div class="sub">'+(enIyi.g[3]!=null?('%'+trN(enIyi.g[3],2)+' · '):'')+esc(enIyi.u)+'</div></div>'+
     '<div class="card" style="padding:8px 12px"><div class="lbl">ORT. YTD</div><div class="val">'+(ort!=null?('%'+trN(ort,2)):'—')+'</div><div class="sub">'+gec.length+' aktif fon (YTD verisi olan'+(TASF.size?'; tasfiye hariç':'')+')</div></div>'+
     '<div class="card" style="padding:8px 12px"><div class="lbl">EN DÜŞÜK YTD</div><div class="val down">'+enKotu.k+'</div><div class="sub">'+(enKotu.g[3]!=null?('%'+trN(enKotu.g[3],2)+' · '):'')+esc(enKotu.u)+'</div></div>'+
@@ -4015,7 +4015,7 @@ function yabanciRender(){
   // §138: carry bileşeni veri yokluğundan nötr alındıysa BUNU SÖYLE. Sessiz nötr,
   // okuyucuya "ölçtüm, nötr çıktı" izlenimi verir — oysa "ölçemedim" demektir.
   const carryEksik = (carryRef==null);
-  const e=skor>=65?['GÜÇLÜ GİRİŞ','var(--up)']:skor>=55?['ILIMLI GİRİŞ','var(--up)']:skor>=45?['NÖTR / KARARSIZ','#E8933B']:skor>=35?['ILIMLI ÇIKIŞ','var(--down)']:['SERT ÇIKIŞ','var(--down)'];
+  const e=skor>=65?['GÜÇLÜ GİRİŞ','var(--up)']:skor>=55?['ILIMLI GİRİŞ','var(--up)']:skor>=45?['NÖTR / KARARSIZ','var(--uyari)']:skor>=35?['ILIMLI ÇIKIŞ','var(--down)']:['SERT ÇIKIŞ','var(--down)'];
   const mx=Math.max.apply(null,d.aylik.map(a=>Math.abs(a.portfoy)))||1;
   const bars=d.aylik.map(a=>{
     const h=Math.abs(a.portfoy)/mx*50, up=a.portfoy>=0, col=up?'var(--up)':'var(--down)', op=a.kesin?'1':'0.4';
@@ -4634,7 +4634,7 @@ async function nplInit(){
   const ke=$('nplKredi'); if(ke&&J.krediler&&J.krediler.length){
     const yz=(v,d)=>v==null?'<span class="thin">—</span>':'<span class="'+(v>0?'up':v<0?'down':'thin')+'">'+(v>0?'+':v<0?'−':'')+'%'+trN(Math.abs(v),d==null?1:d)+'</span>';
     ke.innerHTML=((typeof krediGrafik==='function')?krediGrafik(J.krediler):'')+'<div style="overflow-x:auto"><table aria-label="Kredi ivmesi"><thead><tr><th>Defter</th><th class="num">Stok (mlr ₺)</th><th class="num">8 hafta</th><th class="num">TCMB sınırı (8h)</th><th class="num">Sınırın kullanımı</th><th class="num">13 hafta yıllıkl.</th><th class="num">Yıllık</th></tr></thead><tbody>'+
-      J.krediler.map(x=>{ const kul=(x.sinir&&x.b8!=null)?Math.round(x.b8/x.sinir*100):null; return '<tr'+(x.k==='toplam'?' style="font-weight:600"':'')+'><td>'+esc(x.ad)+'</td><td class="num">'+trN(x.stok,0)+'</td><td class="num">'+yz(x.b8)+'</td><td class="num thin">'+(x.sinir?'%'+trN(x.sinir,1):'—')+'</td><td class="num">'+(kul==null?'<span class="thin">—</span>':'<span style="color:'+(kul>=90?'var(--down)':kul>=60?'#E8933B':'var(--muted)')+'">%'+kul+'</span>')+'</td><td class="num">'+yz(x.b13y,0)+'</td><td class="num">'+yz(x.yy,0)+'</td></tr>'; }).join('')+'</tbody></table></div>'+
+      J.krediler.map(x=>{ const kul=(x.sinir&&x.b8!=null)?Math.round(x.b8/x.sinir*100):null; return '<tr'+(x.k==='toplam'?' style="font-weight:600"':'')+'><td>'+esc(x.ad)+'</td><td class="num">'+trN(x.stok,0)+'</td><td class="num">'+yz(x.b8)+'</td><td class="num thin">'+(x.sinir?'%'+trN(x.sinir,1):'—')+'</td><td class="num">'+(kul==null?'<span class="thin">—</span>':'<span style="color:'+(kul>=90?'var(--down)':kul>=60?'var(--uyari)':'var(--muted)')+'">%'+kul+'</span>')+'</td><td class="num">'+yz(x.b13y,0)+'</td><td class="num">'+yz(x.yy,0)+'</td></tr>'; }).join('')+'</tbody></table></div>'+
       '<div class="note" style="margin-top:8px;font-size:10.5px"><b>Okuma:</b> Kredi stokundaki büyüme hızı, iç talebin ve banka kârının öncü göstergesidir; yıllık enflasyonun altında büyüyen defter reel olarak küçülüyor demektir. <b>8 hafta</b> sütunu TCMB\'nin büyüme sınırlarının ölçüsüdür (11 Kas 2026: ihtiyaç ve taşıt %3,5 · KOBİ TL %5,5). Sınır banka bazındadır; sektör toplamı sınırın %90\'ını aşıyorsa kural bağlayıcıdır ve bir sonraki gevşeme doğrudan hacme dönüşür, %60\'ın altındaysa kredi talebi zaten zayıftır — gevşeme etkisiz kalır. %100\'ün üstü mümkündür: sınır banka bazındadır ve muaf kalemler (ihracat, yatırım, tarım, kamu; ihtiyaç satırında KMH) sektör toplamına dahildir. '+
       '<span class="thin">Toplam ve ticari satırları YP krediyi TL karşılığıyla içerir; kur artışı bu satırları şişirir. Tüketici satırları TL\'dir, kur etkisi yoktur. Yurt içi şubeler.</span></div>'; }
 }
@@ -5989,7 +5989,7 @@ function renderRotasyon(){
   const bmC=SEKTOR.benchmark.g, bmD=SEKTOR.benchmark.__damga||bmC;
   const bmU=SEKTOR.benchmark.__canli||[true,true,true,true];
   let damgaliUfuk=0, canliUfuk=0;
-  const kadran=(rs,mom)=>rs>=0&&mom>=0?['LİDER','var(--up)']:rs>=0&&mom<0?['ZAYIFLIYOR','#E8933B']:rs<0&&mom>=0?['GÜÇLENİYOR','var(--blue)']:['GERİDE','var(--down)'];
+  const kadran=(rs,mom)=>rs>=0&&mom>=0?['LİDER','var(--up)']:rs>=0&&mom<0?['ZAYIFLIYOR','var(--uyari)']:rs<0&&mom>=0?['GÜÇLENİYOR','var(--blue)']:['GERİDE','var(--down)'];
   const arr=SEKTOR.sektorler.map(s=>{
     const sU=s.__canli||[true,true,true,true], sD=s.__damga||s.g;
     const RS=(i)=>{ const canli=sU[i]&&bmU[i];
@@ -6372,7 +6372,7 @@ function renderRiskBaro(){
   ];
   const var_=B.filter(b=>b.v!=null), wT=var_.reduce((a,b)=>a+b.w,0);
   const skor=Math.round(var_.reduce((a,b)=>a+b.v*b.w,0)/(wT||1));
-  const e=skor>=75?['AŞIRI AÇGÖZLÜLÜK','var(--up)']:skor>=58?['AÇGÖZLÜLÜK','var(--up)']:skor>=43?['NÖTR','#E8933B']:skor>=25?['KORKU','var(--down)']:['AŞIRI KORKU','var(--down)'];
+  const e=skor>=75?['AŞIRI AÇGÖZLÜLÜK','var(--up)']:skor>=58?['AÇGÖZLÜLÜK','var(--up)']:skor>=43?['NÖTR','var(--uyari)']:skor>=25?['KORKU','var(--down)']:['AŞIRI KORKU','var(--down)'];
   $('riskBaroSkor').innerHTML='<span style="font-family:var(--mono);font-size:34px;font-weight:700;color:'+e[1]+'">'+skor+'</span> <span style="font-weight:700;font-size:13px;letter-spacing:.5px;color:'+e[1]+'">'+e[0]+'</span> <span class="sub" style="display:inline">/100'+(wT<0.999?' · '+Math.round(wT*100)+'% ağırlıkla (eksik bileşen)':'')+'</span>';
   $('riskBaroIbre').style.left='calc('+skor+'% - 2px)';
   const bl=(ad,v,det,w)=>'<div class="kv"><span class="k">'+ad+' <span class="thin" style="font-size:9px">%'+Math.round(w*100)+'</span></span><span>'+(v==null?'<span class="sub" style="display:inline">—</span>':'<b>'+Math.round(v)+'</b>/100')+' <span class="sub" style="display:inline">'+det+'</span></span></div>';
@@ -9808,7 +9808,7 @@ function taktikRender(){
 
   // Pozisyon rozeti üretici
   const rozet=(p)=>{
-    const map={'AŞIRI ÜSTÜ':['#0FA26B','↑↑'],'ÜSTÜ':['#0FA26B','↑'],'NÖTR':['#8896A5','='],'ALTI':['#D64545','↓'],'AŞIRI ALTI':['#D64545','↓↓']};
+    const map={'AŞIRI ÜSTÜ':['var(--up)','↑↑'],'ÜSTÜ':['var(--up)','↑'],'NÖTR':['#8896A5','='],'ALTI':['var(--down)','↓'],'AŞIRI ALTI':['var(--down)','↓↓']};
     const [renk,ok]=map[p]||['#8896A5','='];
     return '<span style="display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:12px;color:'+renk+'"><span style="font-family:var(--mono);font-size:14px">'+ok+'</span>'+p+'</span>';
   };
@@ -10497,7 +10497,7 @@ function sukukHesapla(){
     ek:[['Durasyona göre Ek Getiri',kk('skKD')],['Vadeye göre Ek Getiri',kk('skKV')],['Gösterge getirisine göre ek getiri',kk('skKG')]]})+(skUyari?'<div class="note" style="margin-top:6px;border-left:3px solid var(--warn,#d97706);padding-left:8px">⚠ '+esc(skUyari)+'</div>':'');
   const rows=sat.map(a=>'<tr><td>'+skFmtTar(a.tar)+'</td><td class="sub" style="font-size:10px">'+a.tip+'</td><td class="num">'+trN(a.odeme,2)+'</td><td class="num">'+a.vkg+'</td><td class="num">'+a.yk.toFixed(4)+'</td><td class="num">'+a.isk.toFixed(4)+'</td><td class="num">'+trN(a.pv,3)+'</td></tr>').join('');
   let tabAlt='<tr style="font-weight:700;border-top:2px solid var(--line2)"><td colspan="6">TOPLAM (PV) = '+(tip==='ikincil'?'Kirli Fiyat':'Değerleme Fiyatı')+'</td><td class="num">'+trN(kirli,3)+'</td></tr>';
-  if(tip==='ikincil')tabAlt+='<tr><td colspan="6" class="sub">− Birikmiş Kupon</td><td class="num" style="color:#E8933B">'+trN(accrued,3)+'</td></tr><tr style="font-weight:700"><td colspan="6">= Temiz Fiyat</td><td class="num">'+trN(temiz,3)+'</td></tr>';
+  if(tip==='ikincil')tabAlt+='<tr><td colspan="6" class="sub">− Birikmiş Kupon</td><td class="num" style="color:var(--uyari)">'+trN(accrued,3)+'</td></tr><tr style="font-weight:700"><td colspan="6">= Temiz Fiyat</td><td class="num">'+trN(temiz,3)+'</td></tr>';
   if($('skTablo'))$('skTablo').innerHTML='<div style="overflow-x:auto"><table><tr><th>Kupon Tarihi</th><th></th><th class="num">Ödeme</th><th class="num">VKG</th><th class="num">VKG/365</th><th class="num">İsk. Faktörü</th><th class="num">PV (Cari)</th></tr>'+rows+tabAlt+'</table></div>';
 }
 function sukukInit(){
@@ -10796,9 +10796,9 @@ async function planInit(){
   const html=plan.katmanlar.map(k=>{
     const D=TZ.durum(k, sg, dosyaT, bugun, SEZ);   /* §252q sezon indirimi */
     let renk,durum;
-    if(D.tip==='canli'){renk='#0FA26B';durum='CANLI';}
+    if(D.tip==='canli'){renk='var(--up)';durum='CANLI';}
     else if(D.tip==='olay'){renk='#8FA098';durum=fmtKisa(D.tarih)+' · olay';}
-    else if(D.tip==='tanimsiz'){renk='#DE4B5E';durum='SIKLIK TANIMSIZ';bayat++;}
+    else if(D.tip==='tanimsiz'){renk='var(--down)';durum='SIKLIK TANIMSIZ';bayat++;}
     else{
       const et=fmtKisa(D.tarih);
       /* §245p: tarih DOSYADAN geldiyse minik iz — plan geride kaldığında
@@ -10808,9 +10808,9 @@ async function planInit(){
          "90 gunluk katman neden 24 gunde kirmizi" diye sorar ve cevabi kodda
          arar. Gizli siki limit, gizli gevsek limit kadar kafa karistirir. */
       const sz=D.sez?'<span class="thin" style="font-size:8px"> ·sezon '+D.limit+'g</span>':'';
-      if(D.tip==='taze'){renk='#0FA26B';durum=et+' · taze'+iz+sz;}
-      else if(D.tip==='yaklasti'){renk='#E8933B';durum=et+' · vade yaklaştı'+iz+sz;}
-      else{renk='#DE4B5E';durum=et+' · GÜNCELLE'+iz+sz;bayat++;}
+      if(D.tip==='taze'){renk='var(--up)';durum=et+' · taze'+iz+sz;}
+      else if(D.tip==='yaklasti'){renk='var(--uyari)';durum=et+' · vade yaklaştı'+iz+sz;}
+      else{renk='var(--down)';durum=et+' · GÜNCELLE'+iz+sz;bayat++;}
     }
     /* §547 borç sınıfı rozeti (guncelleme-plani.json borc: a/b/c/metin — açıklama borc_aciklama) */
     const bz=k.borc?' <span class="thin" style="font-size:8px;border:1px solid var(--line2);border-radius:3px;padding:0 3px" title="'+esc((plan.borc_aciklama||{})[k.borc]||'')+'">borç '+esc(k.borc)+'</span>':'';
@@ -10840,7 +10840,7 @@ async function saglikInit(){
   const t=new Date(S.guncelleme); const tStr=isNaN(t)?'—':(t.getDate()+' '+ay[t.getMonth()]+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'));
   const yasSaat=isNaN(t)?null:(Date.now()-t.getTime())/36e5;
   const d=$('saglikDamga'); if(d) d.textContent='(son tur '+tStr+(yasSaat!=null&&yasSaat>30?' · ⚠ bekçi '+Math.round(yasSaat/24)+' gündür koşmadı':'')+')';
-  const renk={kritik:'#DE4B5E',uyari:'#E8933B',bilgi:'#8FA098'};
+  const renk={kritik:'var(--down)',uyari:'var(--uyari)',bilgi:'#8FA098'};
   const KAT={seriler:'seri',dosyalar:'dosya',kopruler:'köprü',tutarlilik:'tutarlılık',ekran:'ekran',bekci:'bekçi'};
   const satir=b=>'<div style="display:flex;gap:7px;padding:6px 0;border-bottom:1px solid var(--line);font-size:10.5px;line-height:1.45">'+
     '<span style="flex:none;width:7px;height:7px;border-radius:50%;margin-top:4px;background:'+renk[b.seviye]+'"></span>'+
@@ -10858,10 +10858,10 @@ async function saglikInit(){
     const yol=k=>ges.map((g,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(k(g)).toFixed(1)).join(' ');
     return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:26px;margin:4px 0 2px"><path d="'+yol(g=>g.kritik+g.uyari)+'" fill="none" stroke="#E8933B" stroke-width="1.5"/><path d="'+yol(g=>g.kritik)+'" fill="none" stroke="#DE4B5E" stroke-width="1.5"/></svg><div class="sub" style="font-size:9px">son '+ges.length+' tur · kırmızı kritik · turuncu toplam</div>'; })():'';
   el.innerHTML=
-    '<div style="display:flex;gap:10px;align-items:baseline;margin-bottom:4px"><b style="font-size:15px;color:'+(O.kritik?renk.kritik:O.uyari?renk.uyari:'#0FA26B')+'">'+(O.kritik?O.kritik+' kritik':O.uyari?'kritik yok':'sağlıklı')+'</b>'+
+    '<div style="display:flex;gap:10px;align-items:baseline;margin-bottom:4px"><b style="font-size:15px;color:'+(O.kritik?renk.kritik:O.uyari?renk.uyari:'var(--up)')+'">'+(O.kritik?O.kritik+' kritik':O.uyari?'kritik yok':'sağlıklı')+'</b>'+
     '<span class="sub">'+(O.uyari||0)+' uyarı · '+(O.yeni||0)+' yeni · '+(O.duzelen||0)+' düzelen</span></div>'+spark+
     (ana.length?ana.slice(0,40).map(satir).join(''):'<div class="sub" style="padding:6px 0">Kritik ya da uyarı yok.</div>')+
-    (duz.length?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:10px;font-family:var(--mono);color:#0FA26B">DÜZELEN ('+duz.length+', son 7 gün)</summary>'+duz.map(x=>'<div class="sub" style="font-size:10px;padding:3px 0">✓ '+esc(x.baslik)+' <span class="thin">· '+esc(x.duzeldi||'')+'</span></div>').join('')+'</details>':'')+
+    (duz.length?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:10px;font-family:var(--mono);color:var(--up)">DÜZELEN ('+duz.length+', son 7 gün)</summary>'+duz.map(x=>'<div class="sub" style="font-size:10px;padding:3px 0">✓ '+esc(x.baslik)+' <span class="thin">· '+esc(x.duzeldi||'')+'</span></div>').join('')+'</details>':'')+
     (bilgi.length?'<details style="margin-top:6px"><summary style="cursor:pointer;font-size:10px;font-family:var(--mono);color:var(--muted)">SÜREGELEN EKRAN NOTLARI ('+bilgi.length+')</summary>'+bilgi.slice(0,60).map(satir).join('')+'</details>':'')+
     (borc.length?'<details style="margin-top:6px"><summary style="cursor:pointer;font-size:10px;font-family:var(--mono);color:var(--mm2)">OTOMASYON BORCU — elle güncellenen '+borc.length+' dosya</summary><div class="sub" style="font-size:9.5px;margin:4px 0">Bot bu dosyaları hiç (ya da 3\'ten az) yazmamış: güncelliği insana bağlı. Hedef bu listeyi sıfırlamak.</div>'+borc.map(x=>'<div style="font-family:var(--mono);font-size:10px;padding:2px 0">'+esc(x.dosya)+' <span class="thin">· son '+esc(x.son)+' · '+x.gun+' gün</span></div>').join('')+'</details>':'')+
     '<details style="margin-top:6px"><summary style="cursor:pointer;font-size:10px;font-family:var(--mono);color:var(--muted)">KATMANLAR</summary><div class="sub" style="font-size:9.5px;line-height:1.6;margin-top:4px">'+kat+'<br>mail: '+esc(S.mail||'—')+'</div></details>';
@@ -12085,7 +12085,7 @@ async function loadYabanciCanli(){
         /* §245k: "· canlı" damgası yarım doğruydu — net canlı ama swap stoku
            elle. Stok 10 günü aştıysa yaş damgada görünür (karne ile aynı kural). */
         let sy=null; try{ sy=Math.round((Date.now()-new Date((rj.guncelleme||'')+'T00:00:00').getTime())/86400000); }catch(e){}
-        const ek=(sy!=null&&sy>10)?' <span style="color:#E8933B;font-size:9px">stok '+sy+'g</span>':'';
+        const ek=(sy!=null&&sy>10)?' <span style="color:var(--uyari);font-size:9px">stok '+sy+'g</span>':'';
         $('yabRezervVal').innerHTML='~'+trN(shNet,1)+' mlr $ · '+trend+' <span class="thin" style="font-size:9px">· canlı</span>'+ek;
         $('yabRezervVal').className=shNet>=35?'up':'down';
       }
@@ -12160,7 +12160,7 @@ async function karneRezervCanli(){
           $('karneSwapHaric').innerHTML=trN(wd.swapHaricNet,1)+' <span class="thin" style="font-size:8px">· TCMB bülteni ('+wd.tarih+') · swap stoku '+trN(swapStoku,1)+'</span>';
         } else {
           $('karneSwapHaric').innerHTML=(KP.kopru?'≈ ':'')+trN(shNet,1)+' <span class="thin" style="font-size:8px">· '+(KP.kopru?('bülten '+esc(KP.bazTarih)+' '+trN(KP.baz,1)+' '+(KP.delta>=0?'+':'−')+' analitik net değişimi '+trN(Math.abs(KP.delta),1)+' ('+esc(KP.sonTarih)+')'):('net − swap stoku '+trN(swapStoku,1)+' ('+gun+')'))+'</span>'+
-            (bayat?' <span style="color:#E8933B;font-size:9px;font-weight:600">\u26a0 stok '+stokYas+' günlük — "rezervleri güncelle"</span>':'');
+            (bayat?' <span style="color:var(--uyari);font-size:9px;font-weight:600">\u26a0 stok '+stokYas+' günlük — "rezervleri güncelle"</span>':'');
         }
         $('karneSwapHaric').className=(KP.kopru&&KP.delta<0)?'down':'up';
       }catch(e){
@@ -12534,7 +12534,7 @@ async function hzKur(){
 function hzZincirGoster(id, altYol){
   const z=HZ.zincir[id]; const K=document.getElementById('hzKunye'); if(!z) return;
   const n=v=>v==null?'—':Number(v).toLocaleString('tr-TR',{maximumFractionDigits:0});
-  if(z.hata){ K.innerHTML='<div class="card" style="border-color:#E8933B"><div class="lbl">'+z.ad+' · '+z.donem+'</div><div class="sub">Hesaplanamadı — eksik: '+z.hata.join(', ')+'</div></div>'; return; }
+  if(z.hata){ K.innerHTML='<div class="card" style="border-color:var(--uyari)"><div class="lbl">'+z.ad+' · '+z.donem+'</div><div class="sub">Hesaplanamadı — eksik: '+z.hata.join(', ')+'</div></div>'; return; }
   /* §444e İÇ İÇE: altYol = ['Esas faaliyet kârı','Brüt kâr'] gibi; kutu o alt kalemin zincirini gösterir, üstte ekmek kırıntısı */
   altYol=altYol||[]; let r=z.sonuc; const kir=[z.ad]; let sub=r;
   for(const ad of altYol){ const g=(sub.girdiler||[]).find(x=>x.kalem===ad); if(!g||!g.alt) break; sub=g.alt; kir.push(ad); }
@@ -12542,9 +12542,9 @@ function hzZincirGoster(id, altYol){
   let h='<div class="card" style="border-color:var(--mm2)"><div class="lbl">'+kir.map((k,i)=>i<kir.length-1?'<a href="#" class="hzKir" data-derin="'+i+'" style="color:var(--mm2)">'+k+'</a> ›':'<b>'+k+'</b>').join(' ')+' · '+z.donem+(z.sonuc.ceyrek?' · bağımsız çeyrek':'')+'</div>';
   h+='<div class="kv"><span class="k">1. Formül</span><span>'+r.formul+'</span></div>';
   h+='<div style="margin:4px 0 4px 12px">'+(r.girdiler||[]).map(g=>'<div class="kv"><span class="k">'+(g.kalem?'<a href="#" class="hzAlt" data-kalem="'+g.kalem+'" style="text-decoration:underline dotted;color:inherit">'+g.kalem+'</a> <span class="sub">↳ kendi zinciri</span>':'<code style="font-size:10px">'+g.xbrl+'</code> <span class="sub">'+(g.etiket||'')+'</span>')+'</span><span>'+n(g.deger)+' <span class="sub">→ katkı '+n(g.katki)+'</span></span></div>').join('')+'</div>';
-  if(r.kontrol) h+='<div class="kv"><span class="k">Mutabakat</span><span>rapor satırı <code style="font-size:10px">'+r.kontrol.xbrl+'</code> = '+n(r.kontrol.deger)+' · fark '+n(r.kontrol.fark)+' '+(Math.abs(r.kontrol.fark)<=Math.max(1,Math.abs(r.kontrol.deger)*0.001)?'<span class="up">✓</span>':'<span style="color:#E8933B">⚠ bileşen eksik olabilir</span>')+'</span></div>';
+  if(r.kontrol) h+='<div class="kv"><span class="k">Mutabakat</span><span>rapor satırı <code style="font-size:10px">'+r.kontrol.xbrl+'</code> = '+n(r.kontrol.deger)+' · fark '+n(r.kontrol.fark)+' '+(Math.abs(r.kontrol.fark)<=Math.max(1,Math.abs(r.kontrol.deger)*0.001)?'<span class="up">✓</span>':'<span style="color:var(--uyari)">⚠ bileşen eksik olabilir</span>')+'</span></div>';
   if(enUst){
-    if(r.ceyrek&&r.kumulatif!=null) h+='<div class="kv"><span class="k">2. Bağımsız çeyrek</span><span>'+n(r.kumulatif)+' (kümülatif '+z.donem+') − '+n(r.oncekiKumulatif)+' (kümülatif '+r.oncekiDonem+') = <b>'+n(r.deger)+'</b>'+(r.uyari?' <span style="color:#E8933B;font-size:10px">⚠ '+r.uyari+'</span>':'')+'</span></div>';
+    if(r.ceyrek&&r.kumulatif!=null) h+='<div class="kv"><span class="k">2. Bağımsız çeyrek</span><span>'+n(r.kumulatif)+' (kümülatif '+z.donem+') − '+n(r.oncekiKumulatif)+' (kümülatif '+r.oncekiDonem+') = <b>'+n(r.deger)+'</b>'+(r.uyari?' <span style="color:var(--uyari);font-size:10px">⚠ '+r.uyari+'</span>':'')+'</span></div>';
     else if(r.ceyrek&&r.kumulatifBilgi!=null) h+='<div class="kv"><span class="k">2. Bağımsız çeyrek</span><span><b>'+n(r.deger)+'</b> <span class="sub">'+r.not+' · kümülatif '+n(r.kumulatifBilgi)+'</span></span></div>';
     else h+='<div class="kv"><span class="k">2. Toplam</span><span><b>'+n(r.deger)+'</b>'+(r.not?' <span class="sub">'+r.not+'</span>':'')+'</span></div>';
     const dz=z.duzeltme;
@@ -13186,14 +13186,14 @@ function fekCiz(){
     (notYok?(
     '<div style="text-align:center;margin-top:16px">'+
       '<div style="display:inline-block;background:rgba(232,147,59,.10);border:1px dashed rgba(232,147,59,.5);border-radius:10px;padding:10px 26px">'+
-        '<div style="font-family:var(--mono);font-size:20px;font-weight:700;color:#E8933B">NOT VERİLEMEZ</div>'+
+        '<div style="font-family:var(--mono);font-size:20px;font-weight:700;color:var(--uyari)">NOT VERİLEMEZ</div>'+
         '<div class="sub" style="font-size:11px">faiz kalemi okunamadı — yük eksik hesaplanıyor</div>'+
         (Number.isFinite(fek)?('<div class="sub" style="font-size:10px;margin-top:4px">ham oran '+trN(fek,2)+'x · <b>güvenilmez</b></div>'):'')+
       '</div></div>'
     ):(fekDoygun?(
     '<div style="text-align:center;margin-top:16px">'+
       '<div style="display:inline-block;background:rgba(15,162,107,.10);border:1px solid rgba(15,162,107,.35);border-radius:10px;padding:10px 26px">'+
-        '<div style="font-family:var(--mono);font-size:20px;font-weight:700;color:#0FA26B">FEK ≥ 10x · ÖLÇÜM DIŞI</div>'+
+        '<div style="font-family:var(--mono);font-size:20px;font-weight:700;color:var(--up)">FEK ≥ 10x · ÖLÇÜM DIŞI</div>'+
         '<div class="sub" style="font-size:11px">yük kapasitenin %'+trN(yuk/kapasite*100,1)+'\'i — borç servisi risk unsuru değil</div>'+
         '<div class="sub" style="font-size:10px;margin-top:4px">ham oran '+trN(fek,1)+'x · <b>payda küçüldükçe oran patlar, bilgi taşımaz</b></div>'+
       '</div></div>'
@@ -13207,15 +13207,15 @@ function fekCiz(){
       FEK_NOT.slice().reverse().map(x=>'<div style="text-align:center;border-radius:7px;padding:8px 4px;background:'+((sev&&sev.not===x.not)?x.renk:'var(--bg2)')+';color:'+(sev&&sev.not===x.not?'#fff':'var(--muted)')+';font-weight:'+(sev&&sev.not===x.not?'700':'400')+'">'+
         '<div style="font-size:15px">'+x.not+'</div><div style="font-size:9.5px">'+esc(x.ad)+'</div></div>').join('')+
     '</div>'):'<div class="sub" style="margin-top:14px">FEK hesaplanamadı — gerekli kalemlerden biri eksik (ödenen faiz ya da KV borç bulunamadı).</div>')))+
-    ((Number.isFinite(nakdeDonusum))?('<div style="margin-top:12px;border-left:3px solid '+(nakitSupheli?'#E8933B':'var(--mm2)')+';padding:8px 12px;background:'+(nakitSupheli?'rgba(232,147,59,.07)':'var(--bg2)')+'">'+
-      '<b style="font-size:11px'+(nakitSupheli?';color:#E8933B':'')+'">'+(nakitSupheli?'⚠ ':'')+'NAKDE DÖNÜŞÜM '+trN(nakdeDonusum,2)+'x</b>'+
+    ((Number.isFinite(nakdeDonusum))?('<div style="margin-top:12px;border-left:3px solid '+(nakitSupheli?'var(--uyari)':'var(--mm2)')+';padding:8px 12px;background:'+(nakitSupheli?'rgba(232,147,59,.07)':'var(--bg2)')+'">'+
+      '<b style="font-size:11px'+(nakitSupheli?';color:var(--uyari)':'')+'">'+(nakitSupheli?'⚠ ':'')+'NAKDE DÖNÜŞÜM '+trN(nakdeDonusum,2)+'x</b>'+
       '<div class="sub" style="font-size:10.5px;margin-top:3px">Çekirdek FAVÖK '+mlrG(coreFavok)+' mn ÷ işletme nakit akışı '+mlrG(isletmeNA)+' mn. '+
       (nakitSupheli
         ? '<b>2,0\'ın üstü:</b> kârın önemli kısmı nakde dönmüyor — numeratör büyük ölçüde bir muhasebe ifadesi olabilir ve FEK\'in payı gerçek değildir. Kâr artarken nakit azalıyorsa fark işletme sermayesine gitmiştir; oradan geri gelmez.'
         : (nakdeDonusum<1.2 ? 'Kâr nakde dönüyor — payın kalitesi yüksek.' : 'Kabul edilebilir aralık; 2,0 üstü uyarı eşiğidir.'))+
       '</div></div>'):'')+
-    (faizSupheli?('<div style="margin-top:12px;border-left:3px solid #E8933B;padding:8px 12px;background:rgba(232,147,59,.07)">'+
-      '<b style="font-size:11px;color:#E8933B">⚠ '+(dovizBandi?'FAİZ ORANI DÜŞÜK — DÖVİZ KREDİSİ Mİ?':'FAİZ KALEMİ ŞÜPHELİ')+'</b>'+
+    (faizSupheli?('<div style="margin-top:12px;border-left:3px solid var(--uyari);padding:8px 12px;background:rgba(232,147,59,.07)">'+
+      '<b style="font-size:11px;color:var(--uyari)">⚠ '+(dovizBandi?'FAİZ ORANI DÜŞÜK — DÖVİZ KREDİSİ Mİ?':'FAİZ KALEMİ ŞÜPHELİ')+'</b>'+
       '<div class="sub" style="font-size:10.5px;margin-top:3px">'+
       (faizYok
         ? ('Finansal borç <b>'+mlrG(t.finBorc)+' mn</b> ama nakit akış tablosunun <b>finansman</b> bölümünde ödenen faiz satırı <b>YOK</b>. ')
@@ -13378,7 +13378,7 @@ function fekCiz(){
               '<td class="num" style="font-family:var(--mono)"><b>'+trN(ks,2)+'σ</b></td>'+
               '<td class="num" style="font-family:var(--mono)"><b>%'+trN(pd*100,1)+'</b></td></tr>'+
           '</tbody></table>'+
-          '<div class="sub" style="font-size:10.5px;margin-top:8px;padding:7px 10px;background:rgba(232,147,59,.08);border-left:3px solid #E8933B">'+
+          '<div class="sub" style="font-size:10.5px;margin-top:8px;padding:7px 10px;background:rgba(232,147,59,.08);border-left:3px solid var(--uyari)">'+
             ((tavanli && !doygun)
               ? ('<b>Kopma mesafesi 4σ üzerinde</b> ama yük kapasitenin <b>%'+trN(yukOran*100,1)+'</b>\'i — borç servisi hâlâ bir konudur, "risk yok" denemez. '+
                  'σ o kadar düşük ki (%'+trN(sgManset*100,1)+') model geniş bir güvenlik payı görüyor; bu, oynaklığın düşük olmasından, yükün küçük olmasından değil. '+
@@ -13443,7 +13443,7 @@ function fekCiz(){
     '<b>Vetolar</b> ortalama almaz: ödeme aczi zincirdir, tek ölümcül halka yeter. '+
     '<b>Türkiye notu:</b> burada ölüm çoğu zaman iflasla değil <b>sulandırmayla</b> gelir — evergreening, KGF garantisi ve aile kefaleti nedeniyle firma nadiren ölür, özkaynak sahibi sık sık ölür (bedelli, varlık satışı, ortak enjeksiyonu). Bu yüzden KOPMA-σ\'nın ürettiği olasılık <b>P(iflas) değil P(zorunlu finansman olayı)</b> olarak okunur. '+
     '<b>λ kalibrasyonu:</b> sistem tabanı BDDK/TCMB serilerinden (ticari TGA, yapılandırma oranı); <b>firma çarpanı ise YARGIDIR</b> ve λ\'yı beş kata kadar oynatır. TGA "bankanın tahsil edemediği kredi", λ "firmanın borcunun yenilenmemesi" — ilişkili ama aynı şey değil. '+
-    '<b style="color:#E8933B">Sınırlar:</b> mevsimselliği ARINDIRIR (düzenli desen tespit edilirse σ TTM kayan marjdan hesaplanır) ama bilanço kalemleri yine dönem sonu fotoğrafıdır, varlık kalitesini ölçmez (satılabilir arsası olanla olmayan aynı notu alır), λ ve bakım capex birer YARGIDIR — düğmeyi çevirmek notu bir kademe oynatabilir. Bu bir kusur değil, sayının nereye duyarlı olduğunu açıkça göstermesi asıl faydasıdır.';
+    '<b style="color:var(--uyari)">Sınırlar:</b> mevsimselliği ARINDIRIR (düzenli desen tespit edilirse σ TTM kayan marjdan hesaplanır) ama bilanço kalemleri yine dönem sonu fotoğrafıdır, varlık kalitesini ölçmez (satılabilir arsası olanla olmayan aynı notu alır), λ ve bakım capex birer YARGIDIR — düğmeyi çevirmek notu bir kademe oynatabilir. Bu bir kusur değil, sayının nereye duyarlı olduğunu açıkça göstermesi asıl faydasıdır.';
 }
 let VAPFON = null;
 async function vapInit(){
@@ -13610,7 +13610,7 @@ function vapTurCiz(){
   if($('vapNot')) $('vapNot').innerHTML=
     'Kaynak: '+esc(VAPFON.kaynak||'MKK VAP')+' · '+esc(String(aylar.length))+' ay × '+esc(String((VAPFON.turler||[]).length))+' tür. '+
     '<b>Ay içi değişim</b> = dönem sonu − dönem başı, AYNI satırdan alınır (aynı raporun parası). '+
-    (VAPFON.tur_kismi?('<b style="color:#E8933B">⚠ KISMİ:</b> yanıt sayfalı geldiği için '+esc(String((VAPFON.tur_seri||[]).length))+'/'+esc(String(VAPFON.tur_beklenen_satir||0))+' satır alındı; son aylar tam, eski aylar eksik olabilir. ') : '')+
+    (VAPFON.tur_kismi?('<b style="color:var(--uyari)">⚠ KISMİ:</b> yanıt sayfalı geldiği için '+esc(String((VAPFON.tur_seri||[]).length))+'/'+esc(String(VAPFON.tur_beklenen_satir||0))+' satır alındı; son aylar tam, eski aylar eksik olabilir. ') : '')+
     'Bu <b>resmî saklama</b> verisidir; PYŞ Sektör sekmesindeki günlük akış TEFAS\'tan TÜRETİLİR — biri <b>kim topluyor</b>, bu ise <b>hangi türe akıyor</b> sorusunu cevaplar.';
 }
 let GYONAV = null;
@@ -13716,8 +13716,8 @@ function edgCiz(){
   const S=(EDG.seri||[]).slice().reverse();          /* en eski solda — zaman yönü */
   if(!S.length){ T.innerHTML='<div class="sub">seri boş</div>'; return; }
   if(U && (EDG._uyari||[]).length)
-    U.innerHTML='<div style="border-left:3px solid #E8933B;padding:8px 12px;background:rgba(232,147,59,.07)">'+
-      '<b style="font-size:11px;color:#E8933B">⚠ EKSİK KALEM</b>'+
+    U.innerHTML='<div style="border-left:3px solid var(--uyari);padding:8px 12px;background:rgba(232,147,59,.07)">'+
+      '<b style="font-size:11px;color:var(--uyari)">⚠ EKSİK KALEM</b>'+
       EDG._uyari.map(x=>'<div class="sub" style="font-size:10.5px;margin-top:3px">'+esc(x)+'</div>').join('')+'</div>';
   const mlr=(v)=> Number.isFinite(v) ? trN(v/1e9, Math.abs(v/1e9)>=100?1:2) : '—';
   const yuz=(v)=> Number.isFinite(v) ? trN(v,1) : '—';
@@ -13812,7 +13812,7 @@ function edgCiz(){
     C.innerHTML =
       '<div class="lbl" style="font-size:11px;margin:16px 0 8px">ÇARPANLAR</div><div class="sub">TTM temeller EDGAR · fiyat '+(fKaynak||'alınamadı')+'</div>'+
       (pd===null
-        ? '<div class="sub" style="padding:8px 12px;background:var(--bg2);border-left:3px solid #E8933B;font-size:10.5px">'+
+        ? '<div class="sub" style="padding:8px 12px;background:var(--bg2);border-left:3px solid var(--uyari);font-size:10.5px">'+
           '<b>Çarpanlar hesaplanamadı.</b> '+(!Number.isFinite(fiyat)?'Fiyat alınamadı. ':'')+
           (!Number.isFinite(adet)?'Pay adedi EDGAR\'da yok ya da bayat (kapak sayfası alanı) — piyasa değeri kurulamıyor. ':'')+
           'Oran uydurmak yerine boş bırakıldı; sağdaki mutlak büyüklükler geçerli.</div>'
@@ -14375,8 +14375,8 @@ function csTabloBas(kod, liste, veri, hata){
     (function(){ try{ return csGrafikler(kod, liste, veri, KAT); }catch(e){ console.warn('[KTPanel] §357 grafik:', e&&e.message); return ''; } })()+
     '<div class="sub" style="font-size:9px;margin-top:6px">'+
       'Birim: '+(birimler.join(', ')||'—')+' → ₺ tabani.'+
-      ((endeksAcik && endekslenen>0) ? (' · <b style="color:var(--up)">ENFLASYON ENDEKSLI</b>: tum ceyrekler EN YENI RAPORUN PARASIYLA. TMS-29 geregi her rapor kendi donem sonu alim gucuyle yazilir; ham halde 15 ceyrek 15 farkli parayla olculur ve trend yaniltir. Katsayilar raporlarin kendi &quot;onceki donem&quot; sutunlarindan zincirlenir — dis veri yok. <span class="thin">'+endekslenen+' hucre cevrildi</span>') : (endeksAcik ? ' · <b style="color:var(--down)">⚠ ENDEKSLENEMEDI</b> — katsayi cikarilamadi (raporlarda "onceki donem" sutunu eksik olabilir); degerler HAM, ceyrekler farkli alim guclerinde.' : ' · <b style="color:#E8933B">HAM (raporun kendi parasi)</b> — ceyrekler farkli alim guclerinde.'))+
-      (turetilenSayi?(' · <b style="color:#E8933B">≈ işaretli '+turetilenSayi+' hücre YAKLAŞIK</b>: rapor çeyrek sütunu vermediği için kümülatif farkından türetildi. <b>Enflasyon muhasebesi (TMS-29)</b> her raporu kendi dönem sonu alım gücüne göre yeniden ifade ettiğinden bu fark birebir çeyrek değildir — ölçülen sapma TUPRS 2026/2\'de %4,7. İşaretsiz hücreler raporun kendi sütunundan, kesindir.'):'')+
+      ((endeksAcik && endekslenen>0) ? (' · <b style="color:var(--up)">ENFLASYON ENDEKSLI</b>: tum ceyrekler EN YENI RAPORUN PARASIYLA. TMS-29 geregi her rapor kendi donem sonu alim gucuyle yazilir; ham halde 15 ceyrek 15 farkli parayla olculur ve trend yaniltir. Katsayilar raporlarin kendi &quot;onceki donem&quot; sutunlarindan zincirlenir — dis veri yok. <span class="thin">'+endekslenen+' hucre cevrildi</span>') : (endeksAcik ? ' · <b style="color:var(--down)">⚠ ENDEKSLENEMEDI</b> — katsayi cikarilamadi (raporlarda "onceki donem" sutunu eksik olabilir); degerler HAM, ceyrekler farkli alim guclerinde.' : ' · <b style="color:var(--uyari)">HAM (raporun kendi parasi)</b> — ceyrekler farkli alim guclerinde.'))+
+      (turetilenSayi?(' · <b style="color:var(--uyari)">≈ işaretli '+turetilenSayi+' hücre YAKLAŞIK</b>: rapor çeyrek sütunu vermediği için kümülatif farkından türetildi. <b>Enflasyon muhasebesi (TMS-29)</b> her raporu kendi dönem sonu alım gücüne göre yeniden ifade ettiğinden bu fark birebir çeyrek değildir — ölçülen sapma TUPRS 2026/2\'de %4,7. İşaretsiz hücreler raporun kendi sütunundan, kesindir.'):'')+
       ' · FAVÖK (geniş) = esas faaliyet kârı + amortisman — diğer faaliyet gelir/giderlerini İÇERİR (kur farkı, reeskont gibi tekrarlamayan kalemler buraya düşer) · FAVÖK (çekirdek) = brüt kâr − pazarlama − genel yönetim − ArGe + amortisman, yalnız işin kendisi · Net borç = finansal borç − (nakit + finansal yatırım) · SNA = işletme nakit akışı − yatırım harcaması'+
       (hata&&hata.length?(' · <span style="color:var(--down)">alınamadı: '+hata.join(' · ')+'</span>'):'')+
     '</div>';
@@ -14598,7 +14598,7 @@ function jKuralMetin(j){
   const ad=r.ad||k.seri;
   const esikM=/^hisse:/.test(k.seri)?trN(+k.esik,2)+' ₺':ESIK.bicim(k.seri,+k.esik);
   const simdi=r.deger==null?'veri yok':(/^hisse:/.test(k.seri)?trN(r.deger,2)+' ₺':ESIK.bicim(k.seri,r.deger));
-  const renk=r.durum==='gecti'?'var(--down)':r.durum==='yakin'?'#E8933B':'var(--muted)';
+  const renk=r.durum==='gecti'?'var(--down)':r.durum==='yakin'?'var(--uyari)':'var(--muted)';
   const et=r.durum==='gecti'?'BOZAN GERÇEKLEŞTİ':r.durum==='yakin'?'EŞİĞE YAKIN':r.durum==='uzak'?'uzak':'veri yok';
   return '<span style="font-family:var(--mono);font-size:9.5px;color:'+renk+'" title="'+esc(ad+' '+(k.yon==='alt'?'≤':'≥')+' '+esikM)+'">⚙ '+esc(ad)+' '+(k.yon==='alt'?'≤':'≥')+' '+esc(esikM)+' · şimdi '+esc(simdi)+' · <b>'+et+'</b></span>';
 }
@@ -14671,7 +14671,7 @@ function bugunRender(){
   const sat=(k,html)=>'<div class="kv" style="align-items:flex-start"><span class="k" style="flex:none;width:118px">'+k+'</span><span style="flex:1;text-align:left;font-family:var(--sans);font-size:11px;line-height:1.5">'+html+'</span></div>';
   let dikkatN=0;
   /* 1) eşik geçenler: ESIK.dikkat + taktik modelin aktif sinyalleri */
-  const es=[]; ESIK.dikkat.forEach(k=>{ const r=ESIK.degerlendir(k); if(r.durum==='gecti'||r.durum==='yakin'){ dikkatN+=(r.durum==='gecti'?1:0); es.push('<span style="color:'+(r.durum==='gecti'?'var(--down)':'#E8933B')+'" title="'+esc(k.neden)+'">'+esc(r.ad)+' '+esc(ESIK.bicim(k.seri,r.deger))+' <span class="thin">(eşik '+esc(ESIK.bicim(k.seri,k.esik))+(r.durum==='yakin'?' · yakın':'')+')</span></span>'); } });
+  const es=[]; ESIK.dikkat.forEach(k=>{ const r=ESIK.degerlendir(k); if(r.durum==='gecti'||r.durum==='yakin'){ dikkatN+=(r.durum==='gecti'?1:0); es.push('<span style="color:'+(r.durum==='gecti'?'var(--down)':'var(--uyari)')+'" title="'+esc(k.neden)+'">'+esc(r.ad)+' '+esc(ESIK.bicim(k.seri,r.deger))+' <span class="thin">(eşik '+esc(ESIK.bicim(k.seri,k.esik))+(r.durum==='yakin'?' · yakın':'')+')</span></span>'); } });
   const tm=typeof TAKTIK_MODEL!=='undefined'?TAKTIK_MODEL:null;
   const sin=[]; if(tm){ const g=new Set(); ['poz1','poz2','poz3','poz4'].forEach(p=>((tm[p]&&tm[p].sinyaller)||[]).forEach(s=>{ if(s.isaret&&!g.has(s.ad)){ g.add(s.ad); sin.push('<span class="'+(s.isaret>0?'up':'down')+'">'+(s.isaret>0?'▲':'▼')+' '+esc(s.metin||s.ad)+'</span>'); } })); }
   const sinK=sin.slice(0,8), sinArt=sin.length-sinK.length;   /* §548: model genişleyince satır uzadı — 8 ile kes, kalanı say */
@@ -14682,7 +14682,7 @@ function bugunRender(){
     h2=(b.length?'<b style="color:var(--mm2)">Bugün</b> · '+b.map(x=>x.metin).join(' · '):'<span class="sub">bugün takvimde olay yok</span>')+(y.length?'<br><b style="color:var(--muted)">Yarın</b> · '+y.map(x=>x.metin).join(' · '):''); }
   else h2='<span class="sub">gündem derleniyor…</span>';
   /* 3) tehlikedeki tezler */
-  const teh=[]; try{ (jrnl||[]).filter(j=>j.durum!=='kapali').forEach(j=>{ const k=jKuralOku(j); if(k){ const r=ESIK.degerlendir(k); if(r.durum==='gecti'){ dikkatN++; teh.push('<span style="color:var(--down)"><b>'+esc(j.kod)+'</b> bozan gerçekleşti ('+esc(r.ad)+' '+esc(/^hisse:/.test(k.seri)?trN(r.deger,2):ESIK.bicim(k.seri,r.deger))+')</span>'); } else if(r.durum==='yakin') teh.push('<span style="color:#E8933B"><b>'+esc(j.kod)+'</b> eşiğe yakın ('+esc(r.ad)+')</span>'); }
+  const teh=[]; try{ (jrnl||[]).filter(j=>j.durum!=='kapali').forEach(j=>{ const k=jKuralOku(j); if(k){ const r=ESIK.degerlendir(k); if(r.durum==='gecti'){ dikkatN++; teh.push('<span style="color:var(--down)"><b>'+esc(j.kod)+'</b> bozan gerçekleşti ('+esc(r.ad)+' '+esc(/^hisse:/.test(k.seri)?trN(r.deger,2):ESIK.bicim(k.seri,r.deger))+')</span>'); } else if(r.durum==='yakin') teh.push('<span style="color:var(--uyari)"><b>'+esc(j.kod)+'</b> eşiğe yakın ('+esc(r.ad)+')</span>'); }
       const gun=(typeof jCanliFiyat==='function')?jCanliFiyat(j.kod):null; const hed=parseFloat(String(j.hedef||'').replace(/[^\d,.-]/g,'').replace(',','.'))||null;
       if(gun&&hed&&gun>=hed) teh.push('<span class="up"><b>'+esc(j.kod)+'</b> hedefe ulaştı ('+trN(gun,2)+' ≥ '+trN(hed,2)+') — kâr al/yeni hedef kararı</span>'); }); }catch(e){}
   const acikN=(jrnl||[]).filter(j=>j.durum!=='kapali').length, kuralN=(jrnl||[]).filter(j=>j.durum!=='kapali'&&jKuralOku(j)).length;
@@ -14701,13 +14701,13 @@ function bugunRender(){
     const degis=[]; if(onc&&onc.d){ Object.keys(simdi).forEach(p=>{ if(onc.d[p]&&onc.d[p]!==simdi[p]) degis.push('<b>'+AD[p]+'</b> '+esc(onc.d[p])+' → <b>'+esc(simdi[p])+'</b>'); }); }
     if(degis.length) dikkatN++;
     h4=Object.keys(simdi).map(p=>{ const d=simdi[p]; const c=/ÜSTÜ/.test(d)?'var(--up)':/ALTI/.test(d)?'var(--down)':'var(--muted)'; return AD[p]+' <b style="color:'+c+'">'+esc(d)+'</b>'; }).join(' · ')+
-      (degis.length?'<br><span style="color:#E8933B">Değişti ('+esc(onc.gun)+' → bugün): '+degis.join(' · ')+'</span>':'<br><span class="sub">'+(onc?'önceki kayda ('+esc(onc.gun)+') göre değişim yok':'ilk kayıt — karşılaştırma yarından itibaren')+'</span>');
+      (degis.length?'<br><span style="color:var(--uyari)">Değişti ('+esc(onc.gun)+' → bugün): '+degis.join(' · ')+'</span>':'<br><span class="sub">'+(onc?'önceki kayda ('+esc(onc.gun)+') göre değişim yok':'ilk kayıt — karşılaştırma yarından itibaren')+'</span>');
   }
   /* 5) bekçi */
   const S=window.SAGLIK_SON; let h5;
   if(S&&S.ozet){ const O=S.ozet; if(O.kritik) dikkatN++;
     const krit=(S.bulgular||[]).filter(b=>b.seviye==='kritik').slice(0,3).map(b=>esc(b.baslik)).join(' · ');
-    h5='<span style="color:'+(O.kritik?'var(--down)':O.uyari?'#E8933B':'var(--up)')+'"><b>'+(O.kritik?O.kritik+' kritik':O.uyari?'kritik yok':'sağlıklı')+'</b></span> · '+(O.uyari||0)+' uyarı · '+(O.yeni||0)+' yeni'+(krit?' — '+krit:'')+' <span class="thin">(⊙ Veri Durumu)</span>'; }
+    h5='<span style="color:'+(O.kritik?'var(--down)':O.uyari?'var(--uyari)':'var(--up)')+'"><b>'+(O.kritik?O.kritik+' kritik':O.uyari?'kritik yok':'sağlıklı')+'</b></span> · '+(O.uyari||0)+' uyarı · '+(O.yeni||0)+' yeni'+(krit?' — '+krit:'')+' <span class="thin">(⊙ Veri Durumu)</span>'; }
   else h5='<span class="sub">bekçi raporu okunuyor…</span>';
   el.innerHTML=sat('Eşik geçenler',h1)+sat('Takvim',h2)+sat('Tezler',h3)+sat('Taktik duruş',h4)+sat('Bekçi',h5);
   const tg=$('bugunTag'); if(tg){ tg.textContent=GUN[bug.getDay()]+' '+bug.getDate()+' '+AYK[bug.getMonth()]+' · '+(dikkatN?dikkatN+' DİKKAT':'sakin'); tg.style.background=dikkatN?'var(--down)':''; }
@@ -14756,7 +14756,7 @@ function tezDisiplinRender(){
   const H=poz.filter(p=>p.tip==='hisse'&&p.kod);
   if(!H.length){ el.innerHTML='<div class="sub">Hisse pozisyonu ekleyince dolar.</div>'; return; }
   const rows=H.map(p=>{ const kod=String(p.kod).toUpperCase(); const j=(jrnl||[]).find(x=>String(x.kod).toUpperCase()===kod&&x.durum!=='kapali'); const k=j?jKuralOku(j):null; const r=k?ESIK.degerlendir(k):null;
-    const durum=!j?['tez yok','var(--down)']:!k?['kural yok','#E8933B']:r.durum==='gecti'?['BOZAN GERÇEKLEŞTİ','var(--down)']:r.durum==='yakin'?['eşiğe yakın','#E8933B']:r.durum==='uzak'?['tez sağlam','var(--up)']:['veri yok','var(--muted)'];
+    const durum=!j?['tez yok','var(--down)']:!k?['kural yok','var(--uyari)']:r.durum==='gecti'?['BOZAN GERÇEKLEŞTİ','var(--down)']:r.durum==='yakin'?['eşiğe yakın','var(--uyari)']:r.durum==='uzak'?['tez sağlam','var(--up)']:['veri yok','var(--muted)'];
     return '<tr><td><b>'+esc(kod)+'</b></td><td style="font-size:10px">'+(j?esc((j.tez||'').slice(0,70))+((j.tez||'').length>70?'…':''):'<span class="sub">Muhakeme sekmesinde yaz</span>')+'</td><td style="font-size:10px">'+(k?jKuralMetin(j):'—')+'</td><td style="color:'+durum[1]+';font-weight:600;font-size:10px;white-space:nowrap">'+durum[0]+'</td></tr>'; });
   const n={tezYok:0,kuralYok:0,gecti:0}; H.forEach(p=>{ const kod=String(p.kod).toUpperCase(); const j=(jrnl||[]).find(x=>String(x.kod).toUpperCase()===kod&&x.durum!=='kapali'); if(!j) n.tezYok++; else if(!jKuralOku(j)) n.kuralYok++; else if(ESIK.degerlendir(j.kural).durum==='gecti') n.gecti++; });
   el.innerHTML='<table><tr><th>Hisse</th><th>Tez</th><th>Bozan kural</th><th>Durum</th></tr>'+rows.join('')+'</table>'+
@@ -14883,11 +14883,11 @@ async function secimRender(){
   const F=(v,d=1)=>v==null?'—':trN(v,d); const yz=(v,d=1)=>v==null?'—':((v>=0?'+':'−')+trN(Math.abs(v),d));
   const sat=x=>'<tr'+(x.port?' style="background:var(--mmL)"':'')+'><td><b>'+esc(x.k)+'</b>'+(x.port?' <span class="thin" title="portföyde">◆</span>':'')+(x.tez?' <span class="thin" title="açık tez var">✎</span>':'')+'</td><td style="font-size:10px;color:var(--muted)">'+esc((typeof SEKTOR_TR!=='undefined'&&SEKTOR_TR[x.s])||x.s||'')+'</td>'+
     '<td class="num" style="font-weight:700">'+F(x.puan,0)+'<span class="thin">/'+x.kapsam+'</span></td><td class="num">'+F(x.faktor,2)+'</td><td class="num">'+(x.deg==null?'—':trN(-x.deg,2))+'</td><td class="num">'+(x.kaz!=null&&x.kaz<-100?'<span class="down" title="FAVÖK artıdan eksiye döndü (y/y '+trN(x.kaz,0)+'%)">eksiye döndü</span>':yz(x.kaz,0))+(x.kazQ?' <span class="thin">'+kararQAd(x.kazQ)+'</span>':'')+'</td><td class="num">'+yz(x.pot,0)+(x.anN?' <span class="thin">('+x.anN+')</span>':'')+'</td><td class="num">'+F(x.hac,0)+'</td>'+
-    '<td style="font-size:9.5px">'+[x.sepet?'<span class="up">toparlanma sepeti</span>':'',x.baski?'<span class="down" title="hisse tasfiyede değil; tasfiye sürecindeki fonların son raporundaki (Ağu/Eyl) pozisyon ÷ (günlük hacim × %20)">fon satış baskısı'+(x.baskiGun!=null?' ~'+trN(x.baskiGun,1)+' gün':'')+'</span>':(x.baskiVar?'<span class="thin" title="tasfiyedeki fonların elinde var ama günlük hacme göre önemsiz">fon satışı önemsiz ('+(x.baskiGun<0.1?'<0,1':trN(x.baskiGun,1))+' g)</span>':''),x.disla?'<span class="down">dışlama listesi</span>':'',(x.hac!=null&&x.hac<minHacim)?'<span class="down">likidite</span>':'',x.hac==null?'<span style="color:#E8933B" title="multiple.json bu hisseyi kapsamıyor — likidite süzgeci uygulanamadı">hacim ölçülemedi</span>':'',x.anEski?'<span class="thin" title="analist hedefi '+x.anYas+' günlük — puana girmedi">hedef bayat</span>':'',(x.sepet&&topAsama!==3)?'<span class="thin">sepet primi yok (aşama '+(topAsama==null?'?':topAsama)+')</span>':''].filter(Boolean).join(' · ')+'</td></tr>';
+    '<td style="font-size:9.5px">'+[x.sepet?'<span class="up">toparlanma sepeti</span>':'',x.baski?'<span class="down" title="hisse tasfiyede değil; tasfiye sürecindeki fonların son raporundaki (Ağu/Eyl) pozisyon ÷ (günlük hacim × %20)">fon satış baskısı'+(x.baskiGun!=null?' ~'+trN(x.baskiGun,1)+' gün':'')+'</span>':(x.baskiVar?'<span class="thin" title="tasfiyedeki fonların elinde var ama günlük hacme göre önemsiz">fon satışı önemsiz ('+(x.baskiGun<0.1?'<0,1':trN(x.baskiGun,1))+' g)</span>':''),x.disla?'<span class="down">dışlama listesi</span>':'',(x.hac!=null&&x.hac<minHacim)?'<span class="down">likidite</span>':'',x.hac==null?'<span style="color:var(--uyari)" title="multiple.json bu hisseyi kapsamıyor — likidite süzgeci uygulanamadı">hacim ölçülemedi</span>':'',x.anEski?'<span class="thin" title="analist hedefi '+x.anYas+' günlük — puana girmedi">hedef bayat</span>':'',(x.sepet&&topAsama!==3)?'<span class="thin">sepet primi yok (aşama '+(topAsama==null?'?':topAsama)+')</span>':''].filter(Boolean).join(' · ')+'</td></tr>';
   const bas='<tr><th>Hisse</th><th>Sektör</th><th class="num">Puan</th><th class="num">Faktör z</th><th class="num">PD/DD z</th><th class="num">FAVÖK $ y/y</th><th class="num">Analist pot.</th><th class="num">Hacim mn₺</th><th>Bayrak</th></tr>';
   el.innerHTML='<div class="lbl" style="margin-top:4px">ADAYLAR — EN YÜKSEK PUAN <span class="thin" style="font-weight:400">('+aday.length+' hisse süzgeçten geçti · <b>ölçülebilen '+H.filter(x=>x.cekirdek>=3).length+'</b> / evren '+H.length+')</span></div><div class="sub" style="font-size:9.5px;margin:2px 0 4px">Kapsam: faktör '+H.filter(x=>x.p_faktor!=null).length+' · PD/DD z '+H.filter(x=>x.p_deg!=null).length+' · FAVÖK '+H.filter(x=>x.p_kaz!=null).length+' · analist (≥2 kurum, ≤'+AN_MAXYAS+' gün) '+H.filter(x=>x.p_pot!=null).length+'. '+(H.filter(x=>x.cekirdek<3).length?'<b>'+H.filter(x=>x.cekirdek<3).length+' hisse aday olamaz çünkü değerleme/kazanç verisi yok</b> (KAP arşivinde beş çeyrekten az geçmiş ya da FAVÖK hesaplanamıyor) — zayıf oldukları için değil.':'')+'</div><div style="overflow-x:auto"><table style="font-size:11px">'+bas+aday.slice(0,15).map(sat).join('')+'</table></div>'+
     (port.length?'<div class="lbl" style="margin-top:10px">PORTFÖYDEKİLER — EN ZAYIFTAN GÜÇLÜYE <span class="thin" style="font-weight:400">(aynı ölçekle)</span></div><div style="overflow-x:auto"><table style="font-size:11px">'+bas+port.map(sat).join('')+'</table></div>':'<div class="sub" style="margin-top:8px">Portföyde faktör evreninden hisse yok.</div>')+
-    (()=>{ const evK=new Set(H.map(x=>x.k)); const dis=[...portKod].filter(k=>!evK.has(k)); return dis.length?'<div class="sub" style="margin-top:4px;color:#E8933B">Evren dışı pozisyon: <b>'+esc(dis.join(', '))+'</b> — XKTUM faktör evreninde olmadığı için puanlanamadı (katılım endeksi dışı ya da evren eşiğinin altında).</div>':''; })()+
+    (()=>{ const evK=new Set(H.map(x=>x.k)); const dis=[...portKod].filter(k=>!evK.has(k)); return dis.length?'<div class="sub" style="margin-top:4px;color:var(--uyari)">Evren dışı pozisyon: <b>'+esc(dis.join(', '))+'</b> — XKTUM faktör evreninde olmadığı için puanlanamadı (katılım endeksi dışı ya da evren eşiğinin altında).</div>':''; })()+
     '<div class="sub" style="margin-top:6px">Puan = mevcut bileşenlerin evren içi yüzdelik ortalaması (0-100; /n kapsam). Bileşenler: faktör kompozit (Faktör Model sekmesindeki ağırlıklarınla) · PD/DD z (ucuz = yüksek yüzdelik) · FAVÖK $ y/y · analist potansiyeli · toparlanma sepeti üyeliği (+75 sabit, yalnız dönüş teyitliyken — aşama 3). Faktör z ve PD/DD z ham; FAVÖK ve potansiyel %. Hacim: günlük ortalama işlem hacmi, mn ₺ (multiple.json; kapsamadığı hisselerde 20 günlük Yahoo ortalaması).</div>'+
     '<details style="margin-top:6px"><summary style="cursor:pointer;font-size:9px;font-family:var(--mono);color:var(--mm2)">NASIL OKUNUR (§549)</summary><div class="sub" style="font-size:9.5px;line-height:1.6;margin-top:4px">Bu bir tarama, karar değil: dört bağımsız kaynağın (faktör · değerleme · kazanç · sokak beklentisi) aynı kâğıtta buluşup buluşmadığını gösterir. Puanı yüksek ama kapsamı 2 olan hisse, puanı orta ama kapsamı 5 olandan daha az güvenilirdir. Portföy tablosunun en üstü (en zayıf) "neden hâlâ tutuyorum?" sorusunun adresidir — cevabı Muhakeme\'deki tezde yoksa pozisyon alışkanlıkla duruyordur. Aday tablosundan Muhakeme\'ye geçerken üç şey yazılır: tez, katalizör, ölçülebilir bozan. Bayraklar süzgeç değil uyarıdır; fon satış baskısı altındaki kâğıt ucuzlamış olabilir (fırsat) ya da daha ucuzlayacak olabilir (bıçak) — ikisini ayıran şey toparlanma aşamasıdır (§530).</div></details>';
 }
@@ -15008,7 +15008,7 @@ function grfCizgi(el,o){
 /* ── 1 · STRES: gösterge çubukları. Konum EŞİKLERE göre ölçeklenir (doğrusal değil): çubuğun ilk yarısı normal, sonraki çeyrek gergin,
       son çeyrek stres bölgesidir; iğne değerin eşiklere göre yerini gösterir. Böylece farklı birimli yedi ölçü aynı çubukta okunur. ── */
 function stresGrafik(G){
-  const RK=['var(--up)','#E8933B','var(--down)'], AD=['normal','gergin','stres'];
+  const RK=['var(--up)','var(--uyari)','var(--down)'], AD=['normal','gergin','stres'];
   const konum=x=>{ if(x.sayi==null||!x.e) return null; const k=x.kb?1:-1, v=x.sayi*k, e1=x.e[0]*k, e2=x.e[1]*k, a=(e2-e1)||1, n0=e1-2*a;
     const u= v<=e1 ? 0.5*(v-n0)/(e1-n0) : v<=e2 ? 0.5+0.25*(v-e1)/a : 0.75+0.25*Math.min(1,(v-e2)/a); return Math.max(0.02,Math.min(0.98,u)); };
   return '<div class="strG">'+G.map(x=>{ const u=konum(x); const ip=esc(x.olcu+' · eşik: '+x.esik+(x.sira?' · kendi geçmişinin %'+x.sira.p+'\'inden kötü ('+x.sira.n+' gözlem)':'')+' · '+(x.not||''));
@@ -15166,7 +15166,7 @@ function grafikInit2(){ enfGrafik().catch(()=>{}); tpGrafik().catch(()=>{}); }
    SÖKME: init listesinden 'Görsel katman 3' satırını sil → hepsi kapanır. Tek tek: grafikInit3 içindeki ilgili satırı sil.
    index.html'deki #isiKart, #takvimSerit, #alokGrafik, #selaleKart boş kalır (istersen silinir). */
 (function(){ try{ const st=document.createElement('style'); st.textContent=
-  ':root{--isiN:#E2EBE6;--isiU:#0FA26B;--isiD:#DE4B5E;--uyari:#E8933B}html[data-tema="koyu"]{--isiN:#2B3B35;--isiU:#2ECC8F;--isiD:#F27A88}'+
+  ':root{--isiN:#E2EBE6;--isiU:#0FA26B;--isiD:#DE4B5E}html[data-tema="koyu"]{--isiN:#2B3B35;--isiU:#2ECC8F;--isiD:#F27A88}'+
   'nav.tabs button{position:relative}.tabNk{position:absolute;top:3px;right:5px;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}'+
   '.srt{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:0 0 12px}.srt>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}'+
   '.srt .a{font-size:8.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700}.srt .v{font-size:19px;font-weight:700;color:var(--text);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
