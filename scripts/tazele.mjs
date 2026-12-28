@@ -3662,7 +3662,24 @@ async function eiaPetrol() {
   const dosya = 'eia.json'; const bugun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
   let D = { seriler: {} }; if (await varMi(dosya)) { try { D = await oku(dosya); D.seriler = D.seriler || {}; } catch (e) {} }
   const notlar = []; let yeni = 0, gelen = 0;
+  /* §595 (28 Ara): anahtarsız sayfa GitHub'dan da HTTP 403 döndü (26 ve 28 Ara koşuları). Resmî yol EIA Açık Veri API v2:
+     /v2/seriesid/PET.<kod>.W — eski seri kimliğiyle sorgu; ücretsiz anahtar ister (secret EIA_KEY). Anahtar varsa ÖNCE o denenir. */
+  const KEY = process.env.EIA_KEY || '';
+  const apiCek = async id => {
+    const r = await fetch('https://api.eia.gov/v2/seriesid/PET.' + id + '.W?api_key=' + encodeURIComponent(KEY), { headers: { 'Accept': 'application/json' }, signal: AbortSignal.timeout(25000) });
+    if (!r.ok) throw new Error('API HTTP ' + r.status);
+    const j = await r.json(); const A = ((j && j.response && j.response.data) || []).map(x => [String(x.period || '').slice(0, 10), parseFloat(x.value)]).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x[0]) && isFinite(x[1]));
+    A.sort((x, y) => x[0] < y[0] ? -1 : 1); if (A.length < 2) throw new Error('API boş');
+    const son = A[A.length - 1], once = A[A.length - 2];
+    return { deger: son[1], fark: +(son[1] - once[1]).toFixed(3), tarih: son[0], kaynak: 'EIA API v2', seri: A.slice(-26) };
+  };
+  if (!KEY) notlar.push('EIA_KEY secret yok — anahtarsız sayfa deneniyor');
   for (const id of Object.keys(EIA_SERILER)) {
+    if (KEY) { try { const v = await apiCek(id); gelen++; const eski = D.seriler[id];
+        if (eski && eski.tarih && v.tarih < eski.tarih) { notlar.push(id + ': gelen ' + v.tarih + ' dosyadakinden eski, yazılmadı'); continue; }
+        if (!eski || eski.tarih !== v.tarih || eski.deger !== v.deger) yeni++;
+        D.seriler[id] = { ad: EIA_SERILER[id], ...v }; continue;
+      } catch (e) { notlar.push(id + ': ' + String(e.message || e).slice(0, 50) + ' → sayfa yedeği'); } }
     try {
       const r = await fetch('https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=' + id + '&f=W', { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36', 'Accept': 'text/html' }, signal: AbortSignal.timeout(25000) });
       if (!r.ok) { notlar.push(id + ': HTTP ' + r.status); continue; }
@@ -3676,7 +3693,7 @@ async function eiaPetrol() {
     } catch (e) { notlar.push(id + ': ' + String(e.message || e).slice(0, 60)); }
   }
   if (!gelen) { raporlar.push('### EIA haftalık petrol (§594) — ✗ kaynak yanıt vermedi (' + notlar.join(' · ') + '); eia.json değişmedi'); return; }
-  D.guncelleme = bugun; D.kaynak = 'EIA dnav LeafHandler (haftalık, anahtarsız)';
+  D.guncelleme = bugun; D.kaynak = KEY ? 'EIA Açık Veri API v2 (haftalık)' : 'EIA dnav LeafHandler (haftalık, anahtarsız)';
   if (yeni) { await yaz(dosya, D); degisenler.push('EIA haftalık petrol (' + yeni + ' seri)'); } else nabiz(dosya);   /* içerik aynıysa commit olmaz; nabız "denedim, değişmedi" der (§582) */
   raporlar.push('### EIA haftalık petrol (§594) — ✓ ' + gelen + '/' + Object.keys(EIA_SERILER).length + ' seri · ' + Object.keys(D.seriler).map(k => k + ' ' + D.seriler[k].tarih).join(' · ') + (notlar.length ? ' · ⚠ ' + notlar.join(' · ') : ''));
 }
