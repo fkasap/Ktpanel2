@@ -1,7 +1,15 @@
 {
- "guncelleme": "2026-12-28 08:25 UTC — otomatik (§319)",
+ "guncelleme": "2026-12-28 17:32 UTC — otomatik (§319)",
  "kaynak": "ForexFactory/FairEconomy haftalık takvim JSON",
  "olaylar": [
+  {
+   "t": "2026-12-28T14:30:00.000Z",
+   "ulke": "USD",
+   "olay": "President Trump Speaks",
+   "etki": "Medium",
+   "beklenti": "",
+   "onceki": ""
+  },
   {
    "t": "2026-12-30T19:00:00.000Z",
    "ulke": "USD",

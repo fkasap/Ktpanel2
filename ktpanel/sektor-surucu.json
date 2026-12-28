@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28T08:25:19Z",
+ "guncelleme": "2026-12-28T17:32:57Z",
  "_surum": "§462 Actions sektorSurucu() · USDTRY Yahoo günlük",
  "kaynak": {
   "crack": "Neste Oyj · Market data · Oil products → ProductMargins monitörü (ir-service.appspot.com) · LSEG · 5 günlük hareketli ortalama · Brent’e fark (USD/bbl)",
@@ -321,7 +321,7 @@
    "ilk": "2026-10-01",
    "son": "2026-12-25",
    "usdtry_ort": 50.317,
-   "usdtry_son": 51.6502,
+   "usdtry_son": 51.6375,
    "tam": false
   }
  },
@@ -3205,7 +3205,7 @@
   "2026-09": 49.028,
   "2026-10": 49.9428,
   "2026-11": 50.7932,
-  "2026-12": 51.6502
+  "2026-12": 51.6375
  },
  "seriler": {
   "altin": {
@@ -5419,12 +5419,12 @@
     ],
     [
      "2026-12-28",
-     3612.8
+     3602.8999
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 3612.8
+    "deger": 3602.8999
    },
    "guncelleme": "2026-12-28"
   },
@@ -7639,12 +7639,12 @@
     ],
     [
      "2026-12-28",
-     41.9
+     41.92
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 41.9
+    "deger": 41.92
    },
    "guncelleme": "2026-12-28"
   },
@@ -9859,12 +9859,12 @@
     ],
     [
      "2026-12-28",
-     5.467
+     5.461
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 5.467
+    "deger": 5.461
    },
    "guncelleme": "2026-12-28"
   },
@@ -12070,11 +12070,15 @@
     [
      "2026-12-24",
      2735.5
+    ],
+    [
+     "2026-12-28",
+     2564.75
     ]
    ],
    "son": {
-    "tarih": "2026-12-24",
-    "deger": 2735.5
+    "tarih": "2026-12-28",
+    "deger": 2564.75
    },
    "guncelleme": "2026-12-28"
   },
@@ -14284,11 +14288,15 @@
     [
      "2026-12-24",
      1421
+    ],
+    [
+     "2026-12-28",
+     1496
     ]
    ],
    "son": {
-    "tarih": "2026-12-24",
-    "deger": 1421
+    "tarih": "2026-12-28",
+    "deger": 1496
    },
    "guncelleme": "2026-12-28"
   },
@@ -16503,11 +16511,15 @@
     [
      "2026-12-24",
      63.84
+    ],
+    [
+     "2026-12-28",
+     65.95
     ]
    ],
    "son": {
-    "tarih": "2026-12-24",
-    "deger": 63.84
+    "tarih": "2026-12-28",
+    "deger": 65.95
    },
    "guncelleme": "2026-12-28"
   },
@@ -18720,12 +18732,12 @@
     ],
     [
      "2026-12-28",
-     2.909
+     2.752
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 2.909
+    "deger": 2.752
    },
    "guncelleme": "2026-12-28"
   },
@@ -20932,12 +20944,12 @@
     ],
     [
      "2026-12-28",
-     541.75
+     537.75
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 541.75
+    "deger": 537.75
    },
    "guncelleme": "2026-12-28"
   },
@@ -23152,12 +23164,12 @@
     ],
     [
      "2026-12-28",
-     88.34
+     87.53
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 88.34
+    "deger": 87.53
    },
    "guncelleme": "2026-12-28"
   },
@@ -25443,12 +25455,12 @@
     ],
     [
      "2026-12-28",
-     1.0683
+     1.067
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 1.0683
+    "deger": 1.067
    },
    "guncelleme": "2026-12-28"
   },
@@ -27743,12 +27755,12 @@
     ],
     [
      "2026-12-28",
-     51.6503
+     51.6375
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 51.6503
+    "deger": 51.6375
    },
    "guncelleme": "2026-12-28"
   },
@@ -37092,10 +37104,14 @@
     [
      "2026-12-25",
      39
+    ],
+    [
+     "2026-12-28",
+     39
     ]
    ],
    "son": {
-    "tarih": "2026-12-25",
+    "tarih": "2026-12-28",
     "deger": 39
    },
    "guncelleme": "2026-12-28"
@@ -67199,11 +67215,15 @@
     [
      "2026-12-24",
      88.19
+    ],
+    [
+     "2026-12-28",
+     84.19
     ]
    ],
    "son": {
-    "tarih": "2026-12-24",
-    "deger": 88.19
+    "tarih": "2026-12-28",
+    "deger": 84.19
    },
    "guncelleme": "2026-12-28"
   },
@@ -77463,7 +77483,7 @@
     "2026-09": 8350.1429,
     "2026-10": 8936.4706,
     "2026-11": 8449.2857,
-    "2026-12": 8490.6316
+    "2026-12": 8482.2
    },
    "ceyreklik": {
     "2007Q3": 12536.0109,
@@ -77543,7 +77563,7 @@
     "2026Q1": 7279.4409,
     "2026Q2": 7963.2857,
     "2026Q3": 7871.1926,
-    "2026Q4": 8625.4626
+    "2026Q4": 8622.6521
    },
    "yillik": {
     "2008": 12389.9006,
@@ -77564,13 +77584,13 @@
     "2023": 8099.3007,
     "2024": 8272.5147,
     "2025": 7268.5898,
-    "2026": 7934.8455
+    "2026": 7934.1428
    },
    "son": {
     "tarih": "2026-12",
-    "deger": 8491,
-    "gun": "2026-12-25",
-    "kapanis": 8212
+    "deger": 8482,
+    "gun": "2026-12-28",
+    "kapanis": 8322
    },
    "guncelleme": "2026-12-28"
   },
@@ -77817,7 +77837,7 @@
     "2026-09": 1253.587,
     "2026-10": 1341.611,
     "2026-11": 1267.9,
-    "2026-12": 1268.3469
+    "2026-12": 1268.3
    },
    "ceyreklik": {
     "2007Q3": 1672.0354,
@@ -77897,7 +77917,7 @@
     "2026Q1": 1057.0443,
     "2026Q2": 1175.1341,
     "2026Q3": 1175.6256,
-    "2026Q4": 1292.6193
+    "2026Q4": 1292.6037
    },
    "yillik": {
     "2008": 1793.1093,
@@ -77918,13 +77938,13 @@
     "2023": 1139.388,
     "2024": 1152.3159,
     "2025": 1015.6254,
-    "2026": 1175.1058
+    "2026": 1175.1019
    },
    "son": {
     "tarih": "2026-12",
     "deger": 1268,
-    "gun": "2026-12-25",
-    "kapanis": 8212
+    "gun": "2026-12-28",
+    "kapanis": 8322
    },
    "guncelleme": "2026-12-28"
   },
@@ -78092,7 +78112,7 @@
     "2026-09": 8669.1429,
     "2026-10": 9641.2353,
     "2026-11": 9192.0952,
-    "2026-12": 8988.8421
+    "2026-12": 8976.2
    },
    "ceyreklik": {
     "2014Q2": 10917.9397,
@@ -78145,7 +78165,7 @@
     "2026Q1": 7255.1693,
     "2026Q2": 8481.9815,
     "2026Q3": 8252.5921,
-    "2026Q4": 9274.0575
+    "2026Q4": 9269.8435
    },
    "yillik": {
     "2015": 7613.8647,
@@ -78159,13 +78179,13 @@
     "2023": 7530.234,
     "2024": 7531.0534,
     "2025": 6977.2904,
-    "2026": 8315.9501
+    "2026": 8314.8966
    },
    "son": {
     "tarih": "2026-12",
-    "deger": 8989,
-    "gun": "2026-12-25",
-    "kapanis": 8623
+    "deger": 8976,
+    "gun": "2026-12-28",
+    "kapanis": 8736
    },
    "guncelleme": "2026-12-28"
   },
@@ -78333,7 +78353,7 @@
     "2026-09": 1301.4777,
     "2026-10": 1447.4156,
     "2026-11": 1379.366,
-    "2026-12": 1342.7706
+    "2026-12": 1342.1653
    },
    "ceyreklik": {
     "2014Q2": 1759.4096,
@@ -78386,7 +78406,7 @@
     "2026Q1": 1053.5869,
     "2026Q2": 1251.6767,
     "2026Q3": 1232.55,
-    "2026Q4": 1389.8507
+    "2026Q4": 1389.649
    },
    "yillik": {
     "2015": 1211.5623,
@@ -78400,13 +78420,13 @@
     "2023": 1059.661,
     "2024": 1049.1369,
     "2025": 974.9472,
-    "2026": 1231.9161
+    "2026": 1231.8656
    },
    "son": {
     "tarih": "2026-12",
-    "deger": 1343,
-    "gun": "2026-12-25",
-    "kapanis": 8623
+    "deger": 1342,
+    "gun": "2026-12-28",
+    "kapanis": 8736
    },
    "guncelleme": "2026-12-28"
   },
@@ -78631,7 +78651,7 @@
     "2026-09": 4906.619,
     "2026-10": 5024.4706,
     "2026-11": 4964.2381,
-    "2026-12": 5098.9474
+    "2026-12": 5108.9
    },
    "ceyreklik": {
     "2009Q3": 7069.8259,
@@ -78703,7 +78723,7 @@
     "2026Q1": 5133.0221,
     "2026Q2": 4962.9683,
     "2026Q3": 4665.5245,
-    "2026Q4": 5029.2187
+    "2026Q4": 5032.5362
    },
    "yillik": {
     "2010": 7688.735,
@@ -78722,13 +78742,13 @@
     "2023": 6101.1538,
     "2024": 5723.7278,
     "2025": 4921.9385,
-    "2026": 4947.6834
+    "2026": 4948.5128
    },
    "son": {
     "tarih": "2026-12",
-    "deger": 5099,
-    "gun": "2026-12-25",
-    "kapanis": 5147
+    "deger": 5109,
+    "gun": "2026-12-28",
+    "kapanis": 5298
    },
    "guncelleme": "2026-12-28"
   },
@@ -78953,7 +78973,7 @@
     "2026-09": 736.619,
     "2026-10": 754.3118,
     "2026-11": 744.9337,
-    "2026-12": 761.6906
+    "2026-12": 763.9077
    },
    "ceyreklik": {
     "2009Q3": 1036.8848,
@@ -79025,7 +79045,7 @@
     "2026Q1": 745.3526,
     "2026Q2": 732.3732,
     "2026Q3": 696.8051,
-    "2026Q4": 753.6454
+    "2026Q4": 754.3844
    },
    "yillik": {
     "2010": 1141.1238,
@@ -79044,13 +79064,13 @@
     "2023": 858.5203,
     "2024": 797.3152,
     "2025": 687.8207,
-    "2026": 732.0441
+    "2026": 732.2288
    },
    "son": {
     "tarih": "2026-12",
-    "deger": 762,
-    "gun": "2026-12-25",
-    "kapanis": 5147
+    "deger": 764,
+    "gun": "2026-12-28",
+    "kapanis": 5298
    },
    "guncelleme": "2026-12-28"
   },
@@ -79207,7 +79227,7 @@
     "2026-09": 254.5596,
     "2026-10": 296.5826,
     "2026-11": 456.6066,
-    "2026-12": 481.1157
+    "2026-12": 481.1468
    },
    "ceyreklik": {
     "2015Q1": 780.0415,
@@ -79257,7 +79277,7 @@
     "2026Q1": 329.9076,
     "2026Q2": 290.5601,
     "2026Q3": 337.8144,
-    "2026Q4": 411.435
+    "2026Q4": 411.4453
    },
    "yillik": {
     "2015": 764.2717,
@@ -79271,7 +79291,7 @@
     "2023": 353.343,
     "2024": 368.7816,
     "2025": 362.9093,
-    "2026": 342.4293
+    "2026": 342.4319
    },
    "son": {
     "tarih": "2026-12",
@@ -94745,7 +94765,7 @@
     "2026-09": 0,
     "2026-10": 0,
     "2026-11": 1.7,
-    "2026-12": 85.2
+    "2026-12": 113.9
    },
    "ceyreklik": {
     "2024Q1": 0,
@@ -94759,12 +94779,12 @@
     "2026Q1": 137.9,
     "2026Q2": 895.7,
     "2026Q3": 55,
-    "2026Q4": 86.9
+    "2026Q4": 115.6
    },
    "yillik": {
     "2024": 0,
     "2025": 350.9,
-    "2026": 1175.5
+    "2026": 1204.2
    },
    "adet_ceyrek": {
     "2025Q1": 1,
@@ -94774,7 +94794,7 @@
     "2026Q1": 5,
     "2026Q2": 5,
     "2026Q3": 3,
-    "2026Q4": 4
+    "2026Q4": 6
    },
    "tutarsiz_ceyrek": {
     "2025Q4": 1,
@@ -94782,13 +94802,31 @@
     "2026Q3": 1
    },
    "son": {
-    "tarih": "2026-12-25",
-    "deger": 15.8,
+    "tarih": "2026-12-28",
+    "deger": 10.1,
     "ay": "2026-12"
    },
    "guncelleme": "2026-12-28",
-   "n": 44,
+   "n": 46,
    "sozlesmeler": [
+    {
+     "t": "2026-12-28",
+     "tur": "yeni",
+     "usd_mn": 10.1,
+     "usd": 0,
+     "eur": 0,
+     "tl": 520,
+     "ozet": "Şirketimiz bağlı ortaklığı CW Kurumsal Hizmetler ve Pazarlama A.Ş. ile Türkiye genelindeki bayi ve satış noktaları arasında gerçekleştirilen müzakereler çerçeve"
+    },
+    {
+     "t": "2026-12-28",
+     "tur": "yeni",
+     "usd_mn": 18.6,
+     "usd": 0,
+     "eur": 0,
+     "tl": 962.5,
+     "ozet": "Şirketimiz bağlı ortaklığı CW Kurumsal Hizmetler ve Pazarlama A.Ş. ile Türkiye genelindeki bayi ve satış noktaları arasında gerçekleştirilen müzakereler çerçeve"
+    },
     {
      "t": "2026-12-25",
      "tur": "yeni",
@@ -94878,24 +94916,6 @@
      "eur": 0,
      "tl": 0,
      "ozet": "Şirketimiz bağlı ortaklığı CW Solar Cell Enerji A.Ş. ile yurtdışında yerleşik bir müşterimiz arasında, güneş enerjisi paneli hücresi satışı kapsamında toplam 2."
-    },
-    {
-     "t": "2026-04-15",
-     "tur": "yeni",
-     "usd_mn": 787.5,
-     "usd": 787.5,
-     "eur": 0,
-     "tl": 0,
-     "ozet": "Şirketimiz ile Amerika Birleşik Devletleri&#x27;nde yerleşik bir müşteri arasında, üretimi ve tasarımı Şirketimize ait olan güneş panelleri, ilgili bileşenler v"
-    },
-    {
-     "t": "2026-04-09",
-     "tur": "yeni",
-     "usd_mn": 65.5,
-     "usd": 65.46,
-     "eur": 0,
-     "tl": 0,
-     "ozet": "Şirketimiz ile yurt içerisinde yerleşik bir müşterimiz arasında arazi tipi güneş enerjisi santralinin satışı konulu KDV hariç toplam 65.458.848 USD (AltmışBeşMi"
     }
    ],
    "yillik_kum": {
@@ -94915,17 +94935,17 @@
       "yy_toplam": null
      },
      "2026": {
-      "toplam": 1175.5,
-      "adet": 17,
+      "toplam": 1204.2,
+      "adet": 19,
       "tutarsiz": 2,
-      "ayni_tarih": 1175.5,
-      "ayni_tarih_adet": 17,
+      "ayni_tarih": 1204.2,
+      "ayni_tarih_adet": 19,
       "son": {
-       "t": "2026-12-25",
-       "usd_mn": 15.8,
-       "ozet": "Şirketimiz ile yurt içinde yerleşik bir müşterimiz arasında, toplam 7.881.157,93 USD (YediMilyonSekizYüzSeksenBirBinYüzE"
+       "t": "2026-12-28",
+       "usd_mn": 18.6,
+       "ozet": "Şirketimiz bağlı ortaklığı CW Kurumsal Hizmetler ve Pazarlama A.Ş. ile Türkiye genelindeki bayi ve satış noktaları arası"
       },
-      "yy_ayni_tarih": 248.7,
+      "yy_ayni_tarih": 257.2,
       "yy_toplam": null
      }
     },
@@ -98458,6 +98478,26 @@
     "usd": 549.29,
     "eur": 0,
     "tl": 0
+   },
+   "1717738": {
+    "kod": "CWENE",
+    "t": "2026-12-28",
+    "ozet": "Şirketimiz bağlı ortaklığı CW Kurumsal Hizmetler ve Pazarlama A.Ş. ile Türkiye genelindeki bayi ve satış noktaları arasında gerçekleştirilen müzakereler çerçeve",
+    "baslik": "Bayi ve Satış Noktaları ile 2027 Yılı Alımlarına İlişkin Söz",
+    "usd_mn": 18.6,
+    "usd": 0,
+    "eur": 0,
+    "tl": 962.5
+   },
+   "1717795": {
+    "kod": "CWENE",
+    "t": "2026-12-28",
+    "ozet": "Şirketimiz bağlı ortaklığı CW Kurumsal Hizmetler ve Pazarlama A.Ş. ile Türkiye genelindeki bayi ve satış noktaları arasında gerçekleştirilen müzakereler çerçeve",
+    "baslik": "Bayi ve Satış Noktaları ile 2027 Yılı Alımlarına İlişkin Söz",
+    "usd_mn": 10.1,
+    "usd": 0,
+    "eur": 0,
+    "tl": 520
    }
   },
   "cozulemeyen": {
@@ -107900,13 +107940,13 @@
   "rg_olaylar": [
    {
     "t": "2026-12-12",
-    "baslik": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
-    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-3.pdf"
+    "baslik": "Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-4.pdf"
    },
    {
     "t": "2026-12-12",
-    "baslik": "Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
-    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-4.pdf"
+    "baslik": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-3.pdf"
    }
   ],
   "sepet": {
