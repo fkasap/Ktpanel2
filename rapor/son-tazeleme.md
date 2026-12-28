@@ -68,7 +68,7 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 
 ### TEFAS çekim tanısı (bilgi)
 - yol: vercel-köprüsü (1976 fon fiyat + 1078 getiri)
-- yakalanan JSON: 0 / toplam yanıt: 1 · sayfa: "Request Rejected" · gövde: `The requested URL was rejected. Please consult with your administrator. Your support ID is: <13545013572210762431> [Go Back]`
+- yakalanan JSON: 0 / toplam yanıt: 1 · sayfa: "Request Rejected" · gövde: `The requested URL was rejected. Please consult with your administrator. Your support ID is: <13545013571987720076> [Go Back]`
 
 - §554 kapsam (tasfiye hariç): 42/42 · tasfiyede 4 fon paydadan çıkarıldı
 
@@ -122,21 +122,21 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 - 2026-12-30 19:00Z · USD · FOMC Meeting Minutes
 
 ### Sektör sürücüleri (§462) — ✓ 2026-12-28 · dizel 41.796 · benzin 6.89 · Brent 90.722 $/v
-- 469 satır · 21 çeyrek · USDTRY Yahoo günlük
+- 469 satır · 21 çeyrek · USDTRY Yahoo günlük · değişiklik yok
 
 ### Sürücü serileri (§464) — ✓ 16 seri
-- altin 3603.6001 (2026-12-28, 551 gün)
-- gumus 42.02 (2026-12-28, 551 gün)
-- bakir 5.479 (2026-12-28, 551 gün)
+- altin 3604.3999 (2026-12-28, 551 gün)
+- gumus 42.035 (2026-12-28, 551 gün)
+- bakir 5.484 (2026-12-28, 551 gün)
 - aluminyum 2564.75 (2026-12-28, 550 gün)
 - hrc_abd 1497 (2026-12-28, 550 gün)
 - ttf 65.95 (2026-12-28, 551 gün)
-- henryhub 2.753 (2026-12-28, 551 gün)
+- henryhub 2.748 (2026-12-28, 551 gün)
 - bugday 537.5 (2026-12-28, 549 gün)
 - pamuk 84.19 (2026-12-28, 550 gün)
-- brent_yh 87.98 (2026-12-28, 551 gün)
-- eurusd 1.0671 (2026-12-28, 568 gün)
-- usdtry 51.6429 (2026-12-28, 571 gün)
+- brent_yh 88.25 (2026-12-28, 551 gün)
+- eurusd 1.0673 (2026-12-28, 568 gün)
+- usdtry 51.6421 (2026-12-28, 571 gün)
 - hurda_lme 384 $/t (24 Dec 2026, 54 nokta, playwright)
 - demir_lme 594.5 $/t (24 Dec 2026, 54 nokta, playwright)
 - metal_marji_tr 210.5 $/t
@@ -166,7 +166,7 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 - epdk_tarife 749.07 (2027-01, TÜFE z−2 türevi, 121 ay)
 
 ### EPİAŞ PTF (§466) — ✓ 3348.15 TL/MWh · 65.07 $/MWh (2026-12-29)
-- 1459 gün (2023-01-01→) · bu koşuda 12 gün/288 saat · 1 parça
+- 1459 gün (2023-01-01→) · bu koşuda 11 gün/264 saat · 1 parça
 - son 30 gün ort. 2957 TL/MWh · yıllık -0.8% · kimlik: EPIAS_ID+EPIAS_KEY
 
 ### EPİAŞ üretim (§546) — ✓ hidro 291.4 GWh · rüzgâr 242.4 GWh · yenilenebilir %66.4 (2026-12-27)
@@ -226,7 +226,7 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 - ⚠ ÖLÇÜM TURU: parti 6 şirketle sınırlı; KAP hız sınırı ve şablon uyumu görülünce büyütülecek. Panel HENÜZ bağlı değil (multiple.json korunuyor).
 
 ### Multiple kendi verimizden (§496) — ✓ 114 hisse KAP · 27 eski (evren dışı)
-- kurumsal işlem düzeltmesi: MERCN 2026-11-02 ×3.000 (Yahoo) | ONCSM 2026-12-10 ×13.000 (Yahoo) · 42 sn
+- kurumsal işlem düzeltmesi: MERCN 2026-11-02 ×3.000 (Yahoo) | ONCSM 2026-12-10 ×13.000 (Yahoo) · 40 sn
 
 ### Fonzi gerçekleşen (§457) — ✓ 236 hisse · endeks XKTUM -17.1 · XK100 -20.5 · XK030 -20 · XU100 -14 · fon-portfoy.json/tasfiye.gerceklesen
 
@@ -236,13 +236,15 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 
 ### Faktör karnesi (§529) — ✓ 14 fotoğraf · 24 karne satırı · son 2026-12-28 · sicil: model -30.94% / eşit ağ. evren -42.65% / XKTUM -20.32% → ağırlık etkisi -22.33 · seçim 11.71 · kuruluş fotoğrafı kompozit IC 0.315 (n 147) · ek fiyat 39
 
+### Fiyat arşivi (§600) — ✓ 236 hisse × 60 gün · son 2026-12-28
+
 ### Toparlanma monitörü (§530) — ✓ aşama 2 (oynaklık sakinleşiyor) · son 2026-12-28 · evren 236 · %>50g 20.8 · 6a dip 21.3% · RV20 24.6% · Zweig 0.437 · momentum riski normal · sepet 12
 
 ### Dış getiri eğrileri (§536) — ✓ JP 2026-12-25 2Y 1.892 · 10Y 2.765 · 30Y 4.032 · DE 2026-12-24 2Y 3.0220145459 · 10Y 3.2999501532 · 30Y 3.673430143
 
 ### Kamu yatırım nabzı (§533) — ⏭ bugün kontrol edildi · son dönem 2026-11 · reel y/y %-10.1
 
-### Karar evreni XK050 (§531) — ✓ katalog 52 (XK050 50) · fiyat_son 52 · çeyrek fiyatı +52 · sermaye +0 · bilanço tarihi 0
+### Karar evreni XK050 (§531) — ✓ katalog 52 (XK050 50) · fiyat_son 52 · çeyrek fiyatı +0 · sermaye +0 · bilanço tarihi 0
 
 ### KAP arşivi (§381) — ✓ +0 çeyrek · 15/236 şirket tam
 - BETAE:2→2 · NETCD:4→4
@@ -293,7 +295,7 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 - §429n GÖRÜLMEYEN (6, 150 günde KAP listesinde yok): FS3=ONE PORTFÖY KATILIM HİSSE SE · HKP=HEDEF PORTFÖY KATILIM HİSSE  · KBP=KUVEYT TÜRK PORTFÖY PY KATIL · KHD=ATLAS PORTFÖY İKİNCİ KATILIM · KHF=ALLBATROSS PORTFÖY KATILIM H · PKH=DENİZ PORTFÖY POYRAZ KATILIM
 - §429n kod uyuşmazlığı adayları (KAP başlığı katılım-hisse, kod evren dışı): OPK30=OSMANLI PORTFÖY KATILIM 30 ENDEKSİ HİSSE SENEDİ YOĞUN ( | Z30KP=ZİRAAT PORTFÖY BIST KATILIM 30 ENDEKSİ HİSSE SENEDİ YOĞ | ZPMDK=ZİRAAT PORTFÖY BIST KATILIM 100 ENDEKSİ MODEL PORTFÖY H | Z30KE=ZİRAAT PORTFÖY BIST KATILIM 30 EŞİT AĞIRLIKLI ENDEKSİ H
 
-- §429p kuyruk: liste 230 kayıt · daha önce işlenmiş 160 idx · iş 84
+- §429p kuyruk: liste 230 kayıt · daha önce işlenmiş 159 idx · iş 84
 
 ### Fon portföy dağılımı (§429) — ✓ 14 rapor işlendi · evren 48 fon (oto +0) · depo 36 fon / 200 dönem · KAP yolu: tarama(48 fon, 13716 kayıt) · pencere 150 gün · kalıcı istisna 7 fon
 - bu turda hedef 80 (tur tavanı 80; kalan sonraki koşuda)
@@ -307,8 +309,8 @@ Katman: `hepsi` · Veri dizini: `ktpanel`
 
 
 ---
-**Sonuç:** TR 5Y CDS (278.56 bp) · risk metrikleri (114) · fon akışı (1976) · katılım fonları (45+akış) · bilanço tetiği (206 bekliyor) · endeks üyelikleri · endeks arşivi · sicil serisi · sektör ısı (15 sektör) · küresel makro takvim (2 olay) · sektör sürücüleri (2026-12-28) · sürücü serileri (16) · EVDS serileri (21) · EPİAŞ PTF (1459 gün) · EPİAŞ üretim (912 gün) · ASELSAN sözleşme akışı (216) · TÜİK İME (5) · TÜİK tablolar (19) · DCE polimer (4) · faktör evreni (222/236) · multiple bilanço (114 kendi · 27 eski) · fonzi gerçekleşen · fm.json (§455 kendi hesap · ağırlık %94) · fm-oto · fm-karne · toparlanma · karar evreni (52 çeyrek fiyatı) · KAP arşivi (+0 çeyrek) · degerleme (155) · ton başına FAVÖK (2) · GYO NAV (50 şirket) · VAP fon akışı (8 ay) · fon portföy (14 rapor) · sec-tickers
+**Sonuç:** TR 5Y CDS (278.56 bp) · fon akışı (1976) · katılım fonları (45+akış) · bilanço tetiği (206 bekliyor) · endeks üyelikleri · endeks arşivi · sicil serisi · sektör ısı (15 sektör) · küresel makro takvim (2 olay) · sürücü serileri (16) · EVDS serileri (21) · EPİAŞ PTF (1459 gün) · EPİAŞ üretim (912 gün) · ASELSAN sözleşme akışı (216) · TÜİK İME (5) · TÜİK tablolar (19) · DCE polimer (4) · faktör evreni (222/236) · multiple bilanço (114 kendi · 27 eski) · fonzi gerçekleşen · fm.json (§455 kendi hesap · ağırlık %94) · fm-oto · fm-karne · toparlanma · KAP arşivi (+0 çeyrek) · degerleme (155) · ton başına FAVÖK (2) · GYO NAV (50 şirket) · VAP fon akışı (8 ay) · fon portföy (14 rapor) · sec-tickers
 
 ### Süre bütçesi (§326)
-- ⏱ Fon portföy dağılımı (§429) — 115 sn
-- toplam: 338 sn
+- ⏱ Fon portföy dağılımı (§429) — 125 sn
+- toplam: 328 sn

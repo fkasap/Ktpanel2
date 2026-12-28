@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28T20:09:46Z",
+ "guncelleme": "2026-12-28T20:26:10Z",
  "_surum": "§462 Actions sektorSurucu() · USDTRY Yahoo günlük",
  "kaynak": {
   "crack": "Neste Oyj · Market data · Oil products → ProductMargins monitörü (ir-service.appspot.com) · LSEG · 5 günlük hareketli ortalama · Brent’e fark (USD/bbl)",
@@ -321,7 +321,7 @@
    "ilk": "2026-10-01",
    "son": "2026-12-28",
    "usdtry_ort": 50.317,
-   "usdtry_son": 51.6429,
+   "usdtry_son": 51.6421,
    "tam": true
   }
  },
@@ -3205,7 +3205,7 @@
   "2026-09": 49.028,
   "2026-10": 49.9428,
   "2026-11": 50.7932,
-  "2026-12": 51.6429
+  "2026-12": 51.6421
  },
  "seriler": {
   "altin": {
@@ -5419,12 +5419,12 @@
     ],
     [
      "2026-12-28",
-     3603.6001
+     3604.3999
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 3603.6001
+    "deger": 3604.3999
    },
    "guncelleme": "2026-12-28"
   },
@@ -7639,12 +7639,12 @@
     ],
     [
      "2026-12-28",
-     42.02
+     42.035
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 42.02
+    "deger": 42.035
    },
    "guncelleme": "2026-12-28"
   },
@@ -9859,12 +9859,12 @@
     ],
     [
      "2026-12-28",
-     5.479
+     5.484
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 5.479
+    "deger": 5.484
    },
    "guncelleme": "2026-12-28"
   },
@@ -18732,12 +18732,12 @@
     ],
     [
      "2026-12-28",
-     2.753
+     2.748
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 2.753
+    "deger": 2.748
    },
    "guncelleme": "2026-12-28"
   },
@@ -23164,12 +23164,12 @@
     ],
     [
      "2026-12-28",
-     87.98
+     88.25
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 87.98
+    "deger": 88.25
    },
    "guncelleme": "2026-12-28"
   },
@@ -25455,12 +25455,12 @@
     ],
     [
      "2026-12-28",
-     1.0671
+     1.0673
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 1.0671
+    "deger": 1.0673
    },
    "guncelleme": "2026-12-28"
   },
@@ -27755,12 +27755,12 @@
     ],
     [
      "2026-12-28",
-     51.6429
+     51.6421
     ]
    ],
    "son": {
     "tarih": "2026-12-28",
-    "deger": 51.6429
+    "deger": 51.6421
    },
    "guncelleme": "2026-12-28"
   },
@@ -79235,7 +79235,7 @@
     "2026-09": 254.5596,
     "2026-10": 296.5826,
     "2026-11": 456.6066,
-    "2026-12": 480.02
+    "2026-12": 479.9135
    },
    "ceyreklik": {
     "2015Q1": 780.0415,
@@ -79285,7 +79285,7 @@
     "2026Q1": 329.9076,
     "2026Q2": 290.5601,
     "2026Q3": 337.8144,
-    "2026Q4": 411.0697
+    "2026Q4": 411.0342
    },
    "yillik": {
     "2015": 764.2717,
@@ -79299,7 +79299,7 @@
     "2023": 353.343,
     "2024": 368.7816,
     "2025": 362.9093,
-    "2026": 342.338
+    "2026": 342.3291
    },
    "son": {
     "tarih": "2026-12",
@@ -107948,13 +107948,13 @@
   "rg_olaylar": [
    {
     "t": "2026-12-12",
-    "baslik": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
-    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-3.pdf"
+    "baslik": "Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-4.pdf"
    },
    {
     "t": "2026-12-12",
-    "baslik": "Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
-    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-4.pdf"
+    "baslik": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-3.pdf"
    }
   ],
   "sepet": {
