@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261228e';
+const KTP_SURUM = '20261228f';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -15467,7 +15467,7 @@ function grafikInit5(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()
    b) ARAMA (Cmd/Ctrl+K ya da "/"): kart başlığı, sekme ve hisse kodu ara; seçince ilgili sekme + alt sekme açılır, kart öne gelir ve yanıp söner.
    SÖKME: init listesinden 'Görsel katman 6' satırı. */
 (function(){ try{ const st=document.createElement('style'); st.textContent=
-  'svg.mini3{width:46px;height:13px;vertical-align:-2px;margin-left:6px}'+
+  'svg.mini3{width:46px;height:13px;vertical-align:-2px;margin-left:6px}table.m3dar svg.mini3{display:none}'+
   '#araKat{position:fixed;inset:0;z-index:9998;background:rgba(10,20,16,.45);display:none;align-items:flex-start;justify-content:center;padding-top:11vh}'+
   '#araKutu{width:min(620px,92vw);background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden}'+
   '#araGir{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--line);padding:14px 16px;font-size:15px;background:transparent;color:var(--text);outline:none;font-family:inherit}'+
@@ -15487,8 +15487,10 @@ async function hisseMini(){
             for(const e of adaylar){ if(e.children.length) continue; const k=(e.textContent||'').trim(); if(/^[A-Z]{4,5}$/.test(k)&&S[k]){ hedef=[e,k]; break; } } if(hedef) break; }
         tr.dataset.m3='1'; if(!hedef) continue; const [e,k]=hedef; const v=S[k].filter(x=>x!=null&&x>0); if(v.length<15) continue;
         const mn=Math.min.apply(null,v), mx=Math.max.apply(null,v), ar=(mx-mn)||1, pts=v.map((y,i)=>(1+i*44/(v.length-1)).toFixed(1)+','+(12-(y-mn)/ar*11).toFixed(1)).join(' '), dg=(v[v.length-1]/v[0]-1)*100;
-        e.insertAdjacentHTML('afterend','<svg class="mini3" viewBox="0 0 46 13"><title>'+k+': son '+v.length+' iş günü '+(dg>=0?'+':'−')+'%'+trN(Math.abs(dg),1)+' (temettü/bölünme düzeltilmiş)</title><polyline fill="none" style="stroke:'+(dg>=0?'var(--up)':'var(--down)')+'" stroke-width="1.4" stroke-linejoin="round" points="'+pts+'"/></svg>'); } }); };
-  let bek=null; const tetik=()=>{ clearTimeout(bek); bek=setTimeout(()=>{ try{ ciz(); }catch(e){} },1100); };
+        e.insertAdjacentHTML('afterend','<svg class="mini3" viewBox="0 0 46 13"><title>'+k+': son '+v.length+' iş günü '+(dg>=0?'+':'−')+'%'+trN(Math.abs(dg),1)+' (temettü/bölünme düzeltilmiş)</title><polyline fill="none" style="stroke:'+(dg>=0?'var(--up)':'var(--down)')+'" stroke-width="1.4" stroke-linejoin="round" points="'+pts+'"/></svg>'); }
+      /* §601: çizgiler dar pencerede tabloyu taşırıyorsa (canlı: Faktör tablosu 597 px'te 8 px taştı) o tabloda gizlenir; pencere genişleyince geri gelir */
+      tb.classList.remove('m3dar'); if(tb.querySelector('svg.mini3')){ const p=tb.parentElement; const kay=p&&/auto|scroll/.test(getComputedStyle(p).overflowX); if(!kay&&tb.getBoundingClientRect().right>document.documentElement.clientWidth+1) tb.classList.add('m3dar'); } }); };
+  let bek=null; const tetik=()=>{ clearTimeout(bek); bek=setTimeout(()=>{ try{ ciz(); }catch(e){} },1100); }; window.addEventListener('resize',tetik);
   tetik(); new MutationObserver(tetik).observe(document.body,{childList:true,subtree:true}); document.addEventListener('click',tetik,true);
 }
 /* ── b · ARAMA ── */

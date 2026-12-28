@@ -16355,3 +16355,11 @@ Hücrede yalnız aktif ağırlık (pp) kaldı; endeks ağırlığı ipucunda ve 
    SINIR: yalnız o an DOM'da olan kartlar bulunur; ilk ziyarette çizilen kartlar sekmesi bir kez açıldıktan sonra dizine girer.
 Yerel test (Playwright): npl → Makro › Bankacılık; sukuk taktik → Fix Income › Değerleme; faktör kimliği → Portföy; hata 0. Mini çizgi sentetik dosyayla denendi.
 Sürüm 20261228e.
+
+## §601 — 28 Ara 2026 · canlı kontrol (20261228e) + EIA için son yol
+Fiyat arşivi çalıştı: rapor "✓ 236 hisse × 60 gün · son 2026-12-28"; canlıda Portföy ve Faktör tablolarında mini çizgiler var; arama çalışıyor.
+Toparlanma monitörü artık güncel gün (28 Ara) — bugünkü koşuda geride kalmadı.
+Taşma: Faktör tablosu dar pencerede çizgilerle 8 px taşıyordu → taşan tabloda çizgiler gizlenir (m3dar), pencere genişleyince döner.
+EIA: tanı net — 'API HTTP 403 (HTML yanıt — erişim engeli) [anahtar 40 karakter]'. Anahtar geçerli uzunlukta; engel GitHub IP'lerine.
+Son yol: market.js eiaApi — Vercel ortam değişkeni EIA_KEY varsa api.eia.gov Vercel'den denenir. Vercel de engelliyse EIA satırları karttan kaldırılacak.
+Sürüm 20261228f.
