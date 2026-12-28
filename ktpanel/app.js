@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229d';
+const KTP_SURUM = '20261229e';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -3679,19 +3679,24 @@ function katfonRender(){
    KİMLİK vs VARSAYIM: y/y hesabı, reel faiz, 2Y ima oranı ARİTMETİKTİR; aylık
    TÜFE patikaları, r_hedef, beklenti formülü (0,85 ileri + 0,15 geriye) ve
    olasılıklar VARSAYIMDIR — hepsi girdi kartında açık ve değiştirilebilir. */
-/* §573 (26 Kas) DİKKAT — BU BLOK BİLİNÇLİ OLARAK 13 EKİ'DE BIRAKILDI. Model 22 Eki toplantısına çapalı: senaryo TÜFE patikaları Eki26'dan başlar,
-   'ekim' alanı ve anket/model_olas 22 Eki kararına aittir, toplantilar[0]='2026-10'. Yalnız veri satırlarını (Eki TÜFE 2,58 · Kas PKA · %36) ilerletmek
-   patikayı bir ay kaydırır ve geçmiş toplantıya indirim uygular — yarım güncelleme TUTARSIZ sonuç verir. 10 Ara toplantısına devir kullanıcının
-   model.py senaryolarıyla birlikte yapılır. Hazır veri (EVDS): TÜFE Eki a/a 2,58 (beklenti 2,11) · y/y 29,77 · çekirdek B a/a 2,00, y/y 28,46 ·
-   PKA 2026-10 [2.11,1.18,0.97,29.63,23.89,17.94] · 2026-11 [1.09,0.84,3.58,30.04,24.04,18.02] · pf12 28,90 · pf24 21,92 · politika 36 · koridor 34,5–39. */
+/* §608 (29 Ara 2026) DEVİR — model 10 Ara toplantısına (gerçekleşen: sabit %36) çapalandı; karar modeli 21 Oca 2027'ye bakar.
+   VERİ (EVDS, 29 Ara): TÜFE Eki a/a 2,58 · Kas 1,11 · y/y 30,08 · çekirdek B a/a 1,04, y/y 28,17 · PKA Aralık [0.79,3.85,2.26,29.93,24.11,18.58] ·
+   politika faizi beklentisi 12a 29,23 · 24a 23,11 · ilk toplantı beklentisi 36,0 · AOFM aylık ort. Eki 36,76 · Kas 36,23 · Ara 38,99.
+   SENARYOLAR KURALLA ÜRETİLDİ (kullanıcı: "senaryoları sen belirle"); her biri yayımlanmış bir beklentiye çapalı, elle rakam yok:
+     Güvercin = TCMB ara hedefleri (2027 %15 · 2028 %9) · Baz = Piyasa Katılımcıları Anketi (12a %24,11 · 24a %18,58; Oca/Şub anketin kendi aylıkları) ·
+     Şahin = reel sektör 12a beklentisi (%31,5; 2028 Baz'ın dezenflasyon oranıyla %24,3).
+   Aylık dağılım: 2025–2026 gerçekleşmelerinin takvim ayı ortalaması (mevsim deseni), yıl toplamı çapaya ölçeklenir. Aralık 2026 = anketin cari ay beklentisi (0,79).
+   OLASILIK DAYANAĞI: Eyl–Kas 2026 gerçekleşmesi, 12 ay önceki anket ile reel sektör beklentisinin tam ortasına düştü (konum 0,51 · 0,50 · 0,54); TCMB hedefi
+   ikisinin de altındaydı → Baz 0,45 · Şahin 0,40 · Güvercin 0,15. ZAYIF YANI: 3 gözlem, örtüşen pencere. r_hedef/max_adim model.py'den aynen.
+   Üretim betiği mantığı BAKIM §608'de. Yeniden devir: tufe_2026'ya ay ekle, pka'ya satır ekle, senaryoları aynı kuralla ölçekle. */
 const EP_VARSAYILAN = {
-  surum: '13 Eki 2026 · model.py/veri.py',
+  surum: '29 Ara 2026 · §608 devir (EVDS) · senaryolar kuralla',
   tufe_2025: [5.03, 2.27, 2.46, 3.00, 1.53, 1.37, 2.06, 2.04, 3.23, 2.55, 0.87, 0.89],
-  tufe_2026: [4.84, 2.96, 1.94, 4.18, 1.71, 0.99, 1.78, 1.84, 1.84],
-  yillik_tufe: 29.73, cekirdek_B_aylik: 2.01, cekirdek_B_yillik: 29.00,
-  politika_faizi: 37.0, koridor: [35.5, 40.0],
-  E12: 23.70, E24: 18.32, pka_pf_12ay: 29.22, pka_pf_24ay: 22.43,
-  dibs_2y: 40.06, dibs_10y: 35.51, brent: 102.5, ust_2y: 4.92,
+  tufe_2026: [4.84, 2.96, 1.94, 4.18, 1.71, 0.99, 1.78, 1.84, 1.84, 2.58, 1.11],
+  yillik_tufe: 30.08, cekirdek_B_aylik: 1.04, cekirdek_B_yillik: 28.17,
+  politika_faizi: 36.0, koridor: [34.5, 39.0],
+  E12: 24.11, E24: 18.58, pka_pf_12ay: 29.23, pka_pf_24ay: 23.11,
+  dibs_2y: 41.79, dibs_10y: 37.91, brent: 88.2, ust_2y: 4.85,
   ara_hedef: { 2026: 24, 2027: 15, 2028: 9 }, tcmb_tahmin_2026: 28,
   E12_dusus: 0.4,                      /* karar öncesi 12a beklentisinin gerilemesi varsayımı (puan) */
   r_adaylar: [10.0, 10.75, 11.5],      /* kural-ima faiz için reel hedef adayları */
@@ -3708,38 +3713,41 @@ const EP_VARSAYILAN = {
     '2026-03': [2.18, 2.11, 1.50, 25.38, 22.17, 17.30], '2026-04': [2.93, 1.82, 1.52, 27.53, 23.39, 18.02],
     '2026-05': [1.89, 1.52, 1.62, 28.94, 23.82, 18.43], '2026-06': [1.36, 1.57, 1.49, 29.14, 23.81, 18.29],
     '2026-07': [1.68, 1.44, 2.03, 29.21, 23.95, 17.83], '2026-08': [1.67, 2.08, 1.97, 29.43, 23.69, 18.03],
-    '2026-09': [2.12, 1.97, 1.13, 29.61, 23.70, 18.32]
+    '2026-09': [2.12, 1.97, 1.13, 29.61, 23.70, 18.32], '2026-10': [2.11, 1.18, 0.97, 29.63, 23.89, 17.94],
+    '2026-11': [1.09, 0.84, 3.58, 30.04, 24.04, 18.02], '2026-12': [0.79, 3.85, 2.26, 29.93, 24.11, 18.58]
   },
   aofm: { '2025-01': 45.0, '2025-02': 45.0, '2025-03': 46.0, '2025-04': 48.78, '2025-05': 48.98, '2025-06': 46.0,
     '2025-07': 43.0, '2025-08': 43.0, '2025-09': 40.5, '2025-10': 39.5, '2025-11': 39.5, '2025-12': 38.0,
     '2026-01': 37.0, '2026-02': 37.0, '2026-03': 40.0, '2026-04': 40.0, '2026-05': 40.0, '2026-06': 40.0,
-    '2026-07': 40.0, '2026-08': 37.0, '2026-09': 37.0, '2026-10': 37.0 },
-  skor: [
-    ['Eylül TÜFE beklenti altı (1,84 vs 2,14)', -1.0],
-    ["Yıllık TÜFE %30 altında (Kas 2021'den beri ilk)", -0.5],
-    ['Ex-ante reel faiz hâlâ ~%10,8', -0.5],
-    ['Çekirdek B aylık %2,01 — ana eğilim yapışkan', 0.5],
-    ['Brent ~102$ (TCMB mayıs varsayımı 89$)', 0.75],
-    ["Fon krizi: PPF'lerden döviz/altına kaçış", 0.75],
-    ['ABD 2Y %4,9 / 10Y %5,2: küresel sıkılaşma', 0.5],
-    ['Rezervler ekimde toparlanıyor', -0.25],
-    ['YBB TÜFE %24,3 > ara hedef %24; TCMB %28 tahmini zor', 0.5]
+    '2026-07': 40.0, '2026-08': 37.0, '2026-09': 37.0, '2026-10': 36.76, '2026-11': 36.23, '2026-12': 38.99 },
+  skor: [   /* §608: 21 Oca toplantısı için; işaret temkin (+) / gevşeme (−), büyüklükler yargıdır ve formdan değişir */
+    ['Ekim TÜFE beklenti üstü (2,58 vs 2,11)', 0.5],
+    ['Kasım TÜFE beklentiyle uyumlu (1,11 vs 1,09)', 0],
+    ['Yıllık TÜFE yeniden %30 üstünde (Kas %30,1)', 0.5],
+    ['Çekirdek B aylık %1,04 — ana eğilim yavaşladı', -0.5],
+    ['Ex-ante reel faiz ~%9,6 (36 / anket 12a 24,1)', -0.25],
+    ['Fiilî fonlama üst bantta: AOFM %39 (politika +300 bp)', 0.5],
+    ['Swap hariç net rezerv 3,9 mlr $ (23 Eki: 30,8)', 0.75],
+    ['Brent 88$ (13 Eki: 102$)', -0.5],
+    ['Fed, ECB ve BoJ aralıkta faiz artırdı', 0.5],
+    ['Anket: ilk toplantı beklentisi %36 (sabit)', 0.25]
   ],
-  anket: { 'Sabit': 3, '-50 bp': 2, '-100 bp': 15, '-150 bp': 2 },     /* ForInvest 9 Eki, n=22 */
-  model_olas: { 'Sabit': 0.35, '-50 bp': 0.10, '-100 bp': 0.50, '-150 bp': 0.05 },
+
+  anket: { 'Sabit': 0, '-50 bp': 0, '-100 bp': 0, '-150 bp': 0 },     /* §608: 21 Oca için ekonomist anketi henüz yok — UYDURULMADI; yayımlanınca formdan girilir */
+  model_olas: { 'Sabit': 0.85, '-50 bp': 0.05, '-100 bp': 0.10, '-150 bp': 0.0 },   /* §608 (21 Oca): anketin ilk toplantı beklentisi ORTALAMASI tam %36,00 → sabit ağırlıklı; dağılım yargıdır, formdan değişir */
   adim: { 'Sabit': 0, '-50 bp': -50, '-100 bp': -100, '-150 bp': -150 },
-  ilk_ay: '2026-10', ufuk: 15,          /* patika Eki26 → Ara27 (15 ay); TÜFE dizileri 27 ay (2028 yalnız beklenti için) */
-  toplantilar: ['2026-10', '2026-12', '2027-01', '2027-03', '2027-04', '2027-06', '2027-07', '2027-09', '2027-10', '2027-12'],
+  ilk_ay: '2026-12', ufuk: 13, karar_ay: '2027-01',   /* patika Ara26 → Ara27 (13 ay); TÜFE dizileri 25 ay (2028 yalnız beklenti için) */
+  toplantilar: ['2026-12', '2027-01', '2027-03', '2027-04', '2027-06', '2027-07', '2027-09', '2027-10', '2027-12'],
   senaryolar: {
-    'Baz': { olas: 0.55, aciklama: "Brent kademeli olarak 80-85$'a iner, fon krizi sınırlı kalır, kur reel değerini korur.",
-      tufe: [2.0, 1.15, 1.05, 4.0, 2.2, 1.7, 1.9, 1.3, 1.0, 1.6, 1.3, 1.7, 1.6, 1.0, 0.9, 3.2, 1.8, 1.4, 1.4, 1.0, 0.8, 1.3, 1.1, 1.4, 1.3, 0.8, 0.7],
+    'Baz': { olas: 0.45, aciklama: "Piyasa Katılımcıları Anketi tutar: 2027 sonu TÜFE %24,1 · 2028 sonu %18,6. Ocak 3,85 ve Şubat 2,26 anketin kendi aylık beklentisi.",
+      tufe: [0.79, 3.85, 2.26, 1.78, 2.91, 1.31, 0.96, 1.55, 1.57, 2.05, 2.08, 0.8, 0.72, 3.14, 1.67, 1.4, 2.29, 1.03, 0.75, 1.22, 1.24, 1.62, 1.63, 0.63, 0.57],
       r_hedef: [10.5, 8.0], max_adim: 250, ekim: 36.0 },
-    'Şahin': { olas: 0.25, aciklama: 'Brent 100$ üstünde kalır, fon krizi döviz talebi yaratır, ocak fiyatlamaları sert.',
-      tufe: [2.4, 1.6, 1.4, 4.8, 2.7, 2.1, 2.3, 1.7, 1.3, 2.0, 1.6, 2.0, 2.0, 1.3, 1.2, 3.8, 2.2, 1.7, 1.7, 1.3, 1.0, 1.6, 1.3, 1.6, 1.6, 1.0, 0.9],
-      r_hedef: [11.0, 9.5], max_adim: 150, ekim: 37.0 },
-    'Güvercin': { olas: 0.20, aciklama: "Hürmüz normalleşir, Brent 70'lere iner, gıda ve enerji dezenflasyonu hızlanır.",
-      tufe: [1.7, 0.9, 0.8, 3.4, 1.8, 1.3, 1.5, 1.0, 0.7, 1.3, 1.0, 1.3, 1.3, 0.7, 0.6, 2.7, 1.5, 1.1, 1.1, 0.8, 0.6, 1.0, 0.9, 1.1, 1.0, 0.6, 0.5],
-      r_hedef: [10.0, 7.0], max_adim: 300, ekim: 35.5 }
+    'Şahin': { olas: 0.40, aciklama: "Reel sektörün 12 ay sonrası beklentisi tutar: 2027 sonu TÜFE %31,5 — enflasyon bugünkü düzeyinde yapışır.",
+      tufe: [0.79, 5.08, 2.69, 2.26, 3.7, 1.67, 1.21, 1.98, 2.0, 2.61, 2.64, 1.02, 0.92, 4.02, 2.13, 1.79, 2.92, 1.32, 0.96, 1.56, 1.58, 2.06, 2.09, 0.81, 0.72],
+      r_hedef: [11.0, 9.5], max_adim: 150, ekim: 36.0 },
+    'Güvercin': { olas: 0.15, aciklama: "TCMB ara hedefleri tutar: 2027 sonu TÜFE %15 · 2028 sonu %9.",
+      tufe: [0.79, 2.57, 1.36, 1.15, 1.87, 0.85, 0.62, 1.0, 1.01, 1.32, 1.34, 0.52, 0.46, 1.58, 0.84, 0.71, 1.15, 0.52, 0.38, 0.62, 0.62, 0.81, 0.82, 0.32, 0.29],
+      r_hedef: [10.0, 7.0], max_adim: 300, ekim: 36.0 }
   }
 };
 function epKum(l){ let p = 1; for (const x of l) p *= 1 + x / 100; return p; }
@@ -3822,7 +3830,7 @@ const EP_RENK = { 'Baz': '#128A66', 'Şahin': '#C9612B', 'Güvercin': '#3D7BD9' 
 function epKopya(o){ return JSON.parse(JSON.stringify(o)); }
 function epSayi(s){ const v = parseFloat(String(s == null ? '' : s).trim().replace(/\s/g, '').replace(',', '.')); return Number.isFinite(v) ? v : null; }
 function epDizi(s){ return String(s || '').split(/[\s;]+/).map(x => x.trim()).filter(Boolean).map(epSayi).filter(v => v != null); }
-function epYukle(){ try { const j = JSON.parse(localStorage.getItem(EP_KEY) || 'null'); if (j && j.senaryolar) return j; } catch (e) {} return epKopya(EP_VARSAYILAN); }
+function epYukle(){ try { const j = JSON.parse(localStorage.getItem(EP_KEY) || 'null'); if (j && j.senaryolar && j.surum === EP_VARSAYILAN.surum) return j; }   /* §608: eski çapaya (13 Eki) ait kayıt yeni varsayılanı ezmesin */ catch (e) {} return epKopya(EP_VARSAYILAN); }
 function epKaydet(){ try { localStorage.setItem(EP_KEY, JSON.stringify(EP_G)); } catch (e) {} }
 function epAyAdi(ay){ const A = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']; const p = String(ay).split('-'); return A[+p[1] - 1] + ' ' + String(p[0]).slice(2); }
 function epIlkAy(G){ /* patika, bilinen son TÜFE ayının ertesinde başlar: 2025 (12) + 2026 dizisi */
@@ -3859,7 +3867,7 @@ function epFormCiz(){
     ta('epT25', 'Aylık TÜFE 2025 (12 değer, Oca→Ara)', G.tufe_2025, 'TÜİK; y/y ve geriye dönük beklenti için') +
     ta('epT26', 'Aylık TÜFE 2026 (bilinen aylar, Oca→…)', G.tufe_2026, 'Yeni ay açıklanınca sona ekle — patika başlangıcı kendiliğinden kayar') +
     '</div>';
-  h += '<div class="lbl" style="margin:12px 0 6px">KARAR MODELİ</div><div class="sub">(ilk toplantı: ' + esc(G.toplantilar[0] || '') + ')</div>';
+  h += '<div class="lbl" style="margin:12px 0 6px">KARAR MODELİ</div><div class="sub">(ilk toplantı: ' + esc(G.karar_ay || G.toplantilar[0] || '') + ')</div>';
   h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">' +
     sat('epDusus', 'E12 karar öncesi düşüş (puan)', G.E12_dusus, 64, 'Eylül sürprizi sonrası 12a beklentisinin gerilemesi varsayımı') +
     sat('epRad', 'Reel hedef adayları %', (G.r_adaylar || []).join(' · ').replace(/\./g, ','), 120, 'nokta ile ayır: 10 · 10,75 · 11,5') +
@@ -3874,7 +3882,7 @@ function epFormCiz(){
   /* anket + model olasılıkları */
   h += '<div style="min-width:280px"><label class="arzLb" style="margin:0 0 4px">İlk toplantı dağılımı</label><table><thead><tr><th>Kol</th><th class="num">Anket (kişi)</th><th class="num">Model olasılık</th></tr></thead><tbody>' +
     Object.keys(G.adim).map(k => '<tr><td>' + esc(k) + '</td><td class="num"><input class="arzIn epAnk" data-k="' + esc(k) + '" type="text" inputmode="numeric" value="' + esc(String(G.anket[k] != null ? G.anket[k] : 0)) + '" style="width:56px;text-align:right;padding:4px 7px"></td><td class="num"><input class="arzIn epMo" data-k="' + esc(k) + '" type="text" inputmode="decimal" value="' + esc(String(G.model_olas[k] != null ? G.model_olas[k] : 0).replace('.', ',')) + '" style="width:64px;text-align:right;padding:4px 7px"></td></tr>').join('') +
-    '</tbody></table><div class="sub" style="font-size:9.5px;margin-top:4px">Anket: ForInvest 9 Eki (n=22). Model olasılığı senin yargın; skor-eğimli üçüncü dağılım otomatik hesaplanır.</div></div></div>';
+    '</tbody></table><div class="sub" style="font-size:9.5px;margin-top:4px">Anket sütunu: toplantı öncesi ekonomist anketi (kişi sayısı) — 21 Oca için henüz yayımlanmadı, boş. Model olasılığı yargıdır; skor-eğimli üçüncü dağılım anket girilince hesaplanır.</div></div></div>';
   /* senaryolar */
   h += '<div class="lbl" style="margin:12px 0 6px">SENARYOLAR</div><div class="sub">(aylık TÜFE dizisi ' + esc(G.ilk_ay) + '\'dan başlar; ufuk ' + (G.ufuk || 15) + ' ay + 12 ay ileri beklenti için = ' + ((G.ufuk || 15) + 12) + ' değer)</div>';
   h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px">' + Object.keys(G.senaryolar).map(ad => { const s = G.senaryolar[ad]; const sl = encodeURIComponent(ad);
@@ -3930,7 +3938,7 @@ function epRender(){
     K('Anket patikası ort.', '%' + trN(O.anketOrt2y, 2), trN(G.politika_faizi, 1) + '→' + trN(G.pka_pf_12ay, 2) + '→' + trN(G.pka_pf_24ay, 2) + ' · 25 nokta') +
     K('Fark', (O.fark2y >= 0 ? '+' : '') + trN(O.fark2y, 2) + ' pp', O.fark2y > 1 ? 'piyasa anketten şahin · vade primi ya da sahicilik' : (O.fark2y < -1 ? 'piyasa anketten güvercin' : 'piyasa ≈ anket'), O.fark2y > 1 ? 'var(--down)' : 'var(--up)') +
     '</div>' +
-    '<div class="note" style="margin-top:8px;font-size:10.5px"><b>Reel faiz tarihçesi (AOFM − PKA 12a, ex-ante):</b> ' + Object.keys(O.reelTarihce).map(k => '<span style="white-space:nowrap">' + epAyAdi(k) + ' <b>' + trN(O.reelTarihce[k], 1) + '</b></span>').join(' · ') + '. Zirve Mayıs 2025 (~19), Eylül 2026 ~10,8 — TCMB çıpayı yarıya indirmiş durumda; model bu çıpanın ufukta ' + trN(G.senaryolar['Baz'] ? G.senaryolar['Baz'].r_hedef[0] : 10, 1) + '→' + trN(G.senaryolar['Baz'] ? G.senaryolar['Baz'].r_hedef[1] : 8, 1) + ' puana (Baz) inmesini varsayar.</div>';
+    '<div class="note" style="margin-top:8px;font-size:10.5px"><b>Reel faiz tarihçesi (AOFM − PKA 12a, ex-ante):</b> ' + Object.keys(O.reelTarihce).map(k => '<span style="white-space:nowrap">' + epAyAdi(k) + ' <b>' + trN(O.reelTarihce[k], 1) + '</b></span>').join(' · ') + '. Zirve Mayıs 2025 (~19), Kasım 2026 ~9,8 (dip), Aralık 2026 ~12,0 (fiilî fonlama üst banda çıktı) — TCMB çıpayı yarıya indirmiş durumda; model bu çıpanın ufukta ' + trN(G.senaryolar['Baz'] ? G.senaryolar['Baz'].r_hedef[0] : 10, 1) + '→' + trN(G.senaryolar['Baz'] ? G.senaryolar['Baz'].r_hedef[1] : 8, 1) + ' puana (Baz) inmesini varsayar.</div>';
   /* karar */
   const kol = Object.keys(G.adim);
   $('epKarar').innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">' +
@@ -3940,7 +3948,7 @@ function epRender(){
     '<div class="card" style="padding:8px 12px"><div class="lbl">SKOR KARTI</div><div class="sub">net ' + (O.netSkor >= 0 ? '+' : '') + trN(O.netSkor, 2) + ' → ' + (O.netSkor > 0 ? 'TEMKİN' : 'GEVŞEME') + ' yönü</div><table><tbody>' +
       (G.skor || []).map(s => '<tr><td style="font-size:10px">' + esc(s[0]) + '</td><td class="num ' + (s[1] > 0 ? 'down' : 'up') + '" style="width:48px">' + (s[1] > 0 ? '+' : '') + trN(s[1], 2) + '</td></tr>').join('') +
       '</tbody></table></div>' +
-    '<div class="card" style="padding:8px 12px"><div class="lbl">İLK TOPLANTI DAĞILIMI</div><div class="sub">(' + esc(G.toplantilar[0] || '') + ')</div><table><thead><tr><th>Kol</th><th class="num">Önsel (anket)</th><th class="num">Model</th><th class="num">Skor-eğimli κ=' + trN(G.kappa, 1) + '</th></tr></thead><tbody>' +
+    '<div class="card" style="padding:8px 12px"><div class="lbl">İLK TOPLANTI DAĞILIMI</div><div class="sub">(' + esc(G.karar_ay || G.toplantilar[0] || '') + ')</div><table><thead><tr><th>Kol</th><th class="num">Önsel (anket)</th><th class="num">Model</th><th class="num">Skor-eğimli κ=' + trN(G.kappa, 1) + '</th></tr></thead><tbody>' +
       kol.map(k => '<tr><td>' + esc(k) + '</td><td class="num">%' + trN(O.onsel[k] * 100, 0) + '</td><td class="num"><b>%' + trN(O.modelOlas[k] * 100, 0) + '</b></td><td class="num">%' + trN(O.skorOlas[k] * 100, 0) + '</td></tr>').join('') +
       '<tr style="border-top:1px solid var(--line)"><td><b>Beklenen adım</b></td><td class="num">' + trN(O.bekOnsel, 0) + ' bp</td><td class="num"><b>' + trN(O.bekModel, 0) + ' bp</b></td><td class="num">' + trN(O.bekSkor, 0) + ' bp</td></tr></tbody></table>' +
       '<div class="sub" style="font-size:9.5px;margin-top:4px">Skor-eğimli sütun py\'de yoktur: önsel × exp(κ·skor·adım/100), normalize. Pozitif skor indirim kollarını küçültür, "Sabit"e dokunmaz — skorun dağılıma <em>nasıl</em> çevrildiğini görünür kılar.</div></div>' +

@@ -16402,3 +16402,13 @@ KURAL: durum rengi üçtür ve yalnız durum için kullanılır — iyi `var(--u
 - Katılım fonu kategori şeridi: altı kategori rengi `--g1..--g6`.
 - `gR(n)`: paletin o temadaki onaltılık değeri (SVG özniteliği için).
 - DOKUNULMADI: Teknik sekmesi hareketli ortalamaları (kullanıcı: "teknik kalsın"), DE/JP eğrileri (tek serili küçük grafikler), takvim tablosundaki bölge renkleri (TR yeşil · ABD/İngiltere mavi · Avrupa mor · Asya turuncu — tutarlı bir bölge kodu).
+
+## §608 (29 Ara 2026) — Enflasyon Patikası devri (13 Eki → 10 Ara çapası; karar modeli 21 Oca 2027)
+- VERİ (EVDS): tufe_2026'ya Eki 2,58 · Kas 1,11; y/y 30,08; çekirdek B 1,04 / 28,17; politika 36, koridor 34,5–39; PKA Aralık satırı; pf12 29,23 · pf24 23,11 (TP.PKAUO.S04.D/E); AOFM aylık ort. (TP.APIFON4); 2Y 41,79 · 10Y 37,91 · Brent 88,2 · ABD 2Y 4,85 (panelin canlı değerleri).
+- YAPI: ilk_ay 2026-12 · ufuk 13 · toplantilar[0]='2026-12' ve üç senaryoda `ekim: 36.0` (10 Ara GERÇEKLEŞEN karar) · yeni alan `karar_ay: '2027-01'` (karar modeli etiketleri bunu gösterir).
+- SENARYO KURALI (elle rakam yok): Güvercin = TCMB ara hedefleri (15 / 9) · Baz = PKA (24,11 / 18,58; Oca 3,85 ve Şub 2,26 anketin kendisi) · Şahin = reel sektör 12a (31,5; 2028 = 31,5×18,58/24,11). Aylık desen = 2025–2026 takvim ayı ortalaması, yıl çarpımı çapaya ikili aramayla ölçeklenir. Aralık 2026 = PKA cari ay 0,79.
+- OLASILIK: 0,45 / 0,40 / 0,15. Dayanak: Eyl–Kas 2026 gerçekleşmesi, 12 ay önceki PKA ile reel sektör beklentisinin ortasına düştü (0,51 · 0,50 · 0,54). 3 gözlem — zayıf; formdan değişir.
+- SONUÇ (model): Baz Oca sabit, Mart'tan itibaren indirim, Ara27 %29,0 (PKA pf12 29,23 ile tutarlı — çapraz kontrol). Şahin kural gereği Oca/Mar +300 bp (mekanik). Ağırlıklı Ara27 faiz %30,5 · TÜFE %25,7.
+- anket sıfırlandı (21 Oca için ekonomist anketi yok — uydurulmadı); model_olas Sabit 0,85 (PKA ilk toplantı ortalaması 36,00).
+- epYukle: kayıtlı sürüm ≠ varsayılan sürüm ise kayıt yok sayılır (eski çapa yeni varsayılanı ezmesin).
+- YENİDEN DEVİR (5 Oca Aralık TÜFE'si sonrası): tufe_2026 12 ay olur → epIlkAy '2026-12'de kalır (min 12); o zaman tufe_2027 alanı gerekir — epIlkAy/gecmisTum 2027'ye genişletilmeli.
