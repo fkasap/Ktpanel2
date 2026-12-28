@@ -209,7 +209,10 @@ async function katmanEkran(onceki, seriler) {
     await uyku(6000);
     if (await sayfa.locator('form[action="/giris"]').count()) { ekle('kritik', 'ekran', 'giris', 'Bekçi giriş sayfasına takıldı', 'Middleware Bearer CRON_SECRET muafiyeti çalışmıyor.'); return sonuc; }
     /* sekme listesi: aynı data-tab'ı taşıyan iki düğme olabilir (EQUITY grup başlığı + Yönetim) → sıra numarasıyla */
-    const sekmeler = await sayfa.$$eval('[data-tab]', bs => bs.map((b, i) => ({ i, tab: b.dataset.tab, ad: b.textContent.trim().slice(0, 30) })));
+    /* §605: 'Karar Ekranı' (t0) diğer kartların AYNASIDIR — taranırsa her bulgu iki kez sayılır; atlanır (sıra numarası i korunur). */
+    const sekmeler = (await sayfa.$$eval('[data-tab]', bs => bs.map((b, i) => ({ i, tab: b.dataset.tab, ad: b.textContent.trim().slice(0, 30) })))).filter(s => s.tab !== 't0');
+    /* §605 EŞİK ALARMI: stres termometresinin o anki durumu (panelin kendi hesabı, window.KTP_STRES). Yeni hesap yok. */
+    try { await sayfa.waitForFunction(() => window.KTP_STRES && window.KTP_STRES.g && window.KTP_STRES.g.length, null, { timeout: 30000 }); sonuc.stres = await sayfa.evaluate(() => window.KTP_STRES); } catch (e) { sonuc.stres = null; }
     const tara = async () => sayfa.evaluate(() => {
       const kok = [...document.querySelectorAll('[id]')].filter(e => /^t\d+$/.test(e.id) && e.offsetParent)[0]; if (!kok) return { kok: null, isaret: [] };
       /* İki sınıf: TEKNİK izler her uzunlukta hatadır; DOĞAL DİL kalıpları yalnız kısa etiket/hücrede (≤90 karakter) —
@@ -254,14 +257,14 @@ async function katmanEkran(onceki, seriler) {
         const HARIC = /yıl sonu|beklenti|beklenen|tahmin|medyan|hedef|≈|~%|makas|fark|forward|ima|anket|senaryo|patika/i;
         for (const k of KUR) { const R = new RegExp(k.rx, 'i');
           /* (a) anahtar-değer satırı: .kv içinde etiket kuralı tutar, değer hücresindeki ilk % sayısı */
-          document.querySelectorAll('.kv').forEach(kv => { const et = kv.querySelector('.k'); if (!et || !R.test(et.textContent) || YABANCI(kv) || kv.closest('details,[data-tarihsel],#drawer') || HARIC.test(et.textContent)) return;
+          document.querySelectorAll('.kv').forEach(kv => { const et = kv.querySelector('.k'); if (!et || !R.test(et.textContent) || YABANCI(kv) || kv.closest('details,[data-tarihsel],#drawer,#t0') || HARIC.test(et.textContent)) return;
             const d = kv.cloneNode(true); d.querySelector('.k').remove(); const v = sayi(d.textContent);
             if (v != null && Math.abs(v - k.deger) > k.tol) out.push({ kural: k.ad, deger: v, canli: k.deger, kaynak: k.kaynak, yer: (kv.closest('[id^=t],[id^=mk-],[id^=sv-],[id^=sk-],[id^=ft-]') || {}).id || '?', metin: kv.textContent.replace(/\s+/g, ' ').trim().slice(0, 140) }); });
           /* (b) düz metin: anahtar kelimeden sonraki 30 karakter içinde % sayısı (tarih geçen geçmiş cümleleri atlanır) */
           /* §541c: #yorumMetin (Haftalık not) bir .note; fabrika yedeği onun İÇİNDE data-tarihsel div'de duruyor. closest() yalnız ATAYA bakar,
              içerideki arşiv metni taranıyordu → "mk-yorum: politika faizi %37" sahte uyarısı. Tarihsel/katlı ALT öğeler metinden çıkarılır. */
           const temiz = el => { const c = el.cloneNode(true); c.querySelectorAll('[data-tarihsel],details').forEach(x => x.remove()); return c.textContent; };
-          document.querySelectorAll('.note,p,li,.sub').forEach(el => { if (el.closest('.kv') || YABANCI(el) || el.closest('details,[data-tarihsel],#drawer')) return;
+          document.querySelectorAll('.note,p,li,.sub').forEach(el => { if (el.closest('.kv') || YABANCI(el) || el.closest('details,[data-tarihsel],#drawer,#t0')) return;
             String(temiz(el)).replace(/\s+/g, ' ').split(/(?<=[.;!?])\s+/).forEach(c => { const m = c.match(R); if (!m) return;
               const sonra = c.slice(m.index + m[0].length, m.index + m[0].length + 30); if (/\b\d{1,2}\s(?:Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)/i.test(c) || HARIC.test(c.slice(Math.max(0, m.index - 25), m.index + m[0].length + 30))) return;
               const v = sayi(sonra); if (v != null && Math.abs(v - k.deger) > k.tol) out.push({ kural: k.ad, deger: v, canli: k.deger, kaynak: k.kaynak, yer: (el.closest('[id^=t],[id^=mk-],[id^=sv-],[id^=sk-],[id^=ft-]') || {}).id || '?', metin: c.slice(0, 160) }); }); });
@@ -281,7 +284,7 @@ async function katmanEkran(onceki, seriler) {
       const yer = el => (el.closest('[id^=t]') || {}).id || '?';
       const out = [];
       const RX = /(sıradaki[^.;|]{0,30}?|planlı değerlendirme|takvimde|bekleniyor|sonraki toplantı)\D{0,25}?(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?\s(Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)[a-zçğıöşü]*\.?(?:\s(20\d\d))?/gi;
-      document.querySelectorAll('.card .kv, .card .note').forEach(el => { if (el.closest('details,[data-tarihsel],#drawer')) return;   /* katlı arşiv notu (ör. Gündem eski elle not) taranmaz */
+      document.querySelectorAll('.card .kv, .card .note').forEach(el => { if (el.closest('details,[data-tarihsel],#drawer,#t0')) return;   /* katlı arşiv notu (ör. Gündem eski elle not) taranmaz */
         const c0 = el.cloneNode(true); c0.querySelectorAll('[data-tarihsel],details').forEach(x => x.remove());   /* §541c: içerideki arşiv de taranmaz */
         const t = c0.textContent.replace(/\s+/g, ' '); let m;
         while ((m = RX.exec(t))) { const d = tarih(m[3] || m[2], m[4], m[5]); if (!d) continue;
@@ -348,6 +351,30 @@ async function mailAt(rapor, yeniKritik, duzelen) {
     const j = await r.json().catch(() => null); return j && j.ok ? 'gönderildi' : ('gönderilemedi: ' + ((j && j.err) || r.status)); } catch (e) { return 'gönderilemedi: ' + String(e.message || e).slice(0, 80); }
 }
 
+/* ── §605 EŞİK ALARMI (piyasa): stres düzeyi değişti ya da bir gösterge STRES bölgesine girdi/çıktı → ayrı mail ──────────────────
+   Kural: yalnız iki turda da ÖLÇÜLEN göstergeler kıyaslanır (veri gelmeyen gösterge "düzeldi" sayılmaz). Bileşik düzey kıyası
+   için iki turda da en az 5 gösterge şart. Aynı durum sürerken tekrar mail atılmaz. Kapatma: --alarm=0. */
+function stresFark(eski, yeni) {
+  if (!eski || !yeni || !Array.isArray(eski.g) || !Array.isArray(yeni.g)) return [];
+  const AD = ['normal', 'gergin', 'stres'], out = [], E = new Map(eski.g.map(x => [x.ad, x]));
+  if (eski.g.length >= 5 && yeni.g.length >= 5 && eski.duzey !== yeni.duzey) out.push({ tur: 'duzey', kotu: yeni.duzey > eski.duzey, metin: 'Bileşik düzey: ' + eski.ad + ' → ' + yeni.ad });
+  for (const y of yeni.g) { const e = E.get(y.ad); if (!e || e.durum === y.durum) continue; if (e.durum !== 2 && y.durum !== 2) continue;
+    out.push({ tur: 'gosterge', kotu: y.durum > e.durum, metin: y.ad + ': ' + AD[e.durum] + ' → ' + AD[y.durum] + ' (' + e.deger + ' → ' + y.deger + ' · eşik: ' + y.esik + ')' }); }
+  return out;
+}
+async function alarmMail(fark, yeni) {
+  if (ARG.mail === '0' || ARG.alarm === '0' || !SIR) return 'atlandı'; if (!fark.length) return 'gerek yok';
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), RK = ['#0FA26B', '#E8933B', '#DE4B5E'], AD = ['normal', 'gergin', 'stres'], kotu = fark.some(f => f.kotu);
+  const html = '<div style="max-width:680px;margin:0 auto;padding:18px;background:#F6F8F9;font-family:sans-serif">' +
+    '<div style="font:700 11px sans-serif;letter-spacing:1.4px;color:' + RK[yeni.duzey] + '">KTPANEL · STRES TERMOMETRESİ · ' + esc(yeni.ad) + '</div>' +
+    '<ul style="font:400 13px sans-serif;color:#1B2733;padding-left:18px">' + fark.map(f => '<li style="margin:4px 0">' + esc(f.metin) + '</li>').join('') + '</ul>' +
+    '<table width="100%" style="border-collapse:collapse;background:#fff;border:1px solid #E8EDF1">' + yeni.g.map(x => '<tr><td style="padding:6px 10px;border-bottom:1px solid #E8EDF1;font:600 12px sans-serif;color:#1B2733">' + esc(x.ad) + '</td><td style="padding:6px 10px;border-bottom:1px solid #E8EDF1;font:400 12px sans-serif;color:#1B2733">' + esc(x.deger) + '</td><td style="padding:6px 10px;border-bottom:1px solid #E8EDF1;font:700 10px sans-serif;color:' + RK[x.durum] + '">' + AD[x.durum].toUpperCase() + '</td><td style="padding:6px 10px;border-bottom:1px solid #E8EDF1;font:400 11px sans-serif;color:#6B7B8C">' + esc(x.esik) + (x.tarih ? ' · ' + esc(x.tarih) : '') + '</td></tr>').join('') + '</table>' +
+    '<div style="font:400 10px sans-serif;color:#8896A5;margin-top:14px">Kaynak: panelin kendi stres termometresi (Piyasa sekmesi). Eşikler sabittir; düzey değişmedikçe yeniden bildirim gelmez. Bilgi amaçlıdır.</div></div>';
+  const konu = (kotu ? '🌡️ Stres yükseldi' : '🌡️ Stres geriledi') + ' · ' + yeni.ad + ' · KTPanel';
+  try { const r = await fetch(KOK_URL + '/api/data?mod=mail', { method: 'POST', headers: { 'content-type': 'application/json', ...AUTH }, body: JSON.stringify({ subject: konu, html, text: fark.map(f => f.metin).join('\n') }), signal: AbortSignal.timeout(30000) });
+    const j = await r.json().catch(() => null); return j && j.ok ? 'gönderildi' : ('gönderilemedi: ' + ((j && j.err) || r.status)); } catch (e) { return 'gönderilemedi: ' + String(e.message || e).slice(0, 80); }
+}
+
 /* ── ANA AKIŞ ────────────────────────────────────────────────────────────────────────────────── */
 (async () => {
   const appSrc = await fs.readFile(path.join(DIZIN, 'app.js'), 'utf8');
@@ -386,10 +413,13 @@ async function mailAt(rapor, yeniKritik, duzelen) {
   };
   const yeniKritik = bulgular.filter(b => b.yeni && b.seviye === 'kritik');
   rapor.mail = await mailAt(rapor, yeniKritik, duzelen.filter(d => d.seviye === 'kritik'));
+  /* §605 eşik alarmı: ölçüm bu turda alınamadıysa önceki durum TAŞINIR (kıyas zemini kaybolmasın), mail atılmaz */
+  { const eskiS = (onceki && onceki.piyasa && onceki.piyasa.stres) || null, yeniS = (ekran && ekran.stres) || null, fark = stresFark(eskiS, yeniS);
+    rapor.piyasa = { stres: yeniS || eskiS, olcum: yeniS ? rapor.guncelleme : ((onceki && onceki.piyasa && onceki.piyasa.olcum) || null), fark, mail: yeniS ? await alarmMail(fark, yeniS) : 'ölçüm yok' }; }
   await fs.writeFile(CIKTI, JSON.stringify(rapor, null, 1) + '\n');
 
   /* insan okuması: rapor/saglik.md + Actions özeti */
-  const md = ['# Sağlık bekçisi — ' + rapor.guncelleme, '', '**' + ozet.kritik + ' kritik · ' + ozet.uyari + ' uyarı · ' + ozet.bilgi + ' bilgi** · yeni ' + ozet.yeni + ' · düzelen ' + ozet.duzelen + ' · mail: ' + rapor.mail + ' · ' + rapor.sure_sn + ' sn', '',
+  const md = ['# Sağlık bekçisi — ' + rapor.guncelleme, '', '**' + ozet.kritik + ' kritik · ' + ozet.uyari + ' uyarı · ' + ozet.bilgi + ' bilgi** · yeni ' + ozet.yeni + ' · düzelen ' + ozet.duzelen + ' · mail: ' + rapor.mail + ' · stres: ' + ((rapor.piyasa.stres && rapor.piyasa.stres.ad) || '—') + ' (alarm ' + rapor.piyasa.mail + ') · ' + rapor.sure_sn + ' sn', '',
     '| katman | süre | not |', '|---|---|---|', ...Object.entries(katmanDurum).map(([k, v]) => '| ' + k + ' | ' + v.sure + ' sn | ' + v.not + ' |'), '',
     ...bulgular.filter(b => b.seviye !== 'bilgi').map(b => '- ' + (b.seviye === 'kritik' ? '🔴' : '🟠') + (b.yeni ? ' **YENİ**' : ' (' + b.gun + ' gündür)') + ' `' + b.katman + '` ' + b.baslik),
     ...(duzelen.length ? ['', '### Düzelen', ...duzelen.map(d => '- ✅ `' + d.katman + '` ' + d.baslik)] : []),
