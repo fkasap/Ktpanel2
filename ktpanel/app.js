@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261228c';
+const KTP_SURUM = '20261228d';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -15442,8 +15442,9 @@ async function sektorEndeks(){
       Object.entries(xk.uyeler||{}).forEach(([kod,a])=>{ const s=sek[kod]; const ad=s?((typeof SEKTOR_TR!=='undefined'&&SEKTOR_TR[s])||s):'Sınıflanmamış'; T[ad]=(T[ad]||0)+(+a||0); top+=(+a||0); }); Object.keys(T).forEach(a=>T[a]=T[a]/top*100); _SEKEND=T; }catch(e){ return; } }
   k.querySelectorAll('.bar').forEach(b=>{ if(b.querySelector('.btE')) return; const ad=(b.querySelector('.bn')||{}).textContent, bt=b.querySelector('.bt'), bv=b.querySelector('.bv'), bk=b.querySelector('.bk'); if(!ad||!bt) return; const e=_SEKEND[ad.trim()]; if(e==null) return;
     const p=parseFloat(String((bv||{}).textContent||'').replace('%','').replace(',','.')); bt.insertAdjacentHTML('beforeend','<span class="btE" style="left:'+Math.min(99,e).toFixed(1)+'%" title="XKTUM endeks ağırlığı %'+trN(e,1)+'"></span>');
-    if(bk&&isFinite(p)&&!bk.textContent.trim()){ const f=p-e; bk.innerHTML='<span class="thin" style="font-size:9px;white-space:nowrap">endeks %'+trN(e,0)+' · <span class="'+(f>=0?'up':'down')+'">'+(f>=0?'+':'−')+trN(Math.abs(f),0)+' pp</span></span>'; } });
-  const n=document.getElementById('rlSektorNote'); if(n&&!n.dataset.end){ n.dataset.end='1'; n.insertAdjacentHTML('beforeend',' <span class="thin">Dikey çizgi = BIST Katılım Tüm endeks ağırlığı; sağdaki fark aktif ağırlıktır (portföy − endeks).</span>'); }
+    if(bk&&isFinite(p)&&!bk.textContent.trim()){ const f=p-e; /* §599: 'endeks %29 · −2 pp' 97 px tutuyor, sütun 52 px → sayfa taşıyordu. Hücrede yalnız aktif ağırlık; endeks ağırlığı ipucunda ve çizgide. */
+      bk.innerHTML='<span class="'+(f>=0?'up':'down')+'" style="font-size:9.5px;white-space:nowrap" title="XKTUM endeks ağırlığı %'+trN(e,1)+' · aktif ağırlık '+(f>=0?'+':'−')+trN(Math.abs(f),1)+' puan">'+(f>=0?'+':'−')+trN(Math.abs(f),0)+' pp</span>'; } });
+  const n=document.getElementById('rlSektorNote'); if(n&&!n.dataset.end){ n.dataset.end='1'; n.insertAdjacentHTML('beforeend',' <span class="thin">Dikey çizgi = BIST Katılım Tüm endeks ağırlığı; en sağdaki pp değeri aktif ağırlıktır (portföy − endeks).</span>'); }
 }
 /* ── d · ABD GETİRİ EĞRİSİ (HTML döndürür; fredModu çizimine eklenir) ── */
 function usEgriGrafik(S){

@@ -16342,3 +16342,7 @@ c) sektorEndeks (#rlSektor): çubuklara XKTUM endeks ağırlığı çizgisi + ak
 d) usEgriGrafik: ABD Hazine kartının başına getiri eğrisi (FRED; yanıtta olan vadeler).
 Yerel test: Playwright stub; hata 0. Fix Income ve Faktör Model bu grupta YOK (Getiri Eğrisi alt sekmesi zaten grafikli; karne için seri verisi incelenecek).
 Sürüm 20261228c.
+
+## §599 — 28 Ara 2026 · sektör aktif ağırlık metni taşması
+Canlı kontrol (20261228c): Portföy'de sayfa 19 px yatay taşıyordu — §598'in .bk hücresine yazdığı 'endeks %29 · −2 pp' 97 px, sütun 52 px.
+Hücrede yalnız aktif ağırlık (pp) kaldı; endeks ağırlığı ipucunda ve dikey çizgide. Sürüm 20261228d.
