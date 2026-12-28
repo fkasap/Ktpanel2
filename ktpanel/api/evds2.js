@@ -622,6 +622,7 @@ async function rezervModu(req, res){
         tarih: netSon ? netSon.t : disVarlik.t,
         degisim5: (netSon && net5) ? +(netSon.v - net5.v).toFixed(1) : null, onceTarih: net5 ? net5.t : null,
         seri: netSeri.slice(-30),
+        seriUzun: netSeri.slice(-110).map(x=>({t:x.t,v:x.v})),   /* §605 isabet karnesi: Ekim'den bugüne bülten haftalarını kapsar; 'seri' (30 gün) dokunulmadı */
         frekans: 'iş günü (TCMB analitik bilanço) · aynı günün kuru'
       } : null,
       // Swap hariç net = net − swap stoku. Swap stoku CLIENT'ta rezerv.json'dan okunup
