@@ -1,6 +1,6 @@
 {
  "fiyat_tarihi": "2026-12-28",
- "guncelleme": "2026-12-28 — otomatik (GitHub Actions · vercel-köprüsü (1968 fon fiyat + 1078 getiri): fiyat+AUM+yatırımcı+akış)",
+ "guncelleme": "2026-12-28 — otomatik (GitHub Actions · vercel-köprüsü (1976 fon fiyat + 1078 getiri): fiyat+AUM+yatırımcı+akış)",
  "kaynak": "Fintables MCP (getiri · AUM · akış · yatırımcı) · TEFAS (ünvan/ücret)",
  "kategoriler": [
   {
@@ -316,9 +316,9 @@
       41.5008,
       null
      ],
-     "b": 430108371,
+     "b": 430170741,
      "ys": 161,
-     "a": -69357
+     "a": -7039
     },
     {
      "k": "GKH",
