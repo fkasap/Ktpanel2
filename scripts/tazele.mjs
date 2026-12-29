@@ -4815,7 +4815,10 @@ const KN_TOHUM_GECMIS = [   /* yalnız dosya YOKKEN kullanılır — panelin ön
   { tarih: '2026-07-17', ajans: 'Fitch', teyit: true, yeni: { not: 'BB-', gorunum: 'Durağan' }, kaynak: 'panel arşivi' },
   { tarih: '2026-07-24', ajans: "Moody's", teyit: true, yeni: { not: 'Ba3', gorunum: 'Durağan' }, kaynak: 'panel arşivi' }
 ];
-const KN_TOHUM_TAKVIM = [ { ajans: 'S&P', tarih: '2026-10-16' } ];
+const KN_TOHUM_TAKVIM = [ { ajans: 'S&P', tarih: '2026-10-16' },
+  /* §620: Fitch'in 18 Ara 2026'da yayımladığı 2027 ülke takvimi (Türkiye: 15 Oca · 9 Tem · 17 Ara). S&P ikişer tarih açıkladı ama
+     günleri doğrulayamadım — YAZILMADI. Moody's 2027 takvimini henüz açıklamadı. */
+  { ajans: 'Fitch', tarih: '2027-01-15' }, { ajans: 'Fitch', tarih: '2027-07-09' }, { ajans: 'Fitch', tarih: '2027-12-17' } ];
 async function krediNotu() {
   const dosya = 'kredi-notu.json';
   const U = 'https://en.hmb.gov.tr/portal/v2/pages?slug=credit-ratings';
@@ -4841,6 +4844,8 @@ async function krediNotu() {
   if (eksik.length) { raporlar.push('### Ülke kredi notu (§515) — ✗ DENETİM: ' + eksik.join(', ') + ' okunamadı/ölçek dışı (' + JSON.stringify(yeni).slice(0, 160) + ') — dosya yazılmadı'); denetimDustu = true; return; }
   const D = (await varMi(dosya)) ? await oku(dosya) : { gecmis: KN_TOHUM_GECMIS.slice(), takvim: KN_TOHUM_TAKVIM.slice() };
   D.gecmis = D.gecmis || []; D.takvim = D.takvim || [];
+  KN_TOHUM_TAKVIM.forEach(t => { if (!D.takvim.some(x => x.ajans === t.ajans && x.tarih === t.tarih)) D.takvim.push({ ...t }); });   /* §620: tohuma eklenen yeni tarihler mevcut dosyaya da işlenir */
+  D.takvim.sort((a, b) => a.tarih < b.tarih ? -1 : 1);
   const eski = D.notlar || null; const degisen = [];
   if (eski) for (const [a, v] of Object.entries(yeni)) { const e = eski[a];
     if (e && (e.not !== v.not || e.gorunum !== v.gorunum)) { D.gecmis.push({ tarih: bugun, ajans: a, eski: { not: e.not, gorunum: e.gorunum }, yeni: { not: v.not, gorunum: v.gorunum }, kaynak: 'HMB tablosu (değişikliğin ilk görüldüğü gün)' }); degisen.push(a + ' ' + e.not + '/' + e.gorunum + ' → ' + v.not + '/' + v.gorunum); } }
