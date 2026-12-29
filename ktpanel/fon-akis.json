@@ -205676,7 +205676,6 @@
   "OSH": "OSMANLI PORTFÖY YÖNETİMİ A.Ş.",
   "OSL": "OSMANLI PORTFÖY YÖNETİMİ A.Ş.",
   "OTJ": "OYAK PORTFÖY YÖNETİMİ A.Ş.",
-  "OTK": "OYAK PORTFÖY YÖNETİMİ A.Ş.",
   "OTM": "AZİMUT PORTFÖY YÖNETİMİ A.Ş.",
   "OUD": "OSMANLI PORTFÖY YÖNETİMİ A.Ş.",
   "OVD": "QNB PORTFÖY YÖNETİMİ A.Ş.",
@@ -206675,6 +206674,7 @@
   "OSN": "AK PORTFÖY",
   "OTE": "QNB PORTFÖY",
   "OTF": "OYAK PORTFÖY",
+  "OTK": "OYAK PORTFÖY",
   "OTZ": "QNB PORTFÖY",
   "OUB": "OSMANLI PORTFÖY",
   "OUN": "AK PORTFÖY",
@@ -207005,7 +207005,7 @@
   "gun": "2026-12-29",
   "onceki": "2026-12-28",
   "adet": 61,
-  "eslesmeyen": 9,
+  "eslesmeyen": 8,
   "liste": [
    {
     "ad": "KUVEYT TÜRK",
@@ -207224,8 +207224,8 @@
    },
    {
     "ad": "STRATEJİ",
-    "net": -134904876,
-    "fon": 14
+    "net": -134904018,
+    "fon": 15
    },
    {
     "ad": "ALLBATROSS",
@@ -207542,8 +207542,8 @@
     },
     {
      "ad": "STRATEJİ",
-     "net": -263602890,
-     "fon": 14
+     "net": -269972740,
+     "fon": 15
     },
     {
      "ad": "ALLBATROSS",
@@ -207951,8 +207951,8 @@
     },
     {
      "ad": "STRATEJİ",
-     "net": -342901406,
-     "fon": 14
+     "net": -349271256,
+     "fon": 15
     },
     {
      "ad": "TACİRLER",
