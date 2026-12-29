@@ -1201,7 +1201,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
   <div class="note" style="font-size:10px;margin-top:6px"><b>Fon yöneticisi için okuma:</b> (1) Zorunlu satış, fiyatı değil <em>zamanlamayı</em> belirsiz bırakır — tasfiye bankaları parça parça satar; düşük derinlikli isimlerde (GUNDG, PASEU, KTLEV, GENIL) aylarca tavan baskısı olabilir, likit büyüklerde (BIMAS, TUPRS, ASELS) etki gürültü seviyesinde. (2) Güven kanalı daha önemli: TEFAS'ta "fonum güvende mi" sorusu para piyasası fonlarından çıkış ve mevduata dönüşü tetikler — katılım PP fonlarının akışını haftalık izle. (3) 22 Eki PPK için karşı ağırlık: indirim beklentisi vardı; fon krizi + rezerv erimesi + CDS 252 "sabit" ihtimalini büyütür. (4) Ödemeler 1 mn ₺ tavanla ve küçük gruptan (A1/Bulls/Pardus, 43 bin yatırımcı) başladı; asıl kütle (Tera 389 bin + Ziraat grubu 151 bin) hâlâ tarih bekliyor — perakende paniği şimdilik sınırlı, ama "ne zaman" sorusu cevapsız kaldıkça para piyasası fonlarından mevduata kayış sürer (Ekim akışı negatif). Kurumsal/büyük hesaplar 1 mn tavanın üstünde kalan kısmı için 5–6 aylık tasfiye takvimine bakıyor.</div>
 </div>
 <h2>06 Katılım Fonları</h2>
-<div id="katfonOzet" style="display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px;margin-bottom:14px"></div>
+<div id="katfonOzet" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px"></div>
 <!-- §263 GÜNLÜK FON AKIŞI. Formül: (pay_t − pay_t−1) × fiyat_t. Ham ΔAUM
      KULLANILMAZ — o hem akıştan hem GETİRİDEN değişir ve 12 Ağu ölçümünde
      ortalama %48 sapıyordu. Pay adedi getiriden etkilenmez.
@@ -1277,7 +1277,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
   <div id="fonpdOzet" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px"></div>
   <div class="card" style="margin-bottom:14px">
     <div class="lbl" id="fonpdBaslik">HİSSE AĞIRLIKLARI — AY SONU, FON TOPLAM DEĞERİNE GÖRE (%) <span class="thin" id="fonpdTag">—</span></div>
-    <div id="fonpdTablo" style="margin-top:8px"><div class="sub">yükleniyor…</div></div>
+    <div id="fonpdTablo" style="overflow-x:auto;margin-top:8px"><div class="sub">yükleniyor…</div></div>
     <div class="lbl" style="margin-top:14px">VARLIK DAĞILIMI — FON TOPLAM DEĞERİNE GÖRE (%) <span class="thin">§434 · hisse / fon / sukuk / nakit</span></div>
     <div id="fonpdVarlik" style="margin-top:8px"></div>
     <div class="lbl" style="margin-top:14px">DİĞER KIYMETLER — HİSSE DIŞI POZİSYONLAR (%) <span class="thin">yatırım fonu · BYF · kira sertifikası</span></div>
@@ -2113,7 +2113,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261229r"></script>
+<script src="/app.js?v=20261229s"></script>
 <script src="/ajan.js?v=20261027c"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden
