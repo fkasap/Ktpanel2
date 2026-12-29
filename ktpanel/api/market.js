@@ -140,6 +140,26 @@ async function fiyatModu(req, res){
 // ═══ FRED modu — ABD tahvil getirileri + enflasyon beklentisi (canlı) ═══
 // Key: env FRED_KEY (https://fred.stlouisfed.org). Seriler: DGS2/5/10/30 (tahvil),
 // T5YIE/T10YIE (breakeven enflasyon bekl.), DFF (efektif fed funds).
+/* §615 FRED GEÇMİŞ — aralık çubuğu ve dünya matrisi için ~2 yıllık AYLIK seri (ay sonu). fredModu yalnız son değeri döndürür; "kendi
+   geçmişine göre nerede" sorusu için geçmiş gerekir. ?ids=A,B (≤16) · ?yillik=X,Y → o seriler yıllık % değişim (FRED units=pc1) olarak gelir.
+   Yanıt: seriler[id] = { v:[...eski→yeni], t0, t1 } ya da null (seri yok / boş). 12 saat önbellek: aylık veri gün içinde değişmez. */
+async function fredGecmisModu(req, res){
+  res.setHeader('Cache-Control', 's-maxage=43200, stale-while-revalidate=86400');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  const KEY = process.env.FRED_KEY; if(!KEY) return res.status(200).json({ ok:false, err:'FRED_KEY tanımlı değil', seriler:{} });
+  const temiz = s => String(s||'').split(',').map(x=>x.trim().toUpperCase()).filter(x=>/^[A-Z0-9_]{2,30}$/.test(x));
+  const ids = temiz(req.query.ids).slice(0,16), yil = new Set(temiz(req.query.yillik));
+  if(!ids.length) return res.status(200).json({ ok:false, err:'ids boş', seriler:{} });
+  const d = new Date(); d.setMonth(d.getMonth()-25); const bas = d.toISOString().slice(0,10); const out = {};
+  const bir = async id => { try{
+      const u='https://api.stlouisfed.org/fred/series/observations?series_id='+id+'&api_key='+KEY+'&file_type=json&observation_start='+bas+'&frequency=m&aggregation_method=eop'+(yil.has(id)?'&units=pc1':'');
+      const r = await fetch(u, { signal: AbortSignal.timeout(9000) }); if(!r.ok){ out[id]=null; return; }
+      const j = await r.json(); const G = (j.observations||[]).filter(o=>o.value&&o.value!=='.').map(o=>[o.date, +parseFloat(o.value).toFixed(4)]).filter(x=>isFinite(x[1]));
+      out[id] = G.length>=6 ? { v:G.map(x=>x[1]), t0:G[0][0], t1:G[G.length-1][0] } : null;
+    }catch(e){ out[id]=null; } };
+  for(let i=0;i<ids.length;i+=6) await Promise.all(ids.slice(i,i+6).map(bir));
+  return res.status(200).json({ ok:true, kaynak:'FRED (aylık, ay sonu)', seriler:out });
+}
 async function fredModu(req, res){
   res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=7200');
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -757,6 +777,7 @@ module.exports = async (req, res) => {
   if(req.query.mod==='seri') return seriModu(req, res);
   if(req.query.mod==='fiyat') return fiyatModu(req, res);
   if(req.query.mod==='asya') return asyaModu(req, res);
+  if(req.query.mod==='fredGecmis') return fredGecmisModu(req, res);   /* §615 */
   if(req.query.mod==='fred') return fredModu(req, res);
   if(req.query.mod==='boj') return bojModu(req, res);
   if(req.query.mod==='hkma') return hkmaModu(req, res);
