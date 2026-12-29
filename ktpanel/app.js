@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230f';
+const KTP_SURUM = '20261230g';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -5957,8 +5957,8 @@ el.innerHTML=birlesik.map(k=>{
         '<span class="'+(String(x.cc).startsWith('+')?'up':String(x.cc).startsWith('−')||String(x.cc).startsWith('-')?'down':'')+'" style="font-size:var(--f2);text-align:right">ÇÇ '+(x.cc||'—')+'</span>'+
         '<span class="'+(String(x.yoy).startsWith('+')?'up':'down')+'" style="font-size:var(--f2);text-align:right">YoY '+(x.yoy||'—')+'</span></div>').join('');
       const onem=(k.onemli||[]).map(o=>'<div style="font-size:var(--f2);color:var(--ink);padding:2px 0">• '+o+'</div>').join('');
-      return '<div class="card" data-incciro="'+esc(String((((k.metrikler||[]).find(x=>/^(Ciro|Has[ıi]lat|Net Sat)/i.test(String(x.ad||'')))||{}).deger)||''))+'" data-inckd="'+esc(String(k.kod||'').toUpperCase()+'|'+String(k.donem||''))+'" data-incur="'+esc(String(k._uretim||k.tarih_iso||''))+'" style="margin-bottom:12px">'+
-        '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">'+
+      return '<div class="card incKap" data-incciro="'+esc(String((((k.metrikler||[]).find(x=>/^(Ciro|Has[ıi]lat|Net Sat)/i.test(String(x.ad||'')))||{}).deger)||''))+'" data-inckd="'+esc(String(k.kod||'').toUpperCase()+'|'+String(k.donem||''))+'" data-incur="'+esc(String(k._uretim||k.tarih_iso||''))+'" style="margin-bottom:12px">'+
+        '<div class="incBas" style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">'+
         '<div style="display:flex;gap:7px;align-items:baseline"><input type="checkbox" class="incSec" data-kod="'+k.kod+'" title="Mail seçimine ekle" style="cursor:pointer;accent-color:var(--mm2);position:relative;top:2px">'+
         /* §224b ONAY ROZETİ. Buluttan gelen (onaylanmış taslak) kart, dosyaya
            işlenmiş kartla görsel olarak AYIRT EDİLEBİLMELİ — biri kalıcı, biri
@@ -5980,14 +5980,17 @@ el.innerHTML=birlesik.map(k=>{
           ? '<button class="btn" data-sil="'+k.kod+'" data-sildonem="'+(k.donem||'')+'" title="Bu onaylı taslağı kaldır" style="font-size:var(--f1);padding:2px 7px;color:var(--down)">🗑</button>'
           : '')+
         '<span style="font-size:var(--f1);font-weight:700;color:#fff;background:'+skorRenk(k.skor)+';padding:2px 8px;border-radius:10px">'+k.skor+'</span></div></div>'+
-        '<div class="note" style="margin:8px 0">'+k.ozet+'</div>'+
+        '<div class="note incOz" style="margin:8px 0">'+k.ozet+'</div>'+
+        '<div class="incDet">'+   /* §627: ayrıntı — kart kapalıyken gizli */
         met+
         '<div style="margin-top:8px">'+onem+'</div>'+
         '<div class="kv" style="margin-top:6px"><span class="k">Guidance</span><span class="incG" style="font-size:var(--f2);max-width:70%;text-align:right">'+(k.guidance||'—')+'</span></div>'+
         '<div class="note" style="margin-top:6px"><b>Portföy tezi:</b> '+(k.tez||'')+'</div>'+
+        '</div>'+
         '</div>';
     }).join('');
     try{ incTersUyari(); }catch(e){}   /* §622 */
+    try{ incIzgaraCiz(birlesik); }catch(e){ console.warn('[KTPanel] §627:',e); }
     incPaylasInit();
     if(window.incSecSay)window.incSecSay();
   }catch(e){
@@ -14022,6 +14025,52 @@ async function csGetirCalis(){
    Çeyrek ≈ bu kümülatif − önceki dönemin kümülatifi (×0,97–1,25). "Çeyrek" sütunu tutmuyor, "önceki" sütunu tutuyorsa
    4 sütunlu satırlarda ikisi yer değiştirir. Kayıt damgalanır (_sutun) — önbelleğe yazılsa da iki kez çevrilmez.
    window.CS_TERS: kart üretici (ajan.js) sunucuya &ters=1 göndermek için okur. */
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   §627 (29 Ara 2026) — EARNINGS AI IZGARASI. Sekme 117 kart ve ~44.000 kelimeydi (panelin yazısının yarısı); aranan kartı bulmak için
+   sayfayı aşağı kaydırmak gerekiyordu. Artık:
+   a) ÜSTTE IZGARA: her kart bir karo — kod, dönem, sonuç rengi, ciro değişimi. Süzgeç: sonuç (olumlu/nötr/olumsuz), pazar (BIST/yabancı),
+      kod araması. Karoya tıklayınca o kart açılır ve öne gelir.
+   b) KARTLAR KAPALI GELİR: başlık + özetin ilk iki satırı. Başlığa tıklayınca açılır; "tümünü aç" düğmesi eski görünümü verir
+      (tercih saklanır: ktp_inc_acik). Hiçbir metin silinmedi; mail/kopyala/sil düğmeleri ve uyarı bantları aynen çalışır.
+   SÖKME: incIzgaraCiz çağrısı + kart şablonundaki incKap/incDet sınıfları. */
+(function(){ try{ const st=document.createElement('style'); st.textContent=
+  '#incIzgara{margin-bottom:12px}#incIzBar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}#incIzBar button{background:var(--card);border:1px solid var(--line);color:var(--muted);font:600 var(--f2) var(--sans);padding:4px 10px;border-radius:99px;cursor:pointer}#incIzBar button.akt{border-color:var(--mm);color:var(--mm2)}'+
+  '#incIzAra{border:1px solid var(--line);background:var(--card);color:var(--text);font:400 var(--f3) var(--mono);padding:4px 9px;border-radius:8px;width:110px;text-transform:uppercase}'+
+  '#incIzG{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}.incT{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--snap);border-radius:8px;padding:6px 8px;cursor:pointer;min-width:0}.incT:hover{border-color:var(--mm)}'+
+  '.incT.poz{border-left-color:var(--up)}.incT.neg{border-left-color:var(--down)}.incT b{font:700 var(--f3) var(--mono);color:var(--text)}.incT small{font-size:var(--f1);color:var(--muted);margin-left:5px}.incT span{display:block;font:400 var(--f1) var(--mono);color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+  '#incelemeBody .card.incKap .incDet{display:none}#incelemeBody .card.incKap .incOz{max-height:3.3em;overflow:hidden;cursor:pointer}#incelemeBody .card.incKap .incOz.nKat::after{display:none}'+
+  '#incelemeBody .card .incBas{cursor:pointer}body.yazdir #incIzgara,body.sunum #incIzBar{display:none}body.yazdir #incelemeBody .card.incKap .incDet{display:block}';
+  document.head.appendChild(st); }catch(e){} })();
+function incSinif(k){ const s=k&&k.skor; if(typeof s==='number') return s>=4?'poz':(s<=2?'neg':''); const t=String(s||'').toLocaleUpperCase('tr'); return /POZ|GÜÇ/.test(t)?'poz':(/NEG|ZAYIF/.test(t)?'neg':''); }
+function incIzgaraCiz(L){
+  const body=document.getElementById('incelemeBody'); if(!body) return; let kok=document.getElementById('incIzgara');
+  if(!kok){ kok=document.createElement('div'); kok.id='incIzgara'; body.insertAdjacentElement('beforebegin',kok); }
+  let hepAcik=false; try{ hepAcik=localStorage.getItem('ktp_inc_acik')==='1'; }catch(e){}
+  const kartlar=[...body.querySelectorAll(':scope > .card[data-inckd]')]; if(!kartlar.length){ kok.innerHTML=''; return; }
+  if(hepAcik) kartlar.forEach(c=>c.classList.remove('incKap'));
+  const S=window.__incSuz||(window.__incSuz={sonuc:'',pazar:'',ara:''});
+  const yoy=k=>{ const m=(k.metrikler||[]).find(x=>/^(Ciro|Has[ıi]lat|Net Sat|Gelir)/i.test(String(x.ad||''))); if(!m) return ''; const t=String(m.yoy||'').replace(/−/g,'-'); const r=t.match(/([+\-])\s?%?\s?(\d+(?:[.,]\d+)?)\s?%?/); return r?('ciro '+(r[1]==='-'?'−':'+')+'%'+r[2].replace('.',',')):''; };
+  const bist=k=>String(k.sablon||'').toLowerCase()!=='abd'&&!/^(FY|\d{4}\s?Ç)/.test(String(k.donem||''))&&/^[A-ZÇĞİÖŞÜ0-9]{3,6}$/.test(String(k.kod||''))&&!/^(AAPL|MSFT|NVDA|AMZN|META|GOOGL|TSLA|INTC|TXN|TSM|NFLX|JPM|CRM|WMT|HD|CSCO|005930)$/.test(String(k.kod||''));
+  const say={poz:0,neg:0,notr:0}; L.forEach(k=>{ const c=incSinif(k); say[c||'notr']++; });
+  const dug=(grp,deger,ad)=>'<button data-g="'+grp+'" data-d="'+deger+'" class="'+(S[grp]===deger?'akt':'')+'">'+ad+'</button>';
+  const ciz=()=>{ const A=String(S.ara||'').toLocaleUpperCase('tr');
+    const karolar=L.map((k,i)=>{ const c=incSinif(k), b=bist(k); if(S.sonuc&&(c||'notr')!==S.sonuc) return ''; if(S.pazar&&((S.pazar==='bist')!==b)) return ''; if(A&&!String(k.kod||'').toLocaleUpperCase('tr').includes(A)&&!String(k.ad||'').toLocaleUpperCase('tr').includes(A)) return '';
+      return '<div class="incT '+c+'" data-i="'+i+'" title="'+esc(String(k.ad||k.kod)+' · '+String(k.donem||'')+' · '+String(k.tarih||'')+' · '+String(k.skor))+'"><b>'+esc(String(k.kod||''))+'</b><small>'+esc(String(k.donem||'').replace(/\s*\(.*$/,'').slice(0,9))+'</small><span>'+esc(yoy(k)||String(k.tarih||''))+'</span></div>'; }).join('');
+    kok.innerHTML='<div id="incIzBar">'+dug('sonuc','','Tümü '+L.length)+dug('sonuc','poz','Olumlu '+say.poz)+dug('sonuc','notr','Nötr '+say.notr)+dug('sonuc','neg','Olumsuz '+say.neg)+
+      '<span style="width:8px"></span>'+dug('pazar','','Hepsi')+dug('pazar','bist','BIST')+dug('pazar','yab','Yabancı')+
+      '<input id="incIzAra" placeholder="kod ara" value="'+esc(S.ara||'')+'" aria-label="Kart ara">'+
+      '<button id="incIzAc" style="margin-left:auto" title="Kartların tamamını açık ya da kapalı göster">'+(hepAcik?'kartları kapat':'tümünü aç')+'</button></div>'+
+      '<div id="incIzG">'+(karolar||'<span class="thin" style="font-size:var(--f2)">Süzgece uyan kart yok.</span>')+'</div>'; };
+  ciz();
+  if(kok.dataset.bagli) return; kok.dataset.bagli='1';
+  kok.addEventListener('click',e=>{ const b=e.target.closest('button[data-g]'); if(b){ S[b.dataset.g]=b.dataset.d; ciz(); return; }
+    if(e.target.closest('#incIzAc')){ hepAcik=!hepAcik; try{ localStorage.setItem('ktp_inc_acik',hepAcik?'1':'0'); }catch(x){} document.querySelectorAll('#incelemeBody > .card[data-inckd]').forEach(c=>c.classList.toggle('incKap',!hepAcik)); ciz(); return; }
+    const t=e.target.closest('.incT'); if(t){ const c=document.querySelectorAll('#incelemeBody > .card[data-inckd]')[+t.dataset.i]; if(!c) return; c.classList.remove('incKap'); c.scrollIntoView({block:'start',behavior:'smooth'}); setTimeout(()=>window.scrollBy(0,-96),450); c.classList.add('araYan'); setTimeout(()=>c.classList.remove('araYan'),2600); } });
+  kok.addEventListener('input',e=>{ if(e.target&&e.target.id==='incIzAra'){ S.ara=e.target.value; const p=e.target.selectionStart; ciz(); const n=document.getElementById('incIzAra'); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(x){} } } });
+  /* kart başlığına ya da kapalı özete tıklayınca aç/kapat (düğme, kutu ve bağlantılar hariç) */
+  body.addEventListener('click',e=>{ if(e.target.closest('button,input,a,select,textarea')) return; const c=e.target.closest('.card[data-inckd]'); if(!c||c.parentElement!==body) return;
+    const bas=e.target.closest('.incBas'), oz=e.target.closest('.incOz'); if(bas||(oz&&c.classList.contains('incKap'))) c.classList.toggle('incKap'); });
+}
 /* §622 KART UYARISI: faktör evreni bir dönemi "sütun ters" diye işaretlediyse ve o dönemin kartı düzeltmeden ÖNCE üretilmişse
    kartın rakamları yanlış sütundandır (CITAS 2026/3: "ciro" diye geçen yılın 9 ayı yazıldı). Kart yeniden yazılmaz — uyarı konur. */
 async function incTersUyari(){
