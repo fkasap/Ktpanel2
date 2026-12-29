@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229v';
+const KTP_SURUM = '20261229w';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -6508,7 +6508,8 @@ async function halkaarzCanli(){
     if(!r.ok) return;
     const d=await r.json(); if(!d||!d.ok||!d.fiyat) return;
     let n=0;
-    HALKAARZ.arzlar.forEach(a=>{ const f=d.fiyat[a.k]; if(Number.isFinite(f)&&f>0&&Number.isFinite(a.arz)&&a.arz>0){ a.guncel=f; a.getiri=+((f/a.arz-1)*100).toFixed(1); a._canli=true; n++; } });
+    HALKAARZ.arzlar.forEach(a=>{ const f=d.fiyat[a.k]; if(Number.isFinite(f)&&f>0&&Number.isFinite(a.arz)&&a.arz>0){ const taban=(Number.isFinite(a.arzDuz)&&a.arzDuz>0)?a.arzDuz:a.arz;   /* §620: bedelsiz/temettü sonrası DÜZELTİLMİŞ arz fiyatı varsa getiri ondan (MCARD +%16 görünüyordu, doğrusu +%23) */
+      a.guncel=f; a.getiri=+((f/taban-1)*100).toFixed(1); a._canli=true; n++; } });
     if(n){ HALKAARZ._canli={ adet:n, tarih:d.tarih||new Date().toISOString().slice(0,10) }; halkaarzRender(); }
   }catch(e){}
 }
@@ -6527,7 +6528,7 @@ function halkaarzRender(){
     const gtd=g==null?'<td class="num"><span class="sub" style="color:var(--mm2);font-weight:600">'+(a.durum==='hazirlaniyor'?'hazırlanıyor':a.durum==='yaklasan'?'yaklaşan':'yeni')+'</span></td>':'<td class="num '+(g>=0?'up':'down')+'" style="font-weight:600">'+(g>=0?'+':'')+trN(g,0)+'%'+((!a.duzeltildi&&Math.abs(g)>150)?' *':'')+'</td>';
     const kat=a.katilim?'<span style="font-size:8px;font-weight:700;color:var(--mm2)">KATILIM</span>':(a.katilim===false?'<span style="font-size:8px;color:var(--line2)">\u2014</span>':'<span style="font-size:8px;color:var(--line2)">?</span>');
     const tarih=a.ilk?a.ilk.slice(5):(a.talep||'\u2014');
-    return '<tr'+(yaklasan?' style="background:rgba(48,186,143,.06)"':'')+'><td><b>'+a.k+'</b> <span class="sub" style="font-size:9px">'+esc(a.ad)+'</span></td><td class="num" style="font-size:10px">'+tarih+'</td><td class="num">'+(a.arz?trN(a.arz,2):'\u2014')+'</td><td class="num">'+(a.guncel?trN(a.guncel,2):'\u2014')+'</td>'+gtd+'<td class="num" style="font-size:10px">'+(a.buyukluk?trN(a.buyukluk,1):'\u2014')+'</td><td>'+kat+'</td></tr>';
+    return '<tr'+(yaklasan?' style="background:rgba(48,186,143,.06)"':'')+'><td><b>'+a.k+'</b> <span class="sub" style="font-size:9px">'+esc(a.ad)+'</span></td><td class="num" style="font-size:10px">'+tarih+'</td><td class="num"'+(a.arzDuz?' title="Düzeltilmiş arz fiyatı '+trN(a.arzDuz,2)+' ₺ (bedelsiz/temettü sonrası) — getiri bundan hesaplanır"':'')+'>'+(a.arz?trN(a.arz,2):'\u2014')+(a.arzDuz?'<span class="thin" style="font-size:9px"> ·düz</span>':'')+'</td><td class="num">'+(a.guncel?trN(a.guncel,2):'\u2014')+'</td>'+gtd+'<td class="num" style="font-size:10px">'+(a.buyukluk?trN(a.buyukluk,1):'\u2014')+'</td><td>'+kat+'</td></tr>';
   }).join('');
 }
 

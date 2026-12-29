@@ -7241,7 +7241,10 @@ async function faktorEvren() {
      sonuç sessizce yanlış çıkar). Number.isFinite tip dönüşümü YAPMAZ.
      Bu blokta tüm kontroller Number.isFinite'e çevrildi.
      DERS: null KONTROLÜNDE isFinite DEĞİL Number.isFinite. */
-  const YONTEM = '496';    /* §362: faktör değişkenleri · §496b: ÇEKİRDEK FAVÖK eklendi — eski kayıtlar arşivden (ağsız) yeniden kurulur */
+  const YONTEM = '620';   /* §620: TTM'nin yıllık bacağı cari satın alma gücüne taşınıyor (enfK) — eski kayıtlar arşivden (ağsız) yeniden kurulur. Önceki: '496' */
+  /* §620 TÜFE endeksi — satır uzlaşmayan TMS 29 şirketlerinde yedek katsayı */
+  let TUFE_AY = {}; try { TUFE_AY = ((((await oku('sektor-surucu.json')).seriler || {}).tufe || {}).aylik) || {}; } catch (e) {}
+  /* önceki sürüm '496': §362 faktör değişkenleri · §496b çekirdek FAVÖK */
   const yas = (k) => {
     const r = D.sirketler[k];
     /* §361g NULL KONTROLÜ GERİ (canlı çöküş: "Cannot read properties of
@@ -7423,6 +7426,39 @@ async function faktorEvren() {
          `_yontem` ile yazılı. Eksik bacak varsa SONUÇ NULL — kısmi toplam yok. */
       const yillikKl = kalemler.find(x => x && x.donem === 4);
       const araKl = kalemler.find(x => x && x.donem !== 4) || null;
+      /* §620 SATIN ALMA GÜCÜ DÜZELTMESİ (29 Ara, ikinci kaynakla çapraz doğrulamada yakalandı).
+         SORUN: TMS 29 uygulayan şirkette ara dönem raporunun iki sütunu (cari kümülatif + geçen yılın aynı
+         kümülatifi) rapor tarihinin parasıyla; yıllık rapor ise kendi yıl sonunun parasıyla. Üçünü düz toplamak
+         TTM'yi enflasyon kadar EKSİK gösteriyordu: BIMAS ciro 776 (doğrusu 952), ASELS 214 (258), TUPRS 1.228 (1.430).
+         USD raporlayan EREGL'de fark yok → faktör modeli enflasyon muhasebesi uygulayanları yapay "pahalı" görüyordu.
+         ÇÖZÜM: yıllık bacak enfK ile bugünün parasına taşınır. enfK ŞİRKETİN KENDİ RAPORUNDAN okunur:
+           ara raporun bilanço karşılaştırma sütunu (= geçen yıl sonu, YENİDEN düzeltilmiş) ÷ yıllık raporun aynı kalemi.
+         Sekiz bilanço kaleminin oranı uzlaşıyorsa (≥%60'ı medyana ±0,003) o medyan katsayıdır — takvim yılı
+         şirketinde TÜFE oranına, özel hesap dönemli MAVI'de kendi dönemine, TMS 29 uygulamayanda 1'e eşit çıkar.
+         Uzlaşmıyorsa (yeniden sınıflama, birleşme, birim değişikliği): parasal kazanç kalemi varsa TÜFE oranı, yoksa 1.
+         DOĞRULAMA: BIMAS 951,6 · ASELS 257,9 · CIMSA 55,9 · ENJSA 277,4 · MAVI 56,9 · TUPRS 1.430,1 · EREGL 256,9 —
+         yedisi de ikinci kaynakla binde bir içinde. DERS: FARKLI TARİHLİ RAPORLARI TOPLAMADAN ÖNCE PARA BİRLİĞİNE BAK. */
+      let enfK = 1, enfKaynak = 'yok';
+      if (son.donem !== 4 && araKl && yillikKl) {
+        const ETAG = ['ifrs-full_Assets', 'ifrs-full_Equity', 'ifrs-full_CurrentAssets', 'ifrs-full_CurrentLiabilities', 'ifrs-full_NoncurrentAssets', 'ifrs-full_Liabilities', 'ifrs-full_PropertyPlantAndEquipment', 'ifrs-full_Inventories'];
+        const oranlar = [];
+        ETAG.forEach(t => { const a = araKl.K[t], y = yillikKl.K[t]; if (a && y && Number.isFinite(a.onceki) && Number.isFinite(y.k) && y.k !== 0 && a.onceki !== 0) oranlar.push(a.onceki / y.k); });
+        const mp = araKl.K['ifrs-full_GainsLossesOnNetMonetaryPosition'];
+        const tms29 = !!(mp && Number.isFinite(mp.k) && mp.k !== 0);
+        let uzlasi = null;
+        if (oranlar.length >= 3) {
+          const sr = oranlar.slice().sort((x, y) => x - y), med = sr.length % 2 ? sr[(sr.length - 1) / 2] : (sr[sr.length / 2 - 1] + sr[sr.length / 2]) / 2;
+          const uyan = oranlar.filter(r => Math.abs(r - med) < 0.003).length;
+          if (uyan / oranlar.length >= 0.6 && med > 0.99 && med < 2.5) uzlasi = med;
+        }
+        if (uzlasi !== null) { enfK = Math.abs(uzlasi - 1) < 0.003 ? 1 : +uzlasi.toFixed(4); enfKaynak = enfK === 1 ? 'yok' : 'bilanço'; }
+        else if (tms29) {
+          const ayA = { 1: '03', 2: '06', 3: '09' }[araKl.donem];
+          const ust = TUFE_AY[araKl.yil + '-' + ayA], alt = TUFE_AY[yillikKl.yil + '-12'];
+          if (Number.isFinite(ust) && Number.isFinite(alt) && alt > 0 && ust / alt > 0.99 && ust / alt < 2.5) { enfK = +(ust / alt).toFixed(4); enfKaynak = 'TÜFE'; }
+          else enfKaynak = 'belirsiz';
+        }
+      }
       const akis = (kad) => {
         const xb = AL[kad];
         /* son rapor YILLIK ise TTM doğrudan odur */
@@ -7434,7 +7470,7 @@ async function faktorEvren() {
         const a = araKl.K[xb], y = yillikKl.K[xb];
         if (!a || !y) return null;
         if (!Number.isFinite(a.k) || !Number.isFinite(a.onceki) || !Number.isFinite(y.k)) return null;
-        return y.k + a.k - a.onceki;
+        return y.k * enfK + a.k - a.onceki;      /* §620: yıllık bacak cari satın alma gücünde */
       };
       const stok = (kad) => { const v = son.K[AL[kad]]; return v && Number.isFinite(v.k) ? v.k : null; };
       const S = (...a) => { let t = 0, v = false; a.forEach(z => { if (Number.isFinite(z)) { t += z; v = true; } }); return v ? t : null; };
@@ -7460,6 +7496,7 @@ async function faktorEvren() {
       const kayit = {
         ts: new Date().toISOString().slice(0, 19) + 'Z', y: YONTEM,
         donem: son.yil + '/' + son.donem, ceyrek: kalemler.filter(x => x).length,
+        enfK, enfKaynak,   /* §620: yıllık bacağa uygulanan satın alma gücü katsayısı ve kaynağı */
         ciro, brut, favok, favokCek, netKar,
         ozk: stok('ozk'), aktif: stok('aktif'), donen: stok('donen'), kvY: stok('kvY'),
         finBorc, likit,
@@ -7493,7 +7530,7 @@ async function faktorEvren() {
   D.evren = 'XKTUM';
   D.uye_sayisi = uyeler.length;
   D.kapsam = Object.keys(D.sirketler).length;
-  D._yontem = '§361d TTM = son_yıllık + cari_kümülatif − geçen_yıl_aynı_kümülatif. (Önceki "çeyrek sütunlarını topla" yöntemi, o sütunu vermeyen şablonlarda KISMİ TOPLAM üretiyordu — ALKIM/AKHAN\'da yakalandı, terk edildi.) Enflasyon: yıllık rapor kendi parasıyla, ara dönem bugünkü parayla — fark kalır, göreli sıralama için kabul edilebilir. Eksik bacak varsa değer NULL, kısmi toplam YOK. Stok kalemler son dönem sonu. Pay adedi ödenmiş sermayeden (nominal 1₺ varsayımı) — kesin değil. Banka/GYO şablonlarında kalemler boş kalabilir, o kayıtlar eksik:true.';
+  D._yontem = '§620 TTM = son_yıllık × enfK + cari_kümülatif − geçen_yıl_aynı_kümülatif. enfK = yıllık bacağı ara raporun satın alma gücüne taşıyan katsayı (şirketin kendi bilanço karşılaştırma sütunundan; uzlaşmazsa TÜFE oranı; TMS 29 uygulamayanda 1) — her kayıtta enfK/enfKaynak yazılı. (Önceki "çeyrek sütunlarını topla" yöntemi, o sütunu vermeyen şablonlarda KISMİ TOPLAM üretiyordu — ALKIM/AKHAN\'da yakalandı, terk edildi.) Enflasyon: yıllık rapor kendi parasıyla, ara dönem bugünkü parayla — fark kalır, göreli sıralama için kabul edilebilir. Eksik bacak varsa değer NULL, kısmi toplam YOK. Stok kalemler son dönem sonu. Pay adedi ödenmiş sermayeden (nominal 1₺ varsayımı) — kesin değil. Banka/GYO şablonlarında kalemler boş kalabilir, o kayıtlar eksik:true.';
   await yaz(dosya, D);
   degisenler.push('faktör evreni (' + D.kapsam + '/' + uyeler.length + ')');
   const eskiYontem = Object.values(D.sirketler).filter(x => x.y !== YONTEM).length;
@@ -7834,6 +7871,7 @@ async function bultenKesif() {
   if (KSET.has('ges')) await olcKos('GES zinciri fiyatları (§483)', ()=>gesFiyat());   /* elle: --katman=ges — yalnız InfoLink + Wayback (geriye doldurma ~1,5 dk/koşu, 5 koşuda tamam) */
   if (KSET.has('eia')) await olcKos('EIA haftalık petrol (§594)', ()=>eiaPetrol());   /* elle: --katman=eia */
   if (KSET.has('kardemir')) await olcKos('Kardemir fiyatları (§472)', ()=>kardemirFiyat());   /* elle: --katman=kardemir — yalnız Kardemir açık API (geriye doldurma ~2 dk/koşu) */
+  if (KSET.has('fm') && !ister('hepsi')) await olcKos('Faktör evreni (§361)', ()=>faktorEvren());   /* §620: elle --katman=fm önce girdiyi tazeler (yöntem sürümü değişince arşivden yeniden kurar) */
   if (KSET.has('fm')) await olcKos('Faktör skorları (§455)', ()=>fmHesapla());
   if (KSET.has('fm') || KSET.has('fmkarne')) await olcKos('Faktör karnesi (§529)', ()=>fmKarneUret(KSET.has('fm') ? FM_PX_SON : null));   /* elle: --katman=fmkarne (fiyatları kendisi çeker) */
   if (KSET.has('fm') || KSET.has('toparlanma')) await olcKos('Toparlanma monitörü (§530)', ()=>toparlanmaUret(KSET.has('fm') ? FM_PX_SON : null));   /* elle: --katman=toparlanma */
