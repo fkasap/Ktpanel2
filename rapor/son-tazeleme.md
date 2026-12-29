@@ -29,7 +29,7 @@ Katman: `fm` · Veri dizini: `ktpanel`
 ### Toparlanma monitörü (§530) — ✓ aşama 2 (oynaklık sakinleşiyor) · son 2026-12-28 · evren 236 · %>50g 20.8 · 6a dip 21.3% · RV20 24.6% · Zweig 0.437 · momentum riski normal · sepet 12
 
 ### Multiple kendi verimizden (§496) — ✓ 113 hisse KAP · 28 eski (evren dışı)
-- kurumsal işlem düzeltmesi: MERCN 2026-11-02 ×3.000 (Yahoo) | ONCSM 2026-12-10 ×13.000 (Yahoo) · 36 sn
+- kurumsal işlem düzeltmesi: MERCN 2026-11-02 ×3.000 (Yahoo) | ONCSM 2026-12-10 ×13.000 (Yahoo) · 40 sn
 
 
 ---
