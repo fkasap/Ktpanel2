@@ -1,38 +1,7 @@
 # Tazeleme — 2026-12-29
 
-Katman: `fon` · Veri dizini: `ktpanel`
+Katman: `fm` · Veri dizini: `ktpanel`
 
-
-### TEFAS genel bilgi (§253i) — ✓ 1974 fon · AUM + yatırımcı sayısı köprüden (ham 2007 kayıt, sayfalamalı)
-
-### TEFAS köprü (bilgi)
-- getiri: 1078 fon ✓ · liste: 972 kayıt · alanlar: fonKod, unvan, kurucuKod, kurucuAd, oprKod, oprAd, durum, tarih
-
-### Fon akışı — ℹ 994 fonun kurucusu fon adından türetildi (§279; mod=liste 972 kayıt kapsıyordu, evren 1974)
-
-### Akış pencereleri (§359) — ✓ 1H, 1A hazır · arşiv 26 gün
-- 1H giriş: AK 9.7 mlr · TEB 8.6 mlr · KUVEYT TÜRK 5.7 mlr
-- 1A giriş: AK 26.4 mlr · YAPI KREDİ 19.0 mlr · VAKIF KATILIM 0.3 mlr
-
-### PYŞ bazında akış (§358) — ✓ 61 kurum · 2026-12-29 · 8 fon eşleşmedi
-- giriş: KUVEYT TÜRK 0.80 mlr · VAKIF KATILIM 0.15 mlr · GLOBAL MD 0.07 mlr
-- çıkış: DENİZ -4.01 mlr · ZİRAAT -6.35 mlr · AK -9.18 mlr
-
-### Fon akışı (§263) — ✓ 1973 fon · 2026-12-28 → 2026-12-29
-- giriş 6.42 mlr ₺ · çıkış -47.71 mlr ₺ · net -41.29 mlr ₺
-
-### TEFAS çekim tanısı (bilgi)
-- yol: vercel-köprüsü (1974 fon fiyat + 1078 getiri)
-- yakalanan JSON: 0 / toplam yanıt: 1 · sayfa: "Request Rejected" · gövde: `The requested URL was rejected. Please consult with your administrator. Your support ID is: <13545013571276833832> [Go Back]`
-
-- §554 kapsam (tasfiye hariç): 42/42 · tasfiyede 4 fon paydadan çıkarıldı
-
-### Katılım fonları — ✓ GEÇTİ
-- ✓ **kapsam**: 42/42 (%100)
-- ✓ **aykırı değer**: temiz (sınır ±%2)
-- ✓ **dönem tutarlılığı**: temiz
-
-### Katılım fonları — ℹ tekrar koşu (fiyat vektörü değişmedi: 45/45 aynı): fiyat/AUM tazelendi, 1G ve akış KORUNDU (§266/§427)
 
 ### Karar modeli nakit akışı + net borç (§550) — ✓ 51 model · 0 değişti
 - AHGAZ 2026Q3: FCF YTD 8.5 · dönüşüm %64.1 · net borç -33.4 mlr ₺
@@ -42,6 +11,26 @@ Katman: `fon` · Veri dizini: `ktpanel`
 - ASELS 2026Q3: FCF YTD -38.5 · dönüşüm %-94.8 · net borç 55.2 mlr ₺
 - BERA 2026Q3: FCF YTD 0.9 · dönüşüm %45.3 · net borç -1.4 mlr ₺
 
+### Faktör evreni (§361) — ✓ parti 6 · kapsam 222/236 · ⚠ 19 kayıt eski yöntemle (sıraya öne alındı)
+- bu turda: 198 tam · 5 eksik kalemli · 0 alınamadı
+- not: §455c arşivden 203 şirket (ağ yok) · temel kapsamın XKTUM ağırlığı %94.3 · ALBRK:2 ana kalem boş · BINHO:1 ana kalem boş · KTLEV:2 ana kalem boş · SAMAT:1 ana kalem boş · SURGY:1 ana kalem boş
+- ⚠ ÖLÇÜM TURU: parti 6 şirketle sınırlı; KAP hız sınırı ve şablon uyumu görülünce büyütülecek. Panel HENÜZ bağlı değil (multiple.json korunuyor).
+
+### Fonzi gerçekleşen (§457) — ✓ 236 hisse · endeks XKTUM -17.1 · XK100 -20.5 · XK030 -20 · XU100 -14 · fon-portfoy.json/tasfiye.gerceklesen
+
+### Faktör skorları (§455) — ✓ sıralanan 198/236 · temel veri 198 · fiyat 236 · beta çıpası XKTUM arşivi · Rel.Vol medyan 0.84 ✓
+- ✓ fm.json TERFİ ETTİ (adet 198 ≥ 100 · XKTUM ağırlık kapsamı %94.3 ≥ %70) — panel kendi hesabımızla çalışıyor
+- imza: VALUE 196 0.009 0.971 -3.00 1.26 0 · GROWTH 195 -0.009 0.970 -1.90 3.00 0 · QUALITY 198 -0.001 0.996 -2.52 3.00 0 · MOMENTUM 198 0.000 1.000 -2.07 3.00 0 · LOW_RISK 198 0.000 1.000 -2.33 2.11 0
+
+### Faktör karnesi (§529) — ✓ 14 fotoğraf · 24 karne satırı · son 2026-12-28 · sicil: model -30.94% / eşit ağ. evren -42.65% / XKTUM -20.32% → ağırlık etkisi -22.33 · seçim 11.71 · kuruluş fotoğrafı kompozit IC 0.315 (n 147) · ek fiyat 39
+
+### Fiyat arşivi (§600) — ✓ 236 hisse × 60 gün · son 2026-12-28
+
+### Toparlanma monitörü (§530) — ✓ aşama 2 (oynaklık sakinleşiyor) · son 2026-12-28 · evren 236 · %>50g 20.8 · 6a dip 21.3% · RV20 24.6% · Zweig 0.437 · momentum riski normal · sepet 12
+
+### Multiple kendi verimizden (§496) — ✓ 114 hisse KAP · 27 eski (evren dışı)
+- kurumsal işlem düzeltmesi: MERCN 2026-11-02 ×3.000 (Yahoo) | ONCSM 2026-12-10 ×13.000 (Yahoo) · 36 sn
+
 
 ---
-**Sonuç:** fon akışı (1973) · katılım fonları (45+akış)
+**Sonuç:** faktör evreni (222/236) · fonzi gerçekleşen · fm.json (§455 kendi hesap · ağırlık %94) · fm-oto · fm-karne · toparlanma · multiple bilanço (114 kendi · 27 eski)
