@@ -4844,7 +4844,8 @@ async function krediNotu() {
   if (eksik.length) { raporlar.push('### Ülke kredi notu (§515) — ✗ DENETİM: ' + eksik.join(', ') + ' okunamadı/ölçek dışı (' + JSON.stringify(yeni).slice(0, 160) + ') — dosya yazılmadı'); denetimDustu = true; return; }
   const D = (await varMi(dosya)) ? await oku(dosya) : { gecmis: KN_TOHUM_GECMIS.slice(), takvim: KN_TOHUM_TAKVIM.slice() };
   D.gecmis = D.gecmis || []; D.takvim = D.takvim || [];
-  KN_TOHUM_TAKVIM.forEach(t => { if (!D.takvim.some(x => x.ajans === t.ajans && x.tarih === t.tarih)) D.takvim.push({ ...t }); });   /* §620: tohuma eklenen yeni tarihler mevcut dosyaya da işlenir */
+  let takvimEklenen = 0;
+  KN_TOHUM_TAKVIM.forEach(t => { if (!D.takvim.some(x => x.ajans === t.ajans && x.tarih === t.tarih)) { D.takvim.push({ ...t }); takvimEklenen++; } });   /* §620: tohuma eklenen yeni tarihler mevcut dosyaya da işlenir */
   D.takvim.sort((a, b) => a.tarih < b.tarih ? -1 : 1);
   const eski = D.notlar || null; const degisen = [];
   if (eski) for (const [a, v] of Object.entries(yeni)) { const e = eski[a];
@@ -4860,7 +4861,7 @@ async function krediNotu() {
   D.notlar = yeni; D.hmb_modified = P.modified || null; D.kaynak = 'T.C. Hazine ve Maliye Bakanlığı · en.hmb.gov.tr/credit-ratings (portal/v2 JSON)';
   D.guncelleme = bugun;
   await yaz(dosya, D);
-  if (degisen.length || !eski) degisenler.push('kredi notu' + (degisen.length ? ' (' + degisen.join('; ') + ')' : ''));
+  if (degisen.length || !eski || takvimEklenen) degisenler.push('kredi notu' + (degisen.length ? ' (' + degisen.join('; ') + ')' : '') + (takvimEklenen ? ' (takvime ' + takvimEklenen + ' tarih)' : ''));   /* §620: takvim eklemesi de commit'lenir */
   raporlar.push('### Ülke kredi notu (§515) — ✓ ' + Object.entries(yeni).map(([a, v]) => a + ' ' + v.not + '/' + v.gorunum).join(' · ') + ' · HMB tablo düzenleme ' + String(P.modified || '?').slice(0, 10) + (degisen.length ? ' · ⚠ DEĞİŞİKLİK: ' + degisen.join('; ') : '') + (D.takvim.filter(t => !t.sonuc).length ? ' · bekleyen takvim: ' + D.takvim.filter(t => !t.sonuc).map(t => t.ajans + ' ' + t.tarih).join(', ') : ''));
 }
 
