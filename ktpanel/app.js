@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229u';
+const KTP_SURUM = '20261229v';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -15824,7 +15824,10 @@ function notKatKur(){
   const yorumIsle=n=>{ const y=yorumYas(n); if(!y||n.querySelector('.nYas')) return false; const et=y.d.getDate()+' '+AYU[y.d.getMonth()]+' '+y.d.getFullYear();
     if(y.gun>45){ n.insertAdjacentHTML('afterbegin','<span class="nYas">ARŞİV YORUMU · en yeni tarih '+et+' ('+y.gun+' gün önce) · rakamlar o günündür</span>'); n.classList.add('nKat','nArs'); n.title='Tıkla: eski yorumu aç / kat'; return true; }
     n.insertAdjacentHTML('afterbegin','<span class="nYas yeni">yorum · '+et+'</span> '); return false; };
-  const tara=()=>{ document.querySelectorAll('.note:not([data-nk])').forEach(n=>{ n.dataset.nk='1'; if(n.dataset.yorum!=null&&!n.closest('#t0')){ if(yorumIsle(n)) return; } if(n.closest('#t0')||n.querySelector('button,input,select,textarea,details,table,svg')) return; const stl=n.getAttribute('style')||''; if(/overflow/.test(stl)) return; if((n.textContent||'').trim().length<260) return; n.classList.add('nKat'); n.title='Tıkla: tamamını aç / kat'; }); };
+  const tara=()=>{ /* §619b: bu notların çoğunu canlıda not motoru taze metinle YENİDEN yazıyor. Arşivlenmiş bir notun içeriği sonradan yenilenirse
+       (rozet gitmiş, sınıf kalmış) arşiv hâli kaldırılır ve not baştan değerlendirilir — taze yorum tek satıra sıkışıp gizlenmesin. */
+    document.querySelectorAll('.note[data-yorum][data-nk]').forEach(n=>{ if((n.classList.contains('nArs')&&!n.querySelector('.nYas'))){ n.classList.remove('nArs','nKat','nAcik'); delete n.dataset.nk; } });
+    document.querySelectorAll('.note:not([data-nk])').forEach(n=>{ n.dataset.nk='1'; if(n.dataset.yorum!=null&&!n.closest('#t0')){ if(yorumIsle(n)) return; } if(n.closest('#t0')||n.querySelector('button,input,select,textarea,details,table,svg')) return; const stl=n.getAttribute('style')||''; if(/overflow/.test(stl)) return; if((n.textContent||'').trim().length<260) return; n.classList.add('nKat'); n.title='Tıkla: tamamını aç / kat'; }); };
   document.addEventListener('click',e=>{ const n=e.target.closest&&e.target.closest('.note'); if(n&&n.dataset.nk&&(n.classList.contains('nKat')||n.classList.contains('nAcik'))&&!e.target.closest('a,button')&&!String(window.getSelection&&window.getSelection()||'')){ const k=n.classList.contains('nKat'); n.classList.toggle('nKat',!k); n.classList.toggle('nAcik',k); } },false);
   tara(); setInterval(tara,4000); document.addEventListener('click',()=>setTimeout(tara,900),true);
   const t=document.getElementById('pdfDug')||document.getElementById('sunumDug')||document.getElementById('temaBtn'); if(t&&!document.getElementById('notDug')){ const b=document.createElement('button'); b.id='notDug'; b.className='dtrig'; b.style.marginTop='4px'; b.textContent='≡ Notlar'; b.title='Uzun açıklama notlarını aç / kat. Katlıyken her not iki satır görünür, tıklayınca açılır.'; b.classList.toggle('akt',acik);
