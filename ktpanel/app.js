@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229t';
+const KTP_SURUM = '20261229u';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -13697,7 +13697,7 @@ function gyoNavCiz(){
   const S=GYONAV.sirketler||{};
   const kodlar=Object.keys(S);
   if(!kodlar.length){ T.innerHTML='<div class="sub">şirket kaydı yok</div>'; return; }
-  if($('gyoDamga')) $('gyoDamga').textContent='TSPB · '+(GYONAV.donem_etiket||'');
+  if($('gyoDamga')) $('gyoDamga').textContent='TSPB · '+(GYONAV.donem_etiket||'')+' · EN YENİ RESMÎ DÖNEM (yılda iki kez: Haziran ve Aralık)';   /* §619: kart eski görünüyordu; TSPB NAD tablosu yarı yıllıktır, 2026/06 yayımlanmış son dönemdir (29 Ara ölçümü) */
   /* canlı fiyat bindirmesi — CANLI_FIYAT app.js'te dolu (§multipleInit) */
   /* §364b FİYAT KAYNAK SIRASI: önce dosyanın kendi fiyatı (Actions'ta NAD ile
      AYNI ANDA çekildi — 45 GYO'nun tamamı), sonra panelin CANLI_FIYAT haritası
@@ -15809,11 +15809,22 @@ async function takvimTablo(){
    Üstteki "≡ Notlar" düğmesi hepsini birden açar/katlar; tercih tarayıcıda saklanır (ktp_not_kat). SÖKME: grafikInit7'deki notKatKur satırı. */
 function notKatKur(){
   if(document.getElementById('notKatStil')) return; const st=document.createElement('style'); st.id='notKatStil';
-  st.textContent='.note.nKat{position:relative;max-height:3.5em;overflow:hidden;cursor:pointer}.note.nKat::after{content:"devamı ▾";position:absolute;right:0;bottom:0;padding:0 2px 0 28px;font-size:9.5px;font-weight:600;color:var(--mm2);background:linear-gradient(90deg,transparent,var(--card) 34%)}'+
+  st.textContent='.nYas{display:block;font:600 9px var(--sans);letter-spacing:.4px;color:var(--uyari);margin-bottom:3px}.nYas.yeni{display:inline;color:var(--muted);font-weight:400}.note.nArs.nKat{max-height:15px;opacity:.85}.note.nArs.nKat::after{content:"aç ▾"}body.notAcik .note.nArs.nKat{max-height:15px;cursor:pointer}body.notAcik .note.nArs.nKat::after{display:block}'+
+    '.note.nKat{position:relative;max-height:3.5em;overflow:hidden;cursor:pointer}.note.nKat::after{content:"devamı ▾";position:absolute;right:0;bottom:0;padding:0 2px 0 28px;font-size:9.5px;font-weight:600;color:var(--mm2);background:linear-gradient(90deg,transparent,var(--card) 34%)}'+
     '.note.nKat:hover::after{text-decoration:underline}.note.nAcik{cursor:pointer}body.notAcik .note.nKat{max-height:none;cursor:auto}body.notAcik .note.nKat::after{display:none}body.sunum .note.nKat,body.yazdir .note.nKat{max-height:none}body.sunum .note.nKat::after,body.yazdir .note.nKat::after{display:none}@media print{.note.nKat{max-height:none}.note.nKat::after{display:none}}#notDug.akt{background:var(--mm2);color:#fff;border-color:var(--mm2)}';
   document.head.appendChild(st);
   let acik=false; try{ acik=localStorage.getItem('ktp_not_kat')==='acik'; }catch(e){} document.body.classList.toggle('notAcik',acik);
-  const tara=()=>{ document.querySelectorAll('.note:not([data-nk])').forEach(n=>{ n.dataset.nk='1'; if(n.closest('#t0')||n.querySelector('button,input,select,textarea,details,table,svg')) return; const stl=n.getAttribute('style')||''; if(/overflow/.test(stl)) return; if((n.textContent||'').trim().length<260) return; n.classList.add('nKat'); n.title='Tıkla: tamamını aç / kat'; }); };
+  /* §619 ARŞİV YORUMU: elle yazılmış, zamana bağlı yorum notları (index.html'de data-yorum ile işaretli) kendi içlerindeki EN YENİ tarihe göre
+     yaşlandırılır. 45 günden eskiyse tek satıra iner ve başında "ARŞİV YORUMU · en yeni tarih … (N gün önce) · rakamlar o günündür" yazar;
+     tıklayınca açılır. Metin silinmez, uydurulmaz — yalnız "bu artık güncel değil" denir. Yeni zamana bağlı yorum yazan data-yorum eklesin. */
+  const AYK={Oca:0,Şub:1,Mar:2,Nis:3,May:4,Haz:5,Tem:6,Ağu:7,Eyl:8,Eki:9,Kas:10,Ara:11}, AYU=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  const yorumYas=n=>{ const bug=new Date(); bug.setHours(12,0,0,0); let en=null; const rx=/(^|[^\d])(\d{1,2})\s+(Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)[a-zçğıöşü]*(?:\s+(20\d\d))?/g; let m; const t=n.textContent||'';
+    while((m=rx.exec(t))){ const g=+m[2]; if(g<1||g>31) continue; let d=new Date(m[4]?+m[4]:bug.getFullYear(),AYK[m[3]],g,12); if(d>bug) d=new Date(d.getFullYear()-1,AYK[m[3]],g,12); if(!en||d>en) en=d; }
+    return en?{d:en,gun:Math.round((bug-en)/864e5)}:null; };
+  const yorumIsle=n=>{ const y=yorumYas(n); if(!y||n.querySelector('.nYas')) return false; const et=y.d.getDate()+' '+AYU[y.d.getMonth()]+' '+y.d.getFullYear();
+    if(y.gun>45){ n.insertAdjacentHTML('afterbegin','<span class="nYas">ARŞİV YORUMU · en yeni tarih '+et+' ('+y.gun+' gün önce) · rakamlar o günündür</span>'); n.classList.add('nKat','nArs'); n.title='Tıkla: eski yorumu aç / kat'; return true; }
+    n.insertAdjacentHTML('afterbegin','<span class="nYas yeni">yorum · '+et+'</span> '); return false; };
+  const tara=()=>{ document.querySelectorAll('.note:not([data-nk])').forEach(n=>{ n.dataset.nk='1'; if(n.dataset.yorum!=null&&!n.closest('#t0')){ if(yorumIsle(n)) return; } if(n.closest('#t0')||n.querySelector('button,input,select,textarea,details,table,svg')) return; const stl=n.getAttribute('style')||''; if(/overflow/.test(stl)) return; if((n.textContent||'').trim().length<260) return; n.classList.add('nKat'); n.title='Tıkla: tamamını aç / kat'; }); };
   document.addEventListener('click',e=>{ const n=e.target.closest&&e.target.closest('.note'); if(n&&n.dataset.nk&&(n.classList.contains('nKat')||n.classList.contains('nAcik'))&&!e.target.closest('a,button')&&!String(window.getSelection&&window.getSelection()||'')){ const k=n.classList.contains('nKat'); n.classList.toggle('nKat',!k); n.classList.toggle('nAcik',k); } },false);
   tara(); setInterval(tara,4000); document.addEventListener('click',()=>setTimeout(tara,900),true);
   const t=document.getElementById('pdfDug')||document.getElementById('sunumDug')||document.getElementById('temaBtn'); if(t&&!document.getElementById('notDug')){ const b=document.createElement('button'); b.id='notDug'; b.className='dtrig'; b.style.marginTop='4px'; b.textContent='≡ Notlar'; b.title='Uzun açıklama notlarını aç / kat. Katlıyken her not iki satır görünür, tıklayınca açılır.'; b.classList.toggle('akt',acik);
