@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229i';
+const KTP_SURUM = '20261229j';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -9079,7 +9079,7 @@ setTimeout(()=>{
 
 /* ==== KTPanel BOOT — tek merkezi başlatma (TDZ-güvenli, hata-izole, sağlık kontrollü) ==== */
 /* ==== Bulut senkron (paylaşımlı ortak depo) ==== */
-const CLOUD_KEYS=['__sil_guidance_v1','poz_v1','journal_v1','guidance_v1','ktp_sukuk_kayit_v1','trk_seri_v1','ktp_arz_kayit_v1','rb_ayar_v1','trk_baz_v1','fm_agirlik_v1','tk_cizgi_v1','ppk_olasilik_v1','ktp_portfoyler_v1','ayr_seri_v1',
+const CLOUD_KEYS=['ktp_karar_v1','__sil_ktp_karar_v1',/* §613 karar defteri + silme izleri */'__sil_guidance_v1','poz_v1','journal_v1','guidance_v1','ktp_sukuk_kayit_v1','trk_seri_v1','ktp_arz_kayit_v1','rb_ayar_v1','trk_baz_v1','fm_agirlik_v1','tk_cizgi_v1','ppk_olasilik_v1','ktp_portfoyler_v1','ayr_seri_v1',
   /* §200: parite geçmişi buluta bağlandı. Günlük snapshot biriktiriyor ve
      120 kayıtla sınırlı (~4 ay); tarayıcı değişince SIFIRLANIYORDU ve o
      geçmiş bir daha kurulamıyordu — geriye dönük hesaplanamaz, yalnız
@@ -9169,6 +9169,17 @@ async function cloudLoad(){
              her iki taraftaki kayıt korunur, çakışmada YENİ olan (_onay damgası)
              kazanır. Bu anahtar EKLEMELİ bir liste — silme zaten 🗑 ile açıkça
              yapılıyor ve o anda buluta yazılıyor (§256). */
+          /* §613 KARAR DEFTERİ BİRLEŞTİRİLİR, EZİLMEZ — iki cihazda ayrı ayrı kayıt girilirse ikisi de yaşar. Kimlik: id. Aynı id iki yerde
+             farklıysa güncelleme damgası (g) büyük olan kalır. Silinen kayıt, silme izi (__sil_ktp_karar_v1) sayesinde geri dirilmez. */
+          if(k==='__sil_ktp_karar_v1'){ const h=new Map(); [].concat(Array.isArray(bulut)?bulut:[],Array.isArray(yerel)?yerel:[]).forEach(x=>{ if(x&&x.id&&(!h.has(x.id)||(x.ts||0)>(h.get(x.id).ts||0))) h.set(x.id,x); });
+            _origSet(k,JSON.stringify([...h.values()].slice(-400))); yazilan++; return; }
+          if(k==='ktp_karar_v1' && Array.isArray(bulut)){ const mez=new Map(); [].concat(Array.isArray(d['__sil_ktp_karar_v1'])?d['__sil_ktp_karar_v1']:[], (function(){ try{ return JSON.parse(_origGet('__sil_ktp_karar_v1')||'[]')||[]; }catch(e){ return []; } })()).forEach(x=>{ if(x&&x.id) mez.set(x.id,Math.max(mez.get(x.id)||0,x.ts||0)); });
+            const h=new Map(); for(const x of bulut) if(x&&x.id) h.set(x.id,x); for(const x of (Array.isArray(yerel)?yerel:[])){ if(!x||!x.id) continue; const v=h.get(x.id); if(!v||(x.g||0)>=(v.g||0)) h.set(x.id,x); }
+            const bir=[...h.values()].filter(x=>!(mez.has(x.id)&&(x.g||0)<=mez.get(x.id))).sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+            _origSet(k,JSON.stringify(bir)); yazilan++; if(bir.length!==bSay||bir.length!==ySay) console.info('[KTPanel] §613 karar defteri birleştirildi: bulut '+bSay+' + yerel '+ySay+' → '+bir.length);
+            setTimeout(()=>{ try{ if(typeof kdCiz==='function'&&document.getElementById('kdListe')) kdCiz(); kdYedekNot(); }catch(e){} },300);
+            if(bir.length!==bSay) setTimeout(()=>{ try{ cloudSaveDebounced(); }catch(e){} },1500);   /* yerelde olup bulutta olmayan kayıt varsa buluta gönder */
+            return; }
           if(k==='ktp_taslak_kart_v1' && Array.isArray(bulut) && Array.isArray(yerel) && ySay){
             const anahtar=x=>String(x&&x.kod||'')+'|'+String(x&&x.donem||'');
             const harita=new Map();
@@ -9346,7 +9357,7 @@ async function boot(){
     ['Görsel katman 4', ()=>setTimeout(grafikInit4,7000)],   /* §597 */
     ['Görsel katman 5', ()=>setTimeout(grafikInit5,8200)],   /* §598 */
     ['Görsel katman 6', ()=>setTimeout(grafikInit6,6800)],   /* §600 */
-    ['Karar defteri', ()=>setTimeout(()=>{ kdKur(); try{ kdYedekNot(); }catch(e){} },7400)],   /* §604 · §612 */
+    ['Karar defteri', ()=>setTimeout(()=>{ kdKur(); try{ kdYedekNot(); if(kdOku().length&&typeof cloudSaveDebounced==='function') cloudSaveDebounced(); }catch(e){} },7400)],   /* §604 · §612 · §613: yerelde kayıt varsa ilk açılışta buluta gönder */
     ['İsabet karnesi + Bugün', ()=>setTimeout(grafikInit7,7800)],   /* §605 */   /* §578 */
     ['Taktik duruş modeli (kurallı)', ()=>setTimeout(taktikModel,4500)],
     /* §353 YARIŞ DURUMU (20 Ağu, canlı): boot PARALEL koşuyor (§310) ve
@@ -15645,7 +15656,7 @@ async function kdKaydet(){
   const kod=g('kdVarlik').toUpperCase(); const hisse=/^[A-Z]{4,5}$/.test(kod)?kod:null; const btn=document.getElementById('kdEkle'); if(btn){ btn.disabled=true; btn.textContent='kaydediliyor…'; }
   let fy={f:{},x:null}; try{ fy=await kdFiyatlar(hisse?[hisse]:[]); }catch(e){}
   const k={id:'k'+Date.now(),t:kdBugun(),tur:g('kdTur'),yon:g('kdYon'),varlik:g('kdVarlik').slice(0,40),hisse,karar:karar.slice(0,300),gerekce:g('kdGerekce').slice(0,1200),hedef:g('kdHedef').slice(0,300),bozan:g('kdBozan').slice(0,300),gozden:g('kdGozden')||null,
-    foto:kdFoto(),xu0:fy.x,fy0:hisse?(fy.f[hisse]||null):null,durum:'acik',hukum:null,hukumNot:null,hukumT:null};
+    foto:kdFoto(),xu0:fy.x,fy0:hisse?(fy.f[hisse]||null):null,durum:'acik',hukum:null,hukumNot:null,hukumT:null,g:Date.now()};
   const A=kdOku(); A.unshift(k); const ok=kdYaz(A); if(btn){ btn.disabled=false; btn.textContent='Kaydet'; }
   if(uy) uy.textContent=ok?'Kaydedildi.':'Kaydedilemedi — tarayıcı depolaması dolu ya da kapalı.';
   if(ok){ ['kdKarar','kdGerekce','kdHedef','kdBozan','kdVarlik'].forEach(i=>{ const e=document.getElementById(i); if(e) e.value=''; }); kdCiz(); }
@@ -15676,8 +15687,11 @@ async function kdCiz(){
 /* §612: defter yalnız bu tarayıcıda durur → en azından SON YEDEĞİN ne zaman alındığı ve o günden beri kaç kayıt eklendiği görünür. */
 function kdYedekNot(){ const kart=document.getElementById('kararDefterKart'); if(!kart) return; let e=document.getElementById('kdYedek'); if(!e){ e=document.createElement('div'); e.id='kdYedek'; e.className='thin'; e.style.cssText='font-size:10px;margin-top:6px'; kart.appendChild(e); }
   const n=kdOku().length; let y=null; try{ y=JSON.parse(localStorage.getItem('ktp_karar_yedek')||'null'); }catch(x){}
-  if(!n){ e.textContent=''; return; } const yeni=y?n-(y.n||0):n, gun=y?Math.floor((Date.now()-Date.parse(y.t))/864e5):null;
-  e.innerHTML=(y?'Son yedek: '+new Date(y.t).toLocaleDateString('tr-TR')+(gun?' ('+gun+' gün önce)':' (bugün)'):'<b style="color:var(--uyari)">Hiç yedek alınmadı</b>')+(yeni>0?' · <b style="color:var(--uyari)">yedeklenmemiş '+yeni+' kayıt</b> — "dışa aktar" ile dosyaya indir':' · tüm kayıtlar yedekte'); }
+  /* §613: defter artık panelin bulut deposuna (kişisel kutu) eşitlenir. Eşitleme iki koşula bağlı: depo açık + bu tarayıcıda yazma anahtarı girilmiş. */
+  const acik=!!(window.__bulutDurum&&window.__bulutDurum.acik), anahtar=(function(){ try{ return !!localStorage.getItem('ktpanel_wkey'); }catch(x){ return false; } })();
+  const bulut=acik&&anahtar?'<b style="color:var(--up)">☁ Buluta eşitleniyor</b> — kayıtlar hesabına bağlı, başka cihazda da görünür':
+    (acik?'<b style="color:var(--uyari)">☁ Bu tarayıcıda yazma anahtarı girilmemiş</b> — kayıtlar buluttan okunur ama buradan girilenler buluta GİTMEZ (Ayarlar › yazma anahtarı)':'<b style="color:var(--uyari)">☁ Bulut deposu kapalı</b> — kayıtlar yalnız bu tarayıcıda');
+  const yeni=y?n-(y.n||0):n; e.innerHTML=bulut+(n?' · dosya yedeği: '+(y?new Date(y.t).toLocaleDateString('tr-TR'):'hiç alınmadı')+(yeni>0&&!(acik&&anahtar)?' · <b style="color:var(--uyari)">yedeklenmemiş '+yeni+' kayıt</b>':''):''); }
 function kdKur(){
   const kart=document.getElementById('kararDefterKart'); if(!kart||kart.dataset.kur) return; kart.dataset.kur='1';
   const d=new Date(Date.now()+30*864e5), d30=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -15695,9 +15709,9 @@ function kdKur(){
     if(b.id==='kdEkle'){ kdKaydet(); return; }
     if(b.id==='kdDisa'){ try{ localStorage.setItem('ktp_karar_yedek',JSON.stringify({t:new Date().toISOString(),n:kdOku().length})); }catch(e){} setTimeout(()=>{ try{ kdYedekNot(); }catch(e){} },300); const bl=new Blob([JSON.stringify({surum:1,disaAktarim:new Date().toISOString(),kararlar:kdOku()},null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='ktpanel-karar-defteri-'+kdBugun()+'.json'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); return; }
     const kd=b.dataset.kd, kutu=b.closest('.kdK'); if(!kd||!kutu) return; const A=kdOku(), i=A.findIndex(x=>x.id===kutu.dataset.id); if(i<0) return;
-    if(kd==='sil'){ if(b.dataset.emin!=='1'){ b.dataset.emin='1'; b.textContent='emin misin? tekrar bas'; setTimeout(()=>{ if(b.isConnected){ b.dataset.emin=''; b.textContent='sil'; } },4000); return; } A.splice(i,1); }
-    else if(kd==='ac'){ A[i].hukum=null; A[i].hukumNot=null; A[i].hukumT=null; A[i].durum='acik'; }
-    else { const n=kutu.querySelector('.kdNot'); A[i].hukum=kd; A[i].hukumNot=n?String(n.value||'').trim().slice(0,300):null; A[i].hukumT=kdBugun(); A[i].durum='kapali'; }
+    if(kd==='sil'){ if(b.dataset.emin!=='1'){ b.dataset.emin='1'; b.textContent='emin misin? tekrar bas'; setTimeout(()=>{ if(b.isConnected){ b.dataset.emin=''; b.textContent='sil'; } },4000); return; } try{ const M=JSON.parse(localStorage.getItem('__sil_ktp_karar_v1')||'[]')||[]; M.push({id:A[i].id,ts:Date.now()}); localStorage.setItem('__sil_ktp_karar_v1',JSON.stringify(M.slice(-400))); }catch(e){} A.splice(i,1); }
+    else if(kd==='ac'){ A[i].hukum=null; A[i].hukumNot=null; A[i].hukumT=null; A[i].durum='acik'; A[i].g=Date.now(); }
+    else { const n=kutu.querySelector('.kdNot'); A[i].hukum=kd; A[i].hukumNot=n?String(n.value||'').trim().slice(0,300):null; A[i].hukumT=kdBugun(); A[i].durum='kapali'; A[i].g=Date.now(); }
     kdYaz(A); kdCiz(); });
   const ice=document.getElementById('kdIce'); if(ice) ice.addEventListener('change',()=>{ const f=ice.files&&ice.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ const uy=document.getElementById('kdUyari'); try{ const j=JSON.parse(String(r.result)); const G=Array.isArray(j)?j:(j.kararlar||[]); const A=kdOku(), var_=new Set(A.map(x=>x.id)); let n=0; G.forEach(x=>{ if(x&&x.id&&x.karar&&x.t&&!var_.has(x.id)){ A.push(x); n++; } }); A.sort((a,b)=>a.t<b.t?1:-1); kdYaz(A); if(uy) uy.textContent=n+' kayıt eklendi.'; kdCiz(); }catch(e){ if(uy) uy.textContent='Dosya okunamadı.'; } ice.value=''; }; r.readAsText(f); });
   kdCiz(); setInterval(()=>{ if(kart.offsetParent!==null&&!kart.contains(document.activeElement)) kdCiz(); },300000);

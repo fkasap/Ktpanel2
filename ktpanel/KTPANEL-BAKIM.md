@@ -16448,3 +16448,11 @@ TARAMA (Equity alt sekmeleri · Fix Income · Commodity · Sektörel):
 - KARAR DEFTERİ: `kdYedekNot()` — son yedeğin tarihi ve yedeklenmemiş kayıt sayısı kartta görünür. KALICI SAKLAMA YAPILMADI: panelde sunucu tarafı depo yok (KV/Blob tanımlı değil); Vercel'de depo açmak kullanıcının hesabında kaynak ve erişim anahtarı yaratır — onay bekliyor.
 - HESAP ARAÇLARI (sağlama): sukuk hesaplayıcı örneği elle yeniden hesaplandı (5 kupon, bileşik %52,045 → fiyat 105,32 ✓; "basit" = dönemsel oranın yıllığa basit çevrimi). Çarpan aracı 5,1x → 3 yıl 2,6x ✓. Çeyreklik seri BIMAS: endeksli 25/3Ç hasılat 233 ↔ ikinci kaynak 233,1 ✓; ENDEKSSİZ görünümde 25/3Ç 180 (o günün parası) — 26/3Ç 246 ile yan yana %37 büyüme gibi okunur, reel büyüme %5,4. Hata değil, kutu varsayılan olarak açık; kapatılınca yanıltır. Kredi notu skor kartı sınanmadı.
 - DOKUNULMADI: GYO NAV (TSPB 2026/06 — kaynak yeni dönem yayımlayınca dosya güncellenir, kart tarihi yazıyor). WTI spot: FRED 22 Ara'da; bekçi uyarısı kaynak güncellenince kapanır. Depo görünürlüğü: kullanıcının hesap ayarı — özel depoda Actions dakikası kotalı (bekçi her tur ~5 dk), değiştirmeden önce hesaplanmalı.
+
+## §613 (29 Ara 2026) — Karar defteri kalıcı: panelin MEVCUT bulut deposuna eşitlenir
+DÜZELTME: §612'de "panelde sunucu tarafı depo yok" yazdım — YANLIŞTI. api/data.js zaten Upstash/KV üzerinde profil bazlı kişisel kutu tutuyor (pozisyon, tez, sukuk kayıtları oradan eşitleniyor). Yeni depo AÇILMADI, Vercel hesabında hiçbir şey yaratılmadı.
+- `CLOUD_KEYS`'e `ktp_karar_v1` ve `__sil_ktp_karar_v1` eklendi → kayıt eklenince/değişince mevcut `cloudSave` ile kişisel kutuya gider, açılışta `cloudLoad` ile gelir. Sunucu tarafında değişiklik yok.
+- BİRLEŞTİRME (cloudLoad): bulut ∪ yerel, kimlik `id`; aynı kayıt iki yerde farklıysa `g` (güncelleme damgası) büyük olan kalır; silinen kayıt silme izi sayesinde geri dirilmez (iz 400 kayıtla sınırlı). Birleşim buluttakinden farklıysa geri gönderilir.
+- Kayıtlara `g` damgası: oluşturma, hüküm verme, yeniden açma.
+- Kart altındaki durum satırı (`kdYedekNot`): "Buluta eşitleniyor" / "bu tarayıcıda yazma anahtarı girilmemiş" (okur ama yazamaz) / "bulut deposu kapalı".
+- Sınır: eşitleme için tarayıcıda yazma anahtarı (ktpanel_wkey) girilmiş olmalı — panelin diğer kayıtlarıyla aynı kural.
