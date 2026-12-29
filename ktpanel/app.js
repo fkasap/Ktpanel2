@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230m';
+const KTP_SURUM = '20261230n';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -15365,7 +15365,10 @@ function mbAdimKur(J, yil){
   /* TCMB: günlük seviye değişimleri */
   { const G=(J.tcmbGunluk||[]).filter(x=>x&&x[0]); let bas=null; G.forEach(x=>{ if(x[0]<yil+'-01-01') bas=x[1]; }); if(bas==null) bas=(yil===2027?son26.TCMB:null);
     if(bas!=null){ let onc=bas; const adim=[]; G.filter(x=>x[0]>=yil+'-01-01'&&x[0]<=yil+'-12-31').forEach(x=>{ const bp=Math.round((x[1]-onc)*100); if(bp){ adim.push([x[0],bp]); onc=x[1]; } }); out.push({ad:'TCMB',renk:RK.TCMB,bas,adim}); } }
-  Object.keys(KOD).forEach(ad=>{ const M=(J.bis||{})[KOD[ad]]||{}, ay=Object.keys(M).sort(); let bas=null; ay.forEach(a=>{ if(a<yil+'-01') bas=M[a]; });
+  Object.keys(KOD).forEach(ad=>{ const M0=(J.bis||{})[KOD[ad]]||{}, M={}; 
+    /* BIS, Fed için hedef aralığın ORTA noktasını verir (3,75–4,00 → 3,875); panel üst bandı kullanır → +0,125. Düzeltilmezse yıl başında sahte −12,5 bp adımı doğar. */
+    Object.keys(M0).forEach(a=>{ const v=+M0[a]; M[a]=(ad==='Fed'&&Math.round(v*1000)%250===125)?+(v+0.125).toFixed(3):v; });
+    const ay=Object.keys(M).sort(); let bas=null; ay.forEach(a=>{ if(a<yil+'-01') bas=M[a]; });
     const basAy=ay.filter(a=>a<yil+'-01').pop(); if(yil===2027&&basAy!=='2026-12'&&son26[ad]!=null) bas=son26[ad];   /* BIS Aralık'ı henüz yoksa elle doğrulanmış 2026 yıl sonu */
     if(bas==null) return; let onc=bas; const adim=[]; const yilAy=ay.filter(a=>a>=yil+'-01'&&a<=yil+'-12');
     yilAy.forEach(a=>{ const bp=Math.round((M[a]-onc)*100); if(bp){ adim.push([gunBul(ad,a),bp]); onc=M[a]; } });
