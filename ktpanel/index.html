@@ -63,6 +63,11 @@ h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--li
 .cc{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .mac{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+/* §625: Piyasa'daki "takvim + görüş" ikilisi sabit 0.85fr/1.15fr idi; dar pencerede ilk sütun içeriği kadar genişleyip sayfayı 135 px taşırıyordu */
+.g2gorus{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+@media(max-width:760px){.g2gorus{grid-template-columns:minmax(0,1fr)}}
+/* §625: rozet 8→9 px olunca uzun rozetler kartı taşırdı (Makro › Faiz "EVDS · 7 vade …"). Etiket satırı gerekirse alt satıra iner, rozet kartı aşamaz. */
+.card .lbl{flex-wrap:wrap}.card .lbl .tag{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:box-shadow .2s,transform .2s,border-color .2s}
 .card:hover{transform:translateY(-2px);border-color:var(--mm);box-shadow:0 8px 20px rgba(18,138,102,.12)}
 .card .lbl{font-size:var(--f1);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between;gap:4px;align-items:center}
@@ -468,7 +473,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 <!-- SS321: align-items:start -> stretch. Takvim karti SS319 otomatik bolumle
      uzayinca GORUS karti yarida kaliyordu. Artik ikisi ayni yuksekligi paylasir;
      GORUS notu kart icinde kaydirilir (sabit 460px tavani kalkti). -->
-<div class="grid g2" style="align-items:stretch;grid-template-columns:0.85fr 1.15fr">
+<div class="grid g2 g2gorus" style="align-items:stretch">
   <div class="card" id="kritikTakvimKart" style="padding:8px 12px">
     <div class="lbl">TAKVİM <span class="thin" style="font-weight:400">· 1 aylık pencere</span></div>
     <div id="takvimSerit"></div><!-- §590 -->
@@ -2119,8 +2124,8 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261230d"></script>
-<script src="/ajan.js?v=20261230d"></script>
+<script src="/app.js?v=20261230e"></script>
+<script src="/ajan.js?v=20261230e"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden
      erişim; bot hangi sekmede olduğunu ve seçili tickerı bağlam olarak görür. -->
