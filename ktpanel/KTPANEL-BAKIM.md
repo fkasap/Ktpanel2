@@ -16476,3 +16476,11 @@ KÖK NEDEN: (1) ana çağrı 45 seriyi aynı anda istiyordu (zaten kırılgandı
 DÜZELTME: fredModu 8'erli gruplar · serilerin yarısından fazlası boşsa `Cache-Control: no-store` (iki modda da) · fredGecmis 3'erli + 350 ms ara · istemci: matris ana çağrıdan sonra (+15 sn), ABD satır çubukları yalnız ABD sekmesi açılınca.
 DOĞRULAMA: 42/45 seri dolu (boş 3'ü EIA stokları — tarayıcı yolundan gelir), matris 13 hücre + çubuklar, ABD sekmesi 53 satır dolu, 9 satırda aralık çubuğu.
 DERS: bir köprüye yük ekleyen her değişiklikte o köprünün dış hız sınırı ve "bozuk yanıt önbelleğe girer mi" sorusu ÖNCE sorulur.
+
+## §617 (29 Ara 2026) — Sektörel Veriler sekmesi taraması: 4 hata
+1. PYŞ SEKTÖR — ÇIKIŞLAR GÖRÜNMÜYORDU: listeler yalnız en çok GİREN 12 satırı basıyordu. 29 Ara'da sektörden günlük net −41,2 mlr ₺ (haftalık −19,3 · aylık −178,9) çıkarken kart "+0,80 · +0,17 · +0,07…" gösteriyordu. Artık en çok giren 6 + en çok çıkan 6 ve başlıkta sektör toplamı. Başlık "Net Para Giriş ve Çıkışları".
+2. PYŞ ADLARI BÖLÜNÜYORDU (scripts/tazele.mjs kurucuAd): aynı kurum iki satır ("MT" + "MT ANONİM ŞİRKETİ", "VAKIF KATILIM" ×2, "ALLBATROSS" ×2, "BULLS" ×2, "AHLATCI" ×2, "PİRAMİT" ×2, "TRİVE"/"TRIVE", "AZIMUT"/"AZİMUT") ve "A.Ş." deseni kelime İÇİNDEKİ harfleri yiyordu ("ATLAS" → "ATL", "ASTRA" → "TRA"). 69 satır → 61 kurum. Düzeltme Actions'ın bir sonraki fon koşusunda dosyaya yansır.
+3. TÜR BAZINDA bloğu canlı değil: pyssektor.json 25 Ağu 2026 damgalı (Fintables anlık görüntüsü), sekme damgası "TEFAS · bugün" derken bu blok 4 aylık. Yaşı kartta uyarı rengiyle yazılır; güncel tür resmi MKK Fon Büyüklüğü sekmesinde.
+4. TAŞMALAR: MKK çubuk satırları (ad 170 px, ızgara 150 px) · Fon Portföy Dağılımı özet kartları (5 sabit sütun → auto-fit).
+Ayrıca: pencere fon listeleri yalnız en çok giren 40 fonu taşıyordu → en çok giren 20 + en çok çıkan 20.
+DOKUNULMADI: SPK PYŞ portföy büyüklükleri — "erişilemedi" (ws.spk.gov.tr 15 Kas'tan beri boş dönüyor; kaynak arızası). Katılım Fonları ve Fon Portföy Dağılımı içerikleri: gerçek NaN/boş yok; KKT akışı pay adedinden yeniden hesaplanıp doğrulanmıştı (§610).

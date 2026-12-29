@@ -1227,7 +1227,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 <div id="katfonBody"></div>
 <div class="note">Getiriler TEFAS fiyatlarıyla <em id="katfonNotTarih">son tazeleme</em> itibarıyla hesaplanmıştır (fon fiyatları T+1 gecikmeli; Actions her sabah tazeler). Her kategoride seçili döneme göre en yüksek getirili fon <em>vurgulanır</em>. Fiyat = TEFAS birim pay değeri (₺); KATILIM/SERBEST şemsiye türüdür. ⚠ TASFİYE rozeti: SPK 17 Eyl kararıyla işlemi durdurulan fon — özet kartlarına girmez. Yeni fonlarda uzun dönem (YTD/1Y/3Y) hücreleri boş kalır. Disiplin: nominal getiriyi güncel yıllık TÜFE ile kıyasla (<span id="katfonNotTufe">Merkez Bankaları kartındaki canlı değer</span>) — <em>reel</em> getiri asıl performanstır.</div>
 </div>
-<div id="sv-pys" class="subtab-panel" style="display:none"><h2>PYŞ Sektörü — Net Para Girişleri <span class="thin">(TEFAS türevi · mlr ₺)</span> <span class="tag snap" id="pysDamga">—</span></h2>
+<div id="sv-pys" class="subtab-panel" style="display:none"><h2>PYŞ Sektörü — Net Para Giriş ve Çıkışları <span class="thin">(TEFAS türevi · mlr ₺)</span> <span class="tag snap" id="pysDamga">—</span></h2>
 <div class="card" style="margin-bottom:12px"><div class="lbl">PYŞ BAZINDA <span class="thin" id="pysD1"></span></div>
   <div style="margin:6px 0 8px" id="pysBtn1"></div><div id="pysB1"></div></div>
 <div class="card" style="margin-bottom:12px"><div class="lbl">FON BAZINDA <span class="thin" id="pysD2"></span></div>
@@ -1274,7 +1274,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
       <option value="agirlik">ağırlığa göre</option><option value="degisim">son ay değişimine göre</option><option value="net">ay içi net alıma göre</option>
     </select>
   </div>
-  <div id="fonpdOzet" style="display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:10px;margin-bottom:12px"></div>
+  <div id="fonpdOzet" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px"></div>
   <div class="card" style="margin-bottom:14px">
     <div class="lbl" id="fonpdBaslik">HİSSE AĞIRLIKLARI — AY SONU, FON TOPLAM DEĞERİNE GÖRE (%) <span class="thin" id="fonpdTag">—</span></div>
     <div id="fonpdTablo" style="margin-top:8px"><div class="sub">yükleniyor…</div></div>
@@ -2113,7 +2113,7 @@ footer{font-size:9.5px;color:var(--muted);line-height:1.8;border-top:1px solid v
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261229p"></script>
+<script src="/app.js?v=20261229r"></script>
 <script src="/ajan.js?v=20261027c"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden

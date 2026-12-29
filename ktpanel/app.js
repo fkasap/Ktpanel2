@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229p';
+const KTP_SURUM = '20261229r';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -5671,21 +5671,27 @@ async function pysInit(){
         PYS[blok][donem] = liste;
         return true;
       };
+      /* §617 (29 Ara): listeler yalnız EN ÇOK GİREN 12 satırı gösteriyordu. 29 Ara'da sektörden bir günde net −41 mlr ₺ çıkarken kart "+0,80 · +0,17
+         · +0,07…" yazıyordu — çıkışlar hiç görünmüyordu. Artık iki uç birlikte: en çok giren 6 + en çok çıkan 6, başlıkta sektör toplamı. */
+      const ikiUc = (L)=>{ const S=L.slice().sort((a,b)=>b[1]-a[1]); if(S.length<=12) return S; const ust=S.slice(0,6).filter(x=>x[1]>0), alt=S.slice(-6).filter(x=>x[1]<0); return ust.concat(alt).length>=4? ust.concat(alt) : S.slice(0,12); };
+      PYS.__toplam = {};
       let canli = [];
       /* 1G — §358 */
       if(FA.pys && FA.pys.liste && FA.pys.liste.length){
-        if(koy('pys','1G', FA.pys.liste.slice(0,12).map(x=>[x.ad, mlr(x.net)]))) canli.push('1G');
+        if(koy('pys','1G', ikiUc(FA.pys.liste.map(x=>[x.ad, mlr(x.net)])))) canli.push('1G');
       }
       if(FA.akis && FA.akis.fon){
-        const f = Object.keys(FA.akis.fon).map(k=>[k, mlr(FA.akis.fon[k])]).sort((a,b)=>b[1]-a[1]).slice(0,12);
+        PYS.__toplam['1G'] = Object.values(FA.akis.fon).reduce((s,v)=>s+(+v||0),0)/1e9;
+        const f = ikiUc(Object.keys(FA.akis.fon).map(k=>[k, mlr(FA.akis.fon[k])]));
         if(f.length) koy('fon','1G', f);
       }
       /* 1H · 1A — §359 pencereleri */
       const P = FA.pencereler || {};
       ['1H','1A'].forEach(d=>{
         const p = P[d]; if(!p) return;
-        if(p.pys && p.pys.length && koy('pys',d, p.pys.slice(0,12).map(x=>[x.ad, mlr(x.net)]))) canli.push(d);
-        if(p.fon && p.fon.length) koy('fon',d, p.fon.slice(0,12).map(x=>[x.k, mlr(x.net)]));
+        if(p.pys && p.pys.length){ PYS.__toplam[d] = p.pys.reduce((s,x)=>s+(+x.net||0),0)/1e9; }
+        if(p.pys && p.pys.length && koy('pys',d, ikiUc(p.pys.map(x=>[x.ad, mlr(x.net)])))) canli.push(d);
+        if(p.fon && p.fon.length) koy('fon',d, ikiUc(p.fon.map(x=>[x.k, mlr(x.net)])));
       });
       if(canli.length){
         PYS.__canli = canli;
@@ -5712,8 +5718,8 @@ function pysBar(hedefId, liste, birim){
   if(!liste||!liste.length){ el.innerHTML='<div class="sub">bu dönem için veri yok</div>'; return; }
   const max=Math.max(...liste.map(x=>Math.abs(x[1])));
   el.innerHTML=liste.map(x=>'<div class="bar"><span class="bn" style="font-size:10px">'+esc(x[0])+'</span>'+
-    '<span class="bt"><span class="bf" style="width:'+(Math.abs(x[1])/max*100).toFixed(1)+'%'+(x[1]<0?';background:#B23A48':'')+'"></span></span>'+
-    '<span class="bv'+(x[1]<0?' down':'')+'">'+(x[1]<0?'−':'')+trN(Math.abs(x[1]),x[1]<10?2:0)+'</span>'+
+    '<span class="bt"><span class="bf" style="width:'+(Math.abs(x[1])/max*100).toFixed(1)+'%'+(x[1]<0?';background:var(--down)':'')+'"></span></span>'+
+    '<span class="bv'+(x[1]<0?' down':'')+'">'+(x[1]<0?'−':'')+trN(Math.abs(x[1]),Math.abs(x[1])<10?2:0)+'</span>'+
     '<span class="bk thin" style="font-size:9px">mlr ₺</span></div>').join('');
 }
 function pysDugme(id, blok, secili){
@@ -5734,7 +5740,10 @@ function pysCiz(){
   pysDugme('pysBtn1','pys',pysSec.b1); pysDugme('pysBtn2','fon',pysSec.b2); pysDugme('pysBtn3','tur',pysSec.b3);
   pysBar('pysB1',(PYS.pys||{})[pysSec.b1]); pysBar('pysB2',(PYS.fon||{})[pysSec.b2]); pysBar('pysB3',(PYS.tur||{})[pysSec.b3]);
   const D={'1G':'günlük','1H':'haftalık','1A':'aylık','1Y':'yıllık'};
-  if($('pysD1'))$('pysD1').textContent='· '+D[pysSec.b1]; if($('pysD2'))$('pysD2').textContent='· '+D[pysSec.b2]; if($('pysD3'))$('pysD3').textContent='· '+D[pysSec.b3];
+  const _tp=(PYS.__toplam||{})[pysSec.b1];
+  if($('pysD1'))$('pysD1').innerHTML='· '+D[pysSec.b1]+(isFinite(_tp)?' · sektör toplamı <b class="'+(_tp>=0?'up':'down')+'">'+(_tp>=0?'+':'−')+trN(Math.abs(_tp),1)+' mlr ₺</b> · en çok giren 6 + en çok çıkan 6':''); if($('pysD2'))$('pysD2').textContent='· '+D[pysSec.b2]+' · en çok giren 6 + en çok çıkan 6';
+  /* §617: TÜR bloğu canlı DEĞİL — pyssektor.json damgalı anlık görüntü (sekme damgası "bugün" derken bu blok aylarca eski kalıyordu). Yaşı açıkça yazılır. */
+  if($('pysD3')){ const yas=PYS.guncelleme?Math.floor((Date.now()-Date.parse(PYS.guncelleme))/864e5):null; $('pysD3').innerHTML='· '+D[pysSec.b3]+(yas!=null&&yas>10?' · <b style="color:var(--uyari)">DAMGALI '+esc(PYS.guncelleme)+' ('+yas+' gün önce) — güncel değil; tür bazında güncel resim: MKK Fon Büyüklüğü sekmesi</b>':''); }
   document.querySelectorAll('.pysd').forEach(b=>b.onclick=()=>{
     const bl=b.dataset.b, d=b.dataset.d;
     if(bl==='pys')pysSec.b1=d; else if(bl==='fon')pysSec.b2=d; else pysSec.b3=d;
@@ -13631,7 +13640,7 @@ function vapTurCiz(){
     $('vapGrafik').innerHTML='<div class="lbl" style="font-size:10px">TÜR BAZINDA BÜYÜKLÜK</div><div class="sub">'+esc(sonAy)+' · mlr ₺</div>'+
       oAy.slice(0,10).map(x=>{
         const p=(x[kSonT]/enB*100).toFixed(1), d=deg(x);
-        return '<div class="bar" style="margin:2px 0"><span class="bn" style="font-size:10px;width:170px">'+esc(x.tur.replace(/ ŞEMSİYE FON[U]?$/i,'').replace(/ YATIRIM FONU$/i,''))+'</span>'+
+        return '<div class="bar" style="margin:2px 0;grid-template-columns:170px minmax(40px,1fr) 56px 64px"><span class="bn" style="font-size:10px;width:170px">'+esc(x.tur.replace(/ ŞEMSİYE FON[U]?$/i,'').replace(/ YATIRIM FONU$/i,''))+'</span>'+
           '<span class="bt"><span class="bf" style="width:'+p+'%"></span></span>'+
           '<span class="bv">'+mlr(x[kSonT])+'</span>'+
           '<span class="bk thin" style="font-size:9px;min-width:64px;text-align:right;color:'+(Number.isFinite(d)&&d<0?'var(--down)':'var(--up)')+'">'+(Number.isFinite(d)?((d>0?'+':'')+mlr(d)):'')+'</span></div>';

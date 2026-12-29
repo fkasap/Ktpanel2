@@ -2133,12 +2133,20 @@ async function fonAkisArsiv(meta, kurucu) {
            "AK PORTFÖY YÖNETİMİ A.Ş." ve "AK PORTFÖY" ayri toplaniyordu
            (+10,31 ve +1,60 mlr diye BOLUNMUS gorunuyordu; dogrusu +11,91).
          Kural: "PORTFÖY/YÖNETİMİ/A.Ş." ekleri atilir, kalan ad kurumdur. */
-      const kurucuAd = (h) => String(h || '')
+      /* §617 (29 Ara): ad normalizasyonu EKSİKTİ — aynı kurum iki satıra bölünüyordu: "MT" + "MT ANONİM ŞİRKETİ", "VAKIF KATILIM" + "VAKIF KATILIM
+         ANONİM ŞİRKETİ", "ALLBATROSS" ×2, "BULLS" ×2, "AHLATCI" ×2, "PİRAMİT" ×2, "TRİVE" + "TRIVE", "AZIMUT" + "AZİMUT" (69 satırın 9'u mükerrer).
+         Üç düzeltme: (1) "ANONİM ŞİRKETİ" de atılır; (2) "A.Ş." yalnız AYRI sözcükse atılır (eski desen kelime içindeki AŞ'yi de yiyordu);
+         (3) gruplama anahtarında İ/I ayrımı yok sayılır, gösterimde İ'li (doğru Türkçe) yazım tercih edilir. */
+      const _kTemiz = (h) => String(h || '')
         .toLocaleUpperCase('tr')
-        .replace(/\s*PORTF[ÖO]Y\s*Y[ÖO]NET[İI]M[İI]?\s*/g, ' ')
-        .replace(/\s*PORTF[ÖO]Y\s*/g, ' ')
-        .replace(/\s*A\.?\s*[ŞS]\.?\s*/g, ' ')
+        .replace(/ANON[İI]M\s*[ŞS][İI]RKET[İI]/g, ' ')
+        .replace(/PORTF[ÖO]Y\s*Y[ÖO]NET[İI]M[İI]?/g, ' ')
+        .replace(/PORTF[ÖO]Y/g, ' ')
+        .replace(/(^|\s)A\.?\s?[ŞS]\.?(?=\s|$)/g, ' ')
         .replace(/\s+/g, ' ').trim();
+      const _kGoster = {};
+      for (const h of Object.values(a.kurucu || {})) { const t = _kTemiz(h); if (!t) continue; const k = t.replace(/İ/g, 'I'); if (!_kGoster[k] || (/İ/.test(t) && !/İ/.test(_kGoster[k]))) _kGoster[k] = t; }
+      const kurucuAd = (h) => { const t = _kTemiz(h); return t ? (_kGoster[t.replace(/İ/g, 'I')] || t) : ''; };
       const kurucuHar = a.kurucu || {};
       const pysTop = {}, pysAdet = {};
       let eslesmeyen = 0;
@@ -2182,7 +2190,7 @@ async function fonAkisArsiv(meta, kurucu) {
         }
         return { taban: gT, gun: gS, adet: say,
           pys: Object.keys(kur).map(ad => ({ ad, net: Math.round(kur[ad]), fon: kurAdet[ad] })).sort((x, y) => y.net - x.net),
-          fon: Object.keys(f).map(k => ({ k, net: f[k] })).sort((x, y) => y.net - x.net).slice(0, 40) };
+          fon: (L => L.length > 40 ? L.slice(0, 20).concat(L.slice(-20)) : L)(Object.keys(f).map(k => ({ k, net: f[k] })).sort((x, y) => y.net - x.net)) };   /* §617: yalnız en çok GİREN 40 fon yazılıyordu; en çok ÇIKAN 20 de gelsin */
       };
       a.pencereler = { '1H': pencere(5), '1A': pencere(22) };
       const pAd = Object.keys(a.pencereler).filter(k => a.pencereler[k]);
