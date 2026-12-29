@@ -16438,3 +16438,13 @@ TARAMA (Equity alt sekmeleri · Fix Income · Commodity · Sektörel):
 - WTI: vadeli 80,1 teyit edildi; FRED spot 86,64 (22 Ara) teyit edilemedi — bekçi uyarısı duruyor, FRED güncellenince kapanır.
 - HESAP ARAÇLARI: DCF örneği elle yeniden hesaplandı (72,62 ₺ — birebir). Bilanço kartlarının 3Ç26 ciroları (BIMAS 245,7 · SARKY 30,6 · CWENE 4,86 · EGPRO 3,94 mlr ₺ ve y/y değişimleri) ikinci kaynakla birebir.
 - HABERLER: canlı akışlar çalışıyor; gündem özeti Aralık TÜFE'sini 4 Oca Pzt 10:00 gösteriyor (BAKIM §608'deki "5 Oca" notu yanlıştı).
+
+## §612 (29 Ara 2026) — Kalan işler: bilanço tetiği sayımı · otomatik takvim tablosu · Hazine etiketi · bekçi çiftleri · arama · defter yedeği
+- BİLANÇO TETİĞİ (hata): şerit kartlar yüklenmeden hesaplanıyordu → "206 şirket… kartı yok" (listenin tamamı). `bilTetikYaz()` kartlar gelince DÖNEME GÖRE (bist-takvim.json donem '3Ç26' → kart donem '2026/3') yeniden sayar: kaçının kartı var, kaçının yok, kaçında yalnız eski dönem kartı var.
+- TAKVİM TABLOSU: `takvimTablo()` — Piyasa › Takvim kartındaki elle tablo (Ekim satırlarında kalmıştı) önümüzdeki 45 günle otomatik dolar (PPK · FOMC · ECB · BoJ · TÜİK TÜFE · resmî tatil · ülke notu). 2'den az olay bulunursa elle tablo kalır.
+- HAZİNE ETİKETİ: `hazTag` dosyadaki sabit `donem` yerine ihraç tarihlerinin ilk–son ayından türer.
+- BEKÇİ ÇİFTLERİ: ekran katmanı artık GRUP karşılaştırır — swap hariç net · TÜFE yıllık (5 yer) · AOFM (2) · anket 12a beklenti (3) · USD/TRY piyasa ↔ TCMB kuru. Grup eklemek = listeye satır.
+- ARAMA: `ARA_EK` — JS'in sonradan çizdiği 17 blok (grafikler, karne, ısı haritası…) sekmesi açılmadan da bulunur.
+- KARAR DEFTERİ: `kdYedekNot()` — son yedeğin tarihi ve yedeklenmemiş kayıt sayısı kartta görünür. KALICI SAKLAMA YAPILMADI: panelde sunucu tarafı depo yok (KV/Blob tanımlı değil); Vercel'de depo açmak kullanıcının hesabında kaynak ve erişim anahtarı yaratır — onay bekliyor.
+- HESAP ARAÇLARI (sağlama): sukuk hesaplayıcı örneği elle yeniden hesaplandı (5 kupon, bileşik %52,045 → fiyat 105,32 ✓; "basit" = dönemsel oranın yıllığa basit çevrimi). Çarpan aracı 5,1x → 3 yıl 2,6x ✓. Çeyreklik seri BIMAS: endeksli 25/3Ç hasılat 233 ↔ ikinci kaynak 233,1 ✓; ENDEKSSİZ görünümde 25/3Ç 180 (o günün parası) — 26/3Ç 246 ile yan yana %37 büyüme gibi okunur, reel büyüme %5,4. Hata değil, kutu varsayılan olarak açık; kapatılınca yanıltır. Kredi notu skor kartı sınanmadı.
+- DOKUNULMADI: GYO NAV (TSPB 2026/06 — kaynak yeni dönem yayımlayınca dosya güncellenir, kart tarihi yazıyor). WTI spot: FRED 22 Ara'da; bekçi uyarısı kaynak güncellenince kapanır. Depo görünürlüğü: kullanıcının hesap ayarı — özel depoda Actions dakikası kotalı (bekçi her tur ~5 dk), değiştirmeden önce hesaplanmalı.

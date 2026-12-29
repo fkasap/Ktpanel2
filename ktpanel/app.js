@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229h';
+const KTP_SURUM = '20261229i';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -5835,6 +5835,17 @@ function yevrenCiz(){
   }).join('')+'</tr>').join('') + (L.length>200?'<tr><td colspan="'+KOL.length+'" class="sub">ilk 200 gösteriliyor — filtreyle daralt</td></tr>':'');
 }
 
+async function bilTetikYaz(){
+  const div=document.getElementById('bilTetik'); if(!div) return;
+  const [T,BT]=await Promise.all([fetch('/bilanco-tetik.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null), fetch('/bist-takvim.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null)]); if(!T||!T.kodlar) return;
+  const m=String((BT&&BT.donem)||'').match(/([1-4])Ç(\d\d)/), don=m?('20'+m[2]+'/'+m[1]):null;   /* '3Ç26' → '2026/3' */
+  const K=(INC_KARTLAR||[]), donK=new Set(K.filter(k=>!don||String(k.donem||'')===don).map(k=>k.kod)), herK=new Set(K.map(k=>k.kod));
+  const eksik=T.kodlar.filter(k=>!donK.has(k)), eskiVar=eksik.filter(k=>herK.has(k)).length;
+  if(!eksik.length){ div.remove(); return; }
+  div.innerHTML='<b>Bilanço tetiği ('+esc(T.tarih||'')+'):</b> '+T.kodlar.length+' şirket '+(don?esc(BT.donem)+' ':'')+'finansal raporunu yayımladı; <b>'+(T.kodlar.length-eksik.length)+'</b> tanesinin kartı var, <b>'+eksik.length+'</b> tanesinin yok'+
+    (eskiVar?' <span class="thin">('+eskiVar+' tanesinde yalnız önceki dönemin kartı var)</span>':'')+' — '+eksik.slice(0,12).map(esc).join(', ')+(eksik.length>12?' …':'')+
+    '. <span class="thin">Kart istemek için: "X Y kartlarını yaz".</span>';
+}
 async function incelemeInit(){
   const el=$('incelemeBody'); if(!el)return;
   /* §249a: bilanço tetiği şeridi — Actions her koşuda KAP FR listesini
@@ -5905,6 +5916,9 @@ async function incelemeInit(){
     }
   }catch(e){ console.warn('[KTPanel] taslak birleştirme:', e); }
   INC_KARTLAR=birlesik;
+  /* §612: bilanço tetiği şeridi kartlar YÜKLENMEDEN hesaplanıyordu (INC_KARTLAR o an boş) → her zaman listenin tamamını "kartı yok" sayıyordu
+     (29 Ara: "206 şirket… kartı yok" yazıyordu; o dönemin kartı olmayan gerçek sayı farklı). Kartlar gelince DÖNEME GÖRE yeniden sayılır. */
+  try{ bilTetikYaz(); }catch(e){}
     /* §166: kart listesi yüklendiğinde BIST takvimi de tazelenir — takvim
        kartlardan türediği için ikisi TEK kaynaktan beslenir, ayrışamazlar. */
     try{ if(typeof bistTakvimYukle==='function') bistTakvimYukle().then(()=>bistTakvimRender()); }catch(e){}
@@ -9332,7 +9346,7 @@ async function boot(){
     ['Görsel katman 4', ()=>setTimeout(grafikInit4,7000)],   /* §597 */
     ['Görsel katman 5', ()=>setTimeout(grafikInit5,8200)],   /* §598 */
     ['Görsel katman 6', ()=>setTimeout(grafikInit6,6800)],   /* §600 */
-    ['Karar defteri', ()=>setTimeout(kdKur,7400)],   /* §604 */
+    ['Karar defteri', ()=>setTimeout(()=>{ kdKur(); try{ kdYedekNot(); }catch(e){} },7400)],   /* §604 · §612 */
     ['İsabet karnesi + Bugün', ()=>setTimeout(grafikInit7,7800)],   /* §605 */   /* §578 */
     ['Taktik duruş modeli (kurallı)', ()=>setTimeout(taktikModel,4500)],
     /* §353 YARIŞ DURUMU (20 Ağu, canlı): boot PARALEL koşuyor (§310) ve
@@ -9561,7 +9575,8 @@ async function hazineRender(){
     const ay=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
     const trh=(s)=>{const p=s.split('-');return p[2]+' '+ay[parseInt(p[1])-1]+' '+p[0].slice(2);};
     const bugun=new Date().toISOString().slice(0,10);
-    if($('hazTag'))$('hazTag').textContent=d.donem||'HMB';
+    /* §612: etiket dosyadaki sabit 'donem' metninden geliyordu ("ŞUBAT–ARALIK 2026") ve içerik 2027'ye geçince eskidi → ihraç tarihlerinden türetilir */
+    if($('hazTag')){ let et=d.donem||'HMB'; try{ const T=(d.ihraclar||[]).map(x=>x.t).filter(Boolean).sort(); if(T.length){ const AYU=['OCAK','ŞUBAT','MART','NİSAN','MAYIS','HAZİRAN','TEMMUZ','AĞUSTOS','EYLÜL','EKİM','KASIM','ARALIK'], f=t=>AYU[+t.slice(5,7)-1]+' '+t.slice(0,4); et=f(T[0])===f(T[T.length-1])?f(T[0]):(f(T[0])+' – '+f(T[T.length-1])); } }catch(e){} $('hazTag').textContent=et; }
     if($('hazSonraki'))$('hazSonraki').textContent=d.sonraki_aciklama||'—';
     // Finansman özeti + çevirme oranı
     if($('hazFin')&&d.finansman)$('hazFin').innerHTML=d.finansman.map(f=>{
@@ -15519,6 +15534,11 @@ async function hisseMini(){
   tetik(); new MutationObserver(tetik).observe(document.body,{childList:true,subtree:true}); document.addEventListener('click',tetik,true);
 }
 /* ── b · ARAMA ── */
+const ARA_EK=[['Köprü tahmini isabet karnesi|rezerv swap hariç bülten','rezervIsabet'],['Rezerv grafiği|brüt net swap hariç','rezervGrafik'],['Merkez bankaları faiz adımları grafiği|fed ecb boj tcmb','mbGrafik'],
+  ['Fonlama koridoru grafiği|aofm tlref politika','fonGrafik'],['Enflasyon grafiği|tüfe çekirdek üfe','enfGrafikKart'],['Toparlanma aşamaları grafiği|genişlik','tpGrafik'],['Sektör ısı haritası|hisse treemap','isiKart'],
+  ['Küresel ısı tablosu|endeks emtia kur getiri','kureselIsiKart'],['Varlık dağılımı grafiği|hedef gerçek alokasyon','alokGrafik'],['Getiri katkısı şelale|portföy','selaleKart'],['Emtia getiri sıralaması|grafik','emtiaGrafikKart'],
+  ['Stres termometresi|risk gösterge','stresKart'],['Kapasite kullanım oranı|kko imalat','kkoBody'],['Getiri eğrisi grafiği|dibs sukuk vade','egriGrafik'],['Canlı sicil grafiği|paper track model endeks','trkChartBox'],
+  ['Takvim tablosu|ppk fomc ecb boj tüfe','kritikTakvimKart'],['Bilanço tetiği|kartı olmayan şirketler','bilTetik']];
 function aramaKur(){
   if(document.getElementById('araKat')) return;
   const kat=document.createElement('div'); kat.id='araKat'; kat.innerHTML='<div id="araKutu"><input id="araGir" type="text" placeholder="Kart, sekme ya da hisse kodu ara…  (örn. npl, sukuk, rezerv, THYAO)" autocomplete="off" spellcheck="false"><div id="araList"></div><div id="araAlt">↑ ↓ gez · Enter git · Esc kapat · kısayol: ⌘K / Ctrl+K ya da /</div></div>'; document.body.appendChild(kat);
@@ -15532,7 +15552,10 @@ function aramaKur(){
       tab.querySelectorAll('.subtab-panel[id]').forEach(p=>{ const a=altAd(p.id); if(a) D.push({ad:a,yol:ta,el:p,tab:tab.id,alt:p.id,ara:duz(a+' '+ta)}); });
       tab.querySelectorAll('h2').forEach(h=>{ const ad=(h.childNodes[0]&&h.childNodes[0].textContent||h.textContent).replace(/\s+/g,' ').replace(/^\d+\s+/,'').trim(); if(ad.length<4) return; const p=h.closest('.subtab-panel'); const a=p?altAd(p.id):''; D.push({ad:ad.slice(0,70),yol:ta+(a?' › '+a:'')+' · bölüm',el:h,tab:tab.id,alt:p?p.id:null,ara:duz(ad+' '+ta+' '+a)}); });
       tab.querySelectorAll('.card').forEach(c=>{ const l=c.querySelector('.lbl'); let ad=(l?l.childNodes[0]&&l.childNodes[0].textContent||l.textContent:'').replace(/\s+/g,' ').trim(); if(!ad){ const h=c.querySelector('h2,h3,b'); ad=h?h.textContent.replace(/\s+/g,' ').trim():''; } if(!ad||ad.length<3) return;
-        const p=c.closest('.subtab-panel'); const a=p?altAd(p.id):''; D.push({ad:ad.slice(0,70),yol:ta+(a?' › '+a:''),el:c,tab:tab.id,alt:p?p.id:null,ara:duz(ad+' '+ta+' '+a+' '+((l?l.textContent:'')||'').slice(0,120))}); }); }); };
+        const p=c.closest('.subtab-panel'); const a=p?altAd(p.id):''; D.push({ad:ad.slice(0,70),yol:ta+(a?' › '+a:''),el:c,tab:tab.id,alt:p?p.id:null,ara:duz(ad+' '+ta+' '+a+' '+((l?l.textContent:'')||'').slice(0,120))}); }); });
+    /* §612: JS'in sonradan çizdiği bloklar (grafikler, karne) sekmesi hiç açılmadıysa dizinde yoktu → sabit ek dizin. Kap her zaman index.html'de durur. */
+    ARA_EK.forEach(([ad,id])=>{ const e=document.getElementById(id); if(!e) return; const tab=e.closest('.tab'); if(!tab) return; const p=e.closest('.subtab-panel'), ta=sekmeAd(tab.id)||'Equity', a=p?altAd(p.id):'';
+      D.push({ad:ad.split('|')[0],yol:ta+(a?' › '+a:''),el:e,tab:tab.id,alt:p?p.id:null,ara:duz(ad.replace('|',' ')+' '+ta+' '+a)}); }); };
   const hisse=q=>{ const k=q.toUpperCase().replace(/[^A-Z]/g,''); if(k.length<3) return []; const out=[]; const gor=new Set();
     document.querySelectorAll('.tab[id] td, .tab[id] td b').forEach(e=>{ if(out.length>=6||e.children.length) return; const t=(e.textContent||'').trim(); if(t!==k&&!(t.startsWith(k)&&/^[A-Z]{4,5}$/.test(t))) return; const tab=e.closest('.tab'); const p=e.closest('.subtab-panel'); const c=e.closest('.card')||e.closest('table'); const an=tab.id+'|'+(p?p.id:'')+'|'+t+'|'+((c&&c.querySelector&&c.querySelector('.lbl'))?c.querySelector('.lbl').textContent.slice(0,30):''); if(gor.has(an)) return; gor.add(an);
       out.push({ad:t+' — '+(((c&&c.querySelector&&c.querySelector('.lbl'))?c.querySelector('.lbl').textContent:'tablo').replace(/\s+/g,' ').trim().slice(0,46)),yol:sekmeAd(tab.id)+(p?' › '+altAd(p.id):''),el:e.closest('tr')||e,tab:tab.id,alt:p?p.id:null}); }); return out; };
@@ -15601,7 +15624,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
 
 const KD_ANAHTAR='ktp_karar_v1';
 function kdOku(){ try{ const a=JSON.parse(localStorage.getItem(KD_ANAHTAR)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
-function kdYaz(a){ try{ localStorage.setItem(KD_ANAHTAR,JSON.stringify(a)); return true; }catch(e){ return false; } }
+function kdYaz(a){ setTimeout(()=>{ try{ kdYedekNot(); }catch(e){} },50);  try{ localStorage.setItem(KD_ANAHTAR,JSON.stringify(a)); return true; }catch(e){ return false; } }
 function kdBugun(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 let _KDFIY={t:0,f:{},x:null};
 async function kdFiyatlar(kodlar){
@@ -15650,6 +15673,11 @@ async function kdCiz(){
       '<div class="kdD">'+(k.hukum?'<button class="btn mini2" data-kd="ac">yeniden aç</button>':'<input type="text" class="kdNot" placeholder="değerlendirme notu (isteğe bağlı)" style="flex:1;min-width:160px;padding:3px 7px;font-size:10.5px;border:1px solid var(--line2);border-radius:5px;background:var(--card);color:var(--text)"><button class="btn mini2" data-kd="dogru">✓ doğru</button><button class="btn mini2" data-kd="yanlis">✗ yanlış</button><button class="btn mini2" data-kd="erken">◷ erken</button>')+
         '<button class="btn mini2" data-kd="sil">sil</button></div></div>'; }).join('');
 }
+/* §612: defter yalnız bu tarayıcıda durur → en azından SON YEDEĞİN ne zaman alındığı ve o günden beri kaç kayıt eklendiği görünür. */
+function kdYedekNot(){ const kart=document.getElementById('kararDefterKart'); if(!kart) return; let e=document.getElementById('kdYedek'); if(!e){ e=document.createElement('div'); e.id='kdYedek'; e.className='thin'; e.style.cssText='font-size:10px;margin-top:6px'; kart.appendChild(e); }
+  const n=kdOku().length; let y=null; try{ y=JSON.parse(localStorage.getItem('ktp_karar_yedek')||'null'); }catch(x){}
+  if(!n){ e.textContent=''; return; } const yeni=y?n-(y.n||0):n, gun=y?Math.floor((Date.now()-Date.parse(y.t))/864e5):null;
+  e.innerHTML=(y?'Son yedek: '+new Date(y.t).toLocaleDateString('tr-TR')+(gun?' ('+gun+' gün önce)':' (bugün)'):'<b style="color:var(--uyari)">Hiç yedek alınmadı</b>')+(yeni>0?' · <b style="color:var(--uyari)">yedeklenmemiş '+yeni+' kayıt</b> — "dışa aktar" ile dosyaya indir':' · tüm kayıtlar yedekte'); }
 function kdKur(){
   const kart=document.getElementById('kararDefterKart'); if(!kart||kart.dataset.kur) return; kart.dataset.kur='1';
   const d=new Date(Date.now()+30*864e5), d30=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -15665,7 +15693,7 @@ function kdKur(){
     '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="kdEkle" type="button">Kaydet</button><span id="kdUyari" class="thin" style="font-size:10.5px"></span><span style="flex:1"></span><button class="btn mini2" id="kdDisa" type="button">dışa aktar</button><label class="btn mini2" style="cursor:pointer">içe aktar<input id="kdIce" type="file" accept="application/json,.json" style="display:none"></label></div>';
   kart.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
     if(b.id==='kdEkle'){ kdKaydet(); return; }
-    if(b.id==='kdDisa'){ const bl=new Blob([JSON.stringify({surum:1,disaAktarim:new Date().toISOString(),kararlar:kdOku()},null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='ktpanel-karar-defteri-'+kdBugun()+'.json'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); return; }
+    if(b.id==='kdDisa'){ try{ localStorage.setItem('ktp_karar_yedek',JSON.stringify({t:new Date().toISOString(),n:kdOku().length})); }catch(e){} setTimeout(()=>{ try{ kdYedekNot(); }catch(e){} },300); const bl=new Blob([JSON.stringify({surum:1,disaAktarim:new Date().toISOString(),kararlar:kdOku()},null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='ktpanel-karar-defteri-'+kdBugun()+'.json'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); return; }
     const kd=b.dataset.kd, kutu=b.closest('.kdK'); if(!kd||!kutu) return; const A=kdOku(), i=A.findIndex(x=>x.id===kutu.dataset.id); if(i<0) return;
     if(kd==='sil'){ if(b.dataset.emin!=='1'){ b.dataset.emin='1'; b.textContent='emin misin? tekrar bas'; setTimeout(()=>{ if(b.isConnected){ b.dataset.emin=''; b.textContent='sil'; } },4000); return; } A.splice(i,1); }
     else if(kd==='ac'){ A[i].hukum=null; A[i].hukumNot=null; A[i].hukumT=null; A[i].durum='acik'; }
@@ -15715,7 +15743,28 @@ function pdfKur(){
     document.body.classList.add('yazdir'); const bit=()=>{ document.body.classList.remove('yazdir'); window.removeEventListener('afterprint',bit); }; window.addEventListener('afterprint',bit);
     setTimeout(()=>{ try{ window.print(); }catch(e){ bit(); } },350); });
 }
-function grafikInit7(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(rezervIsabet); d(bugunKur); d(pdfKur); }
+/* §612 TAKVİM TABLOSU — Piyasa › Takvim kartındaki elle yazılmış tablo (Ekim satırlarında kalmıştı) önümüzdeki 45 günün olaylarıyla
+   OTOMATİK doldurulur. Kaynaklar panelin zaten taşıdığı takvimler: PPK_VARSAYILAN · FOMC_2026 · ECB_TAKVIM · BOJ_TAKVIM · TR_TATIL ·
+   TÜİK TÜFE kuralı (ayın 3'ü, hafta sonuysa ilk iş günü) · kredi-notu.json. Renk = bölge kodu (TR yeşil · ABD mavi · Avrupa mor · Asya turuncu).
+   En az 2 olay bulunamazsa elle tablo olduğu gibi kalır. SÖKME: grafikInit7'deki satır. */
+async function takvimTablo(){
+  const tb=document.querySelector('#kritikTakvimKart table.cal tbody'); if(!tb) return;
+  const AYK=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'], GUN=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'), bug=new Date(); bug.setHours(0,0,0,0);
+  const g0=iso(bug), g1=iso(new Date(+bug+45*864e5)), ic=t=>t>=g0&&t<=g1, O=[]; const R={tr:'var(--mm2)',us:'var(--blue)',eu:'var(--purple)',as:'var(--uyari)'};
+  const ek=(t,b,ad,alt)=>{ if(ic(t)) O.push({t,h:'<b style="color:'+R[b]+'">'+ad+'</b>'+(alt?' · <span class="sub">'+alt+'</span>':'')}); };
+  try{ PPK_VARSAYILAN.forEach(x=>ek(x.tarih,'tr','TCMB PPK','faiz kararı 14:00')); }catch(e){}
+  try{ FOMC_2026.forEach(x=>ek(x[1],'us','Fed FOMC','karar 21:00 TSİ'+(x[2]?' · ekonomik projeksiyonlar':''))); }catch(e){}
+  try{ ECB_TAKVIM.forEach(t=>ek(t,'eu','ECB','faiz kararı 15:15 TSİ')); }catch(e){}
+  try{ BOJ_TAKVIM.forEach(x=>ek(x[1],'as','BoJ','iki günlük toplantının kararı')); }catch(e){}
+  try{ Object.entries(TR_TATIL).forEach(([t,ad])=>ek(t,'tr',esc(ad),'')); }catch(e){}
+  for(const ay of [bug.getMonth(),bug.getMonth()+1,bug.getMonth()+2]){ let d=new Date(bug.getFullYear(),ay,3); while(d.getDay()===0||d.getDay()===6) d=new Date(+d+864e5); const onc=new Date(d.getFullYear(),d.getMonth()-1,1); ek(iso(d),'tr','TÜİK '+AYK[onc.getMonth()]+' TÜFE','10:00'); }
+  try{ const KN=await fetch('/kredi-notu.json',{cache:'no-store'}).then(r=>r.json()); ((KN&&KN.takvim)||[]).forEach(x=>{ if(!x.sonuc) ek(x.tarih,'tr',esc(x.ajans)+' Türkiye','not değerlendirmesi'); }); }catch(e){}
+  if(O.length<2) return; const by={}; O.sort((a,b)=>a.t<b.t?-1:1).forEach(x=>(by[x.t]=by[x.t]||[]).push(x.h));
+  tb.innerHTML=Object.entries(by).slice(0,12).map(([t,l])=>{ const d=new Date(t+'T12:00:00'), kalan=Math.round((+d-+bug)/864e5); return '<tr><td style="white-space:nowrap"><b>'+d.getDate()+' '+AYK[d.getMonth()]+'</b> <span class="thin" style="font-size:9.5px">'+GUN[d.getDay()]+(kalan<=0?' · bugün':kalan<8?' · '+kalan+'g':'')+'</span></td><td>'+l.join(' · ')+'</td></tr>'; }).join('')+
+    '<tr><td colspan="2" class="sub" style="font-size:9px">Otomatik · önümüzdeki 45 gün · TCMB haftalık rezerv bülteni her Perşembe 14:30 (ayrıca yazılmaz)</td></tr>';
+}
+function grafikInit7(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(rezervIsabet); d(bugunKur); d(pdfKur); d(takvimTablo); }
 
 /* ═══ §605 KARAR EKRANI (ilk sekme; üstteki "BUGÜN" şeridinden ayrı) ═══════════════════════════════════════════════════════════════════════════════════
    Sabah bakılacaklar tek sayfada. YENİ HESAP YOK: sayfa, diğer sekmelerdeki kartların AYNASIDIR (kopyası 20 sn'de bir tazelenir);

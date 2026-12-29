@@ -245,9 +245,13 @@ async function katmanEkran(onceki, seriler) {
     try { sonuc.ciftler = await sayfa.evaluate(() => {
         const sayi = sel => { const e = document.querySelector(sel); if (!e) return null; const m = (e.textContent || '').replace(/\s+/g, ' ').match(/-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\d+(?:,\d+)?/); return m ? parseFloat(m[0].replace(/\./g, '').replace(',', '.')) : null; };
         const out = [];
-        [{ ad: 'Swap hariç net rezerv (Rezerv Karnesi ↔ Yabancı Akışı kartı)', a: '#karneSwapHaric', b: '#yabRezervVal', tol: 0.6 },
-         { ad: 'Politika faizi (Piyasa şeridi ↔ Enflasyon Patikası girdisi)', a: '#srt_t0 div:nth-child(5) .v', b: null, tol: 0 }
-        ].forEach(c => { if (!c.b) return; const x = sayi(c.a), y = sayi(c.b); if (x != null && y != null) out.push({ ad: c.ad, a: x, b: y, tol: c.tol }); });
+        /* §612: gruplar — aynı büyüklüğü gösteren TÜM yerler; her biri ilkiyle kıyaslanır. tol = mutlak fark (yuvarlama payı dahil). */
+        [{ ad: 'Swap hariç net rezerv', sel: ['#karneSwapHaric', '#yabRezervVal'], tol: 0.6 },
+         { ad: 'TÜFE yıllık', sel: ['#tufeVal', '#tufeLive', '#yTUFE', '#katfonNotTufe', '#ppkGercek'], tol: 0.06 },
+         { ad: 'AOFM (fiilî fonlama)', sel: ['#aofmLive', '#yAOFM'], tol: 0.011 },
+         { ad: '12 ay sonrası TÜFE beklentisi (anket)', sel: ['#mbBek12', '#ppkPiya', '#yPiyaBek'], tol: 0.06 },
+         { ad: 'USD/TRY (piyasa ↔ TCMB kuru)', sel: ['#usdtry', '#tcmbkur'], tol: 0.35 }
+        ].forEach(c => { const x = sayi(c.sel[0]); if (x == null) return; c.sel.slice(1).forEach(q => { const y = sayi(q); if (y != null) out.push({ ad: c.ad + ' (' + c.sel[0] + ' ↔ ' + q + ')', a: x, b: y, tol: c.tol }); }); });
         /* KKO: alt kırılım üst kırılımla birebir aynıysa satır yanlış seriden besleniyordur */
         const kko = {}; document.querySelectorAll('#kkoBody .kv').forEach(k => { const t = (k.textContent || '').replace(/\s+/g, ' '); const m = t.match(/%(\d+,\d)/); if (m) kko[t.split('%')[0].trim().slice(0, 30)] = parseFloat(m[1].replace(',', '.')); });
         return { ciftler: out, kko };
