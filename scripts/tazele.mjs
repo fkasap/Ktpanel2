@@ -4865,6 +4865,44 @@ async function krediNotu() {
   raporlar.push('### Ülke kredi notu (§515) — ✓ ' + Object.entries(yeni).map(([a, v]) => a + ' ' + v.not + '/' + v.gorunum).join(' · ') + ' · HMB tablo düzenleme ' + String(P.modified || '?').slice(0, 10) + (degisen.length ? ' · ⚠ DEĞİŞİKLİK: ' + degisen.join('; ') : '') + (D.takvim.filter(t => !t.sonuc).length ? ' · bekleyen takvim: ' + D.takvim.filter(t => !t.sonuc).map(t => t.ajans + ' ' + t.tarih).join(', ') : ''));
 }
 
+/* ── §630 HAFTALIK REZERV SATIRI (29 Ara 2026) ─────────────────────────────────────────────────────────────────────────
+   rezerv.json'un haftalık serisi "rezervleri güncelle" denince ELLE (basın aktarımından) işleniyordu. Artık her cuma için satır
+   KENDİLİĞİNDEN eklenir — resmî günlük veriden:
+     swap hariç net(cuma) = son bülten çapası + analitik net değişimi − yurt içi swap stoku değişimi      (hepsi TCMB EVDS)
+     net(cuma)            = son bülten neti + analitik net değişimi   (bülten ile analitik bilanço arasındaki sabit tanım farkı korunur)
+   Satır `tahmin:true` taşır; grafik soluk çizer, isabet karnesi gerçekleşen saymaz. Bülten rakamı sonradan elle girilirse
+   aynı haftanın tahmin satırının yerini alır. Yurt dışı MB swapları günlük yayımlanmadığı için çapadan uzaklaştıkça ±2 mlr $
+   sapabilir (16 Eki–18 Ara ölçümü: kalan 12,1–14,9). Köprü yanıt vermezse dosyaya dokunulmaz. */
+async function rezervHafta() {
+  const rapor = (bas, metin) => raporlar.push('- ' + bas + ': ' + metin);
+  const dosya = 'rezerv.json'; let D; try { D = await oku(dosya); } catch (e) { rapor('Rezerv haftası (§630)', 'rezerv.json okunamadı', 'uyari'); return; }
+  let rz = null; try { const r = await fetch('https://ktpanel.vercel.app/api/evds2?mod=rezerv', { signal: AbortSignal.timeout(60000) }); rz = await r.json(); } catch (e) {}
+  const net = rz && rz.net; if (!net || !Array.isArray(net.seriUzun) || !Array.isArray(net.swapIc) || !net.swapIc.length) { rapor('Rezerv haftası (§630)', 'köprü yanıt vermedi ya da swap serisi yok — dosya korundu', 'bilgi'); return; }
+  const iso = t => { const p = String(t).split('-'); return p[0].length === 4 ? t : p[2] + '-' + p[1] + '-' + p[0]; };
+  const N = net.seriUzun.map(x => [iso(x.t), +x.v]).filter(x => isFinite(x[1])).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  const W = net.swapIc.map(x => [iso(x.t), +x.v]).filter(x => isFinite(x[1])).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  const al = (A, t) => { let b = null; for (const x of A) { if (x[0] <= t) b = x; else break; } return (b && (Date.parse(t) - Date.parse(b[0])) / 864e5 <= 4) ? b[1] : null; };
+  const wd = D.webDogrulama || {}; const capa = wd.tarih ? iso(wd.tarih) : null;
+  if (!capa || !isFinite(+wd.swapHaricNet) || !isFinite(+wd.net)) { rapor('Rezerv haftası (§630)', 'bülten çapası yok — satır eklenmedi', 'bilgi'); return; }
+  const n0 = al(N, capa), s0 = al(W, capa); if (n0 == null || s0 == null) { rapor('Rezerv haftası (§630)', 'çapa günü (' + capa + ') seride yok — satır eklenmedi', 'bilgi'); return; }
+  const AY = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  const sonGun = N[N.length - 1][0]; D.seri = D.seri || []; let eklenen = 0;
+  /* çapadan sonraki her cuma (verisi gelmiş olanlar) */
+  for (let d = new Date(capa + 'T00:00:00Z'); ; ) { d.setUTCDate(d.getUTCDate() + 1); const t = d.toISOString().slice(0, 10); if (t > sonGun) break; if (d.getUTCDay() !== 5) continue;
+    const n1 = al(N, t), s1 = al(W, t); if (n1 == null || s1 == null) continue;
+    const h = d.getUTCDate() + ' ' + AY[d.getUTCMonth()];
+    const var_ = D.seri.find(x => x.t === t || (!x.t && x.h === h && !x.tahmin)); if (var_ && !var_.tahmin) continue;      /* gerçek bülten satırı varsa dokunma */
+    const sh = +(+wd.swapHaricNet + (n1 - n0) - (s1 - s0)).toFixed(2), nb = +(+wd.net + (n1 - n0)).toFixed(2);
+    const satir = { h, t, brut: (rz.brut && iso(rz.brut.tarih || '') === t) ? rz.brut.deger : null, net: nb, swapHaric: sh, swap: +(nb - sh).toFixed(2), tahmin: true,
+      not: 'panel hesabı (EVDS): ' + wd.tarih + ' bülteni + analitik net ' + (n1 - n0 >= 0 ? '+' : '') + (n1 - n0).toFixed(2) + ' − yurt içi swap ' + (s1 - s0 >= 0 ? '+' : '') + (s1 - s0).toFixed(2) };
+    const i = D.seri.findIndex(x => x.t === t && x.tahmin);
+    if (i >= 0) { if (D.seri[i].swapHaric !== sh || D.seri[i].net !== nb) { D.seri[i] = satir; eklenen++; } } else { D.seri.push(satir); eklenen++; } }
+  if (!eklenen) { rapor('Rezerv haftası (§630)', 'yeni cuma yok (son veri ' + sonGun + ')'); return; }
+  D.otomatik = { guncelleme: new Date().toISOString().slice(0, 10), yontem: 'bülten çapası + EVDS analitik net değişimi − EVDS yurt içi swap stoku değişimi', capa: wd.tarih };
+  await yaz(dosya, D); degisenler.push('rezerv haftası (' + eklenen + ' satır)');
+  rapor('Rezerv haftası (§630)', eklenen + ' tahmin satırı yazıldı · son ' + D.seri[D.seri.length - 1].h + ' swap hariç ≈ ' + D.seri[D.seri.length - 1].swapHaric);
+}
+
 /* ── §516 HKMA YEDEĞİ (24 Eki) ───────────────────────────────────────────────────────────────────────────────────────────
    Sağlık bekçisi üç tur üst üste (ABD çıkışından) /api/market?mod=hkma'da "HKMA HTTP 405/502" gördü; TR'den aynı uç sağlamdı →
    HKMA, Vercel'in çıkış IP'sini ARALIKLI reddediyor. Bülten aylık olduğundan Actions aynı veriyi KENDİ sunucusundan çeker ve
@@ -7954,6 +7992,7 @@ async function bultenKesif() {
   if (KSET.has('surucu')) { await olcKos('Sektör sürücüleri (§462)', ()=>sektorSurucu()); await olcKos('Sürücü serileri (§464)', ()=>surucuSeriler()); await olcKos('EVDS serileri (§466)', ()=>evdsSeriler()); await olcKos('EPİAŞ PTF (§466)', ()=>epiasPtf()); await olcKos('EPİAŞ üretim (§546)', ()=>epiasUretim()); await olcKos('ASELSAN sözleşme akışı (§467)', ()=>aselsSiparis()); await olcKos('KAP Yeni İş İlişkisi (§469)', ()=>kapYeniIs()); await olcKos('Kardemir fiyatları (§472)', ()=>kardemirFiyat()); await olcKos('SUT endeksi (§474)', ()=>sutEndeks()); await olcKos('GES zinciri fiyatları (§483)', ()=>gesFiyat()); await olcKos('Elle çeyrek serileri (§484)', ()=>elleSeriler()); await olcKos('TÜİK İME (§486)', ()=>tuikIme()); await olcKos('TÜİK tablolar (§487)', ()=>tuikGenis()); await olcKos('PlasticPortal PE/PP (§488)', ()=>plasticPortal()); await olcKos('DCE polimer (§489)', ()=>dceFiyat()); await olcKos('Karar modeli gerçekleri (§462b/§463)', ()=>kararOrneklem()); await olcKos('Karar modeli nakit akışı + net borç (§550)', ()=>kararNakit()); }   /* elle: --katman=surucu */
   if (KSET.has('kamu')) { await olcKos('EVDS serileri (§466)', ()=>evdsSeriler()); await olcKos('EPİAŞ PTF (§466)', ()=>epiasPtf()); await olcKos('EPİAŞ üretim (§546)', ()=>epiasUretim()); await olcKos('ASELSAN sözleşme akışı (§467)', ()=>aselsSiparis()); await olcKos('KAP Yeni İş İlişkisi (§469)', ()=>kapYeniIs()); await olcKos('Kardemir fiyatları (§472)', ()=>kardemirFiyat()); await olcKos('SUT endeksi (§474)', ()=>sutEndeks()); await olcKos('GES zinciri fiyatları (§483)', ()=>gesFiyat()); await olcKos('Elle çeyrek serileri (§484)', ()=>elleSeriler()); await olcKos('TÜİK İME (§486)', ()=>tuikIme()); await olcKos('TÜİK tablolar (§487)', ()=>tuikGenis()); await olcKos('PlasticPortal PE/PP (§488)', ()=>plasticPortal()); await olcKos('DCE polimer (§489)', ()=>dceFiyat()); }   /* elle: --katman=kamu — TCMB EVDS + EPİAŞ + ASELSAN + KAP yeni iş + Kardemir + SUT (ilk koşu birkaç dk) */
   if (KSET.has('tuik')) { await olcKos('TÜİK İME (§486)', ()=>tuikIme()); await olcKos('TÜİK tablolar (§487)', ()=>tuikGenis()); await olcKos('PlasticPortal PE/PP (§488)', ()=>plasticPortal()); await olcKos('DCE polimer (§489)', ()=>dceFiyat()); }   /* elle: --katman=tuik — TÜİK İME + geniş tablolar + PlasticPortal (Playwright yalnız hepsi/fon koşusunda kurulu) */
+  if (ister('fon') || KSET.has('rezerv')) await olcKos('Rezerv haftası (§630)', ()=>rezervHafta());   /* her koşuda ucuz tek istek; elle: --katman=rezerv */
   if (KSET.has('kredinotu') && !ister('fiyat')) await olcKos('Ülke kredi notu (§515)', ()=>krediNotu());   /* elle: --katman=kredinotu */
   if (KSET.has('ges')) await olcKos('GES zinciri fiyatları (§483)', ()=>gesFiyat());   /* elle: --katman=ges — yalnız InfoLink + Wayback (geriye doldurma ~1,5 dk/koşu, 5 koşuda tamam) */
   if (KSET.has('eia')) await olcKos('EIA haftalık petrol (§594)', ()=>eiaPetrol());   /* elle: --katman=eia */

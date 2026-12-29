@@ -559,15 +559,22 @@ async function rezervModu(req, res){
     }
     return null;
   };
+  /* §630: başlangıç tarihi sabitti ('01-08-2026') — yıl dönünce seri boyu kontrolsüz büyür, bülten çapası da pencereden düşerdi. Artık bugünden 400 gün geri. */
+  const _b0 = new Date(Date.now() - 400 * 864e5); const BAS400 = '&startDate=' + String(_b0.getDate()).padStart(2,'0') + '-' + String(_b0.getMonth()+1).padStart(2,'0') + '-' + _b0.getFullYear();
   try {
     // Brüt rezerv (haftalık) — son ~6 hafta, değişim için
     const brutItems = await cek(['TP.AB.TOPLAM','TP.AB.C1','TP.AB.C2'], '&startDate=01-06-2026');
     // Net rezerv bileşenleri (aylık) — dış varlıklar, döviz yükümlülükleri
     /* §498 (23 Eki): A02/A10 AYLIK DEĞİL, İŞ GÜNÜ serisi (EVDS meta: frequencyStr "İŞ GÜNÜ", grup bie_abanlbil).
        Net rezerv = A.1 Dış Varlıklar − P.1 Toplam Döviz Yükümlülükleri; her gün KENDİ günün kuruyla dolara çevrilir. */
-    const netItems = await cek(['TP.AB.A02','TP.AB.A10'], '&startDate=01-08-2026');
+    const netItems = await cek(['TP.AB.A02','TP.AB.A10'], BAS400);
     // USD/TRY kuru (günlük) — net rezervi USD'ye çevirmek için, son ~10 gün
-    const kurItems = await cek(['TP.DK.USD.A.YTL'], '&startDate=01-08-2026');
+    const kurItems = await cek(['TP.DK.USD.A.YTL'], BAS400);
+    /* §630 (29 Ara 2026) YURT İÇİ SWAP STOKU — "swap hariç net rezerv"in elle beslenen tek girdisi swap stokuydu (rezerv.json, haftalık
+       basın aktarımından). Stokun OYNAYAN kısmı TCMB'nin yurt içi bankalarla yaptığı swaplar ve EVDS'de GÜNLÜK var (bie_swaptektarf,
+       "TOPLAM - STOK (Alım Yönlü)", mn $). Bülten stoku − bu seri = yurt dışı MB swapları: 16 Eki–18 Ara arası 10 haftada 12,1–14,9 mlr $
+       (ort. 13,3) — yavaş değişen kalan. Köprü artık stok değişimini de düşer (app.js rezervSwapHaricKopru). */
+    const swapItems = await cek(['TP.SWAPTEKTAR.TOTALSTOKALIMYONLU'], BAS400);
     if (!brutItems && !netItems) return res.status(200).json({ ok:false, err:'EVDS yanıt vermedi (timeout)' });
 
     const sonGecerli = (items, alan) => {
@@ -624,7 +631,8 @@ async function rezervModu(req, res){
         tarih: netSon ? netSon.t : disVarlik.t,
         degisim5: (netSon && net5) ? +(netSon.v - net5.v).toFixed(1) : null, onceTarih: net5 ? net5.t : null,
         seri: netSeri.slice(-30),
-        seriUzun: netSeri.slice(-110).map(x=>({t:x.t,v:x.v})),   /* §605 isabet karnesi: Ekim'den bugüne bülten haftalarını kapsar; 'seri' (30 gün) dokunulmadı */
+        seriUzun: netSeri.slice(-270).map(x=>({t:x.t,v:x.v})),   /* §605 isabet karnesi: Ekim'den bugüne bülten haftalarını kapsar; 'seri' (30 gün) dokunulmadı */
+        swapIc: (swapItems || []).map(it => { const x = parseFloat(String(it['TP_SWAPTEKTAR_TOTALSTOKALIMYONLU'] ?? '').replace(',', '.')); return isFinite(x) ? { t: it.Tarih, v: +(x / 1000).toFixed(2) } : null; }).filter(Boolean).slice(-270),   /* §630: mlr $ */
         frekans: 'iş günü (TCMB analitik bilanço) · aynı günün kuru'
       } : null,
       // Swap hariç net = net − swap stoku. Swap stoku CLIENT'ta rezerv.json'dan okunup

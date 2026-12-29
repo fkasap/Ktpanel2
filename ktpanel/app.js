@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230j';
+const KTP_SURUM = '20261230k';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -6486,12 +6486,17 @@ let HALKAARZ=null;
    iki tanımın sabit farkı birbirini götürür. Bülten günü seride yoksa eski hesap (köprüsüz) döner. */
 function rezervSwapHaricKopru(net, rj){
   const eski={ v:+((net.degerUSD)-(rj.swapStoku||0)).toFixed(1), kopru:false };
-  try{ const wd=rj.webDogrulama||{}; const S=net.seri||[]; if(!isFinite(+wd.swapHaricNet)||wd.swapHaricNet===null||!wd.tarih||!S.length) return eski;   /* §582: bülten değeri EKSİ olabilir (27 Kas: −0,11) — '>0' koşulu köprüyü kapatıyordu */
+  try{ const wd=rj.webDogrulama||{}; const S=net.seriUzun||net.seri||[]; if(!isFinite(+wd.swapHaricNet)||wd.swapHaricNet===null||!wd.tarih||!S.length) return eski;   /* §582: bülten değeri EKSİ olabilir (27 Kas: −0,11) — '>0' koşulu köprüyü kapatıyordu */
     const iso=t=>{ const p=String(t).split('-'); return p[0].length===4?t:(p[2]+'-'+p[1]+'-'+p[0]); };
     const hedef=iso(wd.tarih); let baz=null; S.forEach(x=>{ if(iso(x.t)<=hedef) baz=x; });
     if(!baz||(Date.parse(hedef)-Date.parse(iso(baz.t)))/864e5>4) return eski;
     const son=S[S.length-1]; const delta=+(son.v-baz.v).toFixed(1);
-    return { v:+(wd.swapHaricNet+delta).toFixed(1), kopru:true, baz:wd.swapHaricNet, bazTarih:wd.tarih, delta, sonTarih:son.t };
+    /* §630 YURT İÇİ SWAP DÜZELTMESİ: net rezerv, TCMB bankalarla swap yapınca ARTAR ama swap hariç net artmaz. Eski köprü yalnız net
+       değişimini ekliyordu → swap dönemlerinde çok iyimserdi (20→27 Kas: köprü 14,5 derdi, bülten −0,1; bu düzeltmeyle 2,0).
+       EVDS'nin günlük yurt içi swap stoku (net.swapIc, mlr $) bülten gününden bugüne ne kadar değiştiyse o kadar düşülür.
+       Geriye kalan sapma yalnız yurt dışı MB swaplarından gelir (10 haftada en çok ±2 mlr $). Seri yoksa eski köprü aynen çalışır. */
+    let dSwap=0, swapSon=null; try{ const W=net.swapIc||[]; if(W.length){ let wb=null, ws=null; const sIso=iso(son.t); W.forEach(x=>{ const t=iso(x.t); if(t<=hedef) wb=x; if(t<=sIso) ws=x; }); if(wb&&ws){ dSwap=+(ws.v-wb.v).toFixed(1); swapSon=ws.v; } } }catch(e){}
+    return { v:+(wd.swapHaricNet+delta-dSwap).toFixed(1), kopru:true, baz:wd.swapHaricNet, bazTarih:wd.tarih, delta, dSwap, swapSon, sonTarih:son.t };
   }catch(e){ return eski; }
 }
 async function halkaarzInit(){try{HALKAARZ=await (await fetch('/halkaarz.json',{cache:'no-store'})).json();}catch(e){return;}halkaarzRender();halkaarzCanli();}
@@ -12237,8 +12242,8 @@ async function karneRezervCanli(){
           if($('karneNet')) $('karneNet').innerHTML=trN(wd.net,1)+' <span class="thin" style="font-size:var(--f1)">· TCMB haftalık bülten · '+wd.tarih+' · EVDS aylık '+trN(j.net.degerUSD,1)+'</span>';
           $('karneSwapHaric').innerHTML=trN(wd.swapHaricNet,1)+' <span class="thin" style="font-size:var(--f1)">· TCMB bülteni ('+wd.tarih+') · swap stoku '+trN(swapStoku,1)+'</span>';
         } else {
-          $('karneSwapHaric').innerHTML=(KP.kopru?'≈ ':'')+trN(shNet,1)+' <span class="thin" style="font-size:var(--f1)">· '+(KP.kopru?('bülten '+esc(KP.bazTarih)+' '+trN(KP.baz,1)+' '+(KP.delta>=0?'+':'−')+' analitik net değişimi '+trN(Math.abs(KP.delta),1)+' ('+esc(KP.sonTarih)+')'):('net − swap stoku '+trN(swapStoku,1)+' ('+gun+')'))+'</span>'+
-            (bayat?' <span style="color:var(--uyari);font-size:var(--f1);font-weight:600">\u26a0 stok '+stokYas+' günlük — "rezervleri güncelle"</span>':'');
+          $('karneSwapHaric').innerHTML=(KP.kopru?'≈ ':'')+trN(shNet,1)+' <span class="thin" style="font-size:var(--f1)">· '+(KP.kopru?('bülten '+esc(KP.bazTarih)+' '+trN(KP.baz,1)+' '+(KP.delta>=0?'+':'−')+' net değişimi '+trN(Math.abs(KP.delta),1)+(KP.dSwap?(' '+(KP.dSwap>0?'−':'+')+' yurt içi swap değişimi '+trN(Math.abs(KP.dSwap),1)):'')+' ('+esc(KP.sonTarih)+' · EVDS)'):('net − swap stoku '+trN(swapStoku,1)+' ('+gun+')'))+'</span>'+
+            ((bayat&&!(KP.kopru&&KP.swapSon!=null))?' <span style="color:var(--uyari);font-size:var(--f1);font-weight:600">\u26a0 stok '+stokYas+' günlük — "rezervleri güncelle"</span>':((KP.kopru&&stokYas!=null&&stokYas>45)?' <span class="thin" style="font-size:var(--f1)">· çapa '+stokYas+' günlük (yurt dışı swap payı ±2 mlr $ kaymış olabilir)</span>':''));   /* §630: yurt içi swap EVDS'den aktığı için haftalık elle güncelleme gerekmez; çapa 45 günü geçince bilgi notu */
         }
         $('karneSwapHaric').className=(KP.kopru&&KP.delta<0)?'down':'up';
       }catch(e){
@@ -15224,17 +15229,17 @@ async function rezervGrafik(){
   for(let v=y0; v<=y1+ad*1e-6; v+=ad){ const y=Y(v).toFixed(1); g+='<line class="'+(Math.abs(v)<ad*1e-6?'sifir':'ek')+'" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(m.l-5)+'" y="'+(+y+3)+'" text-anchor="end">'+trN(v,0)+'</text>'; }
   const enDus=S.reduce((a,x)=>(+x.swapHaric<+a.swapHaric?x:a),S[0]);
   S.forEach((x,i)=>{ const gx=m.l+i*gw+(gw-2*bw-2)/2; const n=+x.net, sh=+x.swapHaric;
-    g+=cubuk(+gx.toFixed(1),n,'var(--g1)')+cubuk(+(gx+bw+2).toFixed(1),sh,'var(--g2)');
-    g+='<text x="'+(gx+bw+1).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle">'+esc(x.h)+'</text>';
+    g+=(x.tahmin?'<g opacity=".45">':'')+cubuk(+gx.toFixed(1),n,'var(--g1)')+cubuk(+(gx+bw+2).toFixed(1),sh,'var(--g2)')+(x.tahmin?'</g>':'');   /* §630: panel hesabı soluk */
+    g+='<text x="'+(gx+bw+1).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle">'+(x.tahmin?'≈ ':'')+esc(x.h)+'</text>';
     if(i===S.length-1){ g+='<text class="et" x="'+(gx+bw/2).toFixed(1)+'" y="'+(Y(n)-4).toFixed(1)+'" text-anchor="middle">'+trN(n,1)+'</text>'; }
     if(i===S.length-1||x===enDus){ g+='<text class="et" x="'+(gx+bw+2+bw/2).toFixed(1)+'" y="'+(Y(Math.max(sh,0))-4).toFixed(1)+'" text-anchor="middle">'+trN(sh,1)+'</text>'; }
     g+='<rect class="grp" data-i="'+i+'" x="'+(m.l+i*gw).toFixed(1)+'" y="'+m.t+'" width="'+gw.toFixed(1)+'" height="'+(H-m.t-m.b)+'" fill="transparent"/>'; });
   const son=S[S.length-1], ilk=S[0];
-  el.className='grf'; el.innerHTML='<div class="grfBas">Haftalık rezerv: net ve swap hariç net <span class="thin" style="font-weight:400">(mlr $ · TCMB bülteni · son hafta '+esc(son.h)+')</span></div>'+
-    '<div class="grfLej"><span><i style="background:var(--g1)"></i>Net rezerv</span><span><i style="background:var(--g2)"></i>Swap hariç net</span><span>iki çubuğun farkı = swap stoku (borçlanılmış döviz)</span></div>'+
+  el.className='grf'; el.innerHTML='<div class="grfBas">Haftalık rezerv: net ve swap hariç net <span class="thin" style="font-weight:400">(mlr $ · TCMB bülteni'+(S.some(x=>x.tahmin)?' + EVDS köprüsü':'')+' · son hafta '+esc(son.h)+')</span></div>'+
+    '<div class="grfLej"><span><i style="background:var(--g1)"></i>Net rezerv</span><span><i style="background:var(--g2)"></i>Swap hariç net</span><span>iki çubuğun farkı = swap stoku (borçlanılmış döviz)</span>'+(S.some(x=>x.tahmin)?'<span>≈ soluk çubuk = panelin EVDS\'den hesabı (bülten rakamı değil)</span>':'')+'</div>'+
     '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Haftalık net ve swap hariç net rezerv">'+g+'</svg>'+
     '<div class="grfAlt"><b>Okuma:</b> '+esc(ilk.h)+' → '+esc(son.h)+' arasında net '+trN(+ilk.net,1)+' → '+trN(+son.net,1)+', swap hariç net '+trN(+ilk.swapHaric,1)+' → '+trN(+son.swapHaric,1)+' mlr $; swap stoku '+trN(+ilk.swap,1)+' → '+trN(+son.swap,1)+'. Çubuklar arasındaki açıklık büyüyorsa rezerv borçla taşınıyor demektir.</div>';
-  el.querySelectorAll('.grp').forEach(r=>{ r.addEventListener('mousemove',e=>{ const x=S[+r.dataset.i]; grfIpucu('<b>'+esc(x.h)+' haftası</b>'+(isFinite(+x.brut)?'<br>Brüt: '+trN(+x.brut,1)+' mlr $':'')+'<br><i style="background:var(--g1)"></i>Net: <b>'+trN(+x.net,1)+'</b><br><i style="background:var(--g2)"></i>Swap hariç net: <b>'+trN(+x.swapHaric,1)+'</b><br>Swap stoku: '+trN(+x.swap,1),e); }); r.addEventListener('mouseleave',()=>grfIpucu(null)); });
+  el.querySelectorAll('.grp').forEach(r=>{ r.addEventListener('mousemove',e=>{ const x=S[+r.dataset.i]; grfIpucu('<b>'+esc(x.h)+' haftası</b>'+(isFinite(+x.brut)?'<br>Brüt: '+trN(+x.brut,1)+' mlr $':'')+'<br><i style="background:var(--g1)"></i>Net: <b>'+trN(+x.net,1)+'</b><br><i style="background:var(--g2)"></i>Swap hariç net: <b>'+trN(+x.swapHaric,1)+'</b><br>Swap stoku: '+trN(+x.swap,1)+(x.tahmin?'<br><span style="opacity:.7">≈ panel hesabı · '+esc(String(x.not||'').slice(0,110))+'</span>':''),e); }); r.addEventListener('mouseleave',()=>grfIpucu(null)); });
 }
 
 /* ── 3 · MERKEZ BANKALARI: 2026 içinde politika faizindeki KÜMÜLATİF değişim (bp). Seviyeler aynı eksene sığmaz (TCMB %36, BoJ %1,5);
@@ -15931,9 +15936,12 @@ async function rezervIsabet(){
   if(S.length<20) return; const AY={Oca:1,Şub:2,Mar:3,Nis:4,May:5,Haz:6,Tem:7,Ağu:8,Eyl:9,Eki:10,Kas:11,Ara:12}; const bug=new Date();
   const tarih=h=>{ const m=String(h||'').match(/^(\d{1,2})\s+(\S{3})/); if(!m||!AY[m[2]]) return null; let y=bug.getFullYear(); const d=new Date(Date.UTC(y,AY[m[2]]-1,+m[1])); if(+d-Date.now()>40*864e5) y--; return y+'-'+String(AY[m[2]]).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0'); };
   const anl=iso=>{ let b=null; for(const x of S){ if(x[0]<=iso) b=x; else break; } return (b&&(Date.parse(iso)-Date.parse(b[0]))/864e5<=4)?b[1]:null; };
-  const B=(rj.seri||[]).map(x=>({h:x.h,t:tarih(x.h),sh:+x.swapHaric,sw:+x.swap})).filter(x=>x.t&&isFinite(x.sh)); const R=[];
+  /* §630: tahmin satırları (panelin kendi hesabı) gerçekleşen sayılmaz; köprü artık yurt içi swap değişimini de düşer */
+  const SW=((rz&&rz.net&&rz.net.swapIc)||[]).map(x=>{ const p=String(x.t).split('-'); return [p[0].length===4?x.t:(p[2]+'-'+p[1]+'-'+p[0]),+x.v]; }).filter(x=>isFinite(x[1])).sort((a,b)=>a[0]<b[0]?-1:1);
+  const swp=iso=>{ let b=null; for(const x of SW){ if(x[0]<=iso) b=x; else break; } return (b&&(Date.parse(iso)-Date.parse(b[0]))/864e5<=4)?b[1]:null; };
+  const B=(rj.seri||[]).filter(x=>!x.tahmin).map(x=>({h:x.h,t:x.t||tarih(x.h),sh:+x.swapHaric,sw:+x.swap})).filter(x=>x.t&&isFinite(x.sh)); const R=[];
   for(let i=1;i<B.length;i++){ const a=B[i-1], b=B[i]; if((Date.parse(b.t)-Date.parse(a.t))/864e5>10) continue; const n0=anl(a.t), n1=anl(b.t); if(n0==null||n1==null) continue;
-    const tah=a.sh+(n1-n0); R.push({h:b.h,tah,ger:b.sh,sap:tah-b.sh,naif:a.sh-b.sh,dAn:n1-n0,dGer:b.sh-a.sh,dSw:isFinite(b.sw)&&isFinite(a.sw)?b.sw-a.sw:null}); }
+    const w0=swp(a.t), w1=swp(b.t); const tah=a.sh+(n1-n0)-((w0!=null&&w1!=null)?(w1-w0):0); R.push({h:b.h,tah,ger:b.sh,sap:tah-b.sh,naif:a.sh-b.sh,dAn:n1-n0,dGer:b.sh-a.sh,dSw:isFinite(b.sw)&&isFinite(a.sw)?b.sw-a.sw:null}); }
   if(R.length<3){ el.innerHTML=''; return; }
   const ort=a=>a.reduce((x,y)=>x+y,0)/a.length, mK=ort(R.map(r=>Math.abs(r.sap))), mN=ort(R.map(r=>Math.abs(r.naif))), yon=R.filter(r=>Math.sign(r.dAn)===Math.sign(r.dGer)&&r.dGer!==0).length, mx=Math.max.apply(null,R.map(r=>Math.abs(r.sap)))||1;
   const iyi=mK<mN*0.9, f=(v,n)=>(v>=0?'+':'−')+trN(Math.abs(v),n==null?1:n);
