@@ -1,6 +1,6 @@
 # Tazeleme — 2026-12-29
 
-Katman: `patika` · Veri dizini: `ktpanel`
+Katman: `mbadim` · Veri dizini: `ktpanel`
 
 
 ### Karar modeli nakit akışı + net borç (§550) — ✓ 51 model · 0 değişti
@@ -11,8 +11,8 @@ Katman: `patika` · Veri dizini: `ktpanel`
 - ASELS 2026Q3: FCF YTD -38.5 · dönüşüm %-94.8 · net borç 55.2 mlr ₺
 - BERA 2026Q3: FCF YTD 0.9 · dönüşüm %45.3 · net borç -1.4 mlr ₺
 
-- Patika verisi (§631): yazıldı — otomatik · TÜFE 2026-11 · anket 2026-12 · politika 36 · y/y 30.08 · çekirdek B 1.04 · 12a 24.11 · reel sektör 31.5
+- MB adımları (§632): yazıldı — BIS son ay 2026-11 · TCMB 11 seviye değişimi, son ["2026-10-22",36]
 
 
 ---
-**Sonuç:** patika verisi (otomatik · TÜFE 2026-11 · anket 2026-12 · politika 36)
+**Sonuç:** MB adımları
