@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-11-18",
+ "guncelleme": "2026-12-29",
  "yil": 2026,
  "sirketler": [
   {
@@ -80,7 +80,7 @@
   {
    "k": "TOASO",
    "ad": "Tofaş",
-   "g": "| Beklenti Konusu | 2025 Beklenti | 2025 Gerçekleşen | 2026 Beklenti |\n| --- | --- | --- | --- |\n| Yurtiçi Hafif Araç Pazarı | 0,9-1,1 mn | 1,37 mn | 1,1-1,2 mn (Önceki: 1,2-1,3 mn) |\n| Tofaş Yurtiçi Satış | 110-130 bin | 360 bin | 300-320 bin (Önceki: 320-350 bin) |\n| İhracat | 70-90 bin | 47 bin | 75-85 bin (Önceki: 70-80 bin) |\n| Toplam Üretim | 150-170 bin | 132 bin | 145-155 bin (Önceki: 140-150 bin) |\n| Yatırımlar (mn €) | 150 | 154 | 250 |\n| Vergi Öncesi Kar Marjı (2026) | — | %4,1 | %3-4 |\n| Vergi Öncesi Kar Marjı (2028) | — | %4,1 | %5-7 |"
+   "g": "| Beklenti Konusu | 2025 Beklenti | 2025 Gerçekleşen | 2026 Beklenti |\n| --- | --- | --- | --- |\n| Yurtiçi Hafif Araç Pazarı | 0,9-1,1 mn | 1,37 mn | 1,1-1,15 mn (Önceki: 1,1-1,2 mn) |\n| Tofaş Yurtiçi Satış | 110-130 bin | 360 bin | 270-290 bin (Önceki: 300-320 bin) |\n| İhracat | 70-90 bin | 47 bin | 70-80 bin (Önceki: 75-85 bin) |\n| Toplam Üretim | 150-170 bin | 132 bin | 135-145 bin (Önceki: 145-155 bin) |\n| Yatırımlar (mn €) | 150 | 154 | 250 |\n| Vergi Öncesi Kar Marjı (2026) | — | %4,1 | ~%4 (Önceki: %3-4) |\n| Vergi Öncesi Kar Marjı (2028) | — | %4,1 | %5-7 |"
   },
   {
    "k": "TTKOM",
@@ -103,5 +103,5 @@
    "g": "| Beklenti Konusu | 2025 Beklenti | 2025 Gerçekleşen | 2026 Beklenti |\n| --- | --- | --- | --- |\n| TL Kredi Büyümesi | < Ortalama Enflasyon | %43 | +%30 |\n| YP Kredi Büyümesi | Orta-onlu seviyeler | %23 | Düşük tek haneli |\n| Net Faiz Marjı | 200-225 bp iyileşme | +151 bp | ≥100 bp iyileşme |\n| Komisyon Büyümesi | ≥%40 | %50 | ~Enflasyon |\n| Gider Artışı | <%50 | %53 | ≤%35 |\n| Toplam Kredi Riski Maliyeti | 150-175 bp | 167 bp | 150-175 bp |\n| Özsermaye Karlılığı | Orta %20'li | %21,4 | Yüksek-orta %20'li |"
   }
  ],
- "_not": "2026-11-18: 20/20 şirket Fintables guidance (yil=2026) ile satır satır karşılaştırıldı — 3Ç26 sezonu SONRASI. 7 şirket revize etti: AEFES (bira hacmi ve bira marjı aşağı, meşrubat hacmi yukarı, birim gelir aşağı), AKBNK (gider/gelir oranı kötüleşti), ARCLK (uluslararası ciro, FAVÖK marjı, yatırım aşağı), CCOLA (hacim yukarı, birim gelir aşağı), FROTO (pazar ve perakende satış aşağı), TUPRS (net rafineri marjı 13-15 → 20-22 $/v), ULKER (ciro ve FAVÖK marjı aşağı: %13,5 → %9-11). 13 şirket değişmedi. Önceki: 2026-10-26: 20/20 şirket Fintables guidance (yil=2026) ile satır satır karşılaştırıldı — 3Ç26 sezonu başında (6 şirket açıkladı, TAVHL dahil) HİÇBİR şirket 25 Ağu'dan beri 2026 beklentisini değiştirmedi; TAVHL ciro üst bandı yazım hatası düzeltildi (1.880-1.890 → 1.880-1.980 mn €). Önceki: 2026-08-25: 20/20 sirket tazelendi (onceki 17 Tem, 39 gun). 2C sezonu sonrasi revizyonlar islendi; tablolar artik '2025 Gerceklesen' sutunu ve '(Onceki: ...)' revizyon izlerini tasiyor — sirketin hedefini NE YONDE degistirdigi okunabiliyor. Kaynak: Fintables guidance view (yil=2026)."
+ "_not": "2026-12-29: 20/20 şirket ikinci kaynak guidance (yil=2026) ile hücre hücre (342 hücre); TOASO son revizyonla güncellendi (yurtiçi satış 270-290 bin, üretim 135-145 bin, ihracat 70-80 bin). Önceki doğrulama 2026-11-18."
 }
