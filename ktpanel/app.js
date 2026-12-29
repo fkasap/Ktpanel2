@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230e';
+const KTP_SURUM = '20261230f';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -9379,6 +9379,7 @@ async function boot(){
     ['Karar defteri', ()=>setTimeout(()=>{ kdKur(); try{ kdYedekNot(); if(kdOku().length&&typeof cloudSaveDebounced==='function') cloudSaveDebounced(); }catch(e){} },7400)],   /* §604 · §612 · §613: yerelde kayıt varsa ilk açılışta buluta gönder */
     ['İsabet karnesi + Bugün', ()=>setTimeout(grafikInit7,7800)],   /* §605 */
     ['Görsel katman 9', ()=>setTimeout(grafikInit9,10500)],   /* §624 sinyal modu */
+    ['Araçlar', ()=>setTimeout(araclarKur,8400)],   /* §626 */
     ['Dünya matrisi', ()=>setTimeout(grafikInit8,9000)],   /* §615 · §616: matris +15 sn'de, ana FRED çağrısından sonra */   /* §578 */
     ['Taktik duruş modeli (kurallı)', ()=>setTimeout(taktikModel,4500)],
     /* §353 YARIŞ DURUMU (20 Ağu, canlı): boot PARALEL koşuyor (§310) ve
@@ -16049,6 +16050,53 @@ function sinyalGuncel(){
   el.innerHTML=(U.length? Object.keys(G).map(s=>'<div class="sgB">'+esc(s)+'</div>'+G[s].map(satir).join('')).join('') : '<div class="thin" style="font-size:var(--f3)">Ölçülen göstergelerin hiçbiri şu an aralığının ucunda değil.</div>')+
     '<div class="grfAlt" style="margin-top:8px"><b>Okuma:</b> bir gösterge kendi son iki yılının en yüksek ya da en düşük %10\'luk dilimindeyse burada görünür. Uçta olmak iyi ya da kötü demek değildir; "olağan dışı, bak" demektir. Panelde ölçülen '+T.length+' satır var (geçmişi olanlar); sekmeleri açtıkça sayı artar. Diğer satırların geçmişi tutulmadığı için bu listeye giremez.</div>';
   if(tg) tg.textContent=U.length+' UÇTA · '+T.length+' ÖLÇÜLEN';
+}
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   §626 (29 Ara 2026) — ARAÇLAR. Panelde iki tür ekran iç içeydi: İZLEME (veri gelir, bakarsın) ve ARAÇ (girdi verirsin, hesap yapar).
+   Araçlar sekmelerin arasına dağılmıştı; bulmak için hangi sekmede olduğunu bilmek gerekiyordu.
+   a) Ana menüde ARAÇLAR sekmesi: her araç tek karo — adı, hangi soruya cevap verdiği, nerede durduğu. Tıklayınca araca gider.
+      Araçların YERİ DEĞİŞMEDİ (kart taşımak onlara bağlı kodu bozar); bu sayfa tek giriş kapısıdır.
+   b) Equity alt menüsünde önce izleme sekmeleri, "araçlar" ayracından sonra araç sekmeleri (index.html). Makro ve Fix Income'daki
+      araç alt sekmeleri "araç ·" ön ekiyle işaretli.
+   SÖKME: init listesinden 'Araçlar' satırı; index.html'de #pySubnav sırası ve .navAyr. */
+const ARACLAR=[
+  ['Şirket değerleme',[
+    ['DCF değerleme','Bu hisse nakit akışına göre ne eder? Sonuç tek rakam değil, duyarlılık matrisi.','t9',null,/^DCF ve Multiple/,'Equity › Değerleme'],
+    ['FD/FAVÖK çarpan analizi','Son 12 ay KAP\'tan gelir; üç yıllık varsayımla çarpanın nereye gideceğini gösterir.','t9',null,/^EV \/ EBITDA/,'Equity › Değerleme'],
+    ['Finansal Emniyet Katsayısı','Şirket borç servisini kendi nakit üretimiyle taşıyabiliyor mu? 1–5 arası not.','t9',null,/^Finansal Emniyet/,'Equity › Değerleme'],
+    ['Finansal tablolar','KAP ve SEC\'ten bilanço, gelir tablosu, enflasyona göre düzeltilmiş çeyreklik seri.','t23',null,null,'Equity › Finansal Tablolar'],
+    ['Teknik analiz','Tek hissede fiyat serisi, ortalamalar ve göstergeler.','t21',null,null,'Equity › Teknik']]],
+  ['Portföy ve karar',[
+    ['Portföy komuta merkezi','Pozisyonlarını gir: ağırlık, riske katkı, endekse göre aktif pay.','t3',null,null,'Equity › Portföy'],
+    ['Senaryo ve stres testi','Bir makro şok portföyünü yaklaşık ne kadar oynatır?','t3',null,/^Senaryo/,'Equity › Portföy'],
+    ['Karar motoru ve tez defteri','Hisseye girmeden önce tezini yaz; motor verilerle sınar.','t4',null,null,'Equity › Muhakeme'],
+    ['Karar defteri','Verdiğin kararı kaydet, gözden geçirme tarihi koy, sonucunu sonradan ölç.','t11',null,'#kararDefterKart','Equity › Yönetim']]],
+  ['Makro ve sabit getiri',[
+    ['Enflasyon patikası','Aylık varsayımlarını gir: yıl sonu enflasyon ve faiz senaryoları.','t2','mk-patika',null,'Makro › Enflasyon Patikası'],
+    ['Tahminler','Rezerv ve makro tahmin modelleri, geçmiş isabetleriyle birlikte.','t2','mk-tahmin',null,'Makro › Tahminler'],
+    ['Sukuk ve tahvil değerleme','Fiyattan getiri, getiriden fiyat; kupon takvimi ve vadeye kalan gün.','t10','sk-degerleme',null,'Fix Income › Değerleme']]]
+];
+function aracGit(g,i){
+  const A=(ARACLAR[g]||[])[1]; const x=A&&A[i]; if(!x) return; const [ad,ac,tab,sub,hedef]=x;
+  const ana=document.querySelector('nav.tabs:not(#pySubnav) button[data-tab="'+tab+'"]');
+  if(ana) ana.click(); else { const e=document.querySelector('nav.tabs:not(#pySubnav) button[data-tab="t11"]'); if(e) e.click(); const s=document.querySelector('#pySubnav button[data-tab="'+tab+'"]'); if(s) setTimeout(()=>s.click(),60); }
+  setTimeout(()=>{ if(sub){ const b=document.querySelector('button.subtab-btn[data-subtab="'+sub+'"]'); if(b) b.click(); }
+    setTimeout(()=>{ const kok=document.getElementById(sub||tab)||document.getElementById(tab); let e=null;
+      if(typeof hedef==='string') e=document.querySelector(hedef); else if(hedef&&kok) e=[...kok.querySelectorAll('h2')].find(h=>hedef.test((h.textContent||'').replace(/\s+/g,' ').trim()));
+      if(e){ e.scrollIntoView({block:'start',behavior:'smooth'}); setTimeout(()=>window.scrollBy(0,-96),450); } else window.scrollTo(0,0); },260); },200);
+}
+function araclarKur(){
+  if(document.getElementById('t28')) return; const nav=document.querySelector('nav.tabs:not(#pySubnav)'); const tabs=document.querySelectorAll('.tab'); if(!nav||!tabs.length) return;
+  const b=document.createElement('button'); b.dataset.tab='t28'; b.textContent='ARAÇLAR'; nav.appendChild(b);
+  const d=document.createElement('div'); d.className='tab'; d.id='t28'; tabs[tabs.length-1].insertAdjacentElement('afterend',d);
+  d.innerHTML='<h2 style="margin-top:0">Araçlar <span class="thin">(girdi verirsin, hesap yapar · izleme ekranlarından ayrı tek giriş)</span></h2>'+
+    ARACLAR.map((G,g)=>'<div class="lbl" style="font:700 var(--f1) var(--sans);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:14px 0 6px">'+esc(G[0])+'</div><div class="arcG">'+
+      G[1].map((x,i)=>'<div class="card arcK" data-arc="'+g+','+i+'" role="button" tabindex="0"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span><small>'+esc(x[5])+' →</small></div>').join('')+'</div>').join('')+
+    '<div class="note" data-ebu="hayir" style="margin-top:12px">Araçların yeri değişmedi; bu sayfa hepsine tek yerden ulaşmak için. Her yerde çalışan yardımcılar: <b>Ctrl/⌘+K</b> ya da <b>/</b> ile arama · <b>◉ Sinyal</b> yalnız uçtaki göstergeleri bırakır · <b>≡ Notlar</b> uzun açıklamaları açar/katlar · <b>⎙</b> Karar Ekranı\'nı PDF yapar.</div>';
+  const ac=()=>{ document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.remove('act')); document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act')); d.classList.add('act'); b.classList.add('act'); const s=document.getElementById('pySubnav'); if(s) s.style.display='none'; window.scrollTo(0,0); };
+  b.addEventListener('click',ac);
+  const git=e=>{ const k=e.target.closest&&e.target.closest('.arcK'); if(!k) return; const [g,i]=k.dataset.arc.split(',').map(Number); aracGit(g,i); };
+  d.addEventListener('click',git); d.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); git(e); } });
 }
 function grafikInit9(){
   const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} };
