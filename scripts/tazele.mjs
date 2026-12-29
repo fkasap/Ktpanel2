@@ -6998,7 +6998,7 @@ async function kapArsiv() {
       /* §549c: dönem listesi gelmediyse ama bu şirket yeni çeyrek bekliyorsa ve takvim bildirim kimliğini biliyorsa, tek dönemle devam —
          liste için KAP'a gitmeden (ASELS 3Ç26: iki koşu "doğrudan: fetch failed" ile düşmüştü, panelde 2026/2'de kaldı) */
       if (!donemler.length && yeniSet.has(kod) && takvimDonem && takvimBildirim[kod] && takvimBildirim[kod].id) {
-        donemler = [{ yil: takvimDonem.y, donem: takvimDonem.q, id: String(takvimBildirim[kod].id), kod }]; notlar.push(kod + ': dönem listesi yok → takvim bildirim kimliği ' + takvimBildirim[kod].id); }
+        donemler = [{ yil: takvimDonem.y, donem: takvimDonem.q, id: String(takvimBildirim[kod].id), kod, tekAday: true }]; notlar.push(kod + ': dönem listesi yok → takvim bildirim kimliği ' + takvimBildirim[kod].id); }
       if (!donemler.length) {
         dusen++;
         SAY[kod] = { n: ((SAY[kod] || {}).n || 0) + 1, son: simdi };
@@ -7011,7 +7011,9 @@ async function kapArsiv() {
       let buTur = 0;
       for (const dn of donemler) {
         const anahtar = dn.yil + '/' + dn.donem;
-        if (D.donemler[anahtar]) continue;                 /* zaten arşivde — istek YOK */
+        /* §622c: takvim kimliğiyle (liste olmadan) alınmış SOLO rapor geçicidir — liste gelip ikinci aday görününce yeniden seçilir
+           (SRVGY 2026/3: liste düştü, takvimdeki kimlik solo çıktı; konsolide 60,1 mlr yerine 31,1 mlr arşivlendi) */
+        if (D.donemler[anahtar] && !(D.donemler[anahtar]._tekAday && Array.isArray(dn.diger) && dn.diger.length)) continue;   /* zaten arşivde — istek YOK */
         const bid = dn.id || dn.disclosureIndex;
         if (!bid) continue;
         try {
@@ -7026,7 +7028,7 @@ async function kapArsiv() {
           const sec = await kapKonsolideSec(dn, cekA);      /* §622 */
           const jh = sec.jh;
           if (jh && jh.ok && (jh.tablolar || []).length) {
-            D.donemler[anahtar] = { id: sec.id, birim: jh.birim || null, nitelik: jh.nitelik || null, tablolar: jh.tablolar };
+            D.donemler[anahtar] = { id: sec.id, birim: jh.birim || null, nitelik: jh.nitelik || null, ...(dn.tekAday && jh.nitelik === 'Konsolide Olmayan' ? { _tekAday: true } : {}), tablolar: jh.tablolar };
             eklenen++; buTur++;
           }
         } catch (e) {}
