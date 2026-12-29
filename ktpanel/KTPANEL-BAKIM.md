@@ -16484,3 +16484,7 @@ DERS: bir köprüye yük ekleyen her değişiklikte o köprünün dış hız sı
 4. TAŞMALAR: MKK çubuk satırları (ad 170 px, ızgara 150 px) · Fon Portföy Dağılımı özet kartları (5 sabit sütun → auto-fit).
 Ayrıca: pencere fon listeleri yalnız en çok giren 40 fonu taşıyordu → en çok giren 20 + en çok çıkan 20.
 DOKUNULMADI: SPK PYŞ portföy büyüklükleri — "erişilemedi" (ws.spk.gov.tr 15 Kas'tan beri boş dönüyor; kaynak arızası). Katılım Fonları ve Fon Portföy Dağılımı içerikleri: gerçek NaN/boş yok; KKT akışı pay adedinden yeniden hesaplanıp doğrulanmıştı (§610).
+
+## §618 (29 Ara 2026) — SPK PYŞ portföy büyüklükleri onarıldı (yanlış teşhis düzeltildi)
+§558'in teşhisi ("ws.spk.gov.tr her dönem için boş dizi dönüyor — kaynak arızası") bugün geçerli DEĞİL. Ölçüm: Vercel sunucusundan istek "fetch failed" ile düşüyor; aynı adres kullanıcı tarayıcısından 200, CORS açık, 2026/11 dolu. `spkAl(yil, ay)`: önce /api/tcmb?spk=1, olmazsa tarayıcıdan doğrudan; tarayıcı yanıtı 6 saat localStorage'da (ktp_spk_YYYY_A). EIA (§603) ile aynı desen. Sunucu ucu olduğu gibi duruyor (erişim açılırsa kendiliğinden o yol kullanılır).
+SINIR: tarayıcı yolu kullanıcının ağına bağlı; bekçi (Actions, yurt dışı IP) bu kartı dolu göremeyebilir.

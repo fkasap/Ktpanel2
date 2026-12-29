@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229s';
+const KTP_SURUM = '20261229t';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -5586,16 +5586,25 @@ function incPaylasInit(){
 /* §248b SPK Seryet AUM — uç kullanıcı DevTools ölçümüyle bulundu; api/spk proxy.
    Doluluk < 25 şirketse bir önceki aya düşer (bildirimler ay ortasına dek damlar). */
 const SPK_KATILIM=/KATILIM|ALBARAKA|KUVEYT|GOLDEN GLOBAL|EMLAK/;
+/* §618 (29 Ara 2026) SPK İKİ YOLLU. Kart haftalardır "erişilemedi" diyordu ve notu "kaynak tarafı arızası" yazıyordu — YANLIŞ TEŞHİS.
+   Ölçüm: Vercel sunucusundan ws.spk.gov.tr'ye istek "fetch failed" ile düşüyor (sunucu IP'si engelli/erişemiyor), ama AYNI adres kullanıcının
+   tarayıcısından 200 dönüyor, CORS açık, Kasım 2026 verisi dolu. EIA'daki (§603) ile aynı desen → önce sunucu yolu, olmazsa tarayıcıdan doğrudan.
+   Tarayıcı yanıtı 6 saat yerelde saklanır (kaynak aylık). Yanıt biçimi sunucu ucununkiyle aynıdır: {yil, ay, dolu, toplam, veri}. */
+async function spkAl(yil, ay){
+  const an='ktp_spk_'+yil+'_'+ay; try{ const c=JSON.parse(localStorage.getItem(an)||'null'); if(c&&c.t&&Date.now()-c.t<6*3600e3&&c.d&&(c.d.dolu||0)>=25) return c.d; }catch(e){}
+  try{ const r=await fetch('/api/tcmb?spk=1&yil='+yil+'&ay='+ay,{signal:AbortSignal.timeout(12000)}); if(r.ok){ const d=await r.json(); if((d.dolu||0)>=25){ d.yol='sunucu'; return d; } } }catch(e){}
+  try{ const r=await fetch('https://ws.spk.gov.tr/SeryetPortfoyDegerleri/api/GetPortfoyDegerleri?yil='+yil+'&ay='+ay,{signal:AbortSignal.timeout(20000)}); if(!r.ok) return null; const v=await r.json(); if(!Array.isArray(v)) return null;
+    const d={yil, ay, dolu:v.filter(x=>(x.yonetilenToplamPortfoyBuyuklugu||0)>0).length, toplam:v.length, veri:v, yol:'tarayıcı'};
+    if(d.dolu>=25){ try{ localStorage.setItem(an,JSON.stringify({t:Date.now(),d})); }catch(e){} } return d; }catch(e){ return null; }
+}
 async function spkCek(){
   const el=$('spkB'); if(!el) return;
   const simdi=new Date(); let yil=simdi.getFullYear(), ay=simdi.getMonth(); // önceki ay
   if(ay===0){ay=12;yil--;}
   for(let dene=0; dene<3; dene++){
     try{
-      const r=await fetch('/api/tcmb?spk=1&yil='+yil+'&ay='+ay);   /* §248c: ayrı uç yerine bindirme — fonksiyon limiti korundu */
-      if(!r.ok) throw new Error('HTTP_'+r.status);
-      const d=await r.json();
-      if((d.dolu||0)>=25){
+      const d=await spkAl(yil, ay);   /* §618: sunucu → olmazsa tarayıcı */
+      if(d&&(d.dolu||0)>=25){
         /* §249o: bir önceki dolu ay da çekilir → aylık AUM DEĞİŞİMİ (Δ) kolonu.
            SPK akış yayımlamaz; Δ = büyüklük değişimi (piyasa etkisi dahil) —
            etiket dürüst: 'AUM Δ', para girişi DEĞİL. */
@@ -5603,8 +5612,7 @@ async function spkCek(){
         try{
           let oy=ay-1, oyil=yil; if(oy===0){oy=12;oyil--;}
           for(let d2=0; d2<2; d2++){
-            const r2=await fetch('/api/tcmb?spk=1&yil='+oyil+'&ay='+oy);
-            if(r2.ok){ const j2=await r2.json(); if((j2.dolu||0)>=25){ onceki=j2; break; } }
+            const j2=await spkAl(oyil, oy); if(j2&&(j2.dolu||0)>=25){ onceki=j2; break; }
             oy--; if(oy===0){oy=12;oyil--;}
           }
         }catch(e2){}
@@ -5613,7 +5621,7 @@ async function spkCek(){
     }catch(e){}
     ay--; if(ay===0){ay=12;yil--;}
   }
-  el.innerHTML='<div class="sub">SPK verisi alınamadı (üç ay denendi) — §558: 15 Kas ölçümü: ws.spk.gov.tr servisi HER dönem için boş dizi dönüyor, spk.gov.tr\'nin kendi sayfası da 0,00 gösteriyor → kaynak tarafı arızası, panel hatası değil</div>';
+  el.innerHTML='<div class="sub">SPK verisi alınamadı (üç ay, iki yoldan denendi: panel sunucusu ve bu tarayıcı). ws.spk.gov.tr şu an yanıt vermiyor ya da ağın bu adrese izin vermiyor.</div>';
   if($('spkDamga'))$('spkDamga').textContent='ERİŞİLEMEDİ';
 }
 function spkBas(d, onceki){
