@@ -13,7 +13,7 @@ Katman: `fm` · Veri dizini: `ktpanel`
 
 ### Faktör evreni (§361) — ✓ parti 6 · kapsam 222/236 · ⚠ 20 kayıt eski yöntemle (sıraya öne alındı)
 - bu turda: 0 tam · 5 eksik kalemli · 0 alınamadı
-- not: §455c arşivden 5 şirket (ağ yok) · temel kapsamın XKTUM ağırlığı %94.3 · ALBRK:2 ana kalem boş · BINHO:1 ana kalem boş · KTLEV:2 ana kalem boş · SAMAT:1 ana kalem boş · SOKE:eski kayıt düşürüldü · SURGY:1 ana kalem boş
+- not: §455c arşivden 5 şirket (ağ yok) · temel kapsamın XKTUM ağırlığı %94.3 · ALBRK:2 ana kalem boş · BINHO:1 ana kalem boş · KTLEV:2 ana kalem boş · SAMAT:1 ana kalem boş · SURGY:1 ana kalem boş
 - ⚠ ÖLÇÜM TURU: parti 6 şirketle sınırlı; KAP hız sınırı ve şablon uyumu görülünce büyütülecek. Panel HENÜZ bağlı değil (multiple.json korunuyor).
 
 ### Fonzi gerçekleşen (§457) — ✓ 236 hisse · endeks XKTUM -17.1 · XK100 -20.5 · XK030 -20 · XU100 -14 · fon-portfoy.json/tasfiye.gerceklesen
@@ -29,7 +29,7 @@ Katman: `fm` · Veri dizini: `ktpanel`
 ### Toparlanma monitörü (§530) — ✓ aşama 2 (oynaklık sakinleşiyor) · son 2026-12-28 · evren 236 · %>50g 20.8 · 6a dip 21.3% · RV20 24.6% · Zweig 0.437 · momentum riski normal · sepet 12
 
 ### Multiple kendi verimizden (§496) — ✓ 113 hisse KAP · 28 eski (evren dışı)
-- kurumsal işlem düzeltmesi: MERCN 2026-11-02 ×3.000 (Yahoo) | ONCSM 2026-12-10 ×13.000 (Yahoo) · 35 sn
+- kurumsal işlem düzeltmesi: MERCN 2026-11-02 ×3.000 (Yahoo) | ONCSM 2026-12-10 ×13.000 (Yahoo) · 36 sn
 
 
 ---
