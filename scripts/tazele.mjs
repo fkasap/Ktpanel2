@@ -4879,7 +4879,7 @@ async function rezervHafta() {
   /* EVDS aralıklı yanıt veriyor (dört ardışık istekten biri düşerse seri eksik gelir) → üç deneme, teşhis rapora yazılır */
   let rz = null, teshis = '';
   for (let d = 0; d < 3; d++) {
-    try { const r = await fetch('https://ktpanel.vercel.app/api/evds2?mod=rezerv&z=' + Date.now(), { signal: AbortSignal.timeout(75000) }); const j = await r.json();
+    try { const r = await fetch('https://ktpanel.vercel.app/api/evds2?mod=rezerv&z=' + Date.now(), { headers: process.env.CRON_SECRET ? { Authorization: 'Bearer ' + process.env.CRON_SECRET } : {}, signal: AbortSignal.timeout(75000) })   /* giriş kapısı: sır YALNIZ panelin kendi adresine gider */; const j = await r.json();
       const n = j && j.net; teshis = 'HTTP ' + r.status + ' ok=' + (j && j.ok) + (j && j.err ? ' err=' + String(j.err).slice(0, 60) : '') + ' net=' + ((n && n.seriUzun && n.seriUzun.length) || 0) + ' swap=' + ((n && n.swapIc && n.swapIc.length) || 0);
       if (n && Array.isArray(n.seriUzun) && n.seriUzun.length && Array.isArray(n.swapIc) && n.swapIc.length) { rz = j; break; } } catch (e) { teshis = 'istek hatası: ' + String(e && e.message || e).slice(0, 80); }
     await new Promise(r => setTimeout(r, 20000));
