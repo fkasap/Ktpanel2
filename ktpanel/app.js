@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229j';
+const KTP_SURUM = '20261229k';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -15465,6 +15465,7 @@ function grafikInit4(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()
    SÖKME: init listesinden 'Görsel katman 5' satırı; usEgriGrafik için fredModu çiziminde tek satır (fonksiyon yoksa çizilmez). */
 (function(){ try{ const st=document.createElement('style'); st.textContent=
   'svg.mini2{width:58px;height:15px;vertical-align:-3px;margin-left:7px}'+
+  '.arC{display:inline-block;position:relative;width:42px;height:4px;border-radius:2px;background:var(--line2);vertical-align:1px;margin-left:7px}.arC i{position:absolute;top:-3px;width:2px;height:10px;border-radius:1px;background:var(--text);transform:translateX(-1px)}.arU{font-family:var(--sans);font-size:9px;color:var(--muted);margin-left:5px;white-space:nowrap}'+
   '.fkC{display:inline-block;position:relative;width:120px;height:9px;margin-right:9px;vertical-align:0;background:var(--line);border-radius:2px}.fkC i{position:absolute;top:0;height:9px;border-radius:2px}.fkC b{position:absolute;left:50%;top:-2px;width:1px;height:13px;background:var(--muted)}'+
   '.bt{position:relative}.btE{position:absolute;top:-3px;width:2px;height:calc(100% + 6px);background:var(--text);border-radius:1px}';
   document.head.appendChild(st); }catch(e){} })();
@@ -15472,10 +15473,14 @@ function grafikInit4(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()
 /* ── a · SATIR MİNİ ÇİZGİ ── */
 async function satirMini(){
   if(typeof mkSeriKod!=='function') return; const gorulen=new Set(); let adet=0;
-  const tara=()=>{ const is=[]; document.querySelectorAll('[title*="EVDS"]').forEach(e=>{ if(e.dataset.mini2||adet+is.length>=16) return; const m=(e.getAttribute('title')||'').match(/EVDS3?\s*·\s*(TP\.[A-Z0-9.]+[A-Z0-9])/); if(!m) return; if(!e.closest('.kv')||e.querySelector('svg')) return; if(gorulen.has(m[1])) return; gorulen.add(m[1]); e.dataset.mini2='1'; is.push([e,m[1]]); }); return is; };
+  const tara=()=>{ const is=[]; document.querySelectorAll('[title*="EVDS"]').forEach(e=>{ if(e.dataset.mini2||adet+is.length>=30) return; const m=(e.getAttribute('title')||'').match(/EVDS3?\s*·\s*(TP\.[A-Z0-9.]+[A-Z0-9])/); if(!m) return; if(!e.closest('.kv')||e.querySelector('svg')) return; if(gorulen.has(m[1])) return; gorulen.add(m[1]); e.dataset.mini2='1'; is.push([e,m[1]]); }); return is; };
   const ciz=async(e,kod)=>{ try{ const s=await mkSeriKod(kod,820); let v=((s&&s.items)||[]).map(x=>x.v).filter(x=>isFinite(x)); if(v.length<8) return; if(v.length>90){ const ad=Math.ceil(v.length/60), y=[]; for(let i=v.length-1;i>=0;i-=ad) y.unshift(v[i]); v=y; }
       const mn=Math.min.apply(null,v), mx=Math.max.apply(null,v), ar=(mx-mn)||1, W=58, pts=v.map((y,i)=>(2+i*(W-6)/(v.length-1)).toFixed(1)+','+(13-(y-mn)/ar*11).toFixed(1)).join(' '), son=v[v.length-1], ilk=v[0];
-      e.insertAdjacentHTML('beforeend','<svg class="mini2" viewBox="0 0 '+W+' 15"><title>'+kod+' · son ~2 yıl · en düşük '+trN(mn,1)+' · en yüksek '+trN(mx,1)+' · dönem başı '+trN(ilk,1)+' → '+trN(son,1)+'</title><polyline fill="none" style="stroke:var(--g1)" stroke-width="1.4" stroke-linejoin="round" points="'+pts+'"/><circle cx="'+(W-4)+'" cy="'+(13-(son-mn)/ar*11).toFixed(1)+'" r="2" style="fill:var(--g1)"/></svg>'); adet++; }catch(err){} };
+      e.insertAdjacentHTML('beforeend','<svg class="mini2" viewBox="0 0 '+W+' 15"><title>'+kod+' · son ~2 yıl · en düşük '+trN(mn,1)+' · en yüksek '+trN(mx,1)+' · dönem başı '+trN(ilk,1)+' → '+trN(son,1)+'</title><polyline fill="none" style="stroke:var(--g1)" stroke-width="1.4" stroke-linejoin="round" points="'+pts+'"/><circle cx="'+(W-4)+'" cy="'+(13-(son-mn)/ar*11).toFixed(1)+'" r="2" style="fill:var(--g1)"/></svg>'+
+        /* §614 ARALIK ÇUBUĞU: "kendi iki yıllık geçmişine göre nerede" — çubuk = en düşük↔en yüksek, çizgi = bugün. Uçlara %10'dan yakınsa yazıyla da söylenir
+           (yön iyi/kötü DEĞİLDİR; o yüzden renk yok). Yüzde satıra data-yuzde olarak da yazılır (ileride sinyal modu bunu okuyacak). */
+        (function(){ const yz=(son-mn)/ar*100, uc=yz>=90?'2 yılın zirvesine yakın':(yz<=10?'2 yılın dibine yakın':''); try{ const kv=e.closest('.kv'); if(kv) kv.dataset.yuzde=yz.toFixed(0); }catch(x){}
+          return '<span class="arC" title="2 yıllık aralığın %'+yz.toFixed(0)+' noktasında · en düşük '+trN(mn,1)+' · en yüksek '+trN(mx,1)+' · şimdi '+trN(son,1)+'"><i style="left:'+yz.toFixed(1)+'%"></i></span>'+(uc?'<span class="arU">'+uc+'</span>':''); })()); adet++; }catch(err){} };
   const tur=async()=>{ const is=tara(); for(let i=0;i<is.length;i+=2) await Promise.all(is.slice(i,i+2).map(([e,k])=>ciz(e,k))); };
   await tur(); [15000,40000].forEach(ms=>setTimeout(()=>tur().catch(()=>{}),ms));
   document.addEventListener('click',()=>setTimeout(()=>tur().catch(()=>{}),3500),true);
@@ -15778,7 +15783,23 @@ async function takvimTablo(){
   tb.innerHTML=Object.entries(by).slice(0,12).map(([t,l])=>{ const d=new Date(t+'T12:00:00'), kalan=Math.round((+d-+bug)/864e5); return '<tr><td style="white-space:nowrap"><b>'+d.getDate()+' '+AYK[d.getMonth()]+'</b> <span class="thin" style="font-size:9.5px">'+GUN[d.getDay()]+(kalan<=0?' · bugün':kalan<8?' · '+kalan+'g':'')+'</span></td><td>'+l.join(' · ')+'</td></tr>'; }).join('')+
     '<tr><td colspan="2" class="sub" style="font-size:9px">Otomatik · önümüzdeki 45 gün · TCMB haftalık rezerv bülteni her Perşembe 14:30 (ayrıca yazılmaz)</td></tr>';
 }
-function grafikInit7(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(rezervIsabet); d(bugunKur); d(pdfKur); d(takvimTablo); }
+/* §614 ÜÇ KATMAN KURALI — rakam → tek cümle → ayrıntı. Uzun açıklama notları (.note, 260 karakterden uzun) iki satıra katlanır; tıklayınca açılır.
+   Ölçüm (29 Ara): panelde 390 not, ~80.000 kelime; çoğu her açılışta tam boy duruyordu. Hiçbir metin silinmez, yalnız katlanır.
+   Dokunulmayanlar: içinde düğme/girdi olan notlar, kendi kaydırması olan görüş notları, Karar Ekranı aynaları, yazdırma ve sunum görünümü.
+   Üstteki "≡ Notlar" düğmesi hepsini birden açar/katlar; tercih tarayıcıda saklanır (ktp_not_kat). SÖKME: grafikInit7'deki notKatKur satırı. */
+function notKatKur(){
+  if(document.getElementById('notKatStil')) return; const st=document.createElement('style'); st.id='notKatStil';
+  st.textContent='.note.nKat{position:relative;max-height:3.5em;overflow:hidden;cursor:pointer}.note.nKat::after{content:"devamı ▾";position:absolute;right:0;bottom:0;padding:0 2px 0 28px;font-size:9.5px;font-weight:600;color:var(--mm2);background:linear-gradient(90deg,transparent,var(--card) 34%)}'+
+    '.note.nKat:hover::after{text-decoration:underline}.note.nAcik{cursor:pointer}body.notAcik .note.nKat{max-height:none;cursor:auto}body.notAcik .note.nKat::after{display:none}body.sunum .note.nKat,body.yazdir .note.nKat{max-height:none}body.sunum .note.nKat::after,body.yazdir .note.nKat::after{display:none}@media print{.note.nKat{max-height:none}.note.nKat::after{display:none}}#notDug.akt{background:var(--mm2);color:#fff;border-color:var(--mm2)}';
+  document.head.appendChild(st);
+  let acik=false; try{ acik=localStorage.getItem('ktp_not_kat')==='acik'; }catch(e){} document.body.classList.toggle('notAcik',acik);
+  const tara=()=>{ document.querySelectorAll('.note:not([data-nk])').forEach(n=>{ n.dataset.nk='1'; if(n.closest('#t0')||n.querySelector('button,input,select,textarea,details,table,svg')) return; const stl=n.getAttribute('style')||''; if(/overflow/.test(stl)) return; if((n.textContent||'').trim().length<260) return; n.classList.add('nKat'); n.title='Tıkla: tamamını aç / kat'; }); };
+  document.addEventListener('click',e=>{ const n=e.target.closest&&e.target.closest('.note'); if(n&&n.dataset.nk&&(n.classList.contains('nKat')||n.classList.contains('nAcik'))&&!e.target.closest('a,button')&&!String(window.getSelection&&window.getSelection()||'')){ const k=n.classList.contains('nKat'); n.classList.toggle('nKat',!k); n.classList.toggle('nAcik',k); } },false);
+  tara(); setInterval(tara,4000); document.addEventListener('click',()=>setTimeout(tara,900),true);
+  const t=document.getElementById('pdfDug')||document.getElementById('sunumDug')||document.getElementById('temaBtn'); if(t&&!document.getElementById('notDug')){ const b=document.createElement('button'); b.id='notDug'; b.className='dtrig'; b.style.marginTop='4px'; b.textContent='≡ Notlar'; b.title='Uzun açıklama notlarını aç / kat. Katlıyken her not iki satır görünür, tıklayınca açılır.'; b.classList.toggle('akt',acik);
+    t.insertAdjacentElement('afterend',b); b.addEventListener('click',()=>{ acik=!acik; document.body.classList.toggle('notAcik',acik); b.classList.toggle('akt',acik); try{ localStorage.setItem('ktp_not_kat',acik?'acik':'kat'); }catch(e){} }); }
+}
+function grafikInit7(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(rezervIsabet); d(bugunKur); d(pdfKur); d(takvimTablo); d(notKatKur); }
 
 /* ═══ §605 KARAR EKRANI (ilk sekme; üstteki "BUGÜN" şeridinden ayrı) ═══════════════════════════════════════════════════════════════════════════════════
    Sabah bakılacaklar tek sayfada. YENİ HESAP YOK: sayfa, diğer sekmelerdeki kartların AYNASIDIR (kopyası 20 sn'de bir tazelenir);

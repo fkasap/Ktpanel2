@@ -16456,3 +16456,9 @@ DÜZELTME: §612'de "panelde sunucu tarafı depo yok" yazdım — YANLIŞTI. api
 - Kayıtlara `g` damgası: oluşturma, hüküm verme, yeniden açma.
 - Kart altındaki durum satırı (`kdYedekNot`): "Buluta eşitleniyor" / "bu tarayıcıda yazma anahtarı girilmemiş" (okur ama yazamaz) / "bulut deposu kapalı".
 - Sınır: eşitleme için tarayıcıda yazma anahtarı (ktpanel_wkey) girilmiş olmalı — panelin diğer kayıtlarıyla aynı kural.
+
+## §614 (29 Ara 2026) — Sadeleştirme 1. adım: aralık çubuğu + katlanan notlar
+ÖLÇÜM (dayanak): 439 kart · ~80.000 kelime (44.000'i Earnings AI) · 390 not · 21 sekme + 17 alt sekme · 44 farklı yazı boyutu · 118 grafik (51'i Sektörel; ABD+Avrupa+Asya toplam 1). Teşhis: grafik eksiği değil HİYERARŞİ eksiği.
+- ARALIK ÇUBUĞU (`satirMini` içinde, `.arC`): EVDS satırlarında mini çizginin yanında en düşük↔en yüksek çubuğu, üstünde bugünün işareti; uçlara %10'dan yakınsa "2 yılın zirvesine/dibine yakın" yazısı. Renk yok (yüksek = kötü değildir). Satıra `data-yuzde` yazılır. Satır sınırı 16 → 30. Not: "en düşük/en yüksek" bilgisi önceden yalnız ipucundaydı, ekranda yazı olarak durmuyordu.
+- KATLANAN NOTLAR (`notKatKur`): 260 karakterden uzun `.note` iki satıra katlanır, tıklayınca açılır; "≡ Notlar" düğmesi hepsini açar/katlar (tercih: localStorage ktp_not_kat). Hiçbir metin silinmez. Dokunulmayan: düğme/girdi/tablo/grafik içeren notlar, kendi kaydırması olanlar, Karar Ekranı, sunum ve yazdırma görünümü.
+- ERTELENDİ — SİNYAL MODU: "normal aralıktakini gizle" demek için her satırın normalinin ÖLÇÜLMESİ gerekir. Panelde 497 satırın yalnız ~30'unda geçmiş var (aralık çubuğu olanlar); gerisinde tekdüze bir "eşik aşıldı" işareti yok. Ölçemediğimiz satırı "normal" diye gizlemek yanlış güven verir. Önkoşul: aralık ölçümünü FRED/ECB satırlarına yaymak (köprüler bugün yalnız son değeri döndürüyor).
