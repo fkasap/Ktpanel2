@@ -6741,16 +6741,19 @@ async function kapDonemler(kod, yil) {
          İlk sonuç körlemesine alınınca arşive BAŞKA ŞİRKETİN tabloları yazıldı. Aday, finansal tablo listesindeki stockCode ile doğrulanır. */
       if (Array.isArray(mj) && mj.length > 1) {
         const buY = new Date().getFullYear(); let bulundu = false;
-        for (const aday of mj.slice(0, 14)) {
-          if (!aday || !aday.mkkMemberOid) continue;
-          for (const yy of [buY, buY - 1]) {
+        /* §622b: nazik doğrulama — unvan ipucu önce, aday başına tek istek, en çok 6 aday (bkz. api/kap.js) */
+        const IPUCU = { GARAN: 'GARANTİ BANKASI', SOKE: 'SÖKE DEĞİRMENCİLİK', ALKA: 'ALKİM KAĞIT', KGYO: 'KORAY GAYRİMENKUL', SMART: 'SMARTİKS' }; const ip = IPUCU[kod];
+        const adaylar = mj.slice(0, 40).filter(a => a && a.mkkMemberOid);
+        if (ip) adaylar.sort((a, b) => (String(b.title || '').toLocaleUpperCase('tr').includes(ip) ? 1 : 0) - (String(a.title || '').toLocaleUpperCase('tr').includes(ip) ? 1 : 0));
+        for (const aday of adaylar.slice(0, 6)) {
+          for (const yy of [(new Date().getMonth() < 5) ? buY - 1 : buY]) {   /* Oca–May: cari yılın raporu henüz yok */
             try { const r = await fetch('https://www.kap.org.tr/tr/api/financialTable/listCompanyExcelMembers/' + aday.mkkMemberOid + '/' + yy + '/T', { headers: Object.assign({}, BAS, { referer: 'https://www.kap.org.tr/tr/sirket-finansal-bilgileri/' + aday.mkkMemberOid }), signal: AbortSignal.timeout(15000) });
               if (!r.ok) continue; const arr = await r.json();
               if (Array.isArray(arr) && arr.some(x => x && String(x.stockCode || '').toUpperCase().split(/[,;\s]+/).includes(kod))) { uye = aday; bulundu = true; break; }
               if (Array.isArray(arr) && arr.length) break; } catch (e) {}
-            await uyku2(250);
+            await uyku2(700);
           }
-          if (bulundu) break; await uyku2(250);
+          if (bulundu) break; await uyku2(700);
         }
         if (!bulundu) uye = null;      /* doğrulanamayan aday KULLANILMAZ — yanlış veri, hiç veriden kötüdür */
       }

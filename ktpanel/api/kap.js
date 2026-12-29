@@ -1057,9 +1057,16 @@ export default async function handler(req, res){
       let _kodUyusmadi = false;
       if (Array.isArray(mj) && mj.length > 1) {
         let bulundu = false;
-        for (const aday of mj.slice(0, 14)) {
+        /* §622b NAZİK DOĞRULAMA: ilk sürüm her aday için iki yılı 200 ms arayla soruyordu — GARAN'da 28 istek → KAP, Vercel adresini
+           dakikalarca reddetti ("fetch failed"; §338b dersinin tekrarı). Artık: bilinen çakışmalarda unvan ipucu ÖNCE denenir,
+           aday başına TEK istek (cari yıl), en çok 6 aday, istekler arası 700 ms. */
+        const _IPUCU = { GARAN: 'GARANTİ BANKASI', SOKE: 'SÖKE DEĞİRMENCİLİK', ALKA: 'ALKİM KAĞIT', KGYO: 'KORAY GAYRİMENKUL', SMART: 'SMARTİKS' };
+        const _ip = _IPUCU[kodD];
+        const _adaylar = mj.slice(0, 40).filter(a => a && a.mkkMemberOid);
+        if (_ip) _adaylar.sort((a, b) => (String(b.title || '').toLocaleUpperCase('tr').includes(_ip) ? 1 : 0) - (String(a.title || '').toLocaleUpperCase('tr').includes(_ip) ? 1 : 0));
+        for (const aday of _adaylar.slice(0, 6)) {
           if (!aday || !aday.mkkMemberOid) continue;
-          for (const y of [buYil, buYil - 1]) {
+          for (const y of [(new Date().getMonth() < 5) ? buYil - 1 : buYil]) {   /* Oca–May: cari yılın raporu henüz yok */
             try {
               const r = await fetch('https://www.kap.org.tr/tr/api/financialTable/listCompanyExcelMembers/' + aday.mkkMemberOid + '/' + y + '/T',
                 { headers: Object.assign({}, BAS, { 'referer': 'https://www.kap.org.tr/tr/sirket-finansal-bilgileri/' + aday.mkkMemberOid }), signal: AbortSignal.timeout(12000) });
@@ -1068,10 +1075,10 @@ export default async function handler(req, res){
               if (Array.isArray(arr) && arr.some(x => x && String(x.stockCode || '').toUpperCase().split(/[,;\s]+/).includes(kodD))) { uye = aday; bulundu = true; break; }
               if (Array.isArray(arr) && arr.length) break;      /* bu adayın tablosu var ama kodu başka → sıradaki aday */
             } catch (e) {}
-            await new Promise(r => setTimeout(r, 200));
+            await new Promise(r => setTimeout(r, 700));
           }
           if (bulundu) break;
-          await new Promise(r => setTimeout(r, 200));
+          await new Promise(r => setTimeout(r, 700));
         }
         _kodUyusmadi = !bulundu;
       }
