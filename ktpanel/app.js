@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229k';
+const KTP_SURUM = '20261229m';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -15479,7 +15479,8 @@ async function satirMini(){
       e.insertAdjacentHTML('beforeend','<svg class="mini2" viewBox="0 0 '+W+' 15"><title>'+kod+' · son ~2 yıl · en düşük '+trN(mn,1)+' · en yüksek '+trN(mx,1)+' · dönem başı '+trN(ilk,1)+' → '+trN(son,1)+'</title><polyline fill="none" style="stroke:var(--g1)" stroke-width="1.4" stroke-linejoin="round" points="'+pts+'"/><circle cx="'+(W-4)+'" cy="'+(13-(son-mn)/ar*11).toFixed(1)+'" r="2" style="fill:var(--g1)"/></svg>'+
         /* §614 ARALIK ÇUBUĞU: "kendi iki yıllık geçmişine göre nerede" — çubuk = en düşük↔en yüksek, çizgi = bugün. Uçlara %10'dan yakınsa yazıyla da söylenir
            (yön iyi/kötü DEĞİLDİR; o yüzden renk yok). Yüzde satıra data-yuzde olarak da yazılır (ileride sinyal modu bunu okuyacak). */
-        (function(){ const yz=(son-mn)/ar*100, uc=yz>=90?'2 yılın zirvesine yakın':(yz<=10?'2 yılın dibine yakın':''); try{ const kv=e.closest('.kv'); if(kv) kv.dataset.yuzde=yz.toFixed(0); }catch(x){}
+        (function(){ if(/^TP\.HPBITABLO6\./.test(kod)) return '';   /* nominal TL stok serisi (kredi hacmi) enflasyonla HER ZAMAN zirvededir — çubuk yanıltır, çizilmez */
+          const yz=(son-mn)/ar*100, uc=yz>=90?'2 yılın zirvesine yakın':(yz<=10?'2 yılın dibine yakın':''); try{ const kv=e.closest('.kv'); if(kv) kv.dataset.yuzde=yz.toFixed(0); }catch(x){}
           return '<span class="arC" title="2 yıllık aralığın %'+yz.toFixed(0)+' noktasında · en düşük '+trN(mn,1)+' · en yüksek '+trN(mx,1)+' · şimdi '+trN(son,1)+'"><i style="left:'+yz.toFixed(1)+'%"></i></span>'+(uc?'<span class="arU">'+uc+'</span>':''); })()); adet++; }catch(err){} };
   const tur=async()=>{ const is=tara(); for(let i=0;i<is.length;i+=2) await Promise.all(is.slice(i,i+2).map(([e,k])=>ciz(e,k))); };
   await tur(); [15000,40000].forEach(ms=>setTimeout(()=>tur().catch(()=>{}),ms));
