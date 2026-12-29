@@ -1,6 +1,6 @@
 # Tazeleme — 2026-12-29
 
-Katman: `rezerv` · Veri dizini: `ktpanel`
+Katman: `patika` · Veri dizini: `ktpanel`
 
 
 ### Karar modeli nakit akışı + net borç (§550) — ✓ 51 model · 0 değişti
@@ -11,8 +11,8 @@ Katman: `rezerv` · Veri dizini: `ktpanel`
 - ASELS 2026Q3: FCF YTD -38.5 · dönüşüm %-94.8 · net borç 55.2 mlr ₺
 - BERA 2026Q3: FCF YTD 0.9 · dönüşüm %45.3 · net borç -1.4 mlr ₺
 
-- Rezerv haftası (§630): 1 tahmin satırı yazıldı · son 25 Ara swap hariç ≈ 7.98
+- Patika verisi (§631): yazıldı — otomatik · TÜFE 2026-11 · anket 2026-12 · politika 36 · y/y 30.08 · çekirdek B 1.04 · 12a 24.11 · reel sektör 31.5
 
 
 ---
-**Sonuç:** rezerv haftası (1 satır)
+**Sonuç:** patika verisi (otomatik · TÜFE 2026-11 · anket 2026-12 · politika 36)
