@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229m';
+const KTP_SURUM = '20261229n';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -765,7 +765,7 @@ async function abdSekme(){
                         : birim==='%' ? '%'+trN(v.deger,2)
                         : trN(v.deger,birim==='puan1'?1:2);
             const farkStr = f!=null ? ' <span class="'+cls+'" style="font-size:10px">('+sgn+trN(birim==='bp'?f*100:(birim==='bin'||birim==='mnK'?f/1000:f),birim==='bp'||birim==='bin'?0:2)+')</span>' : '';
-            return '<div class="kv"><span class="k">'+ad+'</span><span'+(vurgu?' style="font-weight:600"':'')+'>'+deger+farkStr+' <span style="color:var(--muted);font-size:9px">'+v.tarih+'</span></span></div>';
+            return '<div class="kv" data-fred="'+id+'"><span class="k">'+ad+'</span><span'+(vurgu?' style="font-weight:600"':'')+'>'+deger+farkStr+' <span style="color:var(--muted);font-size:9px">'+v.tarih+'</span></span></div>';   /* §615: data-fred → aralık çubuğu */
           };
           let rh='';
           rh+=rSatir('DFII10','Reel getiri (10Y TIPS) — sermayenin gerçek fiyatı','%',true,true);
@@ -9358,7 +9358,8 @@ async function boot(){
     ['Görsel katman 5', ()=>setTimeout(grafikInit5,8200)],   /* §598 */
     ['Görsel katman 6', ()=>setTimeout(grafikInit6,6800)],   /* §600 */
     ['Karar defteri', ()=>setTimeout(()=>{ kdKur(); try{ kdYedekNot(); if(kdOku().length&&typeof cloudSaveDebounced==='function') cloudSaveDebounced(); }catch(e){} },7400)],   /* §604 · §612 · §613: yerelde kayıt varsa ilk açılışta buluta gönder */
-    ['İsabet karnesi + Bugün', ()=>setTimeout(grafikInit7,7800)],   /* §605 */   /* §578 */
+    ['İsabet karnesi + Bugün', ()=>setTimeout(grafikInit7,7800)],   /* §605 */
+    ['Dünya matrisi', ()=>setTimeout(grafikInit8,9000)],   /* §615 */   /* §578 */
     ['Taktik duruş modeli (kurallı)', ()=>setTimeout(taktikModel,4500)],
     /* §353 YARIŞ DURUMU (20 Ağu, canlı): boot PARALEL koşuyor (§310) ve
        takvimSatirlari (§245) elle satırları YENİDEN YAZIYOR. makroTakvimRender
@@ -15465,6 +15466,7 @@ function grafikInit4(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()
    SÖKME: init listesinden 'Görsel katman 5' satırı; usEgriGrafik için fredModu çiziminde tek satır (fonksiyon yoksa çizilmez). */
 (function(){ try{ const st=document.createElement('style'); st.textContent=
   'svg.mini2{width:58px;height:15px;vertical-align:-3px;margin-left:7px}'+
+  '.dmT{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px}.dmT th{font:600 9.5px var(--sans);letter-spacing:.5px;text-transform:uppercase;color:var(--muted);text-align:right;padding:4px 8px;border-bottom:1px solid var(--line2)}.dmT td{padding:7px 8px;border-bottom:1px dashed var(--line);text-align:right;vertical-align:top;font-family:var(--mono)}.dmT td b{font-weight:600;display:block}.dmT td.ad{text-align:left;font-family:var(--sans);font-weight:600;color:var(--text)}.dmT small{display:block;font:400 9px var(--sans);color:var(--muted);margin-top:2px}.dmT td.bos{color:var(--muted)}.dmT .arC{display:block;margin:6px 0 2px auto;width:64px}'+
   '.arC{display:inline-block;position:relative;width:42px;height:4px;border-radius:2px;background:var(--line2);vertical-align:1px;margin-left:7px}.arC i{position:absolute;top:-3px;width:2px;height:10px;border-radius:1px;background:var(--text);transform:translateX(-1px)}.arU{font-family:var(--sans);font-size:9px;color:var(--muted);margin-left:5px;white-space:nowrap}'+
   '.fkC{display:inline-block;position:relative;width:120px;height:9px;margin-right:9px;vertical-align:0;background:var(--line);border-radius:2px}.fkC i{position:absolute;top:0;height:9px;border-radius:2px}.fkC b{position:absolute;left:50%;top:-2px;width:1px;height:13px;background:var(--muted)}'+
   '.bt{position:relative}.btE{position:absolute;top:-3px;width:2px;height:calc(100% + 6px);background:var(--text);border-radius:1px}';
@@ -15555,7 +15557,7 @@ const ARA_EK=[['Köprü tahmini isabet karnesi|rezerv swap hariç bülten','reze
   ['Fonlama koridoru grafiği|aofm tlref politika','fonGrafik'],['Enflasyon grafiği|tüfe çekirdek üfe','enfGrafikKart'],['Toparlanma aşamaları grafiği|genişlik','tpGrafik'],['Sektör ısı haritası|hisse treemap','isiKart'],
   ['Küresel ısı tablosu|endeks emtia kur getiri','kureselIsiKart'],['Varlık dağılımı grafiği|hedef gerçek alokasyon','alokGrafik'],['Getiri katkısı şelale|portföy','selaleKart'],['Emtia getiri sıralaması|grafik','emtiaGrafikKart'],
   ['Stres termometresi|risk gösterge','stresKart'],['Kapasite kullanım oranı|kko imalat','kkoBody'],['Getiri eğrisi grafiği|dibs sukuk vade','egriGrafik'],['Canlı sicil grafiği|paper track model endeks','trkChartBox'],
-  ['Takvim tablosu|ppk fomc ecb boj tüfe','kritikTakvimKart'],['Bilanço tetiği|kartı olmayan şirketler','bilTetik']];
+  ['Takvim tablosu|ppk fomc ecb boj tüfe','kritikTakvimKart'],['Dünya karşılaştırma matrisi|abd avrupa japonya faiz enflasyon reel','dunyaMatrisKart'],['Bilanço tetiği|kartı olmayan şirketler','bilTetik']];
 function aramaKur(){
   if(document.getElementById('araKat')) return;
   const kat=document.createElement('div'); kat.id='araKat'; kat.innerHTML='<div id="araKutu"><input id="araGir" type="text" placeholder="Kart, sekme ya da hisse kodu ara…  (örn. npl, sukuk, rezerv, THYAO)" autocomplete="off" spellcheck="false"><div id="araList"></div><div id="araAlt">↑ ↓ gez · Enter git · Esc kapat · kısayol: ⌘K / Ctrl+K ya da /</div></div>'; document.body.appendChild(kat);
@@ -15807,7 +15809,7 @@ function grafikInit7(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()
    rakamın tek kaynağı asıl kart olarak kalır. Her aynanın başlığındaki "karta git" asıl karta götürür (ipuçları ve tıklamalar orada).
    Açılışta bu sekme gelir; sayfadaki onay kutusu kapatılırsa panel eskisi gibi Piyasa ile açılır (tercih: localStorage ktp_acilis).
    SÖKME: dosya sonundaki bugunKur() çağrısı + grafikInit7'deki satır silinir; sekme düğmesi ve #t0 hiç oluşmaz. */
-const BUGUN_AYNA=[['degisimKart','Son ziyaretinden beri ne değişti'],['stresKart','Stres termometresi ve portföye çevirisi'],['isiKart','Sektör ısı haritası'],['kureselIsiKart','Küresel ısı tablosu'],['kritikTakvimKart','Takvim']];
+const BUGUN_AYNA=[['degisimKart','Son ziyaretinden beri ne değişti'],['stresKart','Stres termometresi ve portföye çevirisi'],['dunyaMatrisKart','Dünya karşılaştırma matrisi'],['isiKart','Sektör ısı haritası'],['kureselIsiKart','Küresel ısı tablosu'],['kritikTakvimKart','Takvim']];
 function bugunGit(id){ const e=document.getElementById(id); if(!e) return; const tab=e.closest('.tab'); if(tab){ const b=document.querySelector('nav.tabs:not(#pySubnav) button[data-tab="'+tab.id+'"]'); if(b) b.click(); else { const eq=document.querySelector('nav.tabs:not(#pySubnav) button[data-tab="t11"]'); if(eq) eq.click(); const s=document.querySelector('#pySubnav button[data-tab="'+tab.id+'"]'); if(s) setTimeout(()=>s.click(),60); } }
   setTimeout(()=>{ const p=e.closest('.subtab-panel'); if(p){ const b=document.querySelector('button.subtab-btn[data-subtab="'+p.id+'"]'); if(b) b.click(); } setTimeout(()=>{ e.scrollIntoView({block:'start',behavior:'smooth'}); setTimeout(()=>window.scrollBy(0,-96),450); },200); },160); }
 function bugunAyna(){
@@ -15843,3 +15845,53 @@ try{ if(document.readyState==='loading') document.addEventListener('DOMContentLo
 /* §607 gR(n): seri paletinin (--g1..--g6) o anki temadaki onaltılık değeri — SVG fill=/stroke= ÖZNİTELİĞİNE yazılacak renkler için
    (öznitelikte var() çalışmaz). Palet stili henüz basılmadıysa açık tema değerine düşer. */
 function gR(n){ let v=''; try{ v=getComputedStyle(document.documentElement).getPropertyValue('--g'+n).trim(); }catch(e){} return v||['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17'][n-1]; }
+
+/* ═══ §615 DÜNYA KARŞILAŞTIRMA MATRİSİ + FRED ARALIK ÇUBUKLARI ════════════════════════════════════════════════════════════════════
+   Ölçüm (29 Ara): ABD + Avrupa + Asya sekmelerinde 114 satır, 1 grafik; aynı gösterge üç ayrı sayfada üç ayrı yerde. Matris aynı dört
+   soruyu dört bölge için YAN YANA koyar: para ne kadar pahalı (politika faizi), fiyatlar ne hızda (enflasyon), fark ne (basit reel faiz),
+   uzun vade ne diyor (10Y), hisse ne yaptı. Her hücrede değer + 2 yıllık aralık çubuğu (çubuk = en düşük↔en yüksek, çizgi = bugün).
+   KAYNAK: yeni veri çekilmez — panelin köprüleri (TCMB/EVDS · /api/market fred, ecb, boj) + §615 fredGecmis (2 yıllık aylık geçmiş).
+   Değer bulunamayan hücre "—" kalır (Japonya TÜFE'si panelde yok; uydurulmaz). Euro Bölgesi enflasyon DEĞERİ ECB'den, aralığı FRED'in
+   EA19 serisinden (bileşim farkı ±0,1 puan). Reel faiz = politika − yıllık enflasyon (basit fark). SÖKME: grafikInit8 + index.html #dunyaMatrisKart. */
+function arCubukHtml(v, son, ad){
+  if(!v||v.length<6||!isFinite(son)) return ''; const mn=Math.min.apply(null,v.concat([son])), mx=Math.max.apply(null,v.concat([son])), ar=(mx-mn)||1, yz=(son-mn)/ar*100;
+  return '<span class="arC" title="'+esc(ad||'')+' · 2 yıllık aralığın %'+yz.toFixed(0)+' noktasında · en düşük '+trN(mn,2)+' · en yüksek '+trN(mx,2)+' · şimdi '+trN(son,2)+'"><i style="left:'+yz.toFixed(1)+'%"></i></span>';
+}
+async function fredGecmis(ids, yillik){ const out={}; for(let i=0;i<ids.length;i+=14){ try{ const p=ids.slice(i,i+14); const j=await fetch('/api/market?mod=fredGecmis&ids='+p.join(',')+'&yillik='+p.filter(x=>(yillik||[]).includes(x)).join(','),{signal:AbortSignal.timeout(40000)}).then(r=>r.json()); Object.assign(out,(j&&j.seriler)||{}); }catch(e){} } return out; }
+const FRED_YILLIK=['CPIAUCNS','CPILFENS','CPIENGSL','CUSR0000SAH1','CUSR0000SASLE','PCEPILFE','RSAFS'];
+async function dunyaMatris(){
+  const el=document.getElementById('dunyaMatrisBody'); if(!el) return; const al=async u=>{ try{ return await fetch(u,{signal:AbortSignal.timeout(40000)}).then(r=>r.json()); }catch(e){ return null; } };
+  const [F,E,B,M,H]=await Promise.all([al('/api/market?mod=fred'),al('/api/market?mod=ecb'),al('/api/market?mod=boj'),al('/api/market'),
+    fredGecmis(['DFEDTARU','ECBDFR','IRSTCI01JPM156N','CPIAUCNS','CP0000EZ19M086NEST','DGS10','IRLTLT01DEM156N','IRLTLT01JPM156N'],['CPIAUCNS','CP0000EZ19M086NEST'])]);
+  const fs=(F&&F.seriler)||{}, es=(E&&E.seriler)||{}, bs=(B&&B.seriler)||{}, md=(M&&M.data)||{}; const g=(o,k)=>(o&&o[k]&&isFinite(o[k].deger))?o[k]:null, hv=id=>(H[id]&&H[id].v)||null;
+  let trPol=null, trPolH=null; try{ trPol=(window.POL_CANLI&&isFinite(window.POL_CANLI.deger))?window.POL_CANLI.deger:null; const s=await mkSeriKod('TP.PY.P02.1H',820); trPolH=((s&&s.items)||[]).map(x=>x.v).filter(isFinite); if(trPol==null&&trPolH.length) trPol=trPolH[trPolH.length-1]; }catch(e){}
+  const trEnf=(window.ENF_CANLI&&isFinite(window.ENF_CANLI.tufe))?window.ENF_CANLI.tufe:null, tr10=(typeof EGRI_CANLI!=='undefined'&&EGRI_CANLI&&EGRI_CANLI['10Y'])?EGRI_CANLI['10Y'].getiri:null;
+  const usU=g(fs,'DFEDTARU'), usL=g(fs,'DFEDTARL'), usPol=usU?(usL?(usU.deger+usL.deger)/2:usU.deger):null;
+  const C={   /* [değer, alt yazı, geçmiş dizisi] */
+    pol:{tr:[trPol,'1 hafta repo',trPolH], us:[usU?usU.deger:null, usL&&usU?'aralık %'+trN(usL.deger,2)+'–'+trN(usU.deger,2):'', hv('DFEDTARU')], ez:[g(es,'dfr')?es.dfr.deger:null,'mevduat faizi',hv('ECBDFR')], jp:[g(bs,'callRate')?bs.callRate.deger:null,'gecelik çağrı (fiilî)',hv('IRSTCI01JPM156N')]},
+    enf:{tr:[trEnf,(window.ENF_CANLI&&window.ENF_CANLI.ay)||'',null], us:[g(fs,'CPIAUCNS')?fs.CPIAUCNS.deger:null,(g(fs,'CPIAUCNS')||{}).tarih?String(fs.CPIAUCNS.tarih).slice(0,7):'',hv('CPIAUCNS')], ez:[g(es,'hicpManset')?es.hicpManset.deger:null,(g(es,'hicpManset')||{}).tarih||'',hv('CP0000EZ19M086NEST')], jp:[null,'panelde kaynak yok',null]},
+    t10:{tr:[tr10,'eğriden',null], us:[g(fs,'DGS10')?fs.DGS10.deger:null,'',hv('DGS10')], ez:[g(fs,'IRLTLT01DEM156N')?fs.IRLTLT01DEM156N.deger:null,'Almanya · aylık',hv('IRLTLT01DEM156N')], jp:[g(fs,'IRLTLT01JPM156N')?fs.IRLTLT01JPM156N.deger:null,'aylık',hv('IRLTLT01JPM156N')]}
+  };
+  const reel=k=>{ const p=k==='us'?usPol:C.pol[k][0], e=C.enf[k][0]; return (isFinite(p)&&p!=null&&isFinite(e)&&e!=null)?p-e:null; };
+  const B4=[['tr','Türkiye','xu100'],['us','ABD','sp500'],['ez','Euro Bölgesi','eustoxx'],['jp','Japonya','nikkei']];
+  const huc=(a,ad)=>{ const v=a[0]; if(v==null||!isFinite(v)) return '<td class="bos">—'+(a[1]?'<small>'+esc(a[1])+'</small>':'')+'</td>'; return '<td><b>%'+trN(v,2)+'</b>'+(a[2]?arCubukHtml(a[2],v,ad):'')+(a[1]?'<small>'+esc(a[1])+'</small>':'')+'</td>'; };
+  const yon=v=>(v==null||!isFinite(v))?'<td class="bos">—</td>':'<td><b class="'+(v>=0?'up':'down')+'">'+(v>=0?'+':'−')+'%'+trN(Math.abs(v),1)+'</b></td>';
+  const say=Object.values(C).reduce((n,r)=>n+Object.values(r).filter(a=>a[0]!=null&&isFinite(a[0])).length,0); if(say<6){ el.textContent='Karşılaştırma için yeterli veri gelmedi.'; return; }
+  el.innerHTML='<table class="dmT"><thead><tr><th></th>'+B4.map(b=>'<th>'+b[1]+'</th>').join('')+'</tr></thead><tbody>'+
+    '<tr><td class="ad">Politika faizi<small>para ne kadar pahalı</small></td>'+B4.map(b=>huc(C.pol[b[0]],b[1]+' politika faizi')).join('')+'</tr>'+
+    '<tr><td class="ad">Enflasyon (yıllık)<small>fiyatlar ne hızda</small></td>'+B4.map(b=>huc(C.enf[b[0]],b[1]+' enflasyon')).join('')+'</tr>'+
+    '<tr><td class="ad">Reel politika faizi<small>faiz − enflasyon (basit fark)</small></td>'+B4.map(b=>{ const r=reel(b[0]); return r==null?'<td class="bos">—</td>':'<td><b>'+(r>=0?'+':'−')+trN(Math.abs(r),1)+' puan</b></td>'; }).join('')+'</tr>'+
+    '<tr><td class="ad">10 yıllık tahvil<small>uzun vade ne diyor</small></td>'+B4.map(b=>huc(C.t10[b[0]],b[1]+' 10Y')).join('')+'</tr>'+
+    '<tr><td class="ad">Hisse endeksi · 1 ay<small>XU100 · S&amp;P 500 · Euro Stoxx 50 · Nikkei</small></td>'+B4.map(b=>yon(md[b[2]]&&md[b[2]].a1)).join('')+'</tr>'+
+    '<tr><td class="ad">Hisse endeksi · 3 ay</td>'+B4.map(b=>yon(md[b[2]]&&md[b[2]].q3)).join('')+'</tr></tbody></table>'+
+    '<div class="grfAlt" style="margin-top:6px"><b>Okuma:</b> ince çubuk her göstergenin kendi iki yıllık aralığı, üstündeki çizgi bugün — sağ uca yakınsa iki yılın yükseğinde. Türkiye\'nin enflasyon ve 10 yıllık hücrelerinde, Japonya\'nın enflasyon hücresinde geçmiş ya da kaynak yok; çubuk çizilmez, değer uydurulmaz.</div>';
+  const tg=document.getElementById('dunyaMatrisTag'); if(tg) tg.textContent=say+' HÜCRE · CANLI';
+}
+/* ABD sekmesi satırlarına (rSatir → data-fred) mini aralık çubuğu. Seviyesi nominal büyüyen seriler (istihdam, bilanço) dışarıda. */
+async function fredAralik(){
+  const R=[...document.querySelectorAll('.kv[data-fred]:not([data-ar])')].filter(k=>!/^(PAYEMS|WALCL|WRESBAL|RRPONTSYD|GDPNOW|A191RL1Q225SBEA|CLVMNACSCAB1GQEA19|WCESTUS1|WGTSTUS1|WPULEUS3)$/.test(k.dataset.fred)); if(!R.length) return;
+  R.forEach(k=>k.dataset.ar='1'); const ids=[...new Set(R.map(k=>k.dataset.fred))]; const H=await fredGecmis(ids,FRED_YILLIK); const S=(await fetch('/api/market?mod=fred').then(r=>r.json()).catch(()=>({}))).seriler||{};
+  R.forEach(k=>{ const id=k.dataset.fred, h=H[id], s=S[id]; if(!h||!h.v||!s||!isFinite(s.deger)) return; const d=k.lastElementChild; if(!d||d.querySelector('.arC')) return; const mn=Math.min.apply(null,h.v.concat([s.deger])), mx=Math.max.apply(null,h.v.concat([s.deger])); k.dataset.yuzde=(((s.deger-mn)/((mx-mn)||1))*100).toFixed(0);
+    d.insertAdjacentHTML('beforeend',' '+arCubukHtml(h.v,s.deger,id)); });
+}
+function grafikInit8(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(dunyaMatris); d(fredAralik); setTimeout(()=>d(fredAralik),20000); document.addEventListener('click',()=>setTimeout(()=>d(fredAralik),4000),true); }

@@ -16462,3 +16462,10 @@ DÜZELTME: §612'de "panelde sunucu tarafı depo yok" yazdım — YANLIŞTI. api
 - ARALIK ÇUBUĞU (`satirMini` içinde, `.arC`): EVDS satırlarında mini çizginin yanında en düşük↔en yüksek çubuğu, üstünde bugünün işareti; uçlara %10'dan yakınsa "2 yılın zirvesine/dibine yakın" yazısı. Renk yok (yüksek = kötü değildir). Satıra `data-yuzde` yazılır. Satır sınırı 16 → 30. Not: "en düşük/en yüksek" bilgisi önceden yalnız ipucundaydı, ekranda yazı olarak durmuyordu.
 - KATLANAN NOTLAR (`notKatKur`): 260 karakterden uzun `.note` iki satıra katlanır, tıklayınca açılır; "≡ Notlar" düğmesi hepsini açar/katlar (tercih: localStorage ktp_not_kat). Hiçbir metin silinmez. Dokunulmayan: düğme/girdi/tablo/grafik içeren notlar, kendi kaydırması olanlar, Karar Ekranı, sunum ve yazdırma görünümü.
 - ERTELENDİ — SİNYAL MODU: "normal aralıktakini gizle" demek için her satırın normalinin ÖLÇÜLMESİ gerekir. Panelde 497 satırın yalnız ~30'unda geçmiş var (aralık çubuğu olanlar); gerisinde tekdüze bir "eşik aşıldı" işareti yok. Ölçemediğimiz satırı "normal" diye gizlemek yanlış güven verir. Önkoşul: aralık ölçümünü FRED/ECB satırlarına yaymak (köprüler bugün yalnız son değeri döndürüyor).
+
+## §615 (29 Ara 2026) — Dünya karşılaştırma matrisi + köprüye geçmiş + ABD satırlarına aralık çubuğu
+- `api/market.js` `mod=fredGecmis&ids=…&yillik=…` → FRED'den ~2 yıllık AYLIK (ay sonu) seri; `yillik` listesindekiler yıllık % (units=pc1). ≤16 seri/çağrı, 12 saat önbellek.
+- `dunyaMatris()` (Piyasa › #dunyaMatrisKart, Karar Ekranı'nda da aynası): Türkiye · ABD · Euro Bölgesi · Japonya × politika faizi · enflasyon · basit reel faiz · 10Y · hisse 1A/3A. Hücrede değer + 2 yıllık aralık çubuğu. Kaynak yoksa "—" (Japonya TÜFE; Türkiye enflasyon/10Y geçmişi). Euro enflasyon değeri ECB'den, aralığı FRED EA19 serisinden.
+- `fredAralik()`: ABD sekmesindeki rSatir satırları (`data-fred`) aralık çubuğu alır; satıra `data-yuzde` yazılır. Nominal büyüyen seriler (PAYEMS, WALCL, WRESBAL…) hariç.
+- `arCubukHtml(v, son, ad)` ortak yardımcı.
+- SİNYAL MODU İÇİN: ölçülebilir satır sayısı ~30 → ABD satırlarıyla artıyor. Avrupa (ECB köprüsü) ve Asya (BoJ/HKMA/BOK) satırları hâlâ geçmişsiz.
