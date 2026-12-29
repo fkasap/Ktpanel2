@@ -4876,7 +4876,7 @@ async function krediNotu() {
 async function rezervHafta() {
   const rapor = (bas, metin) => raporlar.push('- ' + bas + ': ' + metin);
   const dosya = 'rezerv.json'; let D; try { D = await oku(dosya); } catch (e) { rapor('Rezerv haftası (§630)', 'rezerv.json okunamadı', 'uyari'); return; }
-  let rz = null; try { const r = await fetch('https://ktpanel.vercel.app/api/evds2?mod=rezerv', { signal: AbortSignal.timeout(60000) }); rz = await r.json(); } catch (e) {}
+  let rz = null; try { const r = await fetch('https://ktpanel.vercel.app/api/evds2?mod=rezerv&z=' + Date.now(), { signal: AbortSignal.timeout(60000) }); rz = await r.json(); } catch (e) {}
   const net = rz && rz.net; if (!net || !Array.isArray(net.seriUzun) || !Array.isArray(net.swapIc) || !net.swapIc.length) { rapor('Rezerv haftası (§630)', 'köprü yanıt vermedi ya da swap serisi yok — dosya korundu', 'bilgi'); return; }
   const iso = t => { const p = String(t).split('-'); return p[0].length === 4 ? t : p[2] + '-' + p[1] + '-' + p[0]; };
   const N = net.seriUzun.map(x => [iso(x.t), +x.v]).filter(x => isFinite(x[1])).sort((a, b) => a[0] < b[0] ? -1 : 1);
