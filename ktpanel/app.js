@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230i';
+const KTP_SURUM = '20261230j';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -16139,7 +16139,7 @@ function sinyalGuncel(){
   const T=[...document.querySelectorAll('.kv[data-yuzde]')].filter(k=>!k.closest('#t0')&&!k.closest('#sinyalBody'));
   T.forEach(k=>{ const y=parseFloat(k.dataset.yuzde); k.dataset.sinyal=!isFinite(y)?'normal':(y>=90?'ust':(y<=10?'alt':'normal')); });
   const U=T.filter(k=>k.dataset.sinyal!=='normal'); window.__SINYAL=U;
-  const bant=document.getElementById('sinyalBant'); if(bant) bant.innerHTML='<b>Sinyal modu</b> · ölçülen '+T.length+' göstergeden '+U.length+'\'i iki yıllık aralığının ucunda · '+(T.length-U.length)+' normal satır gizli · <span class="thin">geçmişi ölçülmeyen satırlara dokunulmaz</span> · <a href="#" onclick="document.getElementById(\'sinyalDug\').click();return false">kapat</a>';
+  const bant=document.getElementById('sinyalBant'); if(bant) bant.innerHTML='<b>Sinyal modu</b> · ölçülen '+T.length+' göstergenin '+U.length+' tanesi iki yıllık aralığının ucunda · '+(T.length-U.length)+' normal satır gizli · <span class="thin">geçmişi ölçülmeyen satırlara dokunulmaz</span> · <a href="#" onclick="document.getElementById(\'sinyalDug\').click();return false">kapat</a>';
   const el=document.getElementById('sinyalBody'), tg=document.getElementById('sinyalTag'); if(!el) return;
   if(!T.length){ el.textContent='Henüz ölçülen satır yok — seriler yüklendikçe dolar.'; return; }
   const sekmeAd=k=>{ const t=k.closest('.tab'); if(!t) return ''; const b=document.querySelector('nav.tabs button[data-tab="'+t.id+'"]'); const p=k.closest('.subtab-panel'); const sb=p?document.querySelector('button.subtab-btn[data-subtab="'+p.id+'"]'):null; return ((b&&b.textContent)||'').trim()+(sb?' › '+sb.textContent.trim():''); };
@@ -16239,7 +16239,7 @@ async function cetvelCiz(){
     '<span class="thin" style="font-size:var(--f2)">● dolu = güven yüksek · ○ içi boş = geçmişi oynak · noktaya gel: ayrıntı · tıkla: hisseyi araçlara yaz</span></div>'+
     '<div style="overflow-x:auto"><svg viewBox="0 0 '+W+' '+Hh+'" style="width:100%;min-width:560px;height:auto;display:block" role="img" aria-label="Hisselerin PD/DD çarpanı kendi geçmiş ortalamasına göre">'+g+'</svg></div>'+
     '<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:6px">'+liste(guvenli.slice(0,8),'En ucuz 8 · PD/DD · kendi ortalaması · sapma')+liste(guvenli.slice(-8).reverse(),'En pahalı 8 (güveni orta/yüksek olanlar)')+'</div>'+
-    '<div class="grfAlt" style="margin-top:8px"><b>Okuma:</b> sıfır çizgisi her hissenin kendi ortalaması; sola kaydıkça kendi geçmişine göre ucuz, sağa kaydıkça pahalı. '+L.length+' hissenin '+say.u+'\'i ucuz tarafta, '+say.a+'\'i adil bantta, '+say.p+'\'i pahalı tarafta; medyan '+(med>=0?'+':'−')+trN(Math.abs(med),2)+'σ. <b>Sınırı:</b> geçmiş 2023\'te başlıyor ve o yılın çarpanları yüksekti, bu yüzden piyasanın geneli ucuz tarafa yığılır — mutlak "ucuz" hükmü için değil, hisseleri <b>birbirine göre</b> sıralamak için kullan. Ucuz olmak tek başına alım gerekçesi değildir; kazanç yönüyle birlikte bak (Faktör Model, Finansal Emniyet).</div>';
+    '<div class="grfAlt" style="margin-top:8px"><b>Okuma:</b> sıfır çizgisi her hissenin kendi ortalaması; sola kaydıkça kendi geçmişine göre ucuz, sağa kaydıkça pahalı. '+L.length+' hissenin '+say.u+' tanesi ucuz tarafta, '+say.a+' tanesi adil bantta, '+say.p+' tanesi pahalı tarafta; medyan '+(med>=0?'+':'−')+trN(Math.abs(med),2)+'σ. <b>Sınırı:</b> geçmiş 2023\'te başlıyor ve o yılın çarpanları yüksekti, bu yüzden piyasanın geneli ucuz tarafa yığılır — mutlak "ucuz" hükmü için değil, hisseleri <b>birbirine göre</b> sıralamak için kullan. Ucuz olmak tek başına alım gerekçesi değildir; kazanç yönüyle birlikte bak (Faktör Model, Finansal Emniyet).</div>';
   const tg=document.getElementById('cetvelTag'); if(tg) tg.textContent='MEDYAN '+(med>=0?'+':'−')+trN(Math.abs(med),1)+' sapma · '+ad(med).toLocaleUpperCase('tr')+' · '+String(D.guncelleme||'');
   if(el.dataset.bagli) return; el.dataset.bagli='1';
   el.addEventListener('click',e=>{ if(e.target.closest('#cetHep')){ window.__cetCek=false; cetvelCiz(); return; } if(e.target.closest('#cetCek')){ window.__cetCek=true; cetvelCiz(); return; }
