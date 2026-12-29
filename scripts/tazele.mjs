@@ -4876,8 +4876,15 @@ async function krediNotu() {
 async function rezervHafta() {
   const rapor = (bas, metin) => raporlar.push('- ' + bas + ': ' + metin);
   const dosya = 'rezerv.json'; let D; try { D = await oku(dosya); } catch (e) { rapor('Rezerv haftası (§630)', 'rezerv.json okunamadı', 'uyari'); return; }
-  let rz = null; try { const r = await fetch('https://ktpanel.vercel.app/api/evds2?mod=rezerv&z=' + Date.now(), { signal: AbortSignal.timeout(60000) }); rz = await r.json(); } catch (e) {}
-  const net = rz && rz.net; if (!net || !Array.isArray(net.seriUzun) || !Array.isArray(net.swapIc) || !net.swapIc.length) { rapor('Rezerv haftası (§630)', 'köprü yanıt vermedi ya da swap serisi yok — dosya korundu', 'bilgi'); return; }
+  /* EVDS aralıklı yanıt veriyor (dört ardışık istekten biri düşerse seri eksik gelir) → üç deneme, teşhis rapora yazılır */
+  let rz = null, teshis = '';
+  for (let d = 0; d < 3; d++) {
+    try { const r = await fetch('https://ktpanel.vercel.app/api/evds2?mod=rezerv&z=' + Date.now(), { signal: AbortSignal.timeout(75000) }); const j = await r.json();
+      const n = j && j.net; teshis = 'HTTP ' + r.status + ' ok=' + (j && j.ok) + (j && j.err ? ' err=' + String(j.err).slice(0, 60) : '') + ' net=' + ((n && n.seriUzun && n.seriUzun.length) || 0) + ' swap=' + ((n && n.swapIc && n.swapIc.length) || 0);
+      if (n && Array.isArray(n.seriUzun) && n.seriUzun.length && Array.isArray(n.swapIc) && n.swapIc.length) { rz = j; break; } } catch (e) { teshis = 'istek hatası: ' + String(e && e.message || e).slice(0, 80); }
+    await new Promise(r => setTimeout(r, 20000));
+  }
+  const net = rz && rz.net; if (!net) { rapor('Rezerv haftası (§630)', 'köprü eksik yanıt verdi (' + teshis + ') — dosya korundu'); return; }
   const iso = t => { const p = String(t).split('-'); return p[0].length === 4 ? t : p[2] + '-' + p[1] + '-' + p[0]; };
   const N = net.seriUzun.map(x => [iso(x.t), +x.v]).filter(x => isFinite(x[1])).sort((a, b) => a[0] < b[0] ? -1 : 1);
   const W = net.swapIc.map(x => [iso(x.t), +x.v]).filter(x => isFinite(x[1])).sort((a, b) => a[0] < b[0] ? -1 : 1);
