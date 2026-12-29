@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229z';
+const KTP_SURUM = '20261230a';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -14025,7 +14025,7 @@ async function csGetirCalis(){
 async function incTersUyari(){
   try{
     const kutular=[...document.querySelectorAll('[data-inckd]')]; if(!kutular.length) return;
-    const fe=await fetch('/faktor-evren.json',{cache:'force-cache'}).then(r=>r.json()); const S=(fe&&fe.sirketler)||{};
+    const fe=await fetch('/faktor-evren.json',{cache:'no-cache'}).then(r=>r.json()); const S=(fe&&fe.sirketler)||{};
     kutular.forEach(c=>{ if(c.querySelector('.incTers')) return;
       const [kod,don]=String(c.dataset.inckd).split('|'); const r=S[kod]||{};
       const TL=((fe&&fe._sutunTers)||{})[kod]||[];      /* arşiv taraması — kaydı 'eksik' olan şirketleri de kapsar */
@@ -14041,7 +14041,7 @@ async function incTersUyari(){
     const G=await fetch('/guidance.json',{cache:'force-cache'}).then(r=>r.json()); const VAR=new Set(((G&&G.sirketler)||[]).map(x=>String(x.k).toUpperCase()));
     document.querySelectorAll('[data-inckd]').forEach(c=>{ const kod=String(c.dataset.inckd).split('|')[0]; const g=c.querySelector('.incG');
       if(!g||g.dataset.duz||!VAR.has(kod)) return;
-      if(!/(guidance|rehberlik|beklenti)[^.]{0,60}(yay[ıi][nm]lam|a[çc][ıi]klam|a[çc][ıi]klanmad|vermi|verilip verilmedi|belirtilmem|bulunm)/i.test(g.textContent)) return;
+      if(!/(guidance|rehberlik|beklenti)[^.]{0,60}(yay[ıi][nm]lam(ad|[ıi]yor|am[ıi])|a[çc][ıi]kla(mad|nmad|mam[ıi])|vermiyor|vermedi|verilip verilmedi|belirtilmem|bulunmuyor|kayd[ıi] yok)/i.test(g.textContent)) return;
       g.dataset.duz='1';
       g.innerHTML='<b style="color:var(--uyari)">Düzeltme:</b> şirketin '+esc(String((G&&G.yil)||''))+' beklentisi yayımlanmış — <a href="#" onclick="try{document.querySelector(\'#pySubnav button[data-tab=&quot;t8&quot;]\').click()}catch(e){};return false">Guidance sekmesinde</a>. Taslak yazılırken görülmemiş.<br><span style="opacity:.75">'+g.innerHTML+'</span>'; });
   }catch(e){}
