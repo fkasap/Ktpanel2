@@ -1144,6 +1144,9 @@ export default async function handler(req, res){
          bir gün stale-while-revalidate. Bu uç en sık çağrılanı ve hız sınırına
          ilk takılan; önbellek onu büyük ölçüde susturur. */
       if (liste.length) res.setHeader('Cache-Control', 'public, s-maxage=21600, stale-while-revalidate=86400');
+      /* §622b: kod hiçbir adayla doğrulanamadı ve satır kalmadı → YANLIŞ ŞİRKETİN unvanını döndürme, açık hata ver */
+      if (_kodUyusmadi && !liste.length) return res.status(200).json({ surum: _SURUM, ok: false, kod: kodD, kodUyusmadi: true,
+        err: kodD + ' için KAP finansal tablo listesinde eşleşen şirket bulunamadı (banka/sigorta şablonu ya da kod–unvan çakışması olabilir)' });
       return res.status(200).json({ surum: _SURUM, ok: liste.length > 0, kod: kodD,
         oid: uye.mkkMemberOid, unvan: uye.title || null, companyCode: uye.companyCode || null,
         yilSayi, adet: liste.length, donemler: liste, hatalar: hatalar.length ? hatalar : undefined, kodUyusmadi: _kodUyusmadi || undefined, baskaKodAtilan: _baskaKod || undefined });
