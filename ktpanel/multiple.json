@@ -5,7 +5,7 @@
  "hisseler": [
   {
    "k": "AKFYE",
-   "fiyat": 2.55,
+   "fiyat": 2.58,
    "adet": 7181.775,
    "ciro": 6983,
    "ebitda": 3671,
@@ -19,7 +19,7 @@
   },
   {
    "k": "ALCTL",
-   "fiyat": 61.05,
+   "fiyat": 60.5,
    "adet": 38.701,
    "ciro": 5113,
    "ebitda": 322,
@@ -33,7 +33,7 @@
   },
   {
    "k": "ALKA",
-   "fiyat": 4.3,
+   "fiyat": 4.31,
    "adet": 735,
    "ciro": 3496,
    "ebitda": 205,
@@ -47,7 +47,7 @@
   },
   {
    "k": "ALKIM",
-   "fiyat": 9.81,
+   "fiyat": 9.9,
    "adet": 300,
    "ciro": 6166,
    "ebitda": 439,
@@ -61,7 +61,7 @@
   },
   {
    "k": "ALKLC",
-   "fiyat": 24.98,
+   "fiyat": 24.92,
    "adet": 112,
    "ciro": 5410,
    "ebitda": 750,
@@ -75,7 +75,7 @@
   },
   {
    "k": "ALTNY",
-   "fiyat": 12.9,
+   "fiyat": 12.82,
    "adet": 1000,
    "ciro": 4192,
    "ebitda": 1089,
@@ -89,7 +89,7 @@
   },
   {
    "k": "ALVES",
-   "fiyat": 0.3,
+   "fiyat": 0.31,
    "adet": 1600,
    "ciro": 12361,
    "ebitda": 2292,
@@ -103,7 +103,7 @@
   },
   {
    "k": "ANGEN",
-   "fiyat": 9.88,
+   "fiyat": 10.41,
    "adet": 220,
    "ciro": 938,
    "ebitda": 72,
@@ -117,7 +117,7 @@
   },
   {
    "k": "ARASE",
-   "fiyat": 45.36,
+   "fiyat": 45.98,
    "adet": 250,
    "ciro": 43350,
    "ebitda": 9677,
@@ -131,7 +131,7 @@
   },
   {
    "k": "ARDYZ",
-   "fiyat": 50.05,
+   "fiyat": 49.52,
    "adet": 322.274,
    "ciro": 8953,
    "ebitda": 4553,
@@ -145,7 +145,7 @@
   },
   {
    "k": "ASELS",
-   "fiyat": 389,
+   "fiyat": 397.5,
    "adet": 4560,
    "ciro": 257925,
    "ebitda": 69987,
@@ -159,7 +159,7 @@
   },
   {
    "k": "ATAKP",
-   "fiyat": 31.96,
+   "fiyat": 31.82,
    "adet": 138.768,
    "ciro": 4637,
    "ebitda": 493,
@@ -173,7 +173,7 @@
   },
   {
    "k": "AVPGY",
-   "fiyat": 46.98,
+   "fiyat": 47.12,
    "adet": 400,
    "ciro": 7757,
    "ebitda": 3031,
@@ -183,7 +183,7 @@
   },
   {
    "k": "BAHKM",
-   "fiyat": 166,
+   "fiyat": 166.3,
    "adet": 55,
    "ciro": 918,
    "ebitda": 130,
@@ -211,7 +211,7 @@
   },
   {
    "k": "BASGZ",
-   "fiyat": 35.7,
+   "fiyat": 36.74,
    "adet": 700,
    "ciro": 62557,
    "ebitda": 8340,
@@ -225,7 +225,7 @@
   },
   {
    "k": "BERA",
-   "fiyat": 9.29,
+   "fiyat": 9.32,
    "adet": 683.2,
    "ciro": 24480,
    "ebitda": 3106,
@@ -239,7 +239,7 @@
   },
   {
    "k": "BIENY",
-   "fiyat": 13.99,
+   "fiyat": 14.2,
    "adet": 361,
    "ciro": 15014,
    "ebitda": 2348,
@@ -253,7 +253,7 @@
   },
   {
    "k": "BIMAS",
-   "fiyat": 406.25,
+   "fiyat": 409,
    "adet": 1200,
    "ciro": 951610,
    "ebitda": 59404,
@@ -267,7 +267,7 @@
   },
   {
    "k": "BMSTL",
-   "fiyat": 30.22,
+   "fiyat": 30.5,
    "adet": 300,
    "ciro": 3080,
    "ebitda": 221,
@@ -281,7 +281,7 @@
   },
   {
    "k": "BORSK",
-   "fiyat": 4.87,
+   "fiyat": 4.88,
    "adet": 960,
    "ciro": 5256,
    "ebitda": 618,
@@ -291,7 +291,7 @@
   },
   {
    "k": "BOSSA",
-   "fiyat": 4.59,
+   "fiyat": 4.62,
    "adet": 1300,
    "ciro": 7338,
    "ebitda": 487,
@@ -319,7 +319,7 @@
   },
   {
    "k": "BRLSM",
-   "fiyat": 8.38,
+   "fiyat": 8.27,
    "adet": 224,
    "ciro": 7581,
    "ebitda": 543,
@@ -343,7 +343,7 @@
   },
   {
    "k": "CANTE",
-   "fiyat": 0.77,
+   "fiyat": 0.78,
    "adet": 10000,
    "ciro": 6573,
    "ebitda": 1217,
@@ -357,7 +357,7 @@
   },
   {
    "k": "CELHA",
-   "fiyat": 32.38,
+   "fiyat": 31.1,
    "adet": 385.5,
    "ciro": 2485,
    "ebitda": 219,
@@ -371,7 +371,7 @@
   },
   {
    "k": "CEMTS",
-   "fiyat": 4.38,
+   "fiyat": 4.48,
    "adet": 500,
    "ciro": 7430,
    "ebitda": 798,
@@ -385,7 +385,7 @@
   },
   {
    "k": "CEMZY",
-   "fiyat": 7.04,
+   "fiyat": 6.9,
    "adet": 402,
    "ciro": 2992,
    "ebitda": 647,
@@ -395,7 +395,7 @@
   },
   {
    "k": "CIMSA",
-   "fiyat": 37.1,
+   "fiyat": 37.5,
    "adet": 945.591,
    "ciro": 55910,
    "ebitda": 10168,
@@ -409,7 +409,7 @@
   },
   {
    "k": "CMBTN",
-   "fiyat": 888.5,
+   "fiyat": 888,
    "adet": 1.77,
    "ciro": 5240,
    "ebitda": -17,
@@ -423,7 +423,7 @@
   },
   {
    "k": "CVKMD",
-   "fiyat": 10.93,
+   "fiyat": 10.88,
    "adet": 3780,
    "ciro": 6537,
    "ebitda": 2752,
@@ -437,7 +437,7 @@
   },
   {
    "k": "CWENE",
-   "fiyat": 14.99,
+   "fiyat": 15,
    "adet": 1078.29,
    "ciro": 21134,
    "ebitda": 4515,
@@ -479,7 +479,7 @@
   },
   {
    "k": "DCTTR",
-   "fiyat": 3.38,
+   "fiyat": 3.36,
    "adet": 390,
    "ciro": 1371,
    "ebitda": 23,
@@ -493,7 +493,7 @@
   },
   {
    "k": "DYOBY",
-   "fiyat": 7.31,
+   "fiyat": 7.38,
    "adet": 300,
    "ciro": 11154,
    "ebitda": 1708,
@@ -507,7 +507,7 @@
   },
   {
    "k": "EBEBK",
-   "fiyat": 65.55,
+   "fiyat": 65.4,
    "adet": 160,
    "ciro": 39159,
    "ebitda": 5279,
@@ -521,7 +521,7 @@
   },
   {
    "k": "EDATA",
-   "fiyat": 3.82,
+   "fiyat": 3.71,
    "adet": 402.17,
    "ciro": 2955,
    "ebitda": 11,
@@ -535,7 +535,7 @@
   },
   {
    "k": "EFOR",
-   "fiyat": 16.3,
+   "fiyat": 16.5,
    "adet": 2178,
    "ciro": 17400,
    "ebitda": 2338,
@@ -549,7 +549,7 @@
   },
   {
    "k": "EGEPO",
-   "fiyat": 4.31,
+   "fiyat": 4.36,
    "adet": 500,
    "ciro": 1543,
    "ebitda": 293,
@@ -559,7 +559,7 @@
   },
   {
    "k": "EGGUB",
-   "fiyat": 72.4,
+   "fiyat": 72.25,
    "adet": 100,
    "ciro": 4476,
    "ebitda": 2370,
@@ -573,7 +573,7 @@
   },
   {
    "k": "EGPRO",
-   "fiyat": 32.04,
+   "fiyat": 31.84,
    "adet": 545,
    "ciro": 16113,
    "ebitda": 4247,
@@ -587,7 +587,7 @@
   },
   {
    "k": "EKGYO",
-   "fiyat": 15.88,
+   "fiyat": 15.74,
    "adet": 3800,
    "ciro": 112483,
    "ebitda": 24271,
@@ -601,7 +601,7 @@
   },
   {
    "k": "EKSUN",
-   "fiyat": 3.5,
+   "fiyat": 3.57,
    "adet": 600,
    "ciro": 13473,
    "ebitda": 548,
@@ -615,7 +615,7 @@
   },
   {
    "k": "ELITE",
-   "fiyat": 18.03,
+   "fiyat": 17.91,
    "adet": 129.6,
    "ciro": 2914,
    "ebitda": 543,
@@ -629,7 +629,7 @@
   },
   {
    "k": "ENJSA",
-   "fiyat": 109.1,
+   "fiyat": 109.8,
    "adet": 1181.069,
    "ciro": 277421,
    "ebitda": 58175,
@@ -643,7 +643,7 @@
   },
   {
    "k": "EREGL",
-   "fiyat": 31.54,
+   "fiyat": 31.68,
    "adet": 7000,
    "ciro": 256853,
    "ebitda": 27831,
@@ -657,7 +657,7 @@
   },
   {
    "k": "EUPWR",
-   "fiyat": 28.54,
+   "fiyat": 28.34,
    "adet": 660,
    "ciro": 17645,
    "ebitda": 3384,
@@ -671,7 +671,7 @@
   },
   {
    "k": "FONET",
-   "fiyat": 3.69,
+   "fiyat": 3.71,
    "adet": 936,
    "ciro": 1234,
    "ebitda": 578,
@@ -685,7 +685,7 @@
   },
   {
    "k": "FORTE",
-   "fiyat": 84.65,
+   "fiyat": 86.45,
    "adet": 67,
    "ciro": 6406,
    "ebitda": 1992,
@@ -699,7 +699,7 @@
   },
   {
    "k": "GENIL",
-   "fiyat": 4.34,
+   "fiyat": 4.3,
    "adet": 4500,
    "ciro": 25762,
    "ebitda": 4005,
@@ -713,7 +713,7 @@
   },
   {
    "k": "GENTS",
-   "fiyat": 2.39,
+   "fiyat": 2.41,
    "adet": 750,
    "ciro": 5607,
    "ebitda": 763,
@@ -737,7 +737,7 @@
   },
   {
    "k": "GESAN",
-   "fiyat": 26.46,
+   "fiyat": 26.34,
    "adet": 460,
    "ciro": 26332,
    "ebitda": 4833,
@@ -751,7 +751,7 @@
   },
   {
    "k": "GLRMK",
-   "fiyat": 124.9,
+   "fiyat": 124.1,
    "adet": 322.6,
    "ciro": 60235,
    "ebitda": 6781,
@@ -765,7 +765,7 @@
   },
   {
    "k": "GOKNR",
-   "fiyat": 12.05,
+   "fiyat": 11.89,
    "adet": 350,
    "ciro": 17762,
    "ebitda": 2188,
@@ -779,7 +779,7 @@
   },
   {
    "k": "GOLTS",
-   "fiyat": 196.4,
+   "fiyat": 197.3,
    "adet": 18,
    "ciro": 9342,
    "ebitda": 720,
@@ -793,7 +793,7 @@
   },
   {
    "k": "GOODY",
-   "fiyat": 1.55,
+   "fiyat": 1.56,
    "adet": 1520,
    "ciro": 32390,
    "ebitda": 1117,
@@ -807,7 +807,7 @@
   },
   {
    "k": "GRSEL",
-   "fiyat": 226.9,
+   "fiyat": 240.1,
    "adet": 102,
    "ciro": 14637,
    "ebitda": 4726,
@@ -821,7 +821,7 @@
   },
   {
    "k": "GRTHO",
-   "fiyat": 63.35,
+   "fiyat": 61.8,
    "adet": 125,
    "ciro": 6120,
    "ebitda": 577,
@@ -835,7 +835,7 @@
   },
   {
    "k": "GUBRF",
-   "fiyat": 267,
+   "fiyat": 274.5,
    "adet": 334,
    "ciro": 75543,
    "ebitda": 14673,
@@ -849,7 +849,7 @@
   },
   {
    "k": "HATSN",
-   "fiyat": 22.46,
+   "fiyat": 22.36,
    "adet": 221.5,
    "ciro": 4079,
    "ebitda": -542,
@@ -863,7 +863,7 @@
   },
   {
    "k": "HOROZ",
-   "fiyat": 27.42,
+   "fiyat": 27.62,
    "adet": 90.488,
    "ciro": 16753,
    "ebitda": 1907,
@@ -877,7 +877,7 @@
   },
   {
    "k": "HRKET",
-   "fiyat": 6.76,
+   "fiyat": 6.82,
    "adet": 1612.8,
    "ciro": 8437,
    "ebitda": 2055,
@@ -891,7 +891,7 @@
   },
   {
    "k": "IMASM",
-   "fiyat": 1.54,
+   "fiyat": 1.59,
    "adet": 925,
    "ciro": 3267,
    "ebitda": 217,
@@ -905,7 +905,7 @@
   },
   {
    "k": "INTEM",
-   "fiyat": 141.4,
+   "fiyat": 139,
    "adet": 19.44,
    "ciro": 2476,
    "ebitda": 558,
@@ -919,7 +919,7 @@
   },
   {
    "k": "ISDMR",
-   "fiyat": 51.8,
+   "fiyat": 52.15,
    "adet": 2900,
    "ciro": 138473,
    "ebitda": 15839,
@@ -933,7 +933,7 @@
   },
   {
    "k": "IZFAS",
-   "fiyat": 7.11,
+   "fiyat": 7.22,
    "adet": 177.188,
    "ciro": 611,
    "ebitda": 90,
@@ -947,7 +947,7 @@
   },
   {
    "k": "JANTS",
-   "fiyat": 9.72,
+   "fiyat": 9.71,
    "adet": 700,
    "ciro": 8209,
    "ebitda": 649,
@@ -961,7 +961,7 @@
   },
   {
    "k": "KARSN",
-   "fiyat": 5.97,
+   "fiyat": 6.01,
    "adet": 900,
    "ciro": 23547,
    "ebitda": 3430,
@@ -1003,7 +1003,7 @@
   },
   {
    "k": "KCAER",
-   "fiyat": 10.3,
+   "fiyat": 10.6,
    "adet": 1915,
    "ciro": 27449,
    "ebitda": 3946,
@@ -1017,7 +1017,7 @@
   },
   {
    "k": "KCHOL",
-   "fiyat": 182.6,
+   "fiyat": 184.8,
    "adet": 2536,
    "ciro": 2057239,
    "ebitda": 243910,
@@ -1027,7 +1027,7 @@
   },
   {
    "k": "KIMMR",
-   "fiyat": 10.44,
+   "fiyat": 10.54,
    "adet": 240,
    "ciro": 15853,
    "ebitda": 1261,
@@ -1037,7 +1037,7 @@
   },
   {
    "k": "KLSYN",
-   "fiyat": 15.86,
+   "fiyat": 16.01,
    "adet": 431,
    "ciro": 2074,
    "ebitda": 385,
@@ -1047,7 +1047,7 @@
   },
   {
    "k": "KNFRT",
-   "fiyat": 9.3,
+   "fiyat": 9.21,
    "adet": 264,
    "ciro": 9644,
    "ebitda": 249,
@@ -1075,7 +1075,7 @@
   },
   {
    "k": "KONKA",
-   "fiyat": 6.31,
+   "fiyat": 6.34,
    "adet": 390,
    "ciro": 3703,
    "ebitda": 272,
@@ -1089,7 +1089,7 @@
   },
   {
    "k": "KONYA",
-   "fiyat": 2605,
+   "fiyat": 2612.5,
    "adet": 4,
    "ciro": 6970,
    "ebitda": 887,
@@ -1099,7 +1099,7 @@
   },
   {
    "k": "KOPOL",
-   "fiyat": 2.45,
+   "fiyat": 2.46,
    "adet": 1296,
    "ciro": 5212,
    "ebitda": 627,
@@ -1109,7 +1109,7 @@
   },
   {
    "k": "KOTON",
-   "fiyat": 7.55,
+   "fiyat": 7.57,
    "adet": 829.65,
    "ciro": 39458,
    "ebitda": 7035,
@@ -1123,7 +1123,7 @@
   },
   {
    "k": "KRDMD",
-   "fiyat": 32.46,
+   "fiyat": 32.68,
    "adet": 1140,
    "ciro": 80985,
    "ebitda": 10140,
@@ -1137,7 +1137,7 @@
   },
   {
    "k": "KRONT",
-   "fiyat": 22.74,
+   "fiyat": 22.38,
    "adet": 171.222,
    "ciro": 717,
    "ebitda": 289,
@@ -1151,7 +1151,7 @@
   },
   {
    "k": "KRVGD",
-   "fiyat": 1.25,
+   "fiyat": 1.26,
    "adet": 2160,
    "ciro": 16493,
    "ebitda": 1510,
@@ -1165,7 +1165,7 @@
   },
   {
    "k": "KUTPO",
-   "fiyat": 49.5,
+   "fiyat": 49.52,
    "adet": 39.917,
    "ciro": 4799,
    "ebitda": 644,
@@ -1179,7 +1179,7 @@
   },
   {
    "k": "KZBGY",
-   "fiyat": 1.08,
+   "fiyat": 1.07,
    "adet": 4000,
    "ciro": 4486,
    "ebitda": 2657,
@@ -1207,7 +1207,7 @@
   },
   {
    "k": "LMKDC",
-   "fiyat": 18.44,
+   "fiyat": 18.58,
    "adet": 516.18,
    "ciro": 9758,
    "ebitda": 3303,
@@ -1221,7 +1221,7 @@
   },
   {
    "k": "MAGEN",
-   "fiyat": 1.69,
+   "fiyat": 1.64,
    "adet": 2950,
    "ciro": 1737,
    "ebitda": 693,
@@ -1235,7 +1235,7 @@
   },
   {
    "k": "MAKIM",
-   "fiyat": 10.64,
+   "fiyat": 10.56,
    "adet": 112,
    "ciro": 1747,
    "ebitda": 286,
@@ -1249,7 +1249,7 @@
   },
   {
    "k": "MARBL",
-   "fiyat": 7.11,
+   "fiyat": 7.12,
    "adet": 228.6,
    "ciro": 3724,
    "ebitda": 565,
@@ -1263,7 +1263,7 @@
   },
   {
    "k": "MAVI",
-   "fiyat": 25.48,
+   "fiyat": 25.6,
    "adet": 794.512,
    "ciro": 56884,
    "ebitda": 9724,
@@ -1277,7 +1277,7 @@
   },
   {
    "k": "MEDTR",
-   "fiyat": 17.03,
+   "fiyat": 17.21,
    "adet": 119,
    "ciro": 3213,
    "ebitda": 397,
@@ -1291,7 +1291,7 @@
   },
   {
    "k": "MERCN",
-   "fiyat": 2.81,
+   "fiyat": 2.82,
    "adet": 571.113,
    "ciro": 3718,
    "ebitda": 560,
@@ -1305,7 +1305,7 @@
   },
   {
    "k": "MGROS",
-   "fiyat": 412.75,
+   "fiyat": 413.5,
    "adet": 181,
    "ciro": 460797,
    "ebitda": 30528,
@@ -1315,7 +1315,7 @@
   },
   {
    "k": "MNDTR",
-   "fiyat": 2.59,
+   "fiyat": 2.73,
    "adet": 1049.041,
    "ciro": 18964,
    "ebitda": -82,
@@ -1329,7 +1329,7 @@
   },
   {
    "k": "MOBTL",
-   "fiyat": 8.55,
+   "fiyat": 8.74,
    "adet": 1025,
    "ciro": 16647,
    "ebitda": 987,
@@ -1343,7 +1343,7 @@
   },
   {
    "k": "MPARK",
-   "fiyat": 457.75,
+   "fiyat": 459.75,
    "adet": 191.012,
    "ciro": 71827,
    "ebitda": 21701,
@@ -1357,7 +1357,7 @@
   },
   {
    "k": "NETAS",
-   "fiyat": 52,
+   "fiyat": 51.4,
    "adet": 64,
    "ciro": 13337,
    "ebitda": 364,
@@ -1367,7 +1367,7 @@
   },
   {
    "k": "NTGAZ",
-   "fiyat": 8.34,
+   "fiyat": 8.33,
    "adet": 690,
    "ciro": 10266,
    "ebitda": 2328,
@@ -1381,7 +1381,7 @@
   },
   {
    "k": "ONCSM",
-   "fiyat": 8.14,
+   "fiyat": 8.47,
    "adet": 310.05,
    "ciro": 1012,
    "ebitda": 389,
@@ -1395,7 +1395,7 @@
   },
   {
    "k": "ORGE",
-   "fiyat": 18.39,
+   "fiyat": 18.47,
    "adet": 400,
    "ciro": 5365,
    "ebitda": 2715,
@@ -1409,7 +1409,7 @@
   },
   {
    "k": "OZYSR",
-   "fiyat": 16.33,
+   "fiyat": 16.51,
    "adet": 103,
    "ciro": 7915,
    "ebitda": 442,
@@ -1419,7 +1419,7 @@
   },
   {
    "k": "PARSN",
-   "fiyat": 40.34,
+   "fiyat": 40.6,
    "adet": 86.789,
    "ciro": 6156,
    "ebitda": 114,
@@ -1433,7 +1433,7 @@
   },
   {
    "k": "PASEU",
-   "fiyat": 21.38,
+   "fiyat": 20.9,
    "adet": 672,
    "ciro": 2858,
    "ebitda": 95,
@@ -1447,7 +1447,7 @@
   },
   {
    "k": "PGSUS",
-   "fiyat": 162.4,
+   "fiyat": 168.2,
    "adet": 500,
    "ciro": 163300,
    "ebitda": 35967,
@@ -1457,7 +1457,7 @@
   },
   {
    "k": "PKART",
-   "fiyat": 4.84,
+   "fiyat": 4.79,
    "adet": 21.989,
    "ciro": 2775,
    "ebitda": 253,
@@ -1467,7 +1467,7 @@
   },
   {
    "k": "PLTUR",
-   "fiyat": 14.23,
+   "fiyat": 13.7,
    "adet": 244.75,
    "ciro": 11377,
    "ebitda": 2975,
@@ -1481,7 +1481,7 @@
   },
   {
    "k": "POLHO",
-   "fiyat": 20.4,
+   "fiyat": 20.1,
    "adet": 758.5,
    "ciro": 6835,
    "ebitda": 907,
@@ -1495,7 +1495,7 @@
   },
   {
    "k": "QUAGR",
-   "fiyat": 1.28,
+   "fiyat": 1.29,
    "adet": 2640,
    "ciro": 10727,
    "ebitda": 1529,
@@ -1509,7 +1509,7 @@
   },
   {
    "k": "RGYAS",
-   "fiyat": 153.2,
+   "fiyat": 155.5,
    "adet": 331,
    "ciro": 14986,
    "ebitda": 9915,
@@ -1519,7 +1519,7 @@
   },
   {
    "k": "SAFKR",
-   "fiyat": 11.58,
+   "fiyat": 11.51,
    "adet": 200,
    "ciro": 3395,
    "ebitda": 468,
@@ -1533,7 +1533,7 @@
   },
   {
    "k": "SAHOL",
-   "fiyat": 75.2,
+   "fiyat": 76.1,
    "adet": 2100,
    "ciro": 267951,
    "ebitda": 109400,
@@ -1543,7 +1543,7 @@
   },
   {
    "k": "SARKY",
-   "fiyat": 13.07,
+   "fiyat": 13.1,
    "adet": 1500,
    "ciro": 118186,
    "ebitda": 2872,
@@ -1557,7 +1557,7 @@
   },
   {
    "k": "SAYAS",
-   "fiyat": 35.64,
+   "fiyat": 35.56,
    "adet": 77,
    "ciro": 2515,
    "ebitda": 494,
@@ -1581,7 +1581,7 @@
   },
   {
    "k": "SELEC",
-   "fiyat": 112,
+   "fiyat": 111.6,
    "adet": 621,
    "ciro": 228319,
    "ebitda": 11496,
@@ -1595,7 +1595,7 @@
   },
   {
    "k": "SISE",
-   "fiyat": 31.62,
+   "fiyat": 31.7,
    "adet": 3063,
    "ciro": 245055,
    "ebitda": 21230,
@@ -1605,7 +1605,7 @@
   },
   {
    "k": "SNGYO",
-   "fiyat": 2.18,
+   "fiyat": 2.22,
    "adet": 4000,
    "ciro": 12623,
    "ebitda": 4469,
@@ -1619,7 +1619,7 @@
   },
   {
    "k": "SNICA",
-   "fiyat": 1.93,
+   "fiyat": 1.9,
    "adet": 600,
    "ciro": 3367,
    "ebitda": 663,
@@ -1633,7 +1633,7 @@
   },
   {
    "k": "SOKE",
-   "fiyat": 6.58,
+   "fiyat": 6.55,
    "adet": 1600,
    "ciro": 7435,
    "ebitda": 808,
@@ -1647,7 +1647,7 @@
   },
   {
    "k": "SUNTK",
-   "fiyat": 11.36,
+   "fiyat": 11.47,
    "adet": 474.6,
    "ciro": 11728,
    "ebitda": 1143,
@@ -1661,7 +1661,7 @@
   },
   {
    "k": "SUWEN",
-   "fiyat": 3.63,
+   "fiyat": 3.6,
    "adet": 560,
    "ciro": 7116,
    "ebitda": 1312,
@@ -1675,7 +1675,7 @@
   },
   {
    "k": "TARKM",
-   "fiyat": 276.5,
+   "fiyat": 278.75,
    "adet": 21,
    "ciro": 2264,
    "ebitda": 481,
@@ -1685,7 +1685,7 @@
   },
   {
    "k": "TCELL",
-   "fiyat": 82.35,
+   "fiyat": 83.25,
    "adet": 2200,
    "ciro": 257538,
    "ebitda": 116370,
@@ -1709,7 +1709,7 @@
   },
   {
    "k": "THYAO",
-   "fiyat": 334.5,
+   "fiyat": 336,
    "adet": 1380,
    "ciro": 1036721,
    "ebitda": 169311,
@@ -1719,7 +1719,7 @@
   },
   {
    "k": "TKNSA",
-   "fiyat": 10.86,
+   "fiyat": 10.88,
    "adet": 201,
    "ciro": 102680,
    "ebitda": 4093,
@@ -1733,7 +1733,7 @@
   },
   {
    "k": "TOASO",
-   "fiyat": 295.75,
+   "fiyat": 297.25,
    "adet": 500,
    "ciro": 414924,
    "ebitda": 12573,
@@ -1753,7 +1753,7 @@
   },
   {
    "k": "TUPRS",
-   "fiyat": 355.5,
+   "fiyat": 362,
    "adet": 1926.796,
    "ciro": 1430150,
    "ebitda": 181658,
@@ -1767,7 +1767,7 @@
   },
   {
    "k": "TUREX",
-   "fiyat": 4,
+   "fiyat": 4.01,
    "adet": 1080,
    "ciro": 9864,
    "ebitda": 2652,
@@ -1781,7 +1781,7 @@
   },
   {
    "k": "ULKER",
-   "fiyat": 60,
+   "fiyat": 61.3,
    "adet": 369,
    "ciro": 121763,
    "ebitda": 18217,
@@ -1791,7 +1791,7 @@
   },
   {
    "k": "ULUSE",
-   "fiyat": 100.8,
+   "fiyat": 101.5,
    "adet": 80,
    "ciro": 14118,
    "ebitda": 660,
@@ -1805,7 +1805,7 @@
   },
   {
    "k": "USAK",
-   "fiyat": 0.32,
+   "fiyat": 0.29,
    "adet": 2450,
    "ciro": 5461,
    "ebitda": 567,
@@ -1815,7 +1815,7 @@
   },
   {
    "k": "VAKKO",
-   "fiyat": 39.68,
+   "fiyat": 39.48,
    "adet": 160,
    "ciro": 24389,
    "ebitda": 2757,
@@ -1829,7 +1829,7 @@
   },
   {
    "k": "YATAS",
-   "fiyat": 17.84,
+   "fiyat": 18.27,
    "adet": 149.799,
    "ciro": 28981,
    "ebitda": 3114,
@@ -1843,7 +1843,7 @@
   },
   {
    "k": "YEOTK",
-   "fiyat": 25.08,
+   "fiyat": 24.9,
    "adet": 830,
    "ciro": 24978,
    "ebitda": 6208,
@@ -1858,7 +1858,7 @@
   },
   {
    "k": "YUNSA",
-   "fiyat": 6.2,
+   "fiyat": 6.29,
    "adet": 480,
    "ciro": 4387,
    "ebitda": 574,
