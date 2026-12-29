@@ -33,7 +33,7 @@ function saat(){ return new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',mi
 function kayit(msg){
   AJAN.log.unshift('['+saat()+'] '+msg);
   if(AJAN.log.length>12) AJAN.log.pop();
-  const el=$('ajanPano'); if(el) el.innerHTML=AJAN.log.map(x=>'<div class="sub" style="font-size:10px">'+x+'</div>').join('');
+  const el=$('ajanPano'); if(el) el.innerHTML=AJAN.log.map(x=>'<div class="sub" style="font-size:var(--f2)">'+x+'</div>').join('');
 }
 function durum(t){ const el=$('ajanDurum'); if(el) el.textContent=t; }
 
@@ -130,8 +130,8 @@ async function yorumTuru(zorla){
     const sd=sr.ok?await sr.json():null;
     if(sd&&sd.ok&&sd.metin){
       AJAN.sonYorumSaat=saat();
-      el.innerHTML='<div style="font-size:12px;line-height:1.6">'+sd.metin.trim().replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>'+
-        '<div class="sub" style="font-size:9px;margin-top:4px">🤖 Claude Haiku · sunucu anahtarı · '+AJAN.sonYorumSaat+'</div>';
+      el.innerHTML='<div style="font-size:var(--f3);line-height:1.6">'+sd.metin.trim().replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>'+
+        '<div class="sub" style="font-size:var(--f1);margin-top:4px">🤖 Claude Haiku · sunucu anahtarı · '+AJAN.sonYorumSaat+'</div>';
       kayit('AI gündem notu (sunucu anahtarı)');
       try{ let k=JSON.parse(localStorage.getItem('ajan_notlar')||'{}');
         k.__GUNDEM__={ html:sd.metin.trim(), ts:Date.now(), kaynak:'panel' }; notKaydet(k); }catch(e){}
@@ -144,8 +144,8 @@ async function yorumTuru(zorla){
   // 2) Yerel anahtar (tarayıcı)
   const key=localStorage.getItem('ajan_api_key')||'';
   if(!key){
-    el.innerHTML='<div style="font-size:12px;line-height:1.55">'+kuralYorum(b)+'</div>'+
-      '<div class="sub" style="font-size:9px;margin-top:4px">kural-tabanlı özet · '+saat()+' · '+
+    el.innerHTML='<div style="font-size:var(--f3);line-height:1.55">'+kuralYorum(b)+'</div>'+
+      '<div class="sub" style="font-size:var(--f1);margin-top:4px">kural-tabanlı özet · '+saat()+' · '+
       (window.AJAN_SUNUCU_HATA?('sunucu AI hatası: '+String((window.AJAN_SUNUCU_HATA&&window.AJAN_SUNUCU_HATA.m)||window.AJAN_SUNUCU_HATA).slice(0,90)):'AI yorumu için Vercel\u0027e ANTHROPIC_API_KEY ekle ya da aşağıya yerel anahtar gir')+'</div>';
     kayit('Kural-tabanlı yorum üretildi (anahtar yok)');
     return;
@@ -162,16 +162,16 @@ async function yorumTuru(zorla){
     const metin=(d&&d.content&&d.content[0]&&d.content[0].text)?d.content[0].text.trim():null;
     if(metin){
       AJAN.sonYorumSaat=saat();
-      el.innerHTML='<div style="font-size:12px;line-height:1.6">'+metin.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>'+
-        '<div class="sub" style="font-size:9px;margin-top:4px">🤖 Claude Haiku · '+AJAN.sonYorumSaat+' · deploy\u0027suz canlı yorum</div>';
+      el.innerHTML='<div style="font-size:var(--f3);line-height:1.6">'+metin.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>'+
+        '<div class="sub" style="font-size:var(--f1);margin-top:4px">🤖 Claude Haiku · '+AJAN.sonYorumSaat+' · deploy\u0027suz canlı yorum</div>';
       kayit('AI gündem notu üretildi');
     } else {
       const hata=(d&&d.error&&d.error.message)?d.error.message.slice(0,80):'yanıt boş';
-      el.innerHTML='<div class="sub">AI yanıtı alınamadı: '+hata+'</div><div style="font-size:12px;margin-top:6px">'+kuralYorum(b)+'</div>';
+      el.innerHTML='<div class="sub">AI yanıtı alınamadı: '+hata+'</div><div style="font-size:var(--f3);margin-top:6px">'+kuralYorum(b)+'</div>';
       kayit('AI hatası → kural-tabanlı yedek');
     }
   }catch(e){
-    el.innerHTML='<div class="sub">AI erişim hatası — kural-tabanlı yedek:</div><div style="font-size:12px;margin-top:6px">'+kuralYorum(b)+'</div>';
+    el.innerHTML='<div class="sub">AI erişim hatası — kural-tabanlı yedek:</div><div style="font-size:var(--f3);margin-top:6px">'+kuralYorum(b)+'</div>';
     kayit('AI erişim hatası → yedek yorum');
   }
   durum('🤖 canlı · son tur '+saat());
@@ -609,39 +609,39 @@ function nobetCiz(){
     let h = '';
     if(B && B.liste.length){
       h += '<div style="margin-bottom:7px"><span class="lbl" style="color:var(--down)">\u26a0 KART BEKLEYEN B\u0130LAN\u00c7O \u00b7 '+B.liste.length+'</span>'+
-        B.liste.slice(0,6).map(x=>'<div style="font-size:11px;margin-top:3px">'+
+        B.liste.slice(0,6).map(x=>'<div style="font-size:var(--f3);margin-top:3px">'+
           (x.portfoyde?'<b style="color:var(--mm2)">\u25cf</b> ':'') + '<b>'+esc(x.kod)+'</b> '+
           /* §265 GİZLE — kartını yazmak istemediğin şirket için. Liste KAP'tan
              türetildiği için "silme" işe yaramaz (sonraki nöbette geri gelir);
              bu düğme kod+dönem kapsamında KALICI yoksayma yazar. */
           '<button class="mini" title="Bu dönem için gizle — kartını yazmayacağım" '+
-          'style="font-size:9px;padding:1px 5px;margin-right:4px;opacity:.65" '+
+          'style="font-size:var(--f1);padding:1px 5px;margin-right:4px;opacity:.65" '+
           'onclick="yoksayEkle(&quot;'+esc(x.kod)+'&quot;,&quot;'+esc(x.donem||'')+'&quot;)">\u2715</button>'+
           /* §215b TASLAK DÜĞMESİ. Metrikler /api/kap?mod=kart'tan, yorum
              /api/ajanktp?mod=bilanco'dan. Tarayıcı ikisini sırayla çağırır —
              sunucudan sunucuya istek YOK (§208 dersi). */
           ((x.idler&&x.idler.length)
-            ? '<button class="mini" style="font-size:9px;padding:1px 6px;margin-right:5px" onclick="bilancoTaslak(this,&quot;'+esc(x.kod)+'&quot;,&quot;'+x.idler.join(',')+'&quot;,&quot;'+esc(x.donem||'')+'&quot;,&quot;'+esc(x.tsIso||'')+'&quot;)">taslak</button>' : '')+
-          '<span class="sub" style="font-size:9px">'+x.ts.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+
+            ? '<button class="mini" style="font-size:var(--f1);padding:1px 6px;margin-right:5px" onclick="bilancoTaslak(this,&quot;'+esc(x.kod)+'&quot;,&quot;'+x.idler.join(',')+'&quot;,&quot;'+esc(x.donem||'')+'&quot;,&quot;'+esc(x.tsIso||'')+'&quot;)">taslak</button>' : '')+
+          '<span class="sub" style="font-size:var(--f1)">'+x.ts.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+
           (x.kartVar?' \u00b7 yeni d\u00f6nem':'')+'</span></div>').join('')+'</div>';
       /* §265 GİZLENENLER — geri alma yolu görünür olmalı, yoksa kullanıcı
          neyi sakladığını unutur ve liste sessizce eksik kalır. */
       if(B.yoksayilan){
-        h += '<div class="sub" style="font-size:10px;margin:4px 0 7px;opacity:.7">gizlenen '+B.yoksayilan+': '+
+        h += '<div class="sub" style="font-size:var(--f2);margin:4px 0 7px;opacity:.7">gizlenen '+B.yoksayilan+': '+
           Object.keys(B.yoksay||{}).slice(0,8).map(a=>'<span style="cursor:pointer;text-decoration:underline dotted" '+
             'title="geri getir" onclick="yoksayKaldir(&quot;'+esc(a)+'&quot;)">'+esc(a.split('|')[0])+'</span>').join(' · ')+'</div>';
       }
     } else if(B){
-      h += '<div class="sub" style="font-size:11px;margin-bottom:7px">\u2713 Bekleyen bilan\u00e7o kart\u0131 yok <span class="thin">('+B.evren+' kod: katılım endeksleri '+
+      h += '<div class="sub" style="font-size:var(--f3);margin-bottom:7px">\u2713 Bekleyen bilan\u00e7o kart\u0131 yok <span class="thin">('+B.evren+' kod: katılım endeksleri '+
         ((B.kirilim&&B.kirilim.endeks)||0)+' + portföy + kartlı '+((B.kirilim&&B.kirilim.kart)||0)+')</span></div>';
     }
     if(T && T.bayat.length){
       h += '<div><span class="lbl" style="color:#E8933B">\u23f0 TAZELENMEL\u0130 \u00b7 '+T.bayat.length+'</span>'+
         /* §519 (24 Eki): dosya adı yerine KATMAN adı — elle damgalı kartların hepsi "index.html" diye görünüyordu (3 satır, hangisi belirsiz) */
-        T.bayat.slice(0,6).map(x=>'<div style="font-size:11px;margin-top:3px"><b>'+esc(String(x.ad||x.dosya).replace(/\s*\(.*?\)\s*/g,' ').trim().slice(0,60))+'</b> <span class="thin" style="font-size:9px">'+esc(x.dosya)+'</span> '+
-          '<span class="sub" style="font-size:9px">'+x.gun+' g\u00fcn'+(x.sez?' \u00b7 \u26a1sezon':'')+'</span></div>').join('')+'</div>';
+        T.bayat.slice(0,6).map(x=>'<div style="font-size:var(--f3);margin-top:3px"><b>'+esc(String(x.ad||x.dosya).replace(/\s*\(.*?\)\s*/g,' ').trim().slice(0,60))+'</b> <span class="thin" style="font-size:var(--f1)">'+esc(x.dosya)+'</span> '+
+          '<span class="sub" style="font-size:var(--f1)">'+x.gun+' g\u00fcn'+(x.sez?' \u00b7 \u26a1sezon':'')+'</span></div>').join('')+'</div>';
     } else if(T){
-      h += '<div class="sub" style="font-size:11px">\u2713 T\u00fcm damgal\u0131 katmanlar vadesinde ('+T.toplam+' katman)</div>';
+      h += '<div class="sub" style="font-size:var(--f3)">\u2713 T\u00fcm damgal\u0131 katmanlar vadesinde ('+T.toplam+' katman)</div>';
     }
     /* §245: TANIMSIZ SIKLIK — sessiz varsayım yerine görünür uyarı.
        Bu satır çıkıyorsa guncelleme-plani.json'daki `siklik` değeri
@@ -650,10 +650,10 @@ function nobetCiz(){
        kör noktaya düşer — bu uyarı tam olarak onu görünür kılmak için var. */
     if(T && T.tanimsiz && T.tanimsiz.length){
       h += '<div style="margin-top:7px"><span class="lbl" style="color:var(--down)">\u2717 SIKLIK TANIMSIZ \u00b7 '+T.tanimsiz.length+'</span>'+
-        T.tanimsiz.slice(0,6).map(x=>'<div style="font-size:11px;margin-top:3px"><b>'+esc(x.dosya||x.ad)+'</b> '+
-          '<span class="sub" style="font-size:9px">siklik=\u201c'+esc(String(x.siklik))+'\u201d \u2014 s\u00f6zl\u00fckte yok, İZLENMİYOR</span></div>').join('')+'</div>';
+        T.tanimsiz.slice(0,6).map(x=>'<div style="font-size:var(--f3);margin-top:3px"><b>'+esc(x.dosya||x.ad)+'</b> '+
+          '<span class="sub" style="font-size:var(--f1)">siklik=\u201c'+esc(String(x.siklik))+'\u201d \u2014 s\u00f6zl\u00fckte yok, İZLENMİYOR</span></div>').join('')+'</div>';
     }
-    el.innerHTML = h || '<div class="sub" style="font-size:11px">n\u00f6bet hen\u00fcz \u00e7al\u0131\u015fmad\u0131</div>';
+    el.innerHTML = h || '<div class="sub" style="font-size:var(--f3)">n\u00f6bet hen\u00fcz \u00e7al\u0131\u015fmad\u0131</div>';
   }
   // Earnings AI sekmesindeki şerit
   const es = $('nobetBilanco');
@@ -663,17 +663,17 @@ function nobetCiz(){
         '<div class="lbl" style="color:var(--down)">KART BEKLEYEN B\u0130LAN\u00c7O \u00b7 '+B.liste.length+
         ' <span class="thin" style="font-weight:400">(KAP FR bildirimi var, kart yok ya da eski)</span></div>'+
         '<div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:5px">'+
-        B.liste.map(x=>'<span style="font-size:11px;padding:3px 8px;border:1px solid var(--line2);border-radius:99px;'+
+        B.liste.map(x=>'<span style="font-size:var(--f3);padding:3px 8px;border:1px solid var(--line2);border-radius:99px;'+
           (x.portfoyde?'border-color:var(--mm2);font-weight:700':'')+'">'+
           (x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">':'')+
-          esc(x.kod)+' <span class="sub" style="font-size:9px">'+x.ts.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+'</span>'+
+          esc(x.kod)+' <span class="sub" style="font-size:var(--f1)">'+x.ts.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+'</span>'+
           (x.url?'</a>':'')+
           /* §265 rozetin icinde gizle — 29 sirketin hepsinin karti istenmez.
              event.stopPropagation: rozet <a> icerdiginde tiklamayi yutmali. */
-          ' <span title="bu donem icin gizle" style="cursor:pointer;opacity:.45;font-size:10px" '+
+          ' <span title="bu donem icin gizle" style="cursor:pointer;opacity:.45;font-size:var(--f2)" '+
           'onclick="event.preventDefault();event.stopPropagation();yoksayEkle(&quot;'+esc(x.kod)+'&quot;,&quot;'+esc(x.donem||'')+'&quot;)">\u2715</span>'+
           '</span>').join('')+'</div>'+
-        '<div class="sub" style="font-size:10px;margin-top:6px">Ye\u015fil \u00e7er\u00e7eve = portf\u00f6y\u00fcnde. Claude\u2019a "<b>'+
+        '<div class="sub" style="font-size:var(--f2);margin-top:6px">Ye\u015fil \u00e7er\u00e7eve = portf\u00f6y\u00fcnde. Claude\u2019a "<b>'+
         esc(B.liste[0].kod)+' bilan\u00e7osunu incele</b>" diyerek kart\u0131 yazd\u0131rabilirsin.</div></div>'
       : '';
   }
@@ -738,7 +738,7 @@ function imzaSil(html){
   return s.trim();
 }
 function imzaEkle(html){
-  return imzaSil(html)+' <span class="sub ebuImza" style="font-size:8px;opacity:.7">\ud83e\udd16Ebu '+saat()+'</span>';
+  return imzaSil(html)+' <span class="sub ebuImza" style="font-size:var(--f1);opacity:.7">\ud83e\udd16Ebu '+saat()+'</span>';
 }
 /* AI istemine giden metin: imza SOYULMUS hali. Döngüyü kaynakta keser. */
 function notMetni(el){
@@ -759,7 +759,7 @@ function imzaOnar(){
     Object.keys(k).forEach(a=>{
       if(!k[a]||!k[a].html) return;
       const temiz=imzaSil(k[a].html);
-      const yeni=temiz+' <span class="sub ebuImza" style="font-size:8px;opacity:.7">\ud83e\udd16Ebu '+(k[a].saat||'')+'</span>';
+      const yeni=temiz+' <span class="sub ebuImza" style="font-size:var(--f1);opacity:.7">\ud83e\udd16Ebu '+(k[a].saat||'')+'</span>';
       if(yeni!==k[a].html){ k[a].html=yeni; n++; }
     });
     if(n){ localStorage.setItem('ajan_notlar',JSON.stringify(k)); kayit('İmza onarımı: '+n+' notta fazla simge temizlendi'); }
@@ -828,7 +828,7 @@ function notYasEtiketi(nt, kayit){
     const gun=Math.floor(saat/24);
     const sp=document.createElement('span');
     sp.className='ebu-yas thin';
-    sp.style.cssText='font-size:9px;opacity:.75;margin-left:6px;white-space:nowrap';
+    sp.style.cssText='font-size:var(--f1);opacity:.75;margin-left:6px;white-space:nowrap';
     sp.textContent='· '+gun+'g önce yazıldı';
     const H=window.AJAN_SUNUCU_HATA;
     if(H && !(typeof H==='object' && H.g)){ sp.style.color='var(--down)'; sp.textContent+=' ⚠'; }   /* §254b yalnız KALICI hatada */
@@ -837,7 +837,7 @@ function notYasEtiketi(nt, kayit){
        hepsi ≥13 günlüktü; Rezerv Karnesi notu "net rezerv 42,7, güçleniyor" derken canlı satır 15,7 (5 günde −19,7) gösteriyordu.
        Okuyucu önce yorumu okur; yorum eskiyse bunu yorumdan ÖNCE görmeli. */
     if(gun>=7){ const u=document.createElement('div'); u.className='ebu-yas';
-      u.style.cssText='font-size:9.5px;font-weight:600;color:#E8933B;margin-bottom:3px';
+      u.style.cssText='font-size:var(--f2);font-weight:600;color:#E8933B;margin-bottom:3px';
       u.textContent='⚠ ESKİ YORUM — '+gun+' gün önce yazıldı; içindeki rakam ve yön o günündür. Kartın canlı satırları esas alınır.';
       nt.insertBefore(u, nt.firstChild); }
   }catch(e){}
@@ -885,10 +885,10 @@ function haftalikBas(ym, secili){
   let ppk=null; try{ const k=window.POL_CANLI&&window.POL_CANLI.karar; const m=k&&String(k.tarih).match(/^(\d{2})-(\d{2})-(\d{4})/);
     if(m&&secili.ts){ const kt=new Date(+m[3],+m[2]-1,+m[1],14,0,0).getTime(); if(kt>secili.ts) ppk={gun:(+m[1])+' '+['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'][+m[2]-1], bp:k.bp, yeni:k.yeni}; } }catch(e){}
   if(ppk){
-    ym.innerHTML='<div data-tarihsel="AI haftalık not · PPK öncesi"><div class="sub" style="font-size:10px;color:var(--down);margin-bottom:8px">⚠ ARŞİV — bu not '+new Date(secili.ts).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'\'te, '+ppk.gun+' PPK kararından ('+(ppk.bp>0?'+':'−')+Math.abs(ppk.bp)+' bp → %'+String(ppk.yeni).replace('.',',')+') ÖNCE yazıldı; faiz rakamları eskidir. Güncel duruş için Fonlama kartı ve Taktiksel Dağılım esas alınır; yeni not Pazartesi kendiliğinden yazılır.</div>'+secili.html+'</div>';
+    ym.innerHTML='<div data-tarihsel="AI haftalık not · PPK öncesi"><div class="sub" style="font-size:var(--f2);color:var(--down);margin-bottom:8px">⚠ ARŞİV — bu not '+new Date(secili.ts).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'\'te, '+ppk.gun+' PPK kararından ('+(ppk.bp>0?'+':'−')+Math.abs(ppk.bp)+' bp → %'+String(ppk.yeni).replace('.',',')+') ÖNCE yazıldı; faiz rakamları eskidir. Güncel duruş için Fonlama kartı ve Taktiksel Dağılım esas alınır; yeni not Pazartesi kendiliğinden yazılır.</div>'+secili.html+'</div>';
     if(yh) yh.textContent=(secili.etiket||'HAFTALIK NOT')+' · PPK ÖNCESİ (ARŞİV)';
   } else if(yas!=null && yas>10){
-    ym.innerHTML='<div data-tarihsel="AI haftalık not · '+yas+' gün önce"><div class="sub" style="font-size:10px;color:var(--down);margin-bottom:8px">⚠ ARŞİV — bu not '+yas+' gün önce ('+new Date(secili.ts).toLocaleDateString('tr-TR')+') yazıldı; içindeki rakamlar o günündür. Güncel duruş için Taktiksel Dağılım (kurallı model) ve canlı kartlar esas alınır.</div>'+secili.html+'</div>';
+    ym.innerHTML='<div data-tarihsel="AI haftalık not · '+yas+' gün önce"><div class="sub" style="font-size:var(--f2);color:var(--down);margin-bottom:8px">⚠ ARŞİV — bu not '+yas+' gün önce ('+new Date(secili.ts).toLocaleDateString('tr-TR')+') yazıldı; içindeki rakamlar o günündür. Güncel duruş için Taktiksel Dağılım (kurallı model) ve canlı kartlar esas alınır.</div>'+secili.html+'</div>';
     if(yh) yh.textContent=(secili.etiket||'HAFTALIK NOT')+' · ARŞİV ('+yas+' GÜN)';
   } else { ym.innerHTML=secili.html; if(secili.etiket&&yh) yh.textContent=secili.etiket; }   /* §422c */
 }
@@ -921,8 +921,8 @@ function hizliGeriYukle(){
     const secili = (AK&&HK) ? ((AK.ts||0)>(HK.ts||0)?AK:HK) : (AK||HK);
     if(ym&&secili&&secili.html){ haftalikBas(ym, secili); n++; }
     if(k.__GUNDEM__&&k.__GUNDEM__.html&&$('ajanNot')){
-      $('ajanNot').innerHTML='<div style="font-size:12px;line-height:1.6">'+k.__GUNDEM__.html.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>'+
-        '<div class="sub" style="font-size:9px;margin-top:4px">🤖Ebu · son üretim</div>';
+      $('ajanNot').innerHTML='<div style="font-size:var(--f3);line-height:1.6">'+k.__GUNDEM__.html.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>'+
+        '<div class="sub" style="font-size:var(--f1);margin-top:4px">🤖Ebu · son üretim</div>';
     }
     return n;
   }catch(e){ return 0; }
@@ -939,8 +939,8 @@ async function notlariGeriYukle(){
     }
     // Sabah cron'unun gündem notu varsa bas
     if(k.__GUNDEM__&&k.__GUNDEM__.html&&$('ajanNot')){
-      $('ajanNot').innerHTML='<div style="font-size:12px;line-height:1.6">'+k.__GUNDEM__.html.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>'+
-        '<div class="sub" style="font-size:9px;margin-top:4px">🤖 '+(k.__GUNDEM__.kaynak==='cron'?'sabah cron\u0027u — sen uyurken yazıldı':'Claude Haiku')+' · yükleme: '+saat()+'</div>';
+      $('ajanNot').innerHTML='<div style="font-size:var(--f3);line-height:1.6">'+k.__GUNDEM__.html.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>'+
+        '<div class="sub" style="font-size:var(--f1);margin-top:4px">🤖 '+(k.__GUNDEM__.kaynak==='cron'?'sabah cron\u0027u — sen uyurken yazıldı':'Claude Haiku')+' · yükleme: '+saat()+'</div>';
     }
     let n=0;
     kartKesfet(false).forEach(K=>{ if(k[K.ad]&&k[K.ad].html&&notGeriYuklenir(K,k[K.ad])){ K.nt.innerHTML=k[K.ad].html; K.nt.dataset.ebu='1'; notYasEtiketi(K.nt,k[K.ad]); n++; } });
@@ -1032,7 +1032,7 @@ function ajanDurumSeridi(){
     const gecici = !!(h && typeof h === 'object' && h.g);
     const d=document.createElement('div');
     d.className='ebu-uyari';
-    d.style.cssText='margin-top:4px;font-size:10px;line-height:1.5;color:'+(gecici?'var(--muted)':'var(--down)');
+    d.style.cssText='margin-top:4px;font-size:var(--f2);line-height:1.5;color:'+(gecici?'var(--muted)':'var(--down)');
     d.innerHTML=(gecici?'ℹ son tur atlandı — ':'⚠ Ebu duraklatıldı — ')+String(mesaj).slice(0,70)+
       (!gecici&&gun!=null?('<br><span class="thin">notlar '+(gun===0?'bugün yazıldı':'ortanca '+gun+' gündür güncellenmiyor')+'</span>'):'');
     el.appendChild(d);
@@ -1379,7 +1379,7 @@ async function haftalikYorumYaz(zorla, kip){
   const mevcut=(ym.textContent||'').replace(/\s+/g,' ').trim().slice(0,2200);
   const prompt='Sen KTPanel\u0027in baş stratejistisin. Görevin: paneldeki CANLI verilerden haftalık portföy-yönetimi yorumu yazmak. '+
     'Aşağıda (A) panelin şu anki canlı kart özetleri, (B) örnek yapı olarak mevcut haftalık yorum var. '+
-    'Yeni yorumu yaz: 5-7 numaralı bölüm (0\u0027dan başlayan başlıklar), her bölüm <div style="background:#F0F7F4;border-left:3px solid #177245;border-radius:0 6px 6px 0;padding:11px 13px;margin:0 0 14px"><b style="color:#177245;font-size:12px">N · BAŞLIK</b><br>metin</div> kalıbında; '+
+    'Yeni yorumu yaz: 5-7 numaralı bölüm (0\u0027dan başlayan başlıklar), her bölüm <div style="background:#F0F7F4;border-left:3px solid #177245;border-radius:0 6px 6px 0;padding:11px 13px;margin:0 0 14px"><b style="color:#177245;font-size:var(--f3)">N · BAŞLIK</b><br>metin</div> kalıbında; '+
     'her bölümün sonunda <b>Portföy çevirisi:</b> cümlesi; rakamları SADECE canlı verilerden al, uydurma; multi-asset fon yöneticisi tonu; Türkçe; toplam 350-500 kelime — SON BÖLÜMÜ MUTLAKA TAMAMLA. YALNIZCA HTML döndür, başka hiçbir şey yazma.\n\n(A) ÇEKİRDEK GÖSTERGELER — haftanın omurgası; TEK TEK SAYMA, aralarındaki BAĞI kur:\n'+cekirdek+'\n\n'+gercekCapasi()+'\n(A2) PANEL KART ÖZETLERİ:\n'+ozet+'\n\n(B) MEVCUT YORUM (yapı örneği):\n'+mevcut;
   /* §424b İKİ PARÇALI ÜRETİM. Tek çağrıda 5 bölüm × 400 kelime = 2300 token
      isteniyordu ve sunucu 25 sn'de kesiyordu. Artık bölüm 1-3 ve 4-5 AYRI
@@ -1411,7 +1411,7 @@ async function haftalikYorumYaz(zorla, kip){
       if(ih){ kayit('Haftalık yorum §540: düzeltme sonrası da çelişki ('+ih+') — basılmadı, eski not korundu'); return; } } }
   const html=metin.replace(/^\s*```html?/i,'').replace(/```\s*$/,'').trim();
   if(html.length<300){ kayit('Haftalık yorum: yanıt kısa, uygulanmadı'); return; }
-  ym.innerHTML=notOnar(temizle(html,true))+'<div class="sub" style="font-size:9px;margin-top:6px">🤖 ajan tarafından panel verilerinden yazıldı · '+saat()+' · ⌫ ile fabrika yorumuna dönülür</div>';
+  ym.innerHTML=notOnar(temizle(html,true))+'<div class="sub" style="font-size:var(--f1);margin-top:6px">🤖 ajan tarafından panel verilerinden yazıldı · '+saat()+' · ⌫ ile fabrika yorumuna dönülür</div>';
   /* §422c ETİKET DE YAZILIR. §397'nin dersi: "etiket statik kaldığı için yeni,
      gövde eski görünüyordu" — o çelişki teşhisi kolaylaştırmıştı ama kalıcı
      hâli yanıltıcıdır. Artık hafta aralığı KODDAN hesaplanıyor (Pzt-Paz) ve
@@ -1771,7 +1771,7 @@ async function bilancoTaslak(btn, kod, idler, donem, tarihIso){
       : '\n\nGUIDANCE NOTU: panelin guidance dosyasında bu şirketin kaydı yok. "Şirket guidance yayınlamadı" diye KESİN yazma; "panelde kayıtlı beklenti yok" de.';
   }catch(e){}
   const kutu = document.createElement('div');
-  kutu.style.cssText = 'margin:6px 0 10px;padding:9px 11px;border-left:3px solid var(--mm2);background:var(--bg2);border-radius:0 6px 6px 0;font-size:11px;line-height:1.6;white-space:pre-wrap';
+  kutu.style.cssText = 'margin:6px 0 10px;padding:9px 11px;border-left:3px solid var(--mm2);background:var(--bg2);border-radius:0 6px 6px 0;font-size:var(--f3);line-height:1.6;white-space:pre-wrap';
   btn.parentNode.appendChild(kutu);
   kutu.textContent = 'metrikler alınıyor…';
   try{
@@ -1822,12 +1822,12 @@ async function bilancoTaslak(btn, kod, idler, donem, tarihIso){
     const K = j2.kart;
     window.__taslakSon = { kod, donem, kart:K, kapId:kullanilan };
     kutu.innerHTML =
-      '<div style="font-size:9px;color:var(--muted);margin-bottom:6px">'+
+      '<div style="font-size:var(--f1);color:var(--muted);margin-bottom:6px">'+
         '⚠ TASLAK · KAP '+esc(kullanilan)+' · '+met.bulunan+'/'+met.toplam+' kalem · '+esc(met.temel)+
         ' · birim '+esc((met.birim&&met.birim.ad)||'belirsiz')+'</div>'+
-      '<div style="font-size:12px;font-weight:700;margin-bottom:3px">'+esc(K.kod)+' '+esc(K.ad||'')+' · '+esc(K.donem||donem)+'</div>'+
+      '<div style="font-size:var(--f3);font-weight:700;margin-bottom:3px">'+esc(K.kod)+' '+esc(K.ad||'')+' · '+esc(K.donem||donem)+'</div>'+
       '<div style="margin-bottom:7px">'+esc(K.ozet||'')+'</div>'+
-      ((K.metrikler||[]).length ? '<table style="font-size:10px;margin-bottom:7px"><tbody>'+
+      ((K.metrikler||[]).length ? '<table style="font-size:var(--f2);margin-bottom:7px"><tbody>'+
         K.metrikler.map(m=>'<tr><td>'+esc(m.ad||'')+'</td><td><b>'+esc(m.deger||'')+'</b></td>'+
         '<td class="thin">'+esc(m.cc||'')+'</td><td class="thin">'+esc(m.yoy||'')+'</td></tr>').join('')+
         '</tbody></table>' : '')+
@@ -1835,12 +1835,12 @@ async function bilancoTaslak(btn, kod, idler, donem, tarihIso){
       (K.guidance ? '<div style="margin-top:6px"><b>Guidance / izlenecek:</b> '+esc(K.guidance)+'</div>' : '')+
       (K.tez ? '<div style="margin-top:5px"><b>Tez:</b> '+esc(K.tez)+'</div>' : '')+
       '<div style="margin-top:9px;padding-top:8px;border-top:1px solid var(--line);display:flex;gap:7px;align-items:center;flex-wrap:wrap">'+
-        '<span class="sub" style="font-size:10px">Skor:</span>'+
-        '<input id="tsSkor" type="number" step="0.5" min="0" max="10" placeholder="5,5" style="width:62px;font-size:11px;padding:2px 5px">'+
-        '<button class="mini" style="font-size:10px" onclick="taslakOnayla(this)">onayla → Earnings AI</button>'+
-        '<span class="sub" id="tsDurum" style="font-size:10px"></span>'+
+        '<span class="sub" style="font-size:var(--f2)">Skor:</span>'+
+        '<input id="tsSkor" type="number" step="0.5" min="0" max="10" placeholder="5,5" style="width:62px;font-size:var(--f3);padding:2px 5px">'+
+        '<button class="mini" style="font-size:var(--f2)" onclick="taslakOnayla(this)">onayla → Earnings AI</button>'+
+        '<span class="sub" id="tsDurum" style="font-size:var(--f2)"></span>'+
       '</div>'+
-      (met.isaretler&&met.isaretler.length ? '<div style="font-size:9px;color:var(--muted);margin-top:6px">otomatik işaretler: '+met.isaretler.map(x=>esc(x.tip)).join(' · ')+'</div>' : '');
+      (met.isaretler&&met.isaretler.length ? '<div style="font-size:var(--f1);color:var(--muted);margin-top:6px">otomatik işaretler: '+met.isaretler.map(x=>esc(x.tip)).join(' · ')+'</div>' : '');
     btn.textContent = 'yeniden';
   }catch(e){
     kutu.textContent = 'Hata: '+String((e&&e.message)||e).slice(0,150);
@@ -2079,9 +2079,9 @@ async function sohbetGonder(){
       metin=metin.replace(/\[KART:(t\d+):([A-Z0-9]*)\]/gi,(m,sek,tk)=>{ kartIsaret={sekme:sek.toLowerCase(),tk:(tk||'').toUpperCase()}; return ''; }).trim();
       const md=(x)=>esc2(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
       akis.insertAdjacentHTML('beforeend','<div class="sb-ebu">'+md(metin)+
-        (kartIsaret?('<div style="margin-top:8px"><button class="mini sbKartAc" data-sek="'+kartIsaret.sekme+'" data-tk="'+kartIsaret.tk+'" style="font-size:11px;padding:4px 10px">→ '+(kartIsaret.tk?kartIsaret.tk+' · ':'')+'kartı aç</button></div>'):'')+
-        ((j.aramalar||[]).length?('<div class="thin" style="font-size:10px;margin-top:6px">🔎 web: '+esc2(j.aramalar.join(' · '))+'</div>'):'')+
-        (j.kesildi?'<div class="thin" style="font-size:10px;color:#E8933B">⚠ yanıt uzunluk sınırında kesildi</div>':'')+'</div>');
+        (kartIsaret?('<div style="margin-top:8px"><button class="mini sbKartAc" data-sek="'+kartIsaret.sekme+'" data-tk="'+kartIsaret.tk+'" style="font-size:var(--f3);padding:4px 10px">→ '+(kartIsaret.tk?kartIsaret.tk+' · ':'')+'kartı aç</button></div>'):'')+
+        ((j.aramalar||[]).length?('<div class="thin" style="font-size:var(--f2);margin-top:6px">🔎 web: '+esc2(j.aramalar.join(' · '))+'</div>'):'')+
+        (j.kesildi?'<div class="thin" style="font-size:var(--f2);color:#E8933B">⚠ yanıt uzunluk sınırında kesildi</div>':'')+'</div>');
       SOHBET_GECMIS.push({rol:'ben',metin:soru},{rol:'ebu',metin:metin});
       /* düğmeyi bağla + tek kart varsa hemen aç */
       akis.querySelectorAll('.sbKartAc:not([data-bagli])').forEach(b=>{
@@ -2167,10 +2167,10 @@ function ebuKarneRender(){
   const rows=kay.slice().reverse().slice(0,24).map(c=>{ const s=ESIK.seri[c.seri]; const dolmus=c.son!=null; let v=c.son; if(v==null){ try{ v=s&&s.oku(); }catch(e){ v=null; } }
     let sonuc; if(dolmus){ const g=c.son>c.baz?'yukari':c.son<c.baz?'asagi':'yatay'; if(g==='yatay') sonuc='<span class="sub">yatay</span>'; else { top++; const ok=(g===c.yon); if(ok) is++; sonuc=ok?'<span class="up">✓ isabet</span>':'<span class="down">✗</span>'; } }
     else sonuc='<span class="sub">'+Math.max(0,Math.ceil((c.ufuk*864e5-(simdi-c.ts))/864e5))+' g kaldı</span>';
-    return '<tr><td style="white-space:nowrap">'+new Date(c.ts).toLocaleDateString('tr-TR')+'</td><td>'+esc2(s?s.ad:c.seri)+'</td><td>'+(c.yon==='yukari'?'<span class="up">▲</span>':'<span class="down">▼</span>')+'</td><td class="num">'+ESIK.bicim(c.seri,c.baz)+'</td><td class="num">'+(v==null?'—':ESIK.bicim(c.seri,v))+(dolmus?'':' <span class="sub">(şimdi)</span>')+'</td><td>'+sonuc+'</td><td class="sub" style="font-size:9px">'+esc2(c.gerekce)+'</td></tr>'; }).join('');
+    return '<tr><td style="white-space:nowrap">'+new Date(c.ts).toLocaleDateString('tr-TR')+'</td><td>'+esc2(s?s.ad:c.seri)+'</td><td>'+(c.yon==='yukari'?'<span class="up">▲</span>':'<span class="down">▼</span>')+'</td><td class="num">'+ESIK.bicim(c.seri,c.baz)+'</td><td class="num">'+(v==null?'—':ESIK.bicim(c.seri,v))+(dolmus?'':' <span class="sub">(şimdi)</span>')+'</td><td>'+sonuc+'</td><td class="sub" style="font-size:var(--f1)">'+esc2(c.gerekce)+'</td></tr>'; }).join('');
   el.innerHTML='<div class="sub" style="margin-bottom:4px"><b>'+(top?'İsabet %'+Math.round(is/top*100)+' ('+is+'/'+top+' ufku dolan)':'Henüz ufku dolan çağrı yok')+'</b> · '+kay.length+' çağrı kayıtlı · ölçüt: ufuk dolduğunda serinin baz değere göre yönü (yatay sayılmaz)</div>'+
     '<div style="overflow-x:auto"><table><tr><th>Tarih</th><th>Seri</th><th>Çağrı</th><th class="num">Baz</th><th class="num">Ufukta</th><th>Sonuç</th><th>Gerekçe</th></tr>'+rows+'</table></div>'+
-    '<div class="note" style="font-size:9.5px">Tez karnesinin yorum versiyonu: Ebu "CDS gerilemeli" diyorsa bir hafta sonra CDS gerçekten geriledi mi? Yön doğru ama büyüklük küçükse de isabet sayılır — bu karne kalibrasyonu değil, yönü ölçer. Düşük isabet notun kullanılmaması değil, daha az güvenle okunması demektir.</div>';
+    '<div class="note" style="font-size:var(--f2)">Tez karnesinin yorum versiyonu: Ebu "CDS gerilemeli" diyorsa bir hafta sonra CDS gerçekten geriledi mi? Yön doğru ama büyüklük küçükse de isabet sayılır — bu karne kalibrasyonu değil, yönü ölçer. Düşük isabet notun kullanılmaması değil, daha az güvenle okunması demektir.</div>';
 }
 setTimeout(()=>{ try{ ebuKarneRender(); }catch(e){} }, 5000);
 setInterval(()=>{ try{ ebuKarneRender(); }catch(e){} }, 30*60*1000);
