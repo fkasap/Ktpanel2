@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229w';
+const KTP_SURUM = '20261229x';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -10195,7 +10195,13 @@ async function mulKapTTM(kod, opt){
     if(dolu.length < (gevsek?2:4)) return { hata:dolu.length+'/'+liste.length+' dönem okunabildi (en az '+(gevsek?2:4)+' gerekli)' };
     const KAT = csEndeksKatsayilari(dolu, veri, kod);
     const kat = (x)=>KAT[x.yil+'|'+x.donem]||1;
-    const al = (i,xbrl,tip)=>{ const v=csCeyrek(dolu,veri,kod,i,xbrl,tip);
+    /* §621 4Ç BACAĞI ŞİŞİYORDU (29 Ara, ikinci kaynakla çapraz doğrulamada yakalandı): csCeyrek, türetilen
+       çeyrekte (4Ç = yıllık − 9 aylık) iki kümülatifi AYRI katsayıyla bugüne taşımak için window.CS_KAT'a bakar.
+       O değişkeni yalnız Çeyreklik Seri aracı dolduruyordu; bu araçta boş kalınca ham fark alınıp TEK katsayıyla
+       çarpılıyordu (§345c'de düzeltilen hatanın ta kendisi) — BIMAS TTM ciro 979 çıktı, doğrusu 952 (FAVÖK +%5).
+       Daha kötüsü: seri aracı başka şirket için açılmışsa ONUN katsayıları kullanılıyordu. Artık her okumada
+       bu şirketin katsayıları geçici olarak verilir, sonra eski değer geri konur. */
+    const al = (i,xbrl,tip)=>{ const _ek=window.CS_KAT; window.CS_KAT=KAT; let v; try{ v=csCeyrek(dolu,veri,kod,i,xbrl,tip); } finally { window.CS_KAT=_ek; }
       return Number.isFinite(v.v) ? v.v*(v.endeksli?1:kat(dolu[i])) : null; };
     /* TTM = son dört çeyreğin toplamı (endeksli, yani aynı parayla) */
     /* §351b ÇARPAN KARTI ÇEKİRDEK FAVÖK'E GEÇTİ: geniş tanım "diğer faaliyet
@@ -12693,7 +12699,7 @@ window.csSeriOzet = async function(kod, adet){
     if(dolu.length < 3) return '';
     const KAT = csEndeksKatsayilari(dolu, veri, kod);
     const kat = (x)=>KAT[x.yil+'|'+x.donem]||1;
-    const al = (i,xbrl,tip)=>{ const v=csCeyrek(dolu,veri,kod,i,xbrl,tip); return Number.isFinite(v.v)? v.v*(v.endeksli?1:kat(dolu[i])) : null; };
+    const al = (i,xbrl,tip)=>{ const _ek=window.CS_KAT; window.CS_KAT=KAT; let v; try{ v=csCeyrek(dolu,veri,kod,i,xbrl,tip); } finally { window.CS_KAT=_ek; } return Number.isFinite(v.v)? v.v*(v.endeksli?1:kat(dolu[i])) : null; };   /* §621: bkz. mulKapTTM */
     const mn = (v)=> Number.isFinite(v) ? (v/1e9).toFixed(1) : '—';
     const satir = dolu.map((x,i)=>{
       const ciro=al(i,'ifrs-full_Revenue','akis'), nk=al(i,'ifrs-full_ProfitLossAttributableToOwnersOfParent','akis');
