@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230b';
+const KTP_SURUM = '20261230c';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -9378,6 +9378,7 @@ async function boot(){
     ['Görsel katman 6', ()=>setTimeout(grafikInit6,6800)],   /* §600 */
     ['Karar defteri', ()=>setTimeout(()=>{ kdKur(); try{ kdYedekNot(); if(kdOku().length&&typeof cloudSaveDebounced==='function') cloudSaveDebounced(); }catch(e){} },7400)],   /* §604 · §612 · §613: yerelde kayıt varsa ilk açılışta buluta gönder */
     ['İsabet karnesi + Bugün', ()=>setTimeout(grafikInit7,7800)],   /* §605 */
+    ['Görsel katman 9', ()=>setTimeout(grafikInit9,10500)],   /* §624 sinyal modu */
     ['Dünya matrisi', ()=>setTimeout(grafikInit8,9000)],   /* §615 · §616: matris +15 sn'de, ana FRED çağrısından sonra */   /* §578 */
     ['Taktik duruş modeli (kurallı)', ()=>setTimeout(taktikModel,4500)],
     /* §353 YARIŞ DURUMU (20 Ağu, canlı): boot PARALEL koşuyor (§310) ve
@@ -15913,7 +15914,7 @@ function grafikInit7(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()
    rakamın tek kaynağı asıl kart olarak kalır. Her aynanın başlığındaki "karta git" asıl karta götürür (ipuçları ve tıklamalar orada).
    Açılışta bu sekme gelir; sayfadaki onay kutusu kapatılırsa panel eskisi gibi Piyasa ile açılır (tercih: localStorage ktp_acilis).
    SÖKME: dosya sonundaki bugunKur() çağrısı + grafikInit7'deki satır silinir; sekme düğmesi ve #t0 hiç oluşmaz. */
-const BUGUN_AYNA=[['degisimKart','Son ziyaretinden beri ne değişti'],['stresKart','Stres termometresi ve portföye çevirisi'],['dunyaMatrisKart','Dünya karşılaştırma matrisi'],['isiKart','Sektör ısı haritası'],['kureselIsiKart','Küresel ısı tablosu'],['kritikTakvimKart','Takvim']];
+const BUGUN_AYNA=[['degisimKart','Son ziyaretinden beri ne değişti'],['stresKart','Stres termometresi ve portföye çevirisi'],['sinyalKart','Uçtaki göstergeler'],['dunyaMatrisKart','Dünya karşılaştırma matrisi'],['isiKart','Sektör ısı haritası'],['kureselIsiKart','Küresel ısı tablosu'],['kritikTakvimKart','Takvim']];
 function bugunGit(id){ const e=document.getElementById(id); if(!e) return; const tab=e.closest('.tab'); if(tab){ const b=document.querySelector('nav.tabs:not(#pySubnav) button[data-tab="'+tab.id+'"]'); if(b) b.click(); else { const eq=document.querySelector('nav.tabs:not(#pySubnav) button[data-tab="t11"]'); if(eq) eq.click(); const s=document.querySelector('#pySubnav button[data-tab="'+tab.id+'"]'); if(s) setTimeout(()=>s.click(),60); } }
   setTimeout(()=>{ const p=e.closest('.subtab-panel'); if(p){ const b=document.querySelector('button.subtab-btn[data-subtab="'+p.id+'"]'); if(b) b.click(); } setTimeout(()=>{ e.scrollIntoView({block:'start',behavior:'smooth'}); setTimeout(()=>window.scrollBy(0,-96),450); },200); },160); }
 function bugunAyna(){
@@ -16002,3 +16003,64 @@ async function fredAralik(){
    yalnız ABD sekmesi açılınca ve matris bittikten sonra. Aynı oturumda ikinci kez istenmez. */
 function grafikInit8(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; let hazir=false; setTimeout(()=>{ Promise.resolve().then(dunyaMatris).catch(()=>{}).then(()=>{ hazir=true; }); },6000);
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button[data-tab="t17"]'); if(b) setTimeout(()=>{ if(hazir) d(fredAralik); else setTimeout(()=>d(fredAralik),15000); },5000); },true); }
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   §624 (29 Ara 2026) — SİNYAL MODU. §614'te ertelenmişti: "ölçemediğimiz satırı normal diye gizlemek yanlış güven verir".
+   Bu sürüm o kurala sadık kalır:
+   a) ÖLÇÜM ALANI GENİŞLEDİ: Avrupa ve Asya satırları da 2 yıllık aralık çubuğu alır (bolgeAralik). Geçmiş, köprülere YENİ YÜK
+      bindirmeden FRED'in aylık serilerinden gelir (§615 fredGecmis; 12 saat önbellek). Bugünün değeri satırın kendi rakamıdır.
+      Kore politika faizi, HK ve çekirdek HICP için güvenilir geçmiş serisi bulunamadı → çubuk YOK, uydurulmaz.
+   b) "◉ Sinyal" düğmesi: yalnız ÖLÇÜLEN ve aralığının ortasında (%10–%90) duran satırlar gizlenir. Ölçülmeyen satırlara DOKUNULMAZ.
+      Alttaki bant kaç satırın ölçüldüğünü, kaçının uçta olduğunu ve kaçının gizlendiğini yazar.
+   c) "Uçtaki göstergeler" kartı (Piyasa + Karar Ekranı aynası): ölçülen satırlardan üst/alt %10'da olanların listesi; tıklayınca satıra gider.
+      Yön iyi/kötü DEĞİLDİR (faizin zirvede olması tek başına kötü değil) — o yüzden renk yok, yalnız "zirveye/dibe yakın".
+   SÖKME: init listesinden 'Görsel katman 9' + index.html #sinyalKart + BUGUN_AYNA'daki sinyalKart. */
+(function(){ try{ const st=document.createElement('style'); st.textContent=
+  'body.sinyal .kv[data-sinyal="normal"]{display:none!important}body.sinyal .kv[data-sinyal="ust"],body.sinyal .kv[data-sinyal="alt"]{box-shadow:inset 3px 0 0 var(--uyari);padding-left:7px}'+
+  '#sinyalBant{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:900;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:6px 14px;font-size:11px;color:var(--text);box-shadow:0 6px 22px rgba(0,0,0,.18);display:none;max-width:92vw}body.sinyal #sinyalBant{display:block}body.sunum #sinyalBant,body.yazdir #sinyalBant{display:none}'+
+  '#sinyalBody .kv{cursor:pointer}#sinyalBody .kv:hover .k{text-decoration:underline}#sinyalBody .sgB{font:600 9.5px var(--sans);letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:8px 0 2px}';
+  document.head.appendChild(st); }catch(e){} })();
+const BOLGE_FRED=[[/^Mevduat faizi \(DFR\)/,'ECBDFR',0],[/^HICP manşet \(yıllık\)/,'CP0000EZ19M086NEST',1],[/^Bund 10Y/,'IRLTLT01DEM156N',0],[/^İtalya \(BTP\) 10Y/,'IRLTLT01ITM156N',0],
+  [/^Fransa \(OAT\) 10Y/,'IRLTLT01FRM156N',0],[/^Gecelik çağrı faizi/,'IRSTCI01JPM156N',0],[/^10Y hazine/,'IRLTLT01KRM156N',0]];
+async function bolgeAralik(){
+  const R=[]; document.querySelectorAll('#t16 .kv:not([data-ar]), #t18 .kv:not([data-ar])').forEach(k=>{ const a=k.firstElementChild, d=k.lastElementChild; if(!a||!d||a===d) return;
+    const ad=(a.textContent||'').replace(/\s+/g,' ').trim(), m=BOLGE_FRED.find(x=>x[0].test(ad)); if(!m) return;
+    const mm=(d.textContent||'').replace(/−/g,'-').match(/%\s?(-?\d+(?:,\d+)?)/); if(!mm) return; R.push([k,m[1],parseFloat(mm[1].replace(',','.')),ad]); });
+  if(!R.length) return; R.forEach(r=>{ r[0].dataset.ar='1'; });
+  const H=await fredGecmis([...new Set(R.map(r=>r[1]))], BOLGE_FRED.filter(x=>x[2]).map(x=>x[1]));
+  R.forEach(([k,id,son,ad])=>{ const h=H[id]; if(!h||!h.v||h.v.length<6||!isFinite(son)){ delete k.dataset.ar; return; } const d=k.lastElementChild; if(d.querySelector('.arC')) return;
+    const mn=Math.min.apply(null,h.v.concat([son])), mx=Math.max.apply(null,h.v.concat([son])); k.dataset.yuzde=(((son-mn)/((mx-mn)||1))*100).toFixed(0);
+    d.insertAdjacentHTML('beforeend',' '+arCubukHtml(h.v,son,ad+' · geçmiş FRED aylık')); });
+}
+function sinyalGit(n){ const e=(window.__SINYAL||[])[n]; if(!e) return; if(!e.id) e.id='sg'+n+'_'+Date.now().toString(36); const acik=document.body.classList.contains('sinyal'); bugunGit(e.id); setTimeout(()=>{ try{ e.classList.add('araYan'); setTimeout(()=>e.classList.remove('araYan'),2600); }catch(x){} },900); }
+function sinyalGuncel(){
+  const T=[...document.querySelectorAll('.kv[data-yuzde]')].filter(k=>!k.closest('#t0')&&!k.closest('#sinyalBody'));
+  T.forEach(k=>{ const y=parseFloat(k.dataset.yuzde); k.dataset.sinyal=!isFinite(y)?'normal':(y>=90?'ust':(y<=10?'alt':'normal')); });
+  const U=T.filter(k=>k.dataset.sinyal!=='normal'); window.__SINYAL=U;
+  const bant=document.getElementById('sinyalBant'); if(bant) bant.innerHTML='<b>Sinyal modu</b> · ölçülen '+T.length+' göstergeden '+U.length+'\'i iki yıllık aralığının ucunda · '+(T.length-U.length)+' normal satır gizli · <span class="thin">geçmişi ölçülmeyen satırlara dokunulmaz</span> · <a href="#" onclick="document.getElementById(\'sinyalDug\').click();return false">kapat</a>';
+  const el=document.getElementById('sinyalBody'), tg=document.getElementById('sinyalTag'); if(!el) return;
+  if(!T.length){ el.textContent='Henüz ölçülen satır yok — seriler yüklendikçe dolar.'; return; }
+  const sekmeAd=k=>{ const t=k.closest('.tab'); if(!t) return ''; const b=document.querySelector('nav.tabs button[data-tab="'+t.id+'"]'); const p=k.closest('.subtab-panel'); const sb=p?document.querySelector('button.subtab-btn[data-subtab="'+p.id+'"]'):null; return ((b&&b.textContent)||'').trim()+(sb?' › '+sb.textContent.trim():''); };
+  const G={}; U.forEach((k,i)=>{ const s=sekmeAd(k)||'Diğer'; (G[s]=G[s]||[]).push([k,i]); });
+  const satir=([k,i])=>{ const a=k.firstElementChild, d=k.lastElementChild; const ad=(a?a.textContent:'').replace(/\s+/g,' ').trim().slice(0,70); let deg='';
+    if(d){ const c=d.cloneNode(true); c.querySelectorAll('svg,.arC,.arU,title').forEach(x=>x.remove()); deg=(c.textContent||'').replace(/\s+/g,' ').trim().slice(0,34); }
+    const y=parseFloat(k.dataset.yuzde); return '<div class="kv" onclick="sinyalGit('+i+')" title="Satıra git"><span class="k">'+esc(ad)+'</span><span style="white-space:nowrap">'+esc(deg)+' <span class="arC"><i style="left:'+Math.max(0,Math.min(100,y)).toFixed(0)+'%"></i></span> <span class="arU">'+(k.dataset.sinyal==='ust'?'2 yılın zirvesine yakın':'2 yılın dibine yakın')+'</span></span></div>'; };
+  const imza=U.map(k=>k.dataset.yuzde+(k.firstElementChild?k.firstElementChild.textContent.slice(0,12):'')).join('|')+'#'+T.length; if(el.dataset.imza===imza) return; el.dataset.imza=imza;
+  el.innerHTML=(U.length? Object.keys(G).map(s=>'<div class="sgB">'+esc(s)+'</div>'+G[s].map(satir).join('')).join('') : '<div class="thin" style="font-size:11px">Ölçülen göstergelerin hiçbiri şu an aralığının ucunda değil.</div>')+
+    '<div class="grfAlt" style="margin-top:8px"><b>Okuma:</b> bir gösterge kendi son iki yılının en yüksek ya da en düşük %10\'luk dilimindeyse burada görünür. Uçta olmak iyi ya da kötü demek değildir; "olağan dışı, bak" demektir. Panelde ölçülen '+T.length+' satır var (geçmişi olanlar); sekmeleri açtıkça sayı artar. Diğer satırların geçmişi tutulmadığı için bu listeye giremez.</div>';
+  if(tg) tg.textContent=U.length+' UÇTA · '+T.length+' ÖLÇÜLEN';
+}
+function grafikInit9(){
+  const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} };
+  let acik=false; try{ acik=localStorage.getItem('ktp_sinyal')==='1'; }catch(e){}
+  const t=document.getElementById('notDug')||document.getElementById('pdfDug')||document.getElementById('sunumDug')||document.getElementById('temaBtn');
+  if(t&&!document.getElementById('sinyalDug')){ const b=document.createElement('button'); b.id='sinyalDug'; b.className='dtrig'; b.style.marginTop='4px'; b.textContent='◉ Sinyal';
+    b.title='Sinyal modu: geçmişi ölçülen satırlardan aralığının ortasında duranları gizler, yalnız uçtakileri bırakır. Ölçülmeyen satırlara dokunmaz.';
+    t.insertAdjacentElement('afterend',b); const uygula=()=>{ document.body.classList.toggle('sinyal',acik); b.classList.toggle('akt',acik); };
+    b.addEventListener('click',()=>{ acik=!acik; uygula(); sinyalGuncel(); try{ localStorage.setItem('ktp_sinyal',acik?'1':'0'); }catch(e){} }); uygula(); }
+  if(!document.getElementById('sinyalBant')){ const bn=document.createElement('div'); bn.id='sinyalBant'; document.body.appendChild(bn); }
+  /* bölge satırları: sekme açılınca (rows o zaman çizilir); ABD satırları da bir kez, matristen sonra — hız sınırı için §616 kuralı: ana çağrıyla aynı ana binme */
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button[data-tab="t16"],button[data-tab="t18"]'); if(b) setTimeout(()=>{ d(bolgeAralik); setTimeout(sinyalGuncel,6000); },6000); },true);
+  setTimeout(()=>{ d(fredAralik); d(bolgeAralik); },32000);
+  sinyalGuncel(); setInterval(()=>{ try{ sinyalGuncel(); }catch(e){} },9000);
+}
