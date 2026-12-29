@@ -157,7 +157,8 @@ async function fredGecmisModu(req, res){
       const j = await r.json(); const G = (j.observations||[]).filter(o=>o.value&&o.value!=='.').map(o=>[o.date, +parseFloat(o.value).toFixed(4)]).filter(x=>isFinite(x[1]));
       out[id] = G.length>=6 ? { v:G.map(x=>x[1]), t0:G[0][0], t1:G[G.length-1][0] } : null;
     }catch(e){ out[id]=null; } };
-  for(let i=0;i<ids.length;i+=6) await Promise.all(ids.slice(i,i+6).map(bir));
+  for(let i=0;i<ids.length;i+=3){ await Promise.all(ids.slice(i,i+3).map(bir)); if(i+3<ids.length) await new Promise(r=>setTimeout(r,350)); }   /* §616: 3'erli, araya nefes — hız sınırı */
+  if(Object.values(out).filter(Boolean).length < ids.length/2) res.setHeader('Cache-Control','no-store');   /* §616: boş yanıt 12 saat yapışmasın */
   return res.status(200).json({ ok:true, kaynak:'FRED (aylık, ay sonu)', seriler:out });
 }
 async function fredModu(req, res){
@@ -303,7 +304,10 @@ async function fredModu(req, res){
     }catch(e){ return [id, null]; }
   };
   try{
-    const ciftler = await Promise.all(SERILER.map(bir));
+    /* §616 (29 Ara, OLAY): 45 seri AYNI ANDA isteniyordu. §615'in geçmiş modu aynı dakikaya ~30 istek daha ekleyince FRED hız sınırı (120/dk)
+       aşıldı, 45 serinin 41'i boş döndü ve bu BOŞ yanıt CDN'de 1 saat önbelleğe girdi (ABD sekmesi boşaldı). İki önlem:
+       (1) istekler 8'erli gruplarla gider; (2) serilerin yarısından fazlası boşsa yanıt ÖNBELLEĞE ALINMAZ (aşağıda). */
+    const ciftler = []; for (let i = 0; i < SERILER.length; i += 8) ciftler.push(...await Promise.all(SERILER.slice(i, i + 8).map(bir)));
     const sonuc = {};
     ciftler.forEach(([k,v])=>{ sonuc[k]=v; });
     /* §582 (4 Ara) EIA YEDEĞİ. WCESTUS1 / WPULEUS3 FRED'de seri DEĞİL — Ağustos'tan beri null dönüyordu, §572'de "veri yok" satırı yazdırdım,
@@ -312,6 +316,7 @@ async function fredModu(req, res){
     await Promise.all(['WCESTUS1','WPULEUS3','WGTSTUS1'].map(async id=>{ if(sonuc[id]) return; try{ const v=(await eiaApi(id).catch(()=>null)) || (await eiaLeaf(id)); if(v) sonuc[id]=v; }catch(e){} }));
     /* §272: ?hamSeri=<ID> verilirse o serinin ham gözlemleri de döner */
   const _ham = globalThis.__hamGozlem; globalThis.__hamGozlem = null;
+  try{ const dolu = Object.values(sonuc).filter(Boolean).length; if (dolu < SERILER.length / 2) res.setHeader('Cache-Control', 'no-store'); }catch(e){}   /* §616: bozuk yanıt yapışmasın */
   return res.status(200).json({ ok:true, kaynak:'FRED (St. Louis Fed)', alinma:new Date().toISOString(), eia:EIA_TANI,
     hamGozlem: (_ham && req.query && req.query.hamSeri) ? _ham : undefined, seriler:sonuc });
   }catch(e){

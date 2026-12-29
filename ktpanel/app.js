@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229n';
+const KTP_SURUM = '20261229p';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -9359,7 +9359,7 @@ async function boot(){
     ['Görsel katman 6', ()=>setTimeout(grafikInit6,6800)],   /* §600 */
     ['Karar defteri', ()=>setTimeout(()=>{ kdKur(); try{ kdYedekNot(); if(kdOku().length&&typeof cloudSaveDebounced==='function') cloudSaveDebounced(); }catch(e){} },7400)],   /* §604 · §612 · §613: yerelde kayıt varsa ilk açılışta buluta gönder */
     ['İsabet karnesi + Bugün', ()=>setTimeout(grafikInit7,7800)],   /* §605 */
-    ['Dünya matrisi', ()=>setTimeout(grafikInit8,9000)],   /* §615 */   /* §578 */
+    ['Dünya matrisi', ()=>setTimeout(grafikInit8,9000)],   /* §615 · §616: matris +15 sn'de, ana FRED çağrısından sonra */   /* §578 */
     ['Taktik duruş modeli (kurallı)', ()=>setTimeout(taktikModel,4500)],
     /* §353 YARIŞ DURUMU (20 Ağu, canlı): boot PARALEL koşuyor (§310) ve
        takvimSatirlari (§245) elle satırları YENİDEN YAZIYOR. makroTakvimRender
@@ -15861,8 +15861,8 @@ async function fredGecmis(ids, yillik){ const out={}; for(let i=0;i<ids.length;i
 const FRED_YILLIK=['CPIAUCNS','CPILFENS','CPIENGSL','CUSR0000SAH1','CUSR0000SASLE','PCEPILFE','RSAFS'];
 async function dunyaMatris(){
   const el=document.getElementById('dunyaMatrisBody'); if(!el) return; const al=async u=>{ try{ return await fetch(u,{signal:AbortSignal.timeout(40000)}).then(r=>r.json()); }catch(e){ return null; } };
-  const [F,E,B,M,H]=await Promise.all([al('/api/market?mod=fred'),al('/api/market?mod=ecb'),al('/api/market?mod=boj'),al('/api/market'),
-    fredGecmis(['DFEDTARU','ECBDFR','IRSTCI01JPM156N','CPIAUCNS','CP0000EZ19M086NEST','DGS10','IRLTLT01DEM156N','IRLTLT01JPM156N'],['CPIAUCNS','CP0000EZ19M086NEST'])]);
+  const [F,E,B,M]=await Promise.all([al('/api/market?mod=fred'),al('/api/market?mod=ecb'),al('/api/market?mod=boj'),al('/api/market')]);
+  const H=await fredGecmis(['DFEDTARU','ECBDFR','IRSTCI01JPM156N','CPIAUCNS','CP0000EZ19M086NEST','DGS10','IRLTLT01DEM156N','IRLTLT01JPM156N'],['CPIAUCNS','CP0000EZ19M086NEST']);
   const fs=(F&&F.seriler)||{}, es=(E&&E.seriler)||{}, bs=(B&&B.seriler)||{}, md=(M&&M.data)||{}; const g=(o,k)=>(o&&o[k]&&isFinite(o[k].deger))?o[k]:null, hv=id=>(H[id]&&H[id].v)||null;
   let trPol=null, trPolH=null; try{ trPol=(window.POL_CANLI&&isFinite(window.POL_CANLI.deger))?window.POL_CANLI.deger:null; const s=await mkSeriKod('TP.PY.P02.1H',820); trPolH=((s&&s.items)||[]).map(x=>x.v).filter(isFinite); if(trPol==null&&trPolH.length) trPol=trPolH[trPolH.length-1]; }catch(e){}
   const trEnf=(window.ENF_CANLI&&isFinite(window.ENF_CANLI.tufe))?window.ENF_CANLI.tufe:null, tr10=(typeof EGRI_CANLI!=='undefined'&&EGRI_CANLI&&EGRI_CANLI['10Y'])?EGRI_CANLI['10Y'].getiri:null;
@@ -15894,4 +15894,7 @@ async function fredAralik(){
   R.forEach(k=>{ const id=k.dataset.fred, h=H[id], s=S[id]; if(!h||!h.v||!s||!isFinite(s.deger)) return; const d=k.lastElementChild; if(!d||d.querySelector('.arC')) return; const mn=Math.min.apply(null,h.v.concat([s.deger])), mx=Math.max.apply(null,h.v.concat([s.deger])); k.dataset.yuzde=(((s.deger-mn)/((mx-mn)||1))*100).toFixed(0);
     d.insertAdjacentHTML('beforeend',' '+arCubukHtml(h.v,s.deger,id)); });
 }
-function grafikInit8(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; d(dunyaMatris); d(fredAralik); setTimeout(()=>d(fredAralik),20000); document.addEventListener('click',()=>setTimeout(()=>d(fredAralik),4000),true); }
+/* §616: geçmiş istekleri panelin ana FRED çağrısıyla AYNI ANDA gitmesin (hız sınırı olayı). Matris ana çağrıdan sonra; ABD satır çubukları
+   yalnız ABD sekmesi açılınca ve matris bittikten sonra. Aynı oturumda ikinci kez istenmez. */
+function grafikInit8(){ const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }; let hazir=false; setTimeout(()=>{ Promise.resolve().then(dunyaMatris).catch(()=>{}).then(()=>{ hazir=true; }); },6000);
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button[data-tab="t17"]'); if(b) setTimeout(()=>{ if(hazir) d(fredAralik); else setTimeout(()=>d(fredAralik),15000); },5000); },true); }
