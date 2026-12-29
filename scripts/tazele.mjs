@@ -7604,7 +7604,7 @@ async function faktorEvren() {
   /* §622 SÜTUNU TERS RAPORLARIN LİSTESİ — arşivin TAMAMI taranır (kaydı kurulamayan şirketler dahil: CITAS 'eksik' olduğu için kendi
      kaydında işaret taşıyamıyordu). Panel bu listeyle eski taslak kartlara uyarı koyar. Yerel okuma, ağ yok (~43 MB, <2 sn). */
   try {
-    const TERS = {}; const dosyalar = (await fs.readdir(path.join(KOK, 'kap-arsiv'))).filter(f => /^[A-Z0-9]+\.json$/.test(f));
+    const TERS = {}, CEY = {}; const dosyalar = (await fs.readdir(path.join(KOK, 'kap-arsiv'))).filter(f => /^[A-Z0-9]+\.json$/.test(f));
     for (const f of dosyalar) {
       try { const A = JSON.parse(await fs.readFile(path.join(KOK, 'kap-arsiv', f), 'utf8')); const Dn = A.donemler || {};
         const rev = (R) => { for (const t of (R.tablolar || [])) for (const sr of (t.satirlar || [])) if (sr.xbrl === 'ifrs-full_Revenue') return (sr.degerler || []).map(v => v * ((R.birim && R.birim.carpan) || 1)); return null; };
@@ -7612,10 +7612,10 @@ async function faktorEvren() {
           const pr = Dn[yy + '/' + (dd - 1)]; if (!pr) continue; const d = rev(Dn[key]), p0 = rev(pr);
           if (!d || !p0 || d.length < 4 || ![d[0], d[1], d[2], p0[0]].every(Number.isFinite) || !(d[0] > 0)) continue;
           const lo = d[0] - p0[0] * 1.25, hi = d[0] - p0[0] * 0.97; const sOk = d[2] >= lo && d[2] <= hi, aOk = d[1] >= lo && d[1] <= hi;
-          if (aOk && !sOk) (TERS[f.replace('.json', '')] = TERS[f.replace('.json', '')] || []).push(key); }
+          if (aOk && !sOk) { (TERS[f.replace('.json', '')] = TERS[f.replace('.json', '')] || []).push(key); (CEY[f.replace('.json', '')] = CEY[f.replace('.json', '')] || {})[key] = d[1]; } }
       } catch (e) {}
     }
-    D._sutunTers = TERS;
+    D._sutunTers = TERS; D._sutunTersCeyrekCiro = CEY;   /* doğru çeyrek cirosu (TL) — panel kartın rakamı zaten doğruysa uyarmaz */
   } catch (e) {}
   D._yontem = '§620 TTM = son_yıllık × enfK + cari_kümülatif − geçen_yıl_aynı_kümülatif. enfK = yıllık bacağı ara raporun satın alma gücüne taşıyan katsayı (şirketin kendi bilanço karşılaştırma sütunundan; uzlaşmazsa TÜFE oranı; TMS 29 uygulamayanda 1) — her kayıtta enfK/enfKaynak yazılı. (Önceki "çeyrek sütunlarını topla" yöntemi, o sütunu vermeyen şablonlarda KISMİ TOPLAM üretiyordu — ALKIM/AKHAN\'da yakalandı, terk edildi.) Enflasyon: yıllık rapor kendi parasıyla, ara dönem bugünkü parayla — fark kalır, göreli sıralama için kabul edilebilir. Eksik bacak varsa değer NULL, kısmi toplam YOK. Stok kalemler son dönem sonu. Pay adedi ödenmiş sermayeden (nominal 1₺ varsayımı) — kesin değil. Banka/GYO şablonlarında kalemler boş kalabilir, o kayıtlar eksik:true.';
   await yaz(dosya, D);

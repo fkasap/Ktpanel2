@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230a';
+const KTP_SURUM = '20261230b';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -5957,7 +5957,7 @@ el.innerHTML=birlesik.map(k=>{
         '<span class="'+(String(x.cc).startsWith('+')?'up':String(x.cc).startsWith('−')||String(x.cc).startsWith('-')?'down':'')+'" style="font-size:10px;text-align:right">ÇÇ '+(x.cc||'—')+'</span>'+
         '<span class="'+(String(x.yoy).startsWith('+')?'up':'down')+'" style="font-size:10px;text-align:right">YoY '+(x.yoy||'—')+'</span></div>').join('');
       const onem=(k.onemli||[]).map(o=>'<div style="font-size:10px;color:var(--ink);padding:2px 0">• '+o+'</div>').join('');
-      return '<div class="card" data-inckd="'+esc(String(k.kod||'').toUpperCase()+'|'+String(k.donem||''))+'" data-incur="'+esc(String(k._uretim||k.tarih_iso||''))+'" style="margin-bottom:12px">'+
+      return '<div class="card" data-incciro="'+esc(String((((k.metrikler||[]).find(x=>/^(Ciro|Has[ıi]lat|Net Sat)/i.test(String(x.ad||'')))||{}).deger)||''))+'" data-inckd="'+esc(String(k.kod||'').toUpperCase()+'|'+String(k.donem||''))+'" data-incur="'+esc(String(k._uretim||k.tarih_iso||''))+'" style="margin-bottom:12px">'+
         '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">'+
         '<div style="display:flex;gap:7px;align-items:baseline"><input type="checkbox" class="incSec" data-kod="'+k.kod+'" title="Mail seçimine ekle" style="cursor:pointer;accent-color:var(--mm2);position:relative;top:2px">'+
         /* §224b ONAY ROZETİ. Buluttan gelen (onaylanmış taslak) kart, dosyaya
@@ -14031,6 +14031,12 @@ async function incTersUyari(){
       const TL=((fe&&fe._sutunTers)||{})[kod]||[];      /* arşiv taraması — kaydı 'eksik' olan şirketleri de kapsar */
       if(!(Array.isArray(r.sutunTers)&&r.sutunTers.includes(don)) && !TL.includes(don)) return;
       if(String(c.dataset.incur||'')>='2026-12-29T12') return;      /* düzeltmeden sonra üretilen kart temiz */
+      /* kartın cirosu zaten doğru çeyrekse (MERCN 26/2: sütun ters ama kart doğru rakamı almış) uyarma */
+      try{ const dogru=(((fe&&fe._sutunTersCeyrekCiro)||{})[kod]||{})[don]; const ham=String(c.dataset.incciro||'');
+        const m=ham.replace('−','-').match(/(-?[\d.,]+)\s*(mlr|mn|bin)?/);
+        if(Number.isFinite(dogru)&&m){ const sayi=parseFloat(m[1].replace(/\./g,'').replace(',','.'));
+          const adaylar=m[2]?[sayi*({mlr:1e9,mn:1e6,bin:1e3})[m[2]]]:[sayi,sayi*1e3,sayi*1e6];
+          if(adaylar.some(v=>Math.abs(v-dogru)<=Math.abs(dogru)*0.012)) return; } }catch(e){}
       const u=document.createElement('div'); u.className='incTers note';
       u.style.cssText='margin:0 0 8px;border-left:3px solid var(--uyari);font-size:10.5px';
       u.innerHTML='<b>⚠ Bu kartın rakamlarına güvenme.</b> '+esc(kod)+' '+esc(don)+' raporunda gelir tablosunun “önceki dönem” ve “3 aylık” sütunları şirket tarafından yer değiştirerek doldurulmuş; kart düzeltmeden önce üretildiği için çeyrek diye geçen yılın kümülatifini okudu. Kartı silip yeniden üret — panel artık sütunu düzeltip gönderiyor.';
