@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229y';
+const KTP_SURUM = '20261229z';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -14027,8 +14027,9 @@ async function incTersUyari(){
     const kutular=[...document.querySelectorAll('[data-inckd]')]; if(!kutular.length) return;
     const fe=await fetch('/faktor-evren.json',{cache:'force-cache'}).then(r=>r.json()); const S=(fe&&fe.sirketler)||{};
     kutular.forEach(c=>{ if(c.querySelector('.incTers')) return;
-      const [kod,don]=String(c.dataset.inckd).split('|'); const r=S[kod];
-      if(!r||!Array.isArray(r.sutunTers)||!r.sutunTers.includes(don)) return;
+      const [kod,don]=String(c.dataset.inckd).split('|'); const r=S[kod]||{};
+      const TL=((fe&&fe._sutunTers)||{})[kod]||[];      /* arşiv taraması — kaydı 'eksik' olan şirketleri de kapsar */
+      if(!(Array.isArray(r.sutunTers)&&r.sutunTers.includes(don)) && !TL.includes(don)) return;
       if(String(c.dataset.incur||'')>='2026-12-29T12') return;      /* düzeltmeden sonra üretilen kart temiz */
       const u=document.createElement('div'); u.className='incTers note';
       u.style.cssText='margin:0 0 8px;border-left:3px solid var(--uyari);font-size:10.5px';
