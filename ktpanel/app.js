@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229g';
+const KTP_SURUM = '20261229h';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -3688,21 +3688,21 @@ function katfonRender(){
    VERİ (EVDS, 29 Ara): TÜFE Eki a/a 2,58 · Kas 1,11 · y/y 30,08 · çekirdek B a/a 1,04, y/y 28,17 · PKA Aralık [0.79,3.85,2.26,29.93,24.11,18.58] ·
    politika faizi beklentisi 12a 29,23 · 24a 23,11 · ilk toplantı beklentisi 36,0 · AOFM aylık ort. Eki 36,76 · Kas 36,23 · Ara 38,99.
    SENARYOLAR KURALLA ÜRETİLDİ (kullanıcı: "senaryoları sen belirle"); her biri yayımlanmış bir beklentiye çapalı, elle rakam yok:
-     Güvercin = TCMB ara hedefleri (2027 %15 · 2028 %9) · Baz = Piyasa Katılımcıları Anketi (12a %24,11 · 24a %18,58; Oca/Şub anketin kendi aylıkları) ·
+     Güvercin = TCMB ara hedefleri (2027 %21 · 2028 %13,5 — Enflasyon Raporu 2026-IV; §611'de 15/9'dan düzeltildi) · Baz = Piyasa Katılımcıları Anketi (12a %24,11 · 24a %18,58; Oca/Şub anketin kendi aylıkları) ·
      Şahin = reel sektör 12a beklentisi (%31,5; 2028 Baz'ın dezenflasyon oranıyla %24,3).
    Aylık dağılım: 2025–2026 gerçekleşmelerinin takvim ayı ortalaması (mevsim deseni), yıl toplamı çapaya ölçeklenir. Aralık 2026 = anketin cari ay beklentisi (0,79).
    OLASILIK DAYANAĞI: Eyl–Kas 2026 gerçekleşmesi, 12 ay önceki anket ile reel sektör beklentisinin tam ortasına düştü (konum 0,51 · 0,50 · 0,54); TCMB hedefi
    ikisinin de altındaydı → Baz 0,45 · Şahin 0,40 · Güvercin 0,15. ZAYIF YANI: 3 gözlem, örtüşen pencere. r_hedef/max_adim model.py'den aynen.
    Üretim betiği mantığı BAKIM §608'de. Yeniden devir: tufe_2026'ya ay ekle, pka'ya satır ekle, senaryoları aynı kuralla ölçekle. */
 const EP_VARSAYILAN = {
-  surum: '29 Ara 2026 · §608 devir (EVDS) · senaryolar kuralla',
+  surum: '29 Ara 2026 · §611 (EVDS + Enflasyon Raporu 2026-IV) · senaryolar kuralla',
   tufe_2025: [5.03, 2.27, 2.46, 3.00, 1.53, 1.37, 2.06, 2.04, 3.23, 2.55, 0.87, 0.89],
   tufe_2026: [4.84, 2.96, 1.94, 4.18, 1.71, 0.99, 1.78, 1.84, 1.84, 2.58, 1.11],
   yillik_tufe: 30.08, cekirdek_B_aylik: 1.04, cekirdek_B_yillik: 28.17,
   politika_faizi: 36.0, koridor: [34.5, 39.0],
   E12: 24.11, E24: 18.58, pka_pf_12ay: 29.23, pka_pf_24ay: 23.11,
   dibs_2y: 41.79, dibs_10y: 37.91, brent: 88.2, ust_2y: 4.85,
-  ara_hedef: { 2026: 24, 2027: 15, 2028: 9 }, tcmb_tahmin_2026: 28,
+  ara_hedef: { 2026: 24, 2027: 21, 2028: 13.5 }, tcmb_tahmin_2026: 29.5,   /* §611: Enflasyon Raporu 2026-IV (12 Kas 2026). Eski değerler (15 / 9 / 28) 2026-III'e aitti. */
   E12_dusus: 0.4,                      /* karar öncesi 12a beklentisinin gerilemesi varsayımı (puan) */
   r_adaylar: [10.0, 10.75, 11.5],      /* kural-ima faiz için reel hedef adayları */
   ileri_agirlik: 0.85,                 /* e12 = w·ileri 12 ay + (1−w)·geriye 12 ay (PKA'ya kalibre) */
@@ -3750,8 +3750,8 @@ const EP_VARSAYILAN = {
     'Şahin': { olas: 0.40, aciklama: "Reel sektörün 12 ay sonrası beklentisi tutar: 2027 sonu TÜFE %31,5 — enflasyon bugünkü düzeyinde yapışır.",
       tufe: [0.79, 5.08, 2.69, 2.26, 3.7, 1.67, 1.21, 1.98, 2.0, 2.61, 2.64, 1.02, 0.92, 4.02, 2.13, 1.79, 2.92, 1.32, 0.96, 1.56, 1.58, 2.06, 2.09, 0.81, 0.72],
       r_hedef: [11.0, 9.5], max_adim: 150, ekim: 36.0 },
-    'Güvercin': { olas: 0.15, aciklama: "TCMB ara hedefleri tutar: 2027 sonu TÜFE %15 · 2028 sonu %9.",
-      tufe: [0.79, 2.57, 1.36, 1.15, 1.87, 0.85, 0.62, 1.0, 1.01, 1.32, 1.34, 0.52, 0.46, 1.58, 0.84, 0.71, 1.15, 0.52, 0.38, 0.62, 0.62, 0.81, 0.82, 0.32, 0.29],
+    'Güvercin': { olas: 0.15, aciklama: "TCMB ara hedefleri tutar (Enflasyon Raporu 2026-IV): 2027 sonu TÜFE %21 · 2028 sonu %13,5.",
+      tufe: [0.79, 3.52, 1.87, 1.57, 2.56, 1.16, 0.84, 1.37, 1.38, 1.81, 1.83, 0.71, 0.64, 2.33, 1.24, 1.04, 1.7, 0.77, 0.56, 0.91, 0.92, 1.2, 1.21, 0.47, 0.42],
       r_hedef: [10.0, 7.0], max_adim: 300, ekim: 36.0 }
   }
 };

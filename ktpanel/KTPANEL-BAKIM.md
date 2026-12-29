@@ -16411,7 +16411,7 @@ KURAL: durum rengi üçtür ve yalnız durum için kullanılır — iyi `var(--u
 - SONUÇ (model): Baz Oca sabit, Mart'tan itibaren indirim, Ara27 %29,0 (PKA pf12 29,23 ile tutarlı — çapraz kontrol). Şahin kural gereği Oca/Mar +300 bp (mekanik). Ağırlıklı Ara27 faiz %30,5 · TÜFE %25,7.
 - anket sıfırlandı (21 Oca için ekonomist anketi yok — uydurulmadı); model_olas Sabit 0,85 (PKA ilk toplantı ortalaması 36,00).
 - epYukle: kayıtlı sürüm ≠ varsayılan sürüm ise kayıt yok sayılır (eski çapa yeni varsayılanı ezmesin).
-- YENİDEN DEVİR (5 Oca Aralık TÜFE'si sonrası): tufe_2026 12 ay olur → epIlkAy '2026-12'de kalır (min 12); o zaman tufe_2027 alanı gerekir — epIlkAy/gecmisTum 2027'ye genişletilmeli.
+- YENİDEN DEVİR (4 Oca Aralık TÜFE'si sonrası): tufe_2026 12 ay olur → epIlkAy '2026-12'de kalır (min 12); o zaman tufe_2027 alanı gerekir — epIlkAy/gecmisTum 2027'ye genişletilmeli.
 
 ## §609 (29 Ara 2026) — Veri doğruluk taraması (ekrandaki rakam ↔ bağımsız kaynak) ve bulunan 4 hata
 YÖNTEM: sekmelerdeki satırlar toplandı; Türkiye makro serileri EVDS'e DOĞRUDAN (panelin API'sinden bağımsız yol) soruldu; türetilmiş rakamlar elle yeniden hesaplandı.
@@ -16431,3 +16431,10 @@ TARAMA (Equity alt sekmeleri · Fix Income · Commodity · Sektörel):
 - HATA 1 (düzeltildi, api/market.js): XU030 günlük −%0,62 gösteriliyordu, doğrusu −%0,27; XUSIN −%0,29 / doğrusu +%0,25. Yahoo 25 Ara barını vermemiş, değişim iki seans önceki kapanışa göre hesaplanmış. Grubun en yeni bar gününden eski barı olan endekste günlük değişim artık BOŞ (yanlış yerine boş).
 - HATA 2 (düzeltildi, app.js): Faktör sicil kartı "referans: 15.953,33 (2026-10-08)" yazıyordu; gösterilen getiri 8 Eki KAPANIŞINA (16.113,45) göre. Etiket artık ölçümün yapıldığı düzeyi gösteriyor. Getiri rakamları (model −18,98 · XKTUM −9,70 · alfa −9,29) kendi içinde tutarlı, değişmedi.
 - NOT: GYO NAV kartı TSPB 2026/06 verisinde (6 aylık); kart tarihi yazıyor. Hazine kartı başlığı "ŞUBAT–ARALIK 2026" ama içerik Ocak–Şubat 2027'yi de gösteriyor (başlık eski).
+
+## §611 (29 Ara 2026) — Doğrulamanın kalanı + TCMB tahmini düzeltmesi
+- TCMB TAHMİNİ: bekçinin "%26 ↔ %28" uyarısının cevabı İKİSİ DE ESKİ. Enflasyon Raporu 2026-IV (12 Kas 2026): 2026 sonu tahmin %29,5 · ara hedefler 2026 %24 · 2027 %21 · 2028 %13,5 (önceki rapor: 28 / 15 / 9). Düzeltildi: index.html Piyasa satırı %29,5; EP_VARSAYILAN.tcmb_tahmin_2026 29.5, ara_hedef {2027:21, 2028:13.5}. Güvercin senaryosu ara hedefe çapalı olduğu için YENİDEN ölçeklendi (2027 sonu %21 · 2028 %13,5): Ara27 faiz 17,5 → 22,5; ağırlıklı Ara27 faiz 30,5 → 31,2 · TÜFE 25,7 → 26,6. Kaynak: tcmb.gov.tr enf26_iv_tam.pdf.
+- DÜNYA PİYASALARI (TradingView, 29 Ara sabahı): S&P 7.418,97 · Nasdaq 25.090,63 · Dow 50.481,92 · Russell 2.692,19 · DAX 26.454,58 · FTSE 10.937,99 · CAC 8.401,17 · Euro Stoxx 6.290,64 · IBEX 19.537,61 · VIX 15,44 · bakır 5,474 · şeker 17,09 — panelle birebir. Asya endeksleri (Nikkei, KOSPI, Hang Seng, Şanghay, Nifty) bugünkü değişimden geri hesaplanınca panelin 28 Ara kapanışlarını veriyor. Brent 87,99 · WTI 80,12 · platin · paladyum · buğday · mısır · kahve · pamuk · ABD 2Y/10Y/30Y tutarlı. Hata yok.
+- WTI: vadeli 80,1 teyit edildi; FRED spot 86,64 (22 Ara) teyit edilemedi — bekçi uyarısı duruyor, FRED güncellenince kapanır.
+- HESAP ARAÇLARI: DCF örneği elle yeniden hesaplandı (72,62 ₺ — birebir). Bilanço kartlarının 3Ç26 ciroları (BIMAS 245,7 · SARKY 30,6 · CWENE 4,86 · EGPRO 3,94 mlr ₺ ve y/y değişimleri) ikinci kaynakla birebir.
+- HABERLER: canlı akışlar çalışıyor; gündem özeti Aralık TÜFE'sini 4 Oca Pzt 10:00 gösteriyor (BAKIM §608'deki "5 Oca" notu yanlıştı).
