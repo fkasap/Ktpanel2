@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230k';
+const KTP_SURUM = '20261230l';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -3835,14 +3835,108 @@ const EP_RENK = { 'Baz': '#128A66', 'Şahin': '#C9612B', 'Güvercin': '#3D7BD9' 
 function epKopya(o){ return JSON.parse(JSON.stringify(o)); }
 function epSayi(s){ const v = parseFloat(String(s == null ? '' : s).trim().replace(/\s/g, '').replace(',', '.')); return Number.isFinite(v) ? v : null; }
 function epDizi(s){ return String(s || '').split(/[\s;]+/).map(x => x.trim()).filter(Boolean).map(epSayi).filter(v => v != null); }
-function epYukle(){ try { const j = JSON.parse(localStorage.getItem(EP_KEY) || 'null'); if (j && j.senaryolar && j.surum === EP_VARSAYILAN.surum) return j; }   /* §608: eski çapaya (13 Eki) ait kayıt yeni varsayılanı ezmesin */ catch (e) {} return epKopya(EP_VARSAYILAN); }
+function epYukle(){ const VARS = EP_AKTIF || EP_VARSAYILAN; try { const j = JSON.parse(localStorage.getItem(EP_KEY) || 'null'); if (j && j.senaryolar && j.surum === VARS.surum) return j; }   /* §608: eski çapaya (13 Eki) ait kayıt yeni varsayılanı ezmesin */ catch (e) {} return epKopya(EP_VARSAYILAN); }
 function epKaydet(){ try { localStorage.setItem(EP_KEY, JSON.stringify(EP_G)); } catch (e) {} }
 function epAyAdi(ay){ const A = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']; const p = String(ay).split('-'); return A[+p[1] - 1] + ' ' + String(p[0]).slice(2); }
-function epIlkAy(G){ /* patika, bilinen son TÜFE ayının ertesinde başlar: 2025 (12) + 2026 dizisi */
-  const n26 = (G.tufe_2026 || []).length; return '2026-' + String(Math.min(12, n26 + 1)).padStart(2, '0'); }
+function epIlkAy(G){ /* patika, bilinen son TÜFE ayının ertesinde başlar. §631: yıl sabit değil — G.tufe_yil "cari" dizinin (tufe_2026 alanı) yılıdır;
+     alan adları tarihseldir: tufe_2025 = ÖNCEKİ yılın 12 ayı, tufe_2026 = CARİ yılın bilinen ayları. 12 ay dolunca patika ertesi yılın Ocak'ından başlar. */
+  const n = (G.tufe_2026 || []).length, y = +G.tufe_yil || 2026; return n < 12 ? (y + '-' + String(n + 1).padStart(2, '0')) : ((y + 1) + '-01'); }
+/* §631 senaryo üreticisi — app.js'e aynen gömülecek */
+function epAyEk(ay, j){ const p = String(ay).split('-'); const n = (+p[0]) * 12 + (+p[1] - 1) + j; return Math.floor(n / 12) + '-' + String(n % 12 + 1).padStart(2, '0'); }
+function epSenaryoUret(V, ilkAy, uzunluk, araHedef){
+  /* V.tufeAy: {'YYYY-MM': aylık %} gerçekleşen · V.anketAy + V.pkaSon [cari,1a,2a,yılsonu,12a,24a] · V.iya12 */
+  const T = V.tufeAy, aylarG = Object.keys(T).sort(), son24 = aylarG.slice(-24);
+  const prof = {}; for (let m = 1; m <= 12; m++) { const v = son24.filter(a => +a.slice(5) === m).map(a => T[a]); prof[m] = v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; }
+  const P = V.anketAy, A = V.pkaSon, aylar = []; for (let j = 0; j < uzunluk; j++) aylar.push(epAyEk(ilkAy, j));
+  const kum = (dz) => dz.reduce((p, x) => p * (1 + x / 100), 1);
+  const olcekBul = (sabitCarpim, profAylar, hedefCarpim) => { if (!profAylar.length) return 1; let lo = 0, hi = 6;
+    for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; const c = sabitCarpim * kum(profAylar.map(m => mid * prof[m])); if (c < hedefCarpim) lo = mid; else hi = mid; } return (lo + hi) / 2; };
+  const pencere = (sabit, h1, h2) => {   /* sabit: {ay: değer}; h1 = P+1..P+12 yıllık hedef, h2 = P+13..P+24 */
+    const out = {}; const w1 = [], w2 = []; for (let j = 1; j <= 12; j++) w1.push(epAyEk(P, j)); for (let j = 13; j <= 24; j++) w2.push(epAyEk(P, j));
+    const coz = (w, h) => { const sab = w.filter(a => sabit[a] != null || T[a] != null), ser = w.filter(a => sabit[a] == null && T[a] == null);
+      const l = olcekBul(kum(sab.map(a => sabit[a] != null ? sabit[a] : T[a])), ser.map(a => +a.slice(5)), 1 + h / 100); ser.forEach(a => { out[a] = l * prof[+a.slice(5)]; }); sab.forEach(a => { out[a] = sabit[a] != null ? sabit[a] : T[a]; }); return l; };
+    const l1 = coz(w1, h1), l2 = coz(w2, h2); out[P] = sabit[P] != null ? sabit[P] : (T[P] != null ? T[P] : l1 * prof[+P.slice(5)]);
+    return aylar.map(a => out[a] != null ? out[a] : l2 * prof[+a.slice(5)]); };
+  const sabA = {}; if (T[P] == null) sabA[P] = A[0];
+  const sabBaz = Object.assign({}, sabA); sabBaz[epAyEk(P, 1)] = A[1]; sabBaz[epAyEk(P, 2)] = A[2];
+  const baz = pencere(sabBaz, A[4], A[5]);
+  const sahin = pencere(sabA, V.iya12, V.iya12 * A[5] / A[4]);
+  /* Güvercin: takvim yılı hedefleri. Cari yılın kalan ayları (hedefe ölçeklenemez — yıl büyük ölçüde gerçekleşti) anketle aynı. */
+  const guv = []; const yilL = {}; const y0 = +P.slice(0, 4);
+  aylar.forEach((a, i) => { const y = +a.slice(0, 4);
+    if (y <= y0 || araHedef[y] == null) { guv.push(null); return; }
+    if (yilL[y] == null) { const ay12 = []; for (let m = 1; m <= 12; m++) ay12.push(y + '-' + String(m).padStart(2, '0')); const sab = ay12.filter(x => T[x] != null), ser = ay12.filter(x => T[x] == null);
+      yilL[y] = olcekBul(kum(sab.map(x => T[x])), ser.map(x => +x.slice(5)), 1 + araHedef[y] / 100); }
+    guv.push(yilL[y] * prof[+a.slice(5)]); });
+  const sonL = Object.keys(yilL).length ? yilL[Math.max.apply(null, Object.keys(yilL).map(Number))] : 1;
+  aylar.forEach((a, i) => { if (guv[i] == null) { const y = +a.slice(0, 4); guv[i] = (y <= y0) ? baz[i] : sonL * prof[+a.slice(5)]; } });
+  const yv = (d) => d.map(x => +x.toFixed(2));
+  return { aylar, 'Baz': yv(baz), 'Şahin': yv(sahin), 'Güvercin': yv(guv) };
+}
+
+/* ── §631 OTOMATİK DEVİR (29 Ara 2026) ────────────────────────────────────────────────────────────────────────────────────
+   "Patikayı güncelle" elle yapılıyordu: yeni TÜFE ayını diziye ekle, anket satırını ekle, üç senaryoyu yeniden ölçekle, toplantı
+   listesini kaydır. Artık Actions girdileri EVDS'den ep-veri.json'a yazıyor (tazele.mjs §631); panel dosyayı varsayılanın üstüne
+   bindirip senaryoları AYNI KURALLA (epSenaryoUret) kendisi üretiyor. Kural 29 Ara'da elle kurulan üç diziyi sıfır farkla veriyor.
+   OTOMATİK: aylık/yıllık TÜFE, çekirdek B, politika faizi, koridor, AOFM, anket tablosu, patika başlangıcı, ufuk, toplantı ayları,
+             karar ayı, gerçekleşen ilk karar, üç senaryonun aylık TÜFE dizisi ve açıklaması.
+   KURALLA TÜRETİLEN YARGI (formdan değişir, "kural" diye etiketli): karar skoru satırları ve ilk toplantı olasılık dağılımı.
+   ELLE KALAN: senaryo olasılıkları, reel faiz hedefleri, TCMB ara hedefleri (Enflasyon Raporu, yılda dört kez), PPK takvimi (yılda bir),
+             DİBS 2Y / Brent / ABD 2Y ("canlıdan doldur" düğmesi). Dosya okunamazsa eski sabitlerle çalışır. */
+const EP_PPK = ['2026-12-10','2027-01-21','2027-03-18','2027-04-22','2027-06-10','2027-07-22','2027-09-16','2027-10-21','2027-12-16'];   /* TCMB'nin yayımladığı takvim; 2028 takvimi açıklanınca eklenir */
+let EP_VERI = null, EP_AKTIF = null;
+function epBindir(V){
+  const G = epKopya(EP_VARSAYILAN); if (!V || !V.tufeAy || !V.sonTufeAy) return G;
+  try {
+    const ay = Object.keys(V.tufeAy).sort(), y = +V.sonTufeAy.slice(0, 4);
+    const yil = (yy) => ay.filter(a => +a.slice(0, 4) === yy).map(a => V.tufeAy[a]);
+    const onceki = yil(y - 1), cari = yil(y); if (onceki.length !== 12 || !cari.length) return G;
+    G.tufe_yil = y; G.tufe_2025 = onceki; G.tufe_2026 = cari;
+    ['yillik_tufe','cekirdek_B_aylik','cekirdek_B_yillik','politika_faizi','E12','E24','pka_pf_12ay','pka_pf_24ay'].forEach(k => { if (Number.isFinite(V[k])) G[k] = V[k]; });
+    if (Array.isArray(V.koridor) && V.koridor.length === 2) G.koridor = V.koridor;
+    if (V.pka && Object.keys(V.pka).length) G.pka = V.pka; if (V.aofm && Object.keys(V.aofm).length) G.aofm = V.aofm;
+    G.ilk_ay = epIlkAy(G);
+    const p = G.ilk_ay.split('-'), n0 = (+p[0]) * 12 + (+p[1] - 1), bitYil = Math.floor((n0 + 11) / 12); G.ufuk = bitYil * 12 + 11 - n0 + 1;
+    const bugun = new Date().toISOString().slice(0, 10);
+    G.toplantilar = [...new Set(EP_PPK.map(t => t.slice(0, 7)).filter(a => a >= G.ilk_ay))];
+    const sira = EP_PPK.find(t => t >= bugun); G.karar_ay = (sira || EP_PPK[EP_PPK.length - 1]).slice(0, 7);
+    const ilkTop = EP_PPK.find(t => t.slice(0, 7) === G.ilk_ay); const ekim = (ilkTop && ilkTop <= bugun) ? G.politika_faizi : null;   /* patikanın ilk ayındaki toplantı YAPILDIYSA gerçekleşen faiz; yapılmadıysa kural çalışır */
+    if (V.anketAy && V.pka && V.pka[V.anketAy] && Number.isFinite(V.iya12)) {
+      const U = epSenaryoUret({ tufeAy: V.tufeAy, anketAy: V.anketAy, pkaSon: V.pka[V.anketAy], iya12: V.iya12 }, G.ilk_ay, G.ufuk + 12, G.ara_hedef || {});
+      const A = V.pka[V.anketAy], ya = y2 => (G.ara_hedef && G.ara_hedef[y2] != null) ? trN(G.ara_hedef[y2], 1) : '—', ys = +V.anketAy.slice(0, 4) + 1;
+      const AC = { 'Baz': 'Piyasa Katılımcıları Anketi (' + epAyAdi(V.anketAy) + ') tutar: 12 ay sonrası TÜFE %' + trN(A[4], 2) + ' · 24 ay sonrası %' + trN(A[5], 2) + '. İlk aylar anketin kendi aylık beklentisi.',
+        'Şahin': 'Reel sektörün 12 ay sonrası beklentisi tutar: %' + trN(V.iya12, 1) + ' — enflasyon bugünkü düzeyinde yapışır.',
+        'Güvercin': 'TCMB ara hedefleri tutar: ' + ys + ' sonu %' + ya(ys) + ' · ' + (ys + 1) + ' sonu %' + ya(ys + 1) + '.' };
+      Object.keys(G.senaryolar).forEach(ad => { if (U[ad]) { G.senaryolar[ad].tufe = U[ad]; G.senaryolar[ad].aciklama = AC[ad] || G.senaryolar[ad].aciklama; } G.senaryolar[ad].ekim = ekim; });
+      /* karar skoru — KURAL TÜREVİ (yargının yerine geçmez; başlangıç noktasıdır) */
+      const sk = [], son = V.sonTufeAy, ger = V.tufeAy[son], onc = ay.length > 1 ? V.tufeAy[ay[ay.length - 2]] : null;
+      const bekSatir = V.pka[son]; if (bekSatir && Number.isFinite(ger)) { const f = ger - bekSatir[0]; sk.push([epAyAdi(son) + ' TÜFE ' + (f > 0.3 ? 'beklenti üstü' : f < -0.3 ? 'beklenti altı' : 'beklentiyle uyumlu') + ' (' + trN(ger, 2) + ' vs ' + trN(bekSatir[0], 2) + ') · kural', f > 0.3 ? 0.5 : f < -0.3 ? -0.5 : 0]); }
+      if (Number.isFinite(V.yillik_tufe)) { const m12 = (epKum(onceki.concat(cari).slice(-13, -1)) - 1) * 100; const d = V.yillik_tufe - m12; sk.push(['Yıllık TÜFE %' + trN(V.yillik_tufe, 1) + ' (' + (d >= 0 ? '+' : '−') + trN(Math.abs(d), 1) + ' puan) · kural', d > 0.3 ? 0.25 : d < -0.3 ? -0.25 : 0]); }
+      if (Array.isArray(V.cekirdek_B_son4) && V.cekirdek_B_son4.length === 4) { const o3 = (V.cekirdek_B_son4[0] + V.cekirdek_B_son4[1] + V.cekirdek_B_son4[2]) / 3, c = V.cekirdek_B_son4[3]; sk.push(['Çekirdek B aylık %' + trN(c, 2) + ' (önceki 3 ay ort. ' + trN(o3, 2) + ') · kural', c < o3 - 0.2 ? -0.5 : c > o3 + 0.2 ? 0.5 : 0]); }
+      const rex = ((1 + G.politika_faizi / 100) / (1 + G.E12 / 100) - 1) * 100; sk.push(['Ex-ante reel faiz %' + trN(rex, 1) + ' (' + trN(G.politika_faizi, 1) + ' / anket 12a ' + trN(G.E12, 1) + ') · kural', rex > 9 ? -0.25 : rex < 5 ? 0.25 : 0]);
+      const aS = V.aofm && V.aofm[Object.keys(V.aofm).sort().pop()]; if (Number.isFinite(aS)) { const f = aS - G.politika_faizi; sk.push(['Fiilî fonlama: AOFM %' + trN(aS, 1) + ' (politika ' + (f >= 0 ? '+' : '−') + trN(Math.abs(f) * 100, 0) + ' bp) · kural', f > 1.5 ? 0.5 : f > 0.5 ? 0.25 : 0]); }
+      if (Number.isFinite(V.pf_ilk)) { const f = V.pf_ilk - G.politika_faizi; sk.push(['Anket: ilk toplantı beklentisi %' + trN(V.pf_ilk, 2) + ' (' + (Math.abs(f) < 0.13 ? 'sabit' : (f < 0 ? trN(f * 100, 0) + ' bp' : '+' + trN(f * 100, 0) + ' bp')) + ') · kural', Math.abs(f) < 0.13 ? 0.25 : f < 0 ? -0.25 : 0.5]);
+        /* ilk toplantı dağılımı: anket ortalamasının düştüğü iki kol arasında doğrusal paylaşım; %15 komşulara yayılır */
+        const kol = Object.keys(G.adim).map(k => [k, G.adim[k]]).sort((a, b) => b[1] - a[1]), bp = Math.max(kol[kol.length - 1][1], Math.min(kol[0][1], f * 100)), mo = {}; kol.forEach(k => { mo[k[0]] = 0; });
+        for (let i = 0; i < kol.length - 1; i++) { const a = kol[i][1], b = kol[i + 1][1]; if (bp <= a && bp >= b) { const w = (a - bp) / ((a - b) || 1); mo[kol[i][0]] += 1 - w; mo[kol[i + 1][0]] += w; break; } }
+        const yay = {}; kol.forEach((k, i) => { yay[k[0]] = mo[k[0]] * 0.85 + ((i > 0 ? mo[kol[i - 1][0]] : 0) + (i < kol.length - 1 ? mo[kol[i + 1][0]] : 0)) * 0.075 + ((i === 0 || i === kol.length - 1) ? mo[k[0]] * 0.075 : 0); });
+        const tp = Object.values(yay).reduce((a, b) => a + b, 0) || 1; Object.keys(yay).forEach(k => { yay[k] = +(yay[k] / tp).toFixed(2); }); G.model_olas = yay; }
+      if (sk.length) G.skor = sk;
+    }
+    G.surum = V.surum + ' · §631';
+  } catch (e) { console.warn('[KTPanel] §631 bindirme:', e); return epKopya(EP_VARSAYILAN); }
+  return G;
+}
+async function epVeriYukle(){
+  if (EP_AKTIF) return EP_AKTIF;
+  try { const r = await fetch('/ep-veri.json', { cache: 'no-cache', signal: AbortSignal.timeout(8000) }); if (r.ok) EP_VERI = await r.json(); } catch (e) {}
+  EP_AKTIF = epBindir(EP_VERI); return EP_AKTIF;
+}
 function epInit(){
   const kok = $('mk-patika'); if (!kok) return;
   try {
+    /* §631: önce ep-veri.json (EVDS) okunur; gelene kadar "yükleniyor", gelmezse eski sabitler */
+    if (!EP_AKTIF) { const d0 = $('epDurum'); if (d0) d0.textContent = 'veri okunuyor…'; epVeriYukle().then(() => { try { epInit(); } catch (e) {} }); return; }
     if (!EP_G) EP_G = epYukle();
     EP_G.ilk_ay = epIlkAy(EP_G);
     if (!EP_HAZIR) { epFormCiz(); EP_HAZIR = true; }
@@ -3869,8 +3963,8 @@ function epFormCiz(){
     sat('epBrent', 'Brent $', G.brent, 64) + sat('epUst2y', 'ABD 2Y %', G.ust_2y, 60) +
     '</div>';
   h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">' +
-    ta('epT25', 'Aylık TÜFE 2025 (12 değer, Oca→Ara)', G.tufe_2025, 'TÜİK; y/y ve geriye dönük beklenti için') +
-    ta('epT26', 'Aylık TÜFE 2026 (bilinen aylar, Oca→…)', G.tufe_2026, 'Yeni ay açıklanınca sona ekle — patika başlangıcı kendiliğinden kayar') +
+    ta('epT25', 'Aylık TÜFE ' + ((+G.tufe_yil || 2026) - 1) + ' (12 değer, Oca→Ara)', G.tufe_2025, 'TÜİK; y/y ve geriye dönük beklenti için') +
+    ta('epT26', 'Aylık TÜFE ' + (+G.tufe_yil || 2026) + ' (bilinen aylar, Oca→…)', G.tufe_2026, 'Yeni ay açıklanınca sona ekle — patika başlangıcı kendiliğinden kayar') +
     '</div>';
   h += '<div class="lbl" style="margin:12px 0 6px">KARAR MODELİ</div><div class="sub">(ilk toplantı: ' + esc(G.karar_ay || G.toplantilar[0] || '') + ')</div>';
   h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">' +
@@ -3899,7 +3993,7 @@ function epFormCiz(){
   h += '<div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="mini" id="epHesaplaBtn" type="button" style="padding:6px 14px;font-size:var(--f3)">hesapla · kaydet</button><button class="mini" id="epCanliBtn" type="button" title="Üst kartlardaki canlı değerleri (TÜFE y/y, PKA 12a, politika faizi, 2Y DİBS) forma yazar">canlıdan doldur</button><button class="mini" id="epVarsBtn" type="button" title="py dosyalarındaki değerlere döner">varsayılana dön</button><span id="epDurum" class="sub" style="font-size:var(--f3)"></span></div>';
   F.innerHTML = h;
   $('epHesaplaBtn').onclick = () => { try { epOku(); epKaydet(); epRender(); $('epDurum').textContent = '✓ hesaplandı · tarayıcında saklandı'; } catch (e) { $('epDurum').innerHTML = '<span style="color:var(--down)">✗ ' + esc(String(e.message || e)) + '</span>'; } };
-  $('epVarsBtn').onclick = () => { try { localStorage.removeItem(EP_KEY); } catch (e) {} EP_G = epKopya(EP_VARSAYILAN); EP_G.ilk_ay = epIlkAy(EP_G); EP_HAZIR = false; epInit(); const d = $('epDurum'); if (d) d.textContent = 'varsayılanlar (py) yüklendi'; };
+  $('epVarsBtn').onclick = () => { try { localStorage.removeItem(EP_KEY); } catch (e) {} EP_G = epKopya(EP_AKTIF || EP_VARSAYILAN); EP_G.ilk_ay = epIlkAy(EP_G); EP_HAZIR = false; epInit(); const d = $('epDurum'); if (d) d.textContent = 'varsayılanlar yüklendi (' + (EP_VERI ? 'EVDS · ' + String(EP_VERI.guncelleme || '') : 'koddaki sabitler') + ')'; };
   $('epCanliBtn').onclick = () => { const y = []; try {
       const EC = window.ENF_CANLI, PC = window.POL_CANLI, EG = (typeof EGRI_CANLI !== 'undefined') ? EGRI_CANLI : null;
       if (EC && Number.isFinite(EC.tufe)) { $('epYoy').value = String(EC.tufe).replace('.', ','); y.push('TÜFE y/y ' + trN(EC.tufe, 2)); }
@@ -3933,9 +4027,9 @@ function epOku(){
 function epRender(){
   const G = EP_G, O = epHesapla(G); EP_SON = O;
   const K = (lbl, val, sub, renk) => '<div class="card" style="padding:8px 12px"><div class="lbl">' + lbl + '</div><div class="val"' + (renk ? ' style="color:' + renk + '"' : '') + '>' + val + '</div><div class="sub">' + sub + '</div></div>';
-  const sonAy = '2026-' + String((G.tufe_2026 || []).length).padStart(2, '0');
+  const sonAy = (+G.tufe_yil || 2026) + '-' + String((G.tufe_2026 || []).length).padStart(2, '0');
   $('epOzet').innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">' +
-    K('YBB TÜFE', '%' + trN(O.ytd, 2), 'Oca→' + epAyAdi(sonAy) + ' · ara hedef %' + (G.ara_hedef && G.ara_hedef[2026] != null ? G.ara_hedef[2026] : '—') + ' · TCMB tahmini %' + (G.tcmb_tahmin_2026 || '—'), O.ytd > (G.ara_hedef ? G.ara_hedef[2026] : 99) ? 'var(--down)' : 'var(--up)') +
+    K('YBB TÜFE', '%' + trN(O.ytd, 2), 'Oca→' + epAyAdi(sonAy) + ' · ara hedef %' + (G.ara_hedef && G.ara_hedef[+G.tufe_yil || 2026] != null ? G.ara_hedef[+G.tufe_yil || 2026] : '—') + ((+G.tufe_yil || 2026) === 2026 ? ' · TCMB tahmini %' + (G.tcmb_tahmin_2026 || '—') : ''), O.ytd > (G.ara_hedef && G.ara_hedef[+G.tufe_yil || 2026] != null ? G.ara_hedef[+G.tufe_yil || 2026] : 99) ? 'var(--down)' : 'var(--up)') +
     K('Yıllık TÜFE (seri)', '%' + trN(O.yoy, 2), 'son 12 ay çarpımı · resmî %' + trN(G.yillik_tufe, 2) + (Math.abs(O.yoy - G.yillik_tufe) > 0.05 ? ' <span style="color:var(--down)">· seri resmîden sapıyor</span>' : ' ✓')) +
     K('Ex-ante reel', '%' + trN(O.reelExante, 2), '(1+' + trN(G.politika_faizi, 1) + ')/(1+' + trN(G.E12, 2) + ')−1 · TCMB\'nin çıpası') +
     K('Ex-post reel', '%' + trN(O.reelExpost, 2), 'gerçekleşen y/y ile · geriye bakar') +
