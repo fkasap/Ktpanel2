@@ -16469,3 +16469,10 @@ DÜZELTME: §612'de "panelde sunucu tarafı depo yok" yazdım — YANLIŞTI. api
 - `fredAralik()`: ABD sekmesindeki rSatir satırları (`data-fred`) aralık çubuğu alır; satıra `data-yuzde` yazılır. Nominal büyüyen seriler (PAYEMS, WALCL, WRESBAL…) hariç.
 - `arCubukHtml(v, son, ad)` ortak yardımcı.
 - SİNYAL MODU İÇİN: ölçülebilir satır sayısı ~30 → ABD satırlarıyla artıyor. Avrupa (ECB köprüsü) ve Asya (BoJ/HKMA/BOK) satırları hâlâ geçmişsiz.
+
+## §616 (29 Ara 2026) — OLAY: ABD sekmesi ~15 dakika boş kaldı (benim hatam) ve düzeltmesi
+NE OLDU: §615 canlıya çıkınca sayfa açılışında FRED'e giden istek sayısı 45'ten ~80'e çıktı (ana çağrı 45 + matris geçmişi 8 + ABD satır çubukları ~25), hepsi aynı saniyelerde. FRED hız sınırı (120 istek/dk) aşıldı; ana çağrı 45 serinin 41'ini boş aldı ve bu BOŞ yanıt CDN'de 1 saat önbelleğe girdi. Kullanıcı "ABD sekmesinde seriler boş" diye bildirdi.
+KÖK NEDEN: (1) ana çağrı 45 seriyi aynı anda istiyordu (zaten kırılgandı); (2) bozuk yanıt da sağlam yanıt gibi önbelleğe alınıyordu; (3) yeni geçmiş çağrıları ana çağrıyla aynı ana bindi.
+DÜZELTME: fredModu 8'erli gruplar · serilerin yarısından fazlası boşsa `Cache-Control: no-store` (iki modda da) · fredGecmis 3'erli + 350 ms ara · istemci: matris ana çağrıdan sonra (+15 sn), ABD satır çubukları yalnız ABD sekmesi açılınca.
+DOĞRULAMA: 42/45 seri dolu (boş 3'ü EIA stokları — tarayıcı yolundan gelir), matris 13 hücre + çubuklar, ABD sekmesi 53 satır dolu, 9 satırda aralık çubuğu.
+DERS: bir köprüye yük ekleyen her değişiklikte o köprünün dış hız sınırı ve "bozuk yanıt önbelleğe girer mi" sorusu ÖNCE sorulur.
