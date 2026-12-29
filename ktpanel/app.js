@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230l';
+const KTP_SURUM = '20261230m';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -3921,7 +3921,12 @@ function epBindir(V){
         for (let i = 0; i < kol.length - 1; i++) { const a = kol[i][1], b = kol[i + 1][1]; if (bp <= a && bp >= b) { const w = (a - bp) / ((a - b) || 1); mo[kol[i][0]] += 1 - w; mo[kol[i + 1][0]] += w; break; } }
         const yay = {}; kol.forEach((k, i) => { yay[k[0]] = mo[k[0]] * 0.85 + ((i > 0 ? mo[kol[i - 1][0]] : 0) + (i < kol.length - 1 ? mo[kol[i + 1][0]] : 0)) * 0.075 + ((i === 0 || i === kol.length - 1) ? mo[k[0]] * 0.075 : 0); });
         const tp = Object.values(yay).reduce((a, b) => a + b, 0) || 1; Object.keys(yay).forEach(k => { yay[k] = +(yay[k] / tp).toFixed(2); }); G.model_olas = yay; }
-      if (sk.length) G.skor = sk;
+      /* Elle yazılmış skor ve dağılım (EP_VARSAYILAN), yazıldığı veri durumu (TÜFE Kas 26 · anket Ara 26 · politika 36) sürdükçe KORUNUR;
+         yeni TÜFE / anket / karar gelince eskidiği için kural türevine geçilir. */
+      const elleGecerli = V.sonTufeAy === '2026-11' && V.anketAy === '2026-12' && G.politika_faizi === 36;
+      if (elleGecerli) { G.skor = epKopya(EP_VARSAYILAN.skor); G.model_olas = epKopya(EP_VARSAYILAN.model_olas); }
+      else if (sk.length) G.skor = sk;
+      { const ks = Object.keys(G.model_olas), tp2 = ks.reduce((a, k) => a + G.model_olas[k], 0); if (Math.abs(tp2 - 1) > 0.001) { const enB = ks.sort((a, b) => G.model_olas[b] - G.model_olas[a])[0]; G.model_olas[enB] = +(G.model_olas[enB] + 1 - tp2).toFixed(2); } }
     }
     G.surum = V.surum + ' · §631';
   } catch (e) { console.warn('[KTPanel] §631 bindirme:', e); return epKopya(EP_VARSAYILAN); }
@@ -15347,13 +15352,41 @@ const MB_ADIM_2026=[
   {ad:'BOK',  renk:'var(--g5)', bas:2.50,  adim:[['2026-07-16',25],['2026-08-27',25],['2026-11-26',25]]},
   {ad:'BoE',  renk:'var(--g6)', bas:3.75,  adim:[['2026-11-05',25]]}
 ];
-function mbGrafik(){
+/* §632 (29 Ara 2026) — YIL DÖNÜNCE KENDİLİĞİNDEN. Grafik MB_ADIM_2026 sabitinden çiziliyordu ("karar günleri elle işlenir"); 2027'de boş
+   kalacak, her karardan sonra "kartları güncelle" gerekecekti. Artık yıl ≥ 2027 ise ktpanel/mb-adim.json'dan (Actions · EVDS) kurulur:
+   TCMB = 1 hafta repo GÜNLÜK seri (karar günü tam) · Fed/ECB/BoJ/BOK/BoE = BIS politika faizi AYLIK seri (EVDS bie_bispolfaiz; adım
+   o ayın resmî toplantı gününe, takvimde yoksa ay sonuna konur). BIS 1–2 ay gecikmeli yayımlanır — son aylar eksikse çizgi orada biter
+   ve altta yazar; uydurulmaz. Yıl başı seviyesi: bir önceki yılın son BIS değeri, o da yoksa 2026 sabitinin yıl sonu. 2026 aynen kalır. */
+function mbAdimKur(J, yil){
+  const RK={TCMB:'var(--g1)',Fed:'var(--g2)',ECB:'var(--g3)',BoJ:'var(--g4)',BOK:'var(--g5)',BoE:'var(--g6)'}, KOD={Fed:'USA',ECB:'XM',BoJ:'JPN',BOK:'KOR',BoE:'GBR'};
+  const son26={}; MB_ADIM_2026.forEach(b=>{ son26[b.ad]=+(b.bas+b.adim.reduce((a,x)=>a+x[1],0)/100).toFixed(2); });
+  const gunBul=(ad,ay)=>{ try{ const L= ad==='Fed'?FOMC_2026.map(x=>x[1]) : ad==='ECB'?ECB_TAKVIM : ad==='BoJ'?BOJ_TAKVIM.map(x=>x[1]) : []; const t=L.find(x=>String(x).slice(0,7)===ay); if(t) return t; }catch(e){} const p=ay.split('-'); return new Date(Date.UTC(+p[0],+p[1],0)).toISOString().slice(0,10); };
+  const out=[], eksik=[];
+  /* TCMB: günlük seviye değişimleri */
+  { const G=(J.tcmbGunluk||[]).filter(x=>x&&x[0]); let bas=null; G.forEach(x=>{ if(x[0]<yil+'-01-01') bas=x[1]; }); if(bas==null) bas=(yil===2027?son26.TCMB:null);
+    if(bas!=null){ let onc=bas; const adim=[]; G.filter(x=>x[0]>=yil+'-01-01'&&x[0]<=yil+'-12-31').forEach(x=>{ const bp=Math.round((x[1]-onc)*100); if(bp){ adim.push([x[0],bp]); onc=x[1]; } }); out.push({ad:'TCMB',renk:RK.TCMB,bas,adim}); } }
+  Object.keys(KOD).forEach(ad=>{ const M=(J.bis||{})[KOD[ad]]||{}, ay=Object.keys(M).sort(); let bas=null; ay.forEach(a=>{ if(a<yil+'-01') bas=M[a]; });
+    const basAy=ay.filter(a=>a<yil+'-01').pop(); if(yil===2027&&basAy!=='2026-12'&&son26[ad]!=null) bas=son26[ad];   /* BIS Aralık'ı henüz yoksa elle doğrulanmış 2026 yıl sonu */
+    if(bas==null) return; let onc=bas; const adim=[]; const yilAy=ay.filter(a=>a>=yil+'-01'&&a<=yil+'-12');
+    yilAy.forEach(a=>{ const bp=Math.round((M[a]-onc)*100); if(bp){ adim.push([gunBul(ad,a),bp]); onc=M[a]; } });
+    out.push({ad,renk:RK[ad],bas,adim}); const sonAy=yilAy.pop()||basAy||''; eksik.push([ad,sonAy]); });
+  return {liste:out, eksik};
+}
+async function mbGrafik(){
   const el=document.getElementById('mbGrafik'); if(!el) return;
-  const x0=Date.UTC(2026,0,1), x1=Math.max(Date.UTC(2026,11,31), Date.now()>Date.UTC(2027,0,1)?Date.now():0);
-  const seriler=MB_ADIM_2026.map(b=>{ let k=0; const pts=[[x0,0]]; b.adim.forEach(a=>{ k+=a[1]; pts.push([Date.parse(a[0]+'T00:00:00Z'),k]); }); return {ad:b.ad,renk:b.renk,pts,adim:true}; });
-  el.className='grf'; el.innerHTML='<div class="grfBas">2026\'da politika faizi: yıl başına göre kümülatif değişim <span class="thin" style="font-weight:400">(baz puan)</span></div><div class="grfLej">'+MB_ADIM_2026.map(b=>'<span><i style="background:'+b.renk+'"></i>'+b.ad+' %'+trN(b.bas+b.adim.reduce((a,x)=>a+x[1],0)/100,2)+'</span>').join('')+'</div><div id="mbGrafikS"></div>'+
-    '<div class="grfAlt"><b>Okuma:</b> beş büyük merkez bankası yıl içinde artırdı, TCMB 200 bp indirdi. Çizgiler seviyeyi değil yıl başından beri değişimi gösterir (seviyeler lejantta). Karar günleri elle işlenir.</div>';
-  grfCizgi(document.getElementById('mbGrafikS'),{seriler,x0,x1,sifir:true,ayir:true,h:210,sag:86,baslik:'2026 politika faizi kümülatif değişim',fmt:v=>(v>0?'+':v<0?'−':'')+trN(Math.abs(v),0)});
+  const yil=new Date().getFullYear(); let L=MB_ADIM_2026, not='Karar günleri elle işlenir.', bisSon='';
+  if(yil>=2027){ let J=null; try{ J=await fetch('/mb-adim.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null); }catch(e){}
+    if(J){ const K=mbAdimKur(J,yil); if(K.liste.length){ L=K.liste; bisSon=K.eksik.map(x=>x[1]).sort()[0]||'';
+      not='TCMB günlük seriden (EVDS, karar günü tam); diğerleri BIS aylık politika faizi serisinden — BIS verisi '+(bisSon?epAyAdi(bisSon)+'\'e kadar':'henüz yok')+', sonraki kararlar BIS yayımlayınca kendiliğinden eklenir.'; } }
+    if(L===MB_ADIM_2026){ el.innerHTML=''; return; } }
+  const gy=(L===MB_ADIM_2026)?2026:yil;
+  const x0=Date.UTC(gy,0,1), x1=Math.max(Date.UTC(gy,11,31), (gy===2026&&Date.now()>Date.UTC(2027,0,1))?Date.UTC(2026,11,31):0);
+  const seriler=L.map(b=>{ let k=0; const pts=[[x0,0]]; b.adim.forEach(a=>{ k+=a[1]; pts.push([Date.parse(a[0]+'T00:00:00Z'),k]); }); return {ad:b.ad,renk:b.renk,pts,adim:true}; });
+  const top=b=>b.adim.reduce((a,x)=>a+x[1],0), art=L.filter(b=>top(b)>0).map(b=>b.ad), ind=L.filter(b=>top(b)<0).map(b=>b.ad+' '+trN(Math.abs(top(b)),0)+' bp');
+  const okuma=(art.length?art.join(', ')+' yıl içinde artırdı':'Yıl içinde artıran yok')+(ind.length?'; '+ind.join(', ')+' indirdi':'')+'.';
+  el.className='grf'; el.innerHTML='<div class="grfBas">'+gy+'\'de politika faizi: yıl başına göre kümülatif değişim <span class="thin" style="font-weight:400">(baz puan)</span></div><div class="grfLej">'+L.map(b=>'<span><i style="background:'+b.renk+'"></i>'+b.ad+' %'+trN(b.bas+top(b)/100,2)+'</span>').join('')+'</div><div id="mbGrafikS"></div>'+
+    '<div class="grfAlt"><b>Okuma:</b> '+esc(okuma)+' Çizgiler seviyeyi değil yıl başından beri değişimi gösterir (seviyeler lejantta). '+esc(not)+'</div>';
+  grfCizgi(document.getElementById('mbGrafikS'),{seriler,x0,x1,sifir:true,ayir:true,h:210,sag:86,baslik:gy+' politika faizi kümülatif değişim',fmt:v=>(v>0?'+':v<0?'−':'')+trN(Math.abs(v),0)});
 }
 
 /* ── 4 · FONLAMA: koridor bandı (gecelik borç alma–verme) içinde politika faizi, AOFM ve TLREF. Hepsi yüzde, tek eksen. EVDS. ── */
@@ -15377,7 +15410,7 @@ async function fonGrafik(){
     '<div class="grfLej"><span><i style="background:var(--muted);opacity:.3"></i>Koridor (gecelik borç alma – verme)</span><span><i style="background:var(--muted)"></i>Politika faizi (kesikli)</span>'+(aofm.length>=5?'<span><i style="background:var(--g1)"></i>AOFM</span>':'')+(tlref.length>=5?'<span><i style="background:var(--g2)"></i>TLREF</span>':'')+'</div><div id="fonGrafikS"></div>'+(oku?'<div class="grfAlt"><b>Okuma:</b> '+oku+'</div>':'');
   grfCizgi(document.getElementById('fonGrafikS'),{seriler,bant,x0,x1,h:210,sag:96,baslik:'Fonlama koridoru',fmt:v=>'%'+trN(v,v%1?2:1)});
 }
-function grafikInit(){ try{ mbGrafik(); }catch(e){} rezervGrafik().catch(()=>{}); fonGrafik().catch(()=>{}); }
+function grafikInit(){ try{ mbGrafik().catch(()=>{}); }catch(e){} rezervGrafik().catch(()=>{}); fonGrafik().catch(()=>{}); }
 
 /* ═══ §588 (23 Ara 2026) GRAFİK KATMANI · 2. grup — kredi büyümesi · NPL kırılımı · enflasyon · toparlanma. Veri kaynağı değişmedi.
    SÖKME: index.html'de #enfGrafikKart ve #tpGrafik silinir; nplInit içindeki nplGrafik / krediGrafik çağrıları fonksiyon yoksa kendiliğinden eski görünüme düşer. ═══ */

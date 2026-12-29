@@ -4865,6 +4865,28 @@ async function krediNotu() {
   raporlar.push('### Ülke kredi notu (§515) — ✓ ' + Object.entries(yeni).map(([a, v]) => a + ' ' + v.not + '/' + v.gorunum).join(' · ') + ' · HMB tablo düzenleme ' + String(P.modified || '?').slice(0, 10) + (degisen.length ? ' · ⚠ DEĞİŞİKLİK: ' + degisen.join('; ') : '') + (D.takvim.filter(t => !t.sonuc).length ? ' · bekleyen takvim: ' + D.takvim.filter(t => !t.sonuc).map(t => t.ajans + ' ' + t.tarih).join(', ') : ''));
 }
 
+/* ── §632 MERKEZ BANKASI ADIMLARI (29 Ara 2026) ──────────────────────────────────────────────────────────────────────────
+   Politika faizi grafiği koddaki sabitten (MB_ADIM_2026, elle) çiziliyordu. Bu katman mb-adim.json'u yazar:
+   tcmbGunluk = 1 hafta repo seviyesinin değiştiği günler (EVDS günlük) · bis = altı merkez bankasının BIS aylık politika faizi (EVDS).
+   Okunamayan parça eski dosyadan korunur. */
+async function mbAdim() {
+  const rapor = (m) => raporlar.push('- MB adımları (§632): ' + m);
+  const key = process.env.EVDS_KEY || process.env.EVDS_API_KEY || ''; if (!key) { rapor('EVDS_KEY yok — atlandı'); return; }
+  const dosya = 'mb-adim.json'; let D = {}; try { D = await oku(dosya); } catch (e) { D = {}; } const iz = JSON.stringify(Object.assign({}, D, { guncelleme: null }));
+  const bg = new Date(), g2 = n => String(n).padStart(2, '0'), bitis = g2(bg.getDate()) + '-' + g2(bg.getMonth() + 1) + '-' + bg.getFullYear();
+  const KOD = ['USA', 'XM', 'JPN', 'KOR', 'GBR', 'TUR']; let ok = 0;
+  try { const A = await evdsCek(key, KOD.map(k => 'TP.BISPOLFAIZ.' + k), '01-06-2025', bitis); const bis = {};
+    KOD.forEach(k => { const m = A['TP.BISPOLFAIZ.' + k]; if (m && m.size) bis[k] = Object.fromEntries([...m.keys()].sort().map(a => [a, m.get(a)])); }); if (Object.keys(bis).length) { D.bis = bis; ok++; } } catch (e) { rapor('BIS okunamadı: ' + String(e.message || e).slice(0, 80)); }
+  await new Promise(r => setTimeout(r, 900));
+  try { const b0 = new Date(Date.now() - 760 * 864e5); const A = await evdsCek(key, ['TP.PY.P02.1H'], g2(b0.getDate()) + '-' + g2(b0.getMonth() + 1) + '-' + b0.getFullYear(), bitis); const m = A['TP.PY.P02.1H'];
+    if (m && m.size) { const G = []; let onc = null; [...m.keys()].sort().forEach(t => { const v = m.get(t); if (onc == null || Math.abs(v - onc) > 1e-9) G.push([t, v]); onc = v; }); D.tcmbGunluk = G; ok++; } } catch (e) { rapor('TCMB günlük okunamadı: ' + String(e.message || e).slice(0, 80)); }
+  if (!ok) { rapor('hiçbir seri okunamadı — dosya korundu'); return; }
+  if (JSON.stringify(Object.assign({}, D, { guncelleme: null })) === iz) { rapor('değişiklik yok'); return; }
+  D.guncelleme = new Date().toISOString().slice(0, 10); D.kaynak = 'TCMB EVDS: bie_pyfaiz (1 hafta repo, günlük) · bie_bispolfaiz (BIS politika faizleri, aylık)';
+  await yaz(dosya, D); degisenler.push('MB adımları'); const sonBis = D.bis && D.bis.USA ? Object.keys(D.bis.USA).sort().pop() : '?';
+  rapor('yazıldı — BIS son ay ' + sonBis + ' · TCMB ' + (D.tcmbGunluk || []).length + ' seviye değişimi, son ' + JSON.stringify((D.tcmbGunluk || []).slice(-1)[0]));
+}
+
 /* ── §631 ENFLASYON PATİKASI VERİSİ (29 Ara 2026) ─────────────────────────────────────────────────────────────────────────
    Patikanın girdileri app.js'te SABİTTİ (EP_VARSAYILAN): her TÜFE açıklamasında ve her ankette elle "patikayı güncelle" gerekiyordu.
    Bu katman aynı girdileri TCMB EVDS'den okuyup ktpanel/ep-veri.json'a yazar; panel dosyayı varsayılanın ÜSTÜNE bindirir ve
@@ -8041,6 +8063,7 @@ async function bultenKesif() {
   if (KSET.has('surucu')) { await olcKos('Sektör sürücüleri (§462)', ()=>sektorSurucu()); await olcKos('Sürücü serileri (§464)', ()=>surucuSeriler()); await olcKos('EVDS serileri (§466)', ()=>evdsSeriler()); await olcKos('EPİAŞ PTF (§466)', ()=>epiasPtf()); await olcKos('EPİAŞ üretim (§546)', ()=>epiasUretim()); await olcKos('ASELSAN sözleşme akışı (§467)', ()=>aselsSiparis()); await olcKos('KAP Yeni İş İlişkisi (§469)', ()=>kapYeniIs()); await olcKos('Kardemir fiyatları (§472)', ()=>kardemirFiyat()); await olcKos('SUT endeksi (§474)', ()=>sutEndeks()); await olcKos('GES zinciri fiyatları (§483)', ()=>gesFiyat()); await olcKos('Elle çeyrek serileri (§484)', ()=>elleSeriler()); await olcKos('TÜİK İME (§486)', ()=>tuikIme()); await olcKos('TÜİK tablolar (§487)', ()=>tuikGenis()); await olcKos('PlasticPortal PE/PP (§488)', ()=>plasticPortal()); await olcKos('DCE polimer (§489)', ()=>dceFiyat()); await olcKos('Karar modeli gerçekleri (§462b/§463)', ()=>kararOrneklem()); await olcKos('Karar modeli nakit akışı + net borç (§550)', ()=>kararNakit()); }   /* elle: --katman=surucu */
   if (KSET.has('kamu')) { await olcKos('EVDS serileri (§466)', ()=>evdsSeriler()); await olcKos('EPİAŞ PTF (§466)', ()=>epiasPtf()); await olcKos('EPİAŞ üretim (§546)', ()=>epiasUretim()); await olcKos('ASELSAN sözleşme akışı (§467)', ()=>aselsSiparis()); await olcKos('KAP Yeni İş İlişkisi (§469)', ()=>kapYeniIs()); await olcKos('Kardemir fiyatları (§472)', ()=>kardemirFiyat()); await olcKos('SUT endeksi (§474)', ()=>sutEndeks()); await olcKos('GES zinciri fiyatları (§483)', ()=>gesFiyat()); await olcKos('Elle çeyrek serileri (§484)', ()=>elleSeriler()); await olcKos('TÜİK İME (§486)', ()=>tuikIme()); await olcKos('TÜİK tablolar (§487)', ()=>tuikGenis()); await olcKos('PlasticPortal PE/PP (§488)', ()=>plasticPortal()); await olcKos('DCE polimer (§489)', ()=>dceFiyat()); }   /* elle: --katman=kamu — TCMB EVDS + EPİAŞ + ASELSAN + KAP yeni iş + Kardemir + SUT (ilk koşu birkaç dk) */
   if (KSET.has('tuik')) { await olcKos('TÜİK İME (§486)', ()=>tuikIme()); await olcKos('TÜİK tablolar (§487)', ()=>tuikGenis()); await olcKos('PlasticPortal PE/PP (§488)', ()=>plasticPortal()); await olcKos('DCE polimer (§489)', ()=>dceFiyat()); }   /* elle: --katman=tuik — TÜİK İME + geniş tablolar + PlasticPortal (Playwright yalnız hepsi/fon koşusunda kurulu) */
+  if (ister('fon') || KSET.has('patika') || KSET.has('mbadim')) await olcKos('MB adımları (§632)', ()=>mbAdim());
   if (ister('fon') || KSET.has('patika')) await olcKos('Patika verisi (§631)', ()=>patikaVeri());   /* üç EVDS isteği; elle: --katman=patika */
   if (ister('fon') || KSET.has('rezerv')) await olcKos('Rezerv haftası (§630)', ()=>rezervHafta());   /* her koşuda ucuz tek istek; elle: --katman=rezerv */
   if (KSET.has('kredinotu') && !ister('fiyat')) await olcKos('Ülke kredi notu (§515)', ()=>krediNotu());   /* elle: --katman=kredinotu */
