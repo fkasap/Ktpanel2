@@ -1190,7 +1190,7 @@
    "dd": -74.8,
    "dipten": 0.5,
    "beta": 1.47,
-   "kalite": 0,
+   "kalite": 0.01,
    "skor": 4.09,
    "baski": false
   },
@@ -1202,7 +1202,7 @@
    "dd": -78.7,
    "dipten": 0.5,
    "beta": 1.48,
-   "kalite": 0.44,
+   "kalite": 0.81,
    "skor": 3.17,
    "baski": false
   },
@@ -1214,7 +1214,7 @@
    "dd": -73,
    "dipten": 3.5,
    "beta": 1.34,
-   "kalite": -0.17,
+   "kalite": -0.16,
    "skor": 3.05,
    "baski": true
   },
@@ -1238,7 +1238,7 @@
    "dd": -69.1,
    "dipten": 3.8,
    "beta": 1.32,
-   "kalite": -0.04,
+   "kalite": -0.03,
    "skor": 2.19,
    "baski": false
   },
@@ -1250,7 +1250,7 @@
    "dd": -50.7,
    "dipten": 18.7,
    "beta": 1.33,
-   "kalite": 1.01,
+   "kalite": 1.13,
    "skor": 1.98,
    "baski": false
   },
@@ -1262,7 +1262,7 @@
    "dd": -55.4,
    "dipten": 12.4,
    "beta": 1.22,
-   "kalite": 0.59,
+   "kalite": 0.69,
    "skor": 1.88,
    "baski": false
   },
@@ -1286,7 +1286,7 @@
    "dd": -62.2,
    "dipten": 0,
    "beta": 1.06,
-   "kalite": -0.08,
+   "kalite": -0.06,
    "skor": 1.74,
    "baski": false
   },
@@ -1310,7 +1310,7 @@
    "dd": -62.1,
    "dipten": 1.4,
    "beta": 0.95,
-   "kalite": -0.04,
+   "kalite": -0.05,
    "skor": 1.68,
    "baski": false
   },
@@ -1322,7 +1322,7 @@
    "dd": -64.3,
    "dipten": 14.2,
    "beta": 1.11,
-   "kalite": 0.12,
+   "kalite": 0.14,
    "skor": 1.65,
    "baski": true
   }
