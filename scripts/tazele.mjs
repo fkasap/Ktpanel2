@@ -7388,7 +7388,13 @@ async function faktorEvren() {
     try {
       let kalemler = arsivSet.has(kod) ? await arsivKalemleri(kod) : null;
       const arsivKaynak = !!kalemler;
-      if (arsivSet.has(kod) && !kalemler) continue;     /* arşiv yetersiz: ağ partisine bırak (bu tur değil) */
+      if (arsivSet.has(kod) && !kalemler) {
+        /* §622d: eski yöntemle (ya da yanlış şirketin arşivinden) yazılmış kayıt, yeniden kurulamıyorsa MODELDE KALMAZ — eksik işaretlenir.
+           SOKE: arşivi temizlendi, tek dönem geri geldi; '620' damgalı kayıt hâlâ Batıçim'in cirosunu taşıyordu. */
+        const r0 = D.sirketler[kod];
+        if (r0 && !r0.eksik && r0.y !== YONTEM) { D.sirketler[kod] = { eksik: true, neden: 'yöntem sürümü eski, arşiv yeniden kurmaya yetmiyor', t: bugun, y: r0.y, kaynak: 'KAP' }; notlar.push(kod + ':eski kayıt düşürüldü'); }
+        continue;     /* arşiv yetersiz: ağ partisine bırak (bu tur değil) */
+      }
       if (!kalemler) {
       const jd = await kapDonemler(kod, 2);            /* §382: ortak koşu-içi önbellek */
       const donemler = (jd && jd.ok && jd.donemler) ? jd.donemler.slice(0, 5) : [];   /* §361d: son yıllık (4Ç) mutlaka kapsansın */
