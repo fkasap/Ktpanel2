@@ -1130,6 +1130,32 @@ function capaIhlal(metin){
     return null;
   }catch(e){ return null; }
 }
+/* §622 FABRİKA DEĞERİ KORUMASI (29 Ara, not taramasında yakalandı): index.html'deki kartlar ilk açılışta SABİT örnek değerlerle gelir
+   (TÜFE "Haz %32,11", rezerv "159,2", büyüme "Ç1'26 +%2,5"); canlı veri sonradan üzerine yazılır. Not motoru kartı DOM'dan okuduğu için,
+   kartların yalnız bir kısmı dolmuşken çalışınca yarısı canlı yarısı ALTI AY ÖNCEKİ rakamlarla not yazıyordu — Makro › Enflasyon'da
+   "TÜFE Haziran %32,11 … brüt rezerv 159,2" (kartın kendisi Kas %30,08 · 143,3 gösterirken) ve bunu "🤖 Ebu 12:17" diye imzalıyordu.
+   ÇÖZÜM: sayfanın HAM HTML'i bir kez okunur, kimlikli her .val'in fabrika metni saklanır. Bir notun kart grubunda fabrika değeri
+   taşıyan .val varsa (kısmen ya da tamamen dolmamış) o tur NOT YAZILMAZ. Eski notta artık kartta olmayan bir fabrika rakamı
+   geçiyorsa soğuma beklenmez, not hemen yenilenir. DERS: EKRANDAKİ HER RAKAM VERİ DEĞİLDİR — YER TUTUCU DA RAKAMDIR. */
+const AJAN_FAB = { hazir:false, m:{} };
+(async function(){ try{
+  const h = await (await fetch(location.pathname || '/', {cache:'force-cache'})).text();
+  const d = new DOMParser().parseFromString(h, 'text/html');
+  d.querySelectorAll('.card .val[id]').forEach(v=>{ const t=(v.textContent||'').replace(/\s+/g,' ').trim(); if(/\d/.test(t)) AJAN_FAB.m[v.id]=t; });
+  AJAN_FAB.hazir=true;
+}catch(e){} })();
+function fabDurum(K){
+  try{
+    if(!AJAN_FAB.hazir || !K || !K.nt) return null;
+    const kap = (K.nt.closest && K.nt.closest('.card')) || K.nt.previousElementSibling;
+    if(!kap || !kap.querySelectorAll) return null;
+    const vs=[...kap.querySelectorAll('.val[id]')].filter(v=>AJAN_FAB.m[v.id]!=null);
+    let fab=0; const eski=[];
+    vs.forEach(v=>{ const f=AJAN_FAB.m[v.id], c=(v.textContent||'').replace(/\s+/g,' ').trim();
+      if(f===c) fab++; else { const m=f.match(/\d+,\d+/); if(m && !c.includes(m[0])) eski.push(m[0]); } });
+    return { n:vs.length, fab, eski };
+  }catch(e){ return null; }
+}
 async function notMotoru(){
   if(AJAN.notKilit) return;               // aynı anda iki parti çalışmasın
   AJAN.notKilit=true;
@@ -1143,9 +1169,14 @@ async function _notMotoru(){
   const kirli=hepsi.filter(K=>{
     const hh=h32(K.veri); K.hash=hh;
     const eski=kayitli[K.ad];
+    /* §622: kart grubunda hâlâ fabrika (yer tutucu) değeri varsa bu tur yazma — yarı dolu karttan not çıkmaz */
+    const fd=fabDurum(K);
+    if(fd && fd.n>=1 && fd.fab>0){ AJAN.fabBekleyen=(AJAN.fabBekleyen||0)+1; return false; }
     if(eski&&eski.hash===hh&&notGeriYuklenir(K,eski)) return false;   // veri değişmedi (§540: fabrika metni de değişmediyse)
     // Kesinti sırasında yazılmış notlar soğumayı BEKLEMEZ — veri dönünce hemen düzeltilir
-    const kesintiNotu = eski && eski.html && /kesinti|alınamadı|mevcut değildir|erişilemedi/i.test(eski.html);
+    const _eskiMetin = eski && eski.html ? String(eski.html).replace(/<[^>]+>/g,' ') : '';
+    const fabNotu = !!(fd && fd.eski.length && _eskiMetin && fd.eski.some(x=>_eskiMetin.includes(x)));   /* §622: eski not fabrika rakamı taşıyor */
+    const kesintiNotu = fabNotu || (eski && eski.html && /kesinti|alınamadı|mevcut değildir|erişilemedi/i.test(eski.html));
     /* §169 SOĞUMA DELMESİ — "olay kartları" beklemez.
        Soğuma, canlı FİYAT kartlarının gürültüyle her tur yazılmasını önlemek
        için var. Ama bazı kartların verisi yalnız GERÇEK BİR OLAY olunca değişir
@@ -1730,6 +1761,15 @@ async function bilancoTaslak(btn, kod, idler, donem, tarihIso){
       seriEk = (await window.csSeriOzet(kod, 8)) || '';
     }
   }catch(e){}
+  /* §622 GUIDANCE BAĞI: taslak yazıcı yalnız bilançoyu görüyordu ve beklenti bulamayınca "şirket guidance yayınlamadı" yazıyordu —
+     BIMAS'ta YANLIŞ (Guidance sekmesinde 2026 beklentisi kayıtlı). Kayıt varsa metne eklenir; yoksa kesin hüküm yasaklanır. */
+  try{
+    const G = await (await fetch('/guidance.json', {cache:'force-cache'})).json();
+    const g = ((G && G.sirketler) || []).find(x => x && String(x.k).toUpperCase() === String(kod).toUpperCase());
+    seriEk += g
+      ? '\n\nŞİRKETİN YAYIMLADIĞI ' + (G.yil||'') + ' BEKLENTİLERİ (panelin guidance kaydı — "guidance yok/yayınlamadı" YAZMA; gerçekleşmeyi bu tabloyla kıyasla):\n' + g.g
+      : '\n\nGUIDANCE NOTU: panelin guidance dosyasında bu şirketin kaydı yok. "Şirket guidance yayınlamadı" diye KESİN yazma; "panelde kayıtlı beklenti yok" de.';
+  }catch(e){}
   const kutu = document.createElement('div');
   kutu.style.cssText = 'margin:6px 0 10px;padding:9px 11px;border-left:3px solid var(--mm2);background:var(--bg2);border-radius:0 6px 6px 0;font-size:11px;line-height:1.6;white-space:pre-wrap';
   btn.parentNode.appendChild(kutu);
@@ -1742,7 +1782,9 @@ async function bilancoTaslak(btn, kod, idler, donem, tarihIso){
            bununla KANITLAR (çeyreklik ciro ×4, TTM'e oranlanır). multiple.json
            zaten panelde yüklü; yeni veri kaynağı YOK. Bulunamazsa parametre
            gitmez ve davranış eskisi gibi kalır. */
-        const r = await fetch('/api/kap?mod=kart&id='+id+ttmEk, {cache:'no-store'});
+        /* §622: seri özeti (yukarıda) sütunu ters doldurulmuş raporu işaretlediyse sunucuya bildir */
+        const _tersEk = (window.CS_TERS && window.CS_TERS[String(kod).toUpperCase()+'|'+String(donem||'').replace('/','|')]) ? '&ters=1' : '';
+        const r = await fetch('/api/kap?mod=kart&id='+id+ttmEk+_tersEk, {cache:'no-store'});
         const j = await r.json();
         denemeKaydi.push({ id, bulunan:(j&&j.bulunan)||0, toplam:(j&&j.toplam)||8, hata:(j&&!j.ok)?(j.err||null):null });
         if(j && j.ok && j.metrikler){ met = j; kullanilan = id; break; }

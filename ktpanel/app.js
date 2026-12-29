@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261229x';
+const KTP_SURUM = '20261229y';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -786,7 +786,7 @@ async function abdSekme(){
           rh+=rSatir('WCESTUS1','Ham petrol stoku (EIA, haftalık · varil)','mnK',true,false)||rEksik('WCESTUS1','Ham petrol stoku (EIA, haftalık)');
           rh+=rSatir('WPULEUS3','Rafineri kapasite kullanımı','%',true,false)||rEksik('WPULEUS3','Rafineri kapasite kullanımı');
           if(S.WGTSTUS1&&S.WGTSTUS1.deger!=null){ const b=S.WGTSTUS1; rh+='<div class="kv"><span class="k">Benzin stoku (EIA, haftalık · varil)</span><span style="font-family:var(--mono)">'+trN(b.deger/1000,2)+' mn <span class="thin">('+(b.fark>=0?'+':'−')+trN(Math.abs(b.fark)/1000,2)+')</span> <span style="color:var(--muted);font-size:9px">'+esc(String(b.tarih||''))+'</span></span></div>'; }   /* §604 */
-          rh+=rSatir('DCOILWTICO','WTI spot','puan1',true,false);
+          rh+=rSatir('DCOILWTICO','WTI spot (EIA · resmî seri ~1 hafta gecikmeli; güncel fiyat Commodity sekmesinde)','puan1',true,false);   /* §622 */
           $('usRiskBody').innerHTML = rh||'<div class="sub">Risk serileri boş.</div>';
         }
         /* ── SS332 ABD BUYUME KARTI ── mega-cap derinlik kartinin yerine (19 Agu,
@@ -5957,7 +5957,7 @@ el.innerHTML=birlesik.map(k=>{
         '<span class="'+(String(x.cc).startsWith('+')?'up':String(x.cc).startsWith('−')||String(x.cc).startsWith('-')?'down':'')+'" style="font-size:10px;text-align:right">ÇÇ '+(x.cc||'—')+'</span>'+
         '<span class="'+(String(x.yoy).startsWith('+')?'up':'down')+'" style="font-size:10px;text-align:right">YoY '+(x.yoy||'—')+'</span></div>').join('');
       const onem=(k.onemli||[]).map(o=>'<div style="font-size:10px;color:var(--ink);padding:2px 0">• '+o+'</div>').join('');
-      return '<div class="card" style="margin-bottom:12px">'+
+      return '<div class="card" data-inckd="'+esc(String(k.kod||'').toUpperCase()+'|'+String(k.donem||''))+'" data-incur="'+esc(String(k._uretim||k.tarih_iso||''))+'" style="margin-bottom:12px">'+
         '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">'+
         '<div style="display:flex;gap:7px;align-items:baseline"><input type="checkbox" class="incSec" data-kod="'+k.kod+'" title="Mail seçimine ekle" style="cursor:pointer;accent-color:var(--mm2);position:relative;top:2px">'+
         /* §224b ONAY ROZETİ. Buluttan gelen (onaylanmış taslak) kart, dosyaya
@@ -5983,10 +5983,11 @@ el.innerHTML=birlesik.map(k=>{
         '<div class="note" style="margin:8px 0">'+k.ozet+'</div>'+
         met+
         '<div style="margin-top:8px">'+onem+'</div>'+
-        '<div class="kv" style="margin-top:6px"><span class="k">Guidance</span><span style="font-size:10px;max-width:70%;text-align:right">'+(k.guidance||'—')+'</span></div>'+
+        '<div class="kv" style="margin-top:6px"><span class="k">Guidance</span><span class="incG" style="font-size:10px;max-width:70%;text-align:right">'+(k.guidance||'—')+'</span></div>'+
         '<div class="note" style="margin-top:6px"><b>Portföy tezi:</b> '+(k.tez||'')+'</div>'+
         '</div>';
     }).join('');
+    try{ incTersUyari(); }catch(e){}   /* §622 */
     incPaylasInit();
     if(window.incSecSay)window.incSecSay();
   }catch(e){
@@ -10187,7 +10188,7 @@ async function mulKapTTM(kod, opt){
       const kuyruk = eksikDonem.slice();
       const isci = async ()=>{ while(kuyruk.length){ const x=kuyruk.shift();
         const a = kod+'|'+x.yil+'|'+x.donem;
-        try{ const k = await csDonemCek(x.id); veri[a]=k; ob[a]=k; }catch(e){} } };
+        try{ const k = await csDonemCek(x.id, x.diger); veri[a]=k; ob[a]=k; }catch(e){} } };
       await Promise.all([isci(),isci(),isci()]);
       csOnbellekYaz(ob);
     }
@@ -12396,10 +12397,10 @@ function ftRenk(n, tersMi){
    COZUM: anahtar SEMA SURUMU tasir. Sema degisince anahtar degisir, eski
    kayitlar kullanilmaz ve otomatik yeniden cekilir.
    DERS: KAYIT SEMASI DEGISIYORSA ONBELLEK ANAHTARI DA DEGISMELI. */
-const CS_ANAHTAR = 'ktp_kap_ceyrek_v2';
+const CS_ANAHTAR = 'ktp_kap_ceyrek_v3';   /* §622: v2 kayıtları yanlış şirkete / solo rapora ait olabilir — atılır */
 const CS_TAVAN = 400;                 /* önbellekteki azami çeyrek kaydı */
 function csOnbellekOku(){
-  try{ localStorage.removeItem('ktp_kap_ceyrek_v1'); }catch(e){}   /* §345b: eski şema temizliği */
+  try{ localStorage.removeItem('ktp_kap_ceyrek_v1'); localStorage.removeItem('ktp_kap_ceyrek_v2'); }catch(e){}   /* §345b · §622: eski şema temizliği */
   try{ return JSON.parse(localStorage.getItem(CS_ANAHTAR)||'{}'); }catch(e){ return {}; }
 }
 function csOnbellekYaz(o){
@@ -12652,7 +12653,18 @@ async function kapArsivYukle(kod){
     window.__kapArsiv.yuklenen[kod] = n;
   }catch(e){}
 }
-async function csDonemCek(id){
+/* §622 KONSOLİDE SEÇİCİ (tazele.mjs kapKonsolideSec ile aynı kural): dönem listesi aynı döneme iki bildirim verdiyse
+   (`diger`), ilk okunan "Konsolide Olmayan" çıkınca diğerleri denenir; "Konsolide" bulunursa o kullanılır. */
+async function csDonemCek(id, diger){
+  let k = await csDonemTek(id);
+  if(k && k.nitelik==='Konsolide Olmayan' && Array.isArray(diger) && diger.length){
+    for(const alt of diger.slice(0,2)){
+      try{ const k2 = await csDonemTek(alt); if(k2 && k2.nitelik==='Konsolide'){ k = k2; k.id = String(alt); break; } }catch(e){}
+    }
+  }
+  return k;
+}
+async function csDonemTek(id){
   let j = window.__kapArsiv.idx[String(id)] ? Object.assign({ ok:true, __kaynak:'arşiv' }, window.__kapArsiv.idx[String(id)]) : null;
   if(!j){
     const r = await fetch('/api/kap?mod=ham&id='+encodeURIComponent(id), {cache:'no-store'});
@@ -12671,7 +12683,7 @@ async function csDonemCek(id){
         c: (d.length>=4 && Number.isFinite(d[2])) ? d[2]*carpan : null };
     });
   });
-  return { kalem, birim:(j.birim&&j.birim.ad)||null, carpan, tablo:(j.tablolar||[]).map(t=>t.ad), ts:Date.now(), kaynak:j.__kaynak||'kap' };
+  return { kalem, birim:(j.birim&&j.birim.ad)||null, carpan, nitelik:j.nitelik||null, tablo:(j.tablolar||[]).map(t=>t.ad), ts:Date.now(), kaynak:j.__kaynak||'kap' };
 }
 /* ── §347 EBU KÖPRÜSÜ: çeyreklik seri özeti (20 Ağu, kullanıcı isteği) ──────
    "Ebu'yu son çeyreğe bağlayamaz mıyız, bu tabloyu okusun."
@@ -12692,7 +12704,7 @@ window.csSeriOzet = async function(kod, adet){
     const ob = csOnbellekOku(); const veri = {}; const eksik = [];
     liste.forEach(x=>{ const a=kod+'|'+x.yil+'|'+x.donem; if(ob[a]&&ob[a].kalem) veri[a]=ob[a]; else eksik.push(x); });
     for(const x of eksik.slice(0,8)){
-      try{ const k = await csDonemCek(x.id); veri[kod+'|'+x.yil+'|'+x.donem]=k; ob[kod+'|'+x.yil+'|'+x.donem]=k; }catch(e){}
+      try{ const k = await csDonemCek(x.id, x.diger); veri[kod+'|'+x.yil+'|'+x.donem]=k; ob[kod+'|'+x.yil+'|'+x.donem]=k; }catch(e){}
     }
     if(eksik.length) csOnbellekYaz(ob);
     const dolu = liste.filter(x=>veri[kod+'|'+x.yil+'|'+x.donem]);
@@ -13968,7 +13980,7 @@ async function csGetirCalis(){
       const x = kuyruk.shift();
       const ank = kod+'|'+x.yil+'|'+x.donem;
       try{
-        const kayit = await csDonemCek(x.id);
+        const kayit = await csDonemCek(x.id, x.diger);
         veri[ank]=kayit; ob[ank]=kayit;
       }catch(e){ hata.push(x.yil+'/'+x.donem+': '+String(e.message||e).slice(0,40)); }
       bitti++;
@@ -14004,7 +14016,54 @@ async function csGetirCalis(){
    çarpılır. Katsayı hesaplanamayan dönem ENDEKSLENMEZ ve öyle işaretlenir.
    ÖLÇEK REFERANSI hasılattır (her şirkette var, işaret sorunu yok).
    Kullanıcı istediğinde "raporun kendi parası" görünümüne dönebilir. */
+/* §622 SÜTUNU TERS DOLDURULMUŞ RAPOR — tazele.mjs §622 ile AYNI kural (bkz. oradaki açıklama; CITAS 2026/3).
+   Çeyrek ≈ bu kümülatif − önceki dönemin kümülatifi (×0,97–1,25). "Çeyrek" sütunu tutmuyor, "önceki" sütunu tutuyorsa
+   4 sütunlu satırlarda ikisi yer değiştirir. Kayıt damgalanır (_sutun) — önbelleğe yazılsa da iki kez çevrilmez.
+   window.CS_TERS: kart üretici (ajan.js) sunucuya &ters=1 göndermek için okur. */
+/* §622 KART UYARISI: faktör evreni bir dönemi "sütun ters" diye işaretlediyse ve o dönemin kartı düzeltmeden ÖNCE üretilmişse
+   kartın rakamları yanlış sütundandır (CITAS 2026/3: "ciro" diye geçen yılın 9 ayı yazıldı). Kart yeniden yazılmaz — uyarı konur. */
+async function incTersUyari(){
+  try{
+    const kutular=[...document.querySelectorAll('[data-inckd]')]; if(!kutular.length) return;
+    const fe=await fetch('/faktor-evren.json',{cache:'force-cache'}).then(r=>r.json()); const S=(fe&&fe.sirketler)||{};
+    kutular.forEach(c=>{ if(c.querySelector('.incTers')) return;
+      const [kod,don]=String(c.dataset.inckd).split('|'); const r=S[kod];
+      if(!r||!Array.isArray(r.sutunTers)||!r.sutunTers.includes(don)) return;
+      if(String(c.dataset.incur||'')>='2026-12-29T12') return;      /* düzeltmeden sonra üretilen kart temiz */
+      const u=document.createElement('div'); u.className='incTers note';
+      u.style.cssText='margin:0 0 8px;border-left:3px solid var(--uyari);font-size:10.5px';
+      u.innerHTML='<b>⚠ Bu kartın rakamlarına güvenme.</b> '+esc(kod)+' '+esc(don)+' raporunda gelir tablosunun “önceki dönem” ve “3 aylık” sütunları şirket tarafından yer değiştirerek doldurulmuş; kart düzeltmeden önce üretildiği için çeyrek diye geçen yılın kümülatifini okudu. Kartı silip yeniden üret — panel artık sütunu düzeltip gönderiyor.';
+      c.insertBefore(u,c.firstChild); });
+  }catch(e){}
+  /* §622 GUIDANCE ÇELİŞKİSİ: taslak kart "guidance yayınlamadı" diyor ama guidance.json'da o şirketin beklentisi var (BIMAS). Metin silinmez, başına düzeltme konur. */
+  try{
+    const G=await fetch('/guidance.json',{cache:'force-cache'}).then(r=>r.json()); const VAR=new Set(((G&&G.sirketler)||[]).map(x=>String(x.k).toUpperCase()));
+    document.querySelectorAll('[data-inckd]').forEach(c=>{ const kod=String(c.dataset.inckd).split('|')[0]; const g=c.querySelector('.incG');
+      if(!g||g.dataset.duz||!VAR.has(kod)) return;
+      if(!/(guidance|rehberlik|beklenti)[^.]{0,60}(yay[ıi][nm]lam|a[çc][ıi]klam|a[çc][ıi]klanmad|vermi|verilip verilmedi|belirtilmem|bulunm)/i.test(g.textContent)) return;
+      g.dataset.duz='1';
+      g.innerHTML='<b style="color:var(--uyari)">Düzeltme:</b> şirketin '+esc(String((G&&G.yil)||''))+' beklentisi yayımlanmış — <a href="#" onclick="try{document.querySelector(\'#pySubnav button[data-tab=&quot;t8&quot;]\').click()}catch(e){};return false">Guidance sekmesinde</a>. Taslak yazılırken görülmemiş.<br><span style="opacity:.75">'+g.innerHTML+'</span>'; });
+  }catch(e){}
+}
+function csSutunDuzelt(liste, veri, kod){
+  window.CS_TERS = window.CS_TERS || {};
+  (liste||[]).forEach(x=>{
+    const dn=+x.donem; if(dn!==2 && dn!==3) return;
+    const a=kod+'|'+x.yil+'|'+x.donem, r=veri[a]; if(!r||!r.kalem) return;
+    if(r._sutun){ if(r._sutun==='ters') window.CS_TERS[a]=true; return; }
+    const p=veri[kod+'|'+x.yil+'|'+(dn-1)]; if(!p||!p.kalem) return;
+    const v=r.kalem['ifrs-full_Revenue'], pv=p.kalem['ifrs-full_Revenue'];
+    if(!v||!pv||![v.k,v.onceki,v.c,pv.k].every(Number.isFinite)||!(v.k>0)) return;
+    const lo=v.k-pv.k*1.25, hi=v.k-pv.k*0.97;
+    const sOk=v.c>=lo&&v.c<=hi, aOk=v.onceki>=lo&&v.onceki<=hi;
+    if(aOk&&!sOk){
+      Object.values(r.kalem).forEach(z=>{ if(z&&Number.isFinite(z.c)&&Number.isFinite(z.onceki)){ const t=z.onceki; z.onceki=z.c; z.c=t; } });
+      r._sutun='ters'; window.CS_TERS[a]=true;
+    } else if(sOk&&!aOk) r._sutun='std';
+  });
+}
 function csEndeksKatsayilari(liste, veri, kod){
+  try{ csSutunDuzelt(liste, veri, kod); }catch(e){}   /* §622 */
   /* §345c ZİNCİR DÜZELTMESİ (canlı karşılaştırmadan): ilk sürüm yalnız YIL
      bazlı oran kullanıyordu (rapor t'nin "önceki dönem" sütunu ÷ geçen yılın
      aynı döneminin kümülatifi) ve ARDIŞIK çeyrekler arası düzeltmeyi

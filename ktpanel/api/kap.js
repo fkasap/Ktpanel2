@@ -1027,8 +1027,10 @@ export default async function handler(req, res){
          parametre olsaydı yapılamazdı.
          DERS: HIZ SINIRINI AŞMAYA ÇALIŞMA — İSTEĞİ HİÇ YAPMA. */
       res.setHeader('Cache-Control', 'public, s-maxage=31536000, stale-while-revalidate=86400, immutable');
+      /* §622: raporun niteliği — aynı döneme iki bildirim (konsolide + solo) gelen şirketlerde doğru olanı seçmek için */
+      const nitelik = (function(){ const m = h.match(/Finansal Tablo Niteli[ğg]i[\s\S]{0,400}?(Konsolide Olmayan|Konsolide)/); return m ? m[1] : null; })();
       return res.status(200).json({ surum: _SURUM, ok: tablolar.length > 0, id: idH,
-        birim: birim2, tabloSayisi: tablolar.length, tablolar });
+        birim: birim2, nitelik, tabloSayisi: tablolar.length, tablolar });
     } catch (e) {
       return res.status(200).json({ surum: _SURUM, ok: false, id: idH, err: String(e && e.message || e).slice(0, 120) });
     }
@@ -1044,12 +1046,38 @@ export default async function handler(req, res){
         { headers: BAS, signal: AbortSignal.timeout(12000) });
       if (!mr.ok) return res.status(200).json({ surum: _SURUM, ok: false, err: 'member/filter HTTP ' + mr.status });
       const mj = await mr.json();
-      const uye = Array.isArray(mj) ? mj[0] : null;
+      let uye = Array.isArray(mj) ? mj[0] : null;
       if (!uye || !uye.mkkMemberOid) return res.status(200).json({ surum: _SURUM, ok: false, err: 'kod bulunamadı: ' + kodD });
 
       const buYil = new Date().getFullYear();
+      /* §622 YANLIŞ ŞİRKET (29 Ara, kart denetiminde yakalandı): member/filter ARAMA yapar, kod eşleşmesi değil. "GARAN" sorgusunun
+         İLK sonucu "Garanti BBVA Operasyonel Kiralama" (GARFL) idi ve körlemesine o alınıyordu → GARAN için başka şirketin tabloları
+         geliyordu. Birden çok aday varsa, finansal tablo listesindeki stockCode'u aranan kodla AYNI olan aday seçilir.
+         Hiçbiri eşleşmezse eski davranış (ilk aday) korunur ama yanıtta `kodUyusmadi:true` döner. */
+      let _kodUyusmadi = false;
+      if (Array.isArray(mj) && mj.length > 1) {
+        let bulundu = false;
+        for (const aday of mj.slice(0, 14)) {
+          if (!aday || !aday.mkkMemberOid) continue;
+          for (const y of [buYil, buYil - 1]) {
+            try {
+              const r = await fetch('https://www.kap.org.tr/tr/api/financialTable/listCompanyExcelMembers/' + aday.mkkMemberOid + '/' + y + '/T',
+                { headers: Object.assign({}, BAS, { 'referer': 'https://www.kap.org.tr/tr/sirket-finansal-bilgileri/' + aday.mkkMemberOid }), signal: AbortSignal.timeout(12000) });
+              if (!r.ok) continue;
+              const arr = await r.json();
+              if (Array.isArray(arr) && arr.some(x => x && String(x.stockCode || '').toUpperCase().split(/[,;\s]+/).includes(kodD))) { uye = aday; bulundu = true; break; }
+              if (Array.isArray(arr) && arr.length) break;      /* bu adayın tablosu var ama kodu başka → sıradaki aday */
+            } catch (e) {}
+            await new Promise(r => setTimeout(r, 200));
+          }
+          if (bulundu) break;
+          await new Promise(r => setTimeout(r, 200));
+        }
+        _kodUyusmadi = !bulundu;
+      }
       const yillar = []; for (let i = 0; i < yilSayi; i++) yillar.push(buYil - i);
       const donemler = []; const hatalar = [];
+      let _baskaKod = 0;
       /* Yillar PARALEL cekilir — dort istek, ~1 sn. */
       /* §338b SERI + TEKRAR DENEME (20 Agu, canli ariza): dort yil PARALEL
          cekilince KAP dordunu de reddetti — "fetch failed" (ag seviyesi, HTTP
@@ -1086,6 +1114,8 @@ export default async function handler(req, res){
         if (s.status !== 'fulfilled') { hatalar.push(yillar[i] + ': ' + String(s.reason && s.reason.message || s.reason).slice(0, 40)); return; }
         s.value.arr.forEach(x => {
           if (!x || !x.disclosureIndex) return;
+          /* §622: listedeki satır BAŞKA bir kodun ise alınmaz (stockCode boşsa eski davranış) */
+          if (x.stockCode && !String(x.stockCode).toUpperCase().split(/[,;\s]+/).includes(kodD)) { _baskaKod++; return; }
           donemler.push({ yil: +x.year, donem: +x.period, id: String(x.disclosureIndex), kod: x.stockCode || kodD });
         });
       });
@@ -1095,7 +1125,12 @@ export default async function handler(req, res){
       donemler.forEach(d => {
         const k = d.yil + '|' + d.donem;
         const v = enIyi.get(k);
-        if (!v || +d.id > +v.id) enIyi.set(k, d);
+        /* §622: aynı döneme birden çok bildirim = konsolide + konsolide olmayan (ya da düzeltme). Liste hangisinin hangisi
+           olduğunu SÖYLEMEZ; en büyük kimlik asıl aday kalır, diğerleri `diger`de taşınır — okuyan taraf raporun
+           "Finansal Tablo Niteliği"ne bakıp konsolideyi seçer (SRVGY 2026/3: büyük kimlik SOLO çıktı, aktif yarı yarıya). */
+        if (!v) enIyi.set(k, d);
+        else if (+d.id > +v.id) { d.diger = [v.id].concat(v.diger || []); enIyi.set(k, d); }
+        else if (d.id !== v.id) { v.diger = (v.diger || []).concat([d.id]); }
       });
       const liste = [...enIyi.values()].sort((a, b) => (b.yil - a.yil) || (b.donem - a.donem));
       /* §380 DÖNEM LİSTESİ ÖNBELLEĞİ: çeyrekte bir değişir — 6 saat edge cache,
@@ -1104,7 +1139,7 @@ export default async function handler(req, res){
       if (liste.length) res.setHeader('Cache-Control', 'public, s-maxage=21600, stale-while-revalidate=86400');
       return res.status(200).json({ surum: _SURUM, ok: liste.length > 0, kod: kodD,
         oid: uye.mkkMemberOid, unvan: uye.title || null, companyCode: uye.companyCode || null,
-        yilSayi, adet: liste.length, donemler: liste, hatalar: hatalar.length ? hatalar : undefined });
+        yilSayi, adet: liste.length, donemler: liste, hatalar: hatalar.length ? hatalar : undefined, kodUyusmadi: _kodUyusmadi || undefined, baskaKodAtilan: _baskaKod || undefined });
     } catch (e) {
       return res.status(200).json({ surum: _SURUM, ok: false, err: String(e && e.message || e).slice(0, 120) });
     }
@@ -1182,6 +1217,10 @@ export default async function handler(req, res){
       if(!b || !b.ok) return res.status(200).json({ surum:_SURUM,  ok:false, id, err:'bilanço ayrıştırılamadı', detay:b });
 
       const K = b.kalemler;
+      /* §622 ?ters=1 — şirket gelir tablosunun "önceki dönem" ve "cari 3 aylık" hücrelerini yer değiştirerek doldurmuş
+         (CITAS 2026/3). Tek rapordan anlaşılmaz; panel önceki dönemin kümülatifiyle sınayıp bu bayrağı gönderir. */
+      const _ters = String((req.query && req.query.ters) || '') === '1';
+      if(_ters) Object.values(K).forEach(v => { if(v && v.ceyrek != null && v.onceki != null){ const t = v.onceki; v.onceki = v.ceyrek; v.ceyrek = t; } });
       const al = (ad, alan) => (K[ad] && K[ad][alan] != null) ? K[ad][alan] : null;
       const yuzde = (a, b0) => (a==null || b0==null || b0===0) ? null : +(((a/b0)-1)*100).toFixed(1);
       const marj  = (a, c) => (a==null || !c) ? null : +((a/c)*100).toFixed(2);

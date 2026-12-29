@@ -393,7 +393,15 @@ async function katmanDogruluk(appSrc, ekran) {
         if (x && x.p && son && son.endeks != null && x.gun === son.d) { const dosya = tr.endeks_kapanis * (1 + son.endeks / 100); if (yuz(dosya, x.p) > 0.5) ekle('uyari', 'dogruluk', 'xktum', 'XKTUM iki kaynakta farklı (' + son.d + '): canlı ' + x.p + ' ↔ sicil dosyası ' + dosya.toFixed(2), 'track.json ile /api/market aynı gün için %0,5\'ten fazla ayrışıyor.'); } } catch (e) {}
       try { n++; const { j: f } = await jget(KOK_URL + '/api/market?mod=fred', {}, 100000); const sp = f && f.seriler && f.seriler.DCOILWTICO, vd = D.wti;
         if (!sp) ekle('bilgi', 'dogruluk', 'wti-okunamadi', 'WTI çapraz kontrolü yapılamadı (FRED yanıtında DCOILWTICO yok)', 'Kural bu turda ölçüm alamadı; sonuç "sorun yok" demek değildir.');
-        if (sp && vd && isFinite(sp.deger) && isFinite(vd.p) && sp.tarih && vd.gun && Math.abs(Date.parse(vd.gun) - Date.parse(sp.tarih)) / 864e5 <= 7 && yuz(sp.deger, vd.p) > 6) ekle('uyari', 'dogruluk', 'wti', 'WTI iki kaynakta %' + yuz(sp.deger, vd.p).toFixed(1) + ' ayrışıyor: spot ' + sp.deger + ' (' + sp.tarih + ') ↔ vadeli ' + vd.p + ' (' + vd.gun + ')', 'Bir haftadan kısa sürede %6\'dan büyük fark: ya sert fiyat hareketi ya da kaynaklardan biri hatalı — elle bak.'); } catch (e) { ekle('bilgi', 'dogruluk', 'wti-okunamadi', 'WTI çapraz kontrolü yapılamadı (' + String(e.message || e).slice(0, 60) + ')', 'Kural bu turda ölçüm alamadı; sonuç "sorun yok" demek değildir.'); }
+        /* §622 AYNI GÜN KIYASI (29 Ara): kural FRED spotunu (EIA kaynağı ~1 hafta gecikmeli) BUGÜNKÜ vadeliyle kıyaslıyordu — 22 Ara spot 86,64 ↔
+           29 Ara vadeli 80,51 "%7,1 ayrışma" diye uyarı verdi. Oysa vadeli 22 Ara'da 84,34 kapatmıştı; fark %2,7, yani teslim primi. Sahte alarm.
+           Artık vadelinin SPOT TARİHİNDEKİ kapanışı (mod=seri CL=F) alınır; eşik %5. Seri okunamazsa uyarı değil "kıyaslanamadı" bilgisi yazılır. */
+        if (sp && isFinite(sp.deger) && sp.tarih) {
+          let vdGun = null;
+          try { const { j: sr } = await jget(KOK_URL + '/api/market?mod=seri&kod=CL=F&gun=90', {}, 30000); const b = sr && sr.bar && sr.bar.find(x => x.t === sp.tarih); if (b) vdGun = b.c; } catch (e) {}
+          if (vdGun == null) ekle('bilgi', 'dogruluk', 'wti-okunamadi', 'WTI çapraz kontrolü yapılamadı (vadelinin ' + sp.tarih + ' kapanışı okunamadı)', 'Spot ' + sp.deger + ' (' + sp.tarih + '); aynı günün vadeli kapanışı olmadan kıyas yapılmaz. Sonuç "sorun yok" demek değildir.');
+          else if (yuz(sp.deger, vdGun) > 5) ekle('uyari', 'dogruluk', 'wti', 'WTI iki kaynakta AYNI GÜN %' + yuz(sp.deger, vdGun).toFixed(1) + ' ayrışıyor (' + sp.tarih + '): spot ' + sp.deger + ' ↔ vadeli kapanış ' + vdGun, 'Aynı gün için %5\'ten büyük fark teslim primiyle açıklanamaz — kaynaklardan biri hatalı olabilir, elle bak.');
+        } } catch (e) { ekle('bilgi', 'dogruluk', 'wti-okunamadi', 'WTI çapraz kontrolü yapılamadı (' + String(e.message || e).slice(0, 60) + ')', 'Kural bu turda ölçüm alamadı; sonuç "sorun yok" demek değildir.'); }
     } catch (e) {} }
   katmanDurum.dogruluk = { sure: Math.round((Date.now() - t) / 1000), not: n + ' kural' };
 }

@@ -6736,7 +6736,24 @@ async function kapDonemler(kod, yil) {
     const uyku2 = ms => new Promise(r => setTimeout(r, ms));
     try {
       const mr = await fetch('https://www.kap.org.tr/tr/api/member/filter/' + encodeURIComponent(kod), { headers: BAS, signal: AbortSignal.timeout(15000) });
-      const mj = mr.ok ? await mr.json() : null; const uye = Array.isArray(mj) ? mj[0] : null;
+      const mj = mr.ok ? await mr.json() : null; let uye = Array.isArray(mj) ? mj[0] : null;
+      /* §622 YANLIŞ ŞİRKET: member/filter ARAMA yapar — "SOKE" → Batıçim, "ALKA" → Alkim Alkali, "KGYO" → Emlak Konut, "SMART" → Smart Güneş.
+         İlk sonuç körlemesine alınınca arşive BAŞKA ŞİRKETİN tabloları yazıldı. Aday, finansal tablo listesindeki stockCode ile doğrulanır. */
+      if (Array.isArray(mj) && mj.length > 1) {
+        const buY = new Date().getFullYear(); let bulundu = false;
+        for (const aday of mj.slice(0, 14)) {
+          if (!aday || !aday.mkkMemberOid) continue;
+          for (const yy of [buY, buY - 1]) {
+            try { const r = await fetch('https://www.kap.org.tr/tr/api/financialTable/listCompanyExcelMembers/' + aday.mkkMemberOid + '/' + yy + '/T', { headers: Object.assign({}, BAS, { referer: 'https://www.kap.org.tr/tr/sirket-finansal-bilgileri/' + aday.mkkMemberOid }), signal: AbortSignal.timeout(15000) });
+              if (!r.ok) continue; const arr = await r.json();
+              if (Array.isArray(arr) && arr.some(x => x && String(x.stockCode || '').toUpperCase().split(/[,;\s]+/).includes(kod))) { uye = aday; bulundu = true; break; }
+              if (Array.isArray(arr) && arr.length) break; } catch (e) {}
+            await uyku2(250);
+          }
+          if (bulundu) break; await uyku2(250);
+        }
+        if (!bulundu) uye = null;      /* doğrulanamayan aday KULLANILMAZ — yanlış veri, hiç veriden kötüdür */
+      }
       if (uye && uye.mkkMemberOid) {
         const buYil = new Date().getFullYear(); const donemler = [];
         for (let i = 0; i < y; i++) {
@@ -6744,12 +6761,13 @@ async function kapDonemler(kod, yil) {
           for (let deneme = 0; deneme < 2; deneme++) {
             try { const r = await fetch(u, { headers: Object.assign({}, BAS, { referer: 'https://www.kap.org.tr/tr/sirket-finansal-bilgileri/' + uye.mkkMemberOid }), signal: AbortSignal.timeout(15000) });
               if (!r.ok) throw new Error('HTTP ' + r.status); const arr = await r.json();
-              (Array.isArray(arr) ? arr : []).forEach(x => { if (x && x.disclosureIndex) donemler.push({ yil: +x.year, donem: +x.period, id: String(x.disclosureIndex), kod: x.stockCode || kod }); }); break; }
+              (Array.isArray(arr) ? arr : []).forEach(x => { if (x && x.disclosureIndex && !(x.stockCode && !String(x.stockCode).toUpperCase().split(/[,;\s]+/).includes(kod))) donemler.push({ yil: +x.year, donem: +x.period, id: String(x.disclosureIndex), kod: x.stockCode || kod }); }); break; }
             catch (e) { if (deneme === 1) throw e; await uyku2(600); }
           }
           await uyku2(250);
         }
-        const enIyi = new Map(); donemler.forEach(d => { const k = d.yil + '|' + d.donem; const v = enIyi.get(k); if (!v || +d.id > +v.id) enIyi.set(k, d); });
+        const enIyi = new Map(); donemler.forEach(d => { const k = d.yil + '|' + d.donem; const v = enIyi.get(k);
+          if (!v) enIyi.set(k, d); else if (+d.id > +v.id) { d.diger = [v.id].concat(v.diger || []); enIyi.set(k, d); } else if (d.id !== v.id) v.diger = (v.diger || []).concat([d.id]); });   /* §622: konsolide/solo çifti — bkz. kapKonsolideSec */
         const liste = [...enIyi.values()].sort((a, b) => (b.yil - a.yil) || (b.donem - a.donem));
         if (liste.length) sonuc = { ok: true, kod, oid: uye.mkkMemberOid, unvan: uye.title || null, donemler: liste, yol: 'doğrudan' };
         else sonuc = { ok: false, donemler: [], err: 'doğrudan: liste boş' };
@@ -6842,7 +6860,23 @@ function kapHamAyristir(htmlHam) {
   let birim2 = birim;
   const bm = h.match(/Sunum Para Birimi<\/td>\s*<td[^>]*>([^<]{2,30})</);
   if (bm) { const bt = bm[1].replace(/\s+/g, ' ').trim(); const carpan = /1\.?000\.?000|milyon/i.test(bt) ? 1e6 : (/1\.?000|bin/i.test(bt) ? 1000 : 1); birim2 = { ad: bt, carpan }; }
-  return { ok: tablolar.length > 0, birim: birim2, tabloSayisi: tablolar.length, tablolar };
+  const nitelik = (function(){ const m = h.match(/Finansal Tablo Niteli[ğg]i[\s\S]{0,400}?(Konsolide Olmayan|Konsolide)/); return m ? m[1] : null; })();   /* §622 */
+  return { ok: tablolar.length > 0, birim: birim2, nitelik, tabloSayisi: tablolar.length, tablolar };
+}
+
+/* §622 KONSOLİDE SEÇİCİ: aynı döneme iki bildirim veren şirkette (konsolide + konsolide olmayan) dönem listesi hangisinin
+   hangisi olduğunu söylemez. İlk aday okunur; "Konsolide Olmayan" çıkarsa `diger` kimlikleri denenir, "Konsolide" bulunursa o alınır.
+   cekFn(id) → ayrıştırılmış rapor ({ok, nitelik, tablolar…}). Dönüş: { jh, id }. */
+async function kapKonsolideSec(dn, cekFn) {
+  const bid = dn.id || dn.disclosureIndex;
+  let jh = await cekFn(bid), id = String(bid);
+  if (jh && jh.ok && jh.nitelik === 'Konsolide Olmayan' && Array.isArray(dn.diger) && dn.diger.length) {
+    for (const alt of dn.diger.slice(0, 2)) {
+      await new Promise(r => setTimeout(r, 800));
+      try { const j2 = await cekFn(alt); if (j2 && j2.ok && j2.nitelik === 'Konsolide') { jh = j2; id = String(alt); break; } } catch (e) {}
+    }
+  }
+  return { jh, id };
 }
 
 /* §571 (19 Kas) KARDEŞ PAY SINIFLARI: Kardemir tek şirket, üç kod (KRDMA/KRDMB/KRDMD). KAP finansal raporu yalnız BİR kod altında
@@ -6978,16 +7012,18 @@ async function kapArsiv() {
         const bid = dn.id || dn.disclosureIndex;
         if (!bid) continue;
         try {
-          let jh;
-          if ((HIZLI || DOGRUDAN) && hamAyristir) {
-            const rh = await fetch('https://www.kap.org.tr/tr/Bildirim/' + bid, { headers: { 'user-agent': UA, 'accept': 'text/html', 'referer': 'https://www.kap.org.tr/tr/bildirim-sorgu' }, signal: AbortSignal.timeout(30000) });
-            jh = rh.ok ? hamAyristir(await rh.text()) : { ok: false };
-          } else {
-            const rh = await fetch(TABAN + '?mod=ham&id=' + bid, { signal: AbortSignal.timeout(30000) });
-            jh = await rh.json();
-          }
+          const cekA = async (idX) => {
+            if ((HIZLI || DOGRUDAN) && hamAyristir) {
+              const rh = await fetch('https://www.kap.org.tr/tr/Bildirim/' + idX, { headers: { 'user-agent': UA, 'accept': 'text/html', 'referer': 'https://www.kap.org.tr/tr/bildirim-sorgu' }, signal: AbortSignal.timeout(30000) });
+              return rh.ok ? hamAyristir(await rh.text()) : { ok: false };
+            }
+            const rh = await fetch(TABAN + '?mod=ham&id=' + idX, { signal: AbortSignal.timeout(30000) });
+            return await rh.json();
+          };
+          const sec = await kapKonsolideSec(dn, cekA);      /* §622 */
+          const jh = sec.jh;
           if (jh && jh.ok && (jh.tablolar || []).length) {
-            D.donemler[anahtar] = { id: String(bid), birim: jh.birim || null, tablolar: jh.tablolar };
+            D.donemler[anahtar] = { id: sec.id, birim: jh.birim || null, nitelik: jh.nitelik || null, tablolar: jh.tablolar };
             eklenen++; buTur++;
           }
         } catch (e) {}
@@ -7247,7 +7283,7 @@ async function faktorEvren() {
      sonuç sessizce yanlış çıkar). Number.isFinite tip dönüşümü YAPMAZ.
      Bu blokta tüm kontroller Number.isFinite'e çevrildi.
      DERS: null KONTROLÜNDE isFinite DEĞİL Number.isFinite. */
-  const YONTEM = '620';   /* §620: TTM'nin yıllık bacağı cari satın alma gücüne taşınıyor (enfK) — eski kayıtlar arşivden (ağsız) yeniden kurulur. Önceki: '496' */
+  const YONTEM = '622b';   /* §620: TTM'nin yıllık bacağı cari satın alma gücüne taşınıyor (enfK) · §622: ters doldurulmuş sütun denetimi — eski kayıtlar arşivden (ağsız) yeniden kurulur. Önceki: '620', '496' */
   /* §620 TÜFE endeksi — satır uzlaşmayan TMS 29 şirketlerinde yedek katsayı */
   let TUFE_AY = {}; try { TUFE_AY = ((((await oku('sektor-surucu.json')).seriler || {}).tufe || {}).aylik) || {}; } catch (e) {}
   /* önceki sürüm '496': §362 faktör değişkenleri · §496b çekirdek FAVÖK */
@@ -7372,11 +7408,13 @@ async function faktorEvren() {
            TAHMİN ETME. */
         const bid = dn.id || dn.disclosureIndex;
         if (!bid) { kalemler.push(null); continue; }
-        /* §455b: ham sayfa ÖNCE doğrudan KAP (§446: köprüyü KAP reddediyor), düşerse köprü */
-        let jh = null;
-        try { const rd = await fetch('https://www.kap.org.tr/tr/Bildirim/' + bid, { headers: { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36', 'accept': 'text/html', 'referer': 'https://www.kap.org.tr/tr/bildirim-sorgu' }, signal: AbortSignal.timeout(30000) });
-          if (rd.ok) jh = kapHamAyristir(await rd.text()); } catch (e0) {}
-        if (!jh || !jh.ok) { try { const rh = await fetch(TABAN + '?mod=ham&id=' + bid, { signal: AbortSignal.timeout(30000) }); jh = await rh.json(); } catch (e1) { jh = null; } }
+        /* §455b: ham sayfa ÖNCE doğrudan KAP (§446: köprüyü KAP reddediyor), düşerse köprü · §622: konsolide seçici */
+        const cekF = async (idX) => { let j0 = null;
+          try { const rd = await fetch('https://www.kap.org.tr/tr/Bildirim/' + idX, { headers: { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36', 'accept': 'text/html', 'referer': 'https://www.kap.org.tr/tr/bildirim-sorgu' }, signal: AbortSignal.timeout(30000) });
+            if (rd.ok) j0 = kapHamAyristir(await rd.text()); } catch (e0) {}
+          if (!j0 || !j0.ok) { try { const rh = await fetch(TABAN + '?mod=ham&id=' + idX, { signal: AbortSignal.timeout(30000) }); j0 = await rh.json(); } catch (e1) { j0 = null; } }
+          return j0; };
+        let jh = null; try { jh = (await kapKonsolideSec(dn, cekF)).jh; } catch (e2) { jh = null; }
         if (!jh || !jh.ok) { kalemler.push(null); await uyku(1200); continue; }
         const carpan = (jh.birim && jh.birim.carpan) || 1;
         const K = {};
@@ -7430,6 +7468,21 @@ async function faktorEvren() {
          ENFLASYON: yıllık rapor kendi parasıyla, ara dönem bugünkü parayla —
          aradaki fark kalıyor. Göreli sıralama için kabul edilebilir; dosyada
          `_yontem` ile yazılı. Eksik bacak varsa SONUÇ NULL — kısmi toplam yok. */
+      /* §622 SÜTUNU TERS DOLDURULMUŞ RAPOR (29 Ara, kart denetiminde yakalandı): KAP gelir tablosunda sütun sırası
+         standarttır (cari küm. · önceki küm. · cari 3A · önceki 3A) ama ŞİRKET hücreleri yanlış sütuna girebiliyor.
+         CITAS 2026/3: "Önceki Dönem" başlığının altında 2,53 mlr (aslında 3Ç çeyreği), "Cari 3 Aylık" altında 6,97 mlr
+         (aslında geçen yılın 9 ayı). Başlık doğru, veri yanlış — başlık okumak çözmez.
+         DENETİM VERİDEN: çeyrek ≈ bu kümülatif − bir önceki dönemin kümülatifi (enflasyon payıyla %0–25 düzeltilmiş).
+         "Çeyrek" sütunu bu aralığa düşmüyor ama "önceki" sütunu düşüyorsa ikisi yer değiştirir (yalnız 4 sütunlu satırlar).
+         Arşivde 772 ara raporda ölçüldü: 742 standart, 4 ters (CITAS 26/3, MERCN 26/2, SRVGY 26/2, TUREX 25/3), kalanı karar verilemez → dokunulmaz. */
+      kalemler.forEach(x => { if (!x || (x.donem !== 2 && x.donem !== 3) || x.sutunTers) return;
+        const p0 = kalemler.find(y => y && y.yil === x.yil && y.donem === x.donem - 1); if (!p0) return;
+        const r0 = x.K['ifrs-full_Revenue'], rp = p0.K['ifrs-full_Revenue'];
+        if (!r0 || !rp || ![r0.k, r0.onceki, r0.c, rp.k].every(Number.isFinite) || !(r0.k > 0)) return;
+        const lo = r0.k - rp.k * 1.25, hi = r0.k - rp.k * 0.97;
+        const sOk = r0.c >= lo && r0.c <= hi, aOk = r0.onceki >= lo && r0.onceki <= hi;
+        if (aOk && !sOk) { Object.values(x.K).forEach(v => { if (v && Number.isFinite(v.c) && Number.isFinite(v.onceki)) { const t = v.onceki; v.onceki = v.c; v.c = t; } }); x.sutunTers = true; notlar.push(kod + ':' + x.yil + '/' + x.donem + ' sütun ters→düzeltildi'); }
+      });
       const yillikKl = kalemler.find(x => x && x.donem === 4);
       const araKl = kalemler.find(x => x && x.donem !== 4) || null;
       /* §620 SATIN ALMA GÜCÜ DÜZELTMESİ (29 Ara, ikinci kaynakla çapraz doğrulamada yakalandı).
@@ -7503,6 +7556,7 @@ async function faktorEvren() {
         ts: new Date().toISOString().slice(0, 19) + 'Z', y: YONTEM,
         donem: son.yil + '/' + son.donem, ceyrek: kalemler.filter(x => x).length,
         enfK, enfKaynak,   /* §620: yıllık bacağa uygulanan satın alma gücü katsayısı ve kaynağı */
+        ...(kalemler.some(x => x && x.sutunTers) ? { sutunTers: kalemler.filter(x => x && x.sutunTers).map(x => x.yil + '/' + x.donem) } : {}),   /* §622 */
         ciro, brut, favok, favokCek, netKar,
         ozk: stok('ozk'), aktif: stok('aktif'), donen: stok('donen'), kvY: stok('kvY'),
         finBorc, likit,
