@@ -1,5 +1,5 @@
 {
- "surum": "2026-12-10",
+ "surum": "2026-12-29",
  "_bolum": "§462 · §463",
  "_aciklama": "Çeyrek Karar Motoru kataloğu — XK050 (resmî üyelik endeks-uyeler.json; XK030 çekirdek + §531 genişleme, Actions sürdürür). Her hissede ortak iskelet: konsensüs · konsensüs sicili · fiyatlanma (göreli getiri · PD/FAVÖK bandı · hedef) · puan kartı · sinyal. Sürücü modeli yalnız tier A/B’de ve kalibre edildikçe (bugün: TUPRS). tip: regresyon (sürücü→FAVÖK EKK) · konsensus (sürücü modeli yok) · konsensus_banka (hedef metrik net kâr). evren: (boş)=XK030 · XK050 · izleme · cikti.",
  "_veri_kaynagi": "Fintables MCP 19 Eki 2026: hisse_finansal_tablolari_gelir_tablosu_kalemleri (satir 10005 FAVÖK; usd_ceyreklik/try_ceyreklik), hisse_senedi_araci_kurum_tahminleri (kurum ortalaması), mumlar_gunluk_gh çeyrek sonu kapanış (düzeltilmiş; bilinen bedelsizler bolunme ile düzeltildi), hisse_senetleri (sermaye). Konsensüs/fiyat ELLE tazelenir (bilanço haftası ritüeli); FAVÖK gerçekleri Actions kararOrneklem() (KAP) ile tamamlanır.",
@@ -75,7 +75,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 50.7,
+    "fiyat": 50.8,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -390,7 +390,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 141.6,
+    "fiyat": 141.7,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -793,7 +793,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 2.54,
+    "fiyat": 2.55,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": {
@@ -1122,7 +1122,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 6.73,
+    "fiyat": 6.75,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -1308,7 +1308,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 12.68,
+    "fiyat": 12.72,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -1610,7 +1610,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 387.75,
+    "fiyat": 388.25,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -2191,7 +2191,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 406,
+    "fiyat": 407.25,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": {
@@ -2584,7 +2584,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 2.78,
+    "fiyat": 2.79,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -2843,7 +2843,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 37.02,
+    "fiyat": 37.08,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -3245,7 +3245,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 10.83,
+    "fiyat": 10.86,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": {
@@ -3560,7 +3560,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 14.93,
+    "fiyat": 14.94,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -3938,7 +3938,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 15.33,
+    "fiyat": 15.32,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -4658,7 +4658,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 107.6,
+    "fiyat": 107.8,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -5040,7 +5040,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 31.62,
+    "fiyat": 31.56,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -5471,7 +5471,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 27.98,
+    "fiyat": 28.16,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -5864,7 +5864,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 26.18,
+    "fiyat": 26.28,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -6226,7 +6226,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 123.9,
+    "fiyat": 124.3,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -6513,7 +6513,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 225.6,
+    "fiyat": 226.3,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -6833,7 +6833,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 265.75,
+    "fiyat": 265.5,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -7409,7 +7409,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 10.29,
+    "fiyat": 10.33,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -7802,7 +7802,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 32.36,
+    "fiyat": 32.32,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -8239,7 +8239,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 25.3,
+    "fiyat": 25.28,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -8631,7 +8631,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 457.75,
+    "fiyat": 458.5,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -9025,7 +9025,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 3.14,
+    "fiyat": 3.15,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -9369,7 +9369,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 15.05,
+    "fiyat": 15.04,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -9798,7 +9798,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 111.1,
+    "fiyat": 111,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -10156,7 +10156,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 172.8,
+    "fiyat": 173.1,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -11129,7 +11129,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 355,
+    "fiyat": 355.75,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -11778,7 +11778,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 44.92,
+    "fiyat": 45,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -12051,7 +12051,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 31.82,
+    "fiyat": 31.6,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -12337,7 +12337,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 46.78,
+    "fiyat": 46.86,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -12594,7 +12594,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 16.56,
+    "fiyat": 16.59,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -12860,7 +12860,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 34.58,
+    "fiyat": 34.5,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -13076,7 +13076,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 46.34,
+    "fiyat": 46.36,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -13768,7 +13768,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 31.88,
+    "fiyat": 31.86,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -14005,7 +14005,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 51.75,
+    "fiyat": 51.8,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -14188,7 +14188,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 5.96,
+    "fiyat": 5.94,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -14415,7 +14415,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 9.41,
+    "fiyat": 9.4,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -14640,7 +14640,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 18.52,
+    "fiyat": 18.56,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -14903,7 +14903,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 12.85,
+    "fiyat": 12.88,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -15300,7 +15300,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 8.31,
+    "fiyat": 8.27,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -15558,7 +15558,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 40.2,
+    "fiyat": 40.26,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -15820,7 +15820,7 @@
    },
    "fiyat_son": {
     "tarih": "2026-12-29",
-    "fiyat": 20.3,
+    "fiyat": 20.32,
     "kaynak": "Yahoo (Actions §531)"
    },
    "bolunme": null,
@@ -16056,6 +16056,36 @@
      "tl": 0.41,
      "usd": 8.6,
      "_kaynak": "KAP"
+    },
+    "2024Q1": {
+     "tl": 0.076,
+     "usd": 2.5,
+     "_kaynak": "KAP"
+    },
+    "2024Q2": {
+     "tl": 0.072,
+     "usd": 2.2,
+     "_kaynak": "KAP"
+    },
+    "2024Q3": {
+     "tl": -0.185,
+     "usd": -5.5,
+     "_kaynak": "KAP"
+    },
+    "2024Q4": {
+     "tl": 8.765,
+     "usd": 253.3,
+     "_kaynak": "KAP"
+    },
+    "2025Q1": {
+     "tl": 0.168,
+     "usd": 4.6,
+     "_kaynak": "KAP"
+    },
+    "2025Q2": {
+     "tl": 0.568,
+     "usd": 14.6,
+     "_kaynak": "KAP"
     }
    },
    "fiyat_ceyrek_sonu": {
@@ -16090,104 +16120,193 @@
    "_fiyat_notu": "çeyrek sonu fiyatlar Yahoo DÜZELTİLMİŞ kapanış (bölünme/bedelsiz işlenmiş) — bolunme düzeltmesi gerekmez",
    "_sur_ek": "546a",
    "netborc": {
-    "2025Q2": {
-     "nb": 5.228,
-     "borc": 5.236,
-     "nakit": 0.009
+    "2024Q1": {
+     "nb": 3.547,
+     "borc": 3.579,
+     "nakit": 0.033
     },
-    "2025Q3": {
-     "nb": 5.144,
-     "borc": 5.157,
-     "nakit": 0.013
+    "2024Q2": {
+     "nb": 4.43,
+     "borc": 4.491,
+     "nakit": 0.061
     },
-    "2025Q4": {
-     "nb": 5.607,
-     "borc": 5.747,
-     "nakit": 0.14
+    "2024Q3": {
+     "nb": 4.85,
+     "borc": 4.972,
+     "nakit": 0.121
     },
-    "2026Q1": {
-     "nb": 5.246,
-     "borc": 5.35,
+    "2024Q4": {
+     "nb": 5.487,
+     "borc": 5.589,
+     "nakit": 0.103
+    },
+    "2025Q1": {
+     "nb": 7.076,
+     "borc": 7.18,
      "nakit": 0.104
     },
+    "2025Q2": {
+     "nb": 7.764,
+     "borc": 7.775,
+     "nakit": 0.011
+    },
+    "2025Q3": {
+     "nb": 8.03,
+     "borc": 8.086,
+     "nakit": 0.055
+    },
+    "2025Q4": {
+     "nb": 8.544,
+     "borc": 8.74,
+     "nakit": 0.196
+    },
+    "2026Q1": {
+     "nb": 8.7,
+     "borc": 8.996,
+     "nakit": 0.297
+    },
     "2026Q2": {
-     "nb": 4.99,
-     "borc": 5.013,
-     "nakit": 0.022
+     "nb": 9.011,
+     "borc": 9.164,
+     "nakit": 0.154
     },
     "2026Q3": {
-     "nb": 5.034,
-     "borc": 5.186,
-     "nakit": 0.152
+     "nb": 9.711,
+     "borc": 10,
+     "nakit": 0.289
     }
    },
    "nakit": {
-    "2025Q2": {
-     "cfo": -0.319,
-     "capex": -0.001,
+    "2024Q1": {
+     "cfo": -0.306,
+     "capex": -0.002,
      "kira": 0,
-     "fcf": -0.319,
-     "favok": 0.045,
-     "donusum": -704.9,
-     "capex_am": 0.07,
-     "ay": 6
+     "fcf": -0.308,
+     "favok": 0.076,
+     "donusum": -405,
+     "capex_am": 0.33,
+     "ay": 3,
+     "fcf_ttm": 2.883,
+     "yaklasik": true
+    },
+    "2024Q2": {
+     "cfo": 1.009,
+     "capex": -0.002,
+     "kira": 0,
+     "fcf": 1.006,
+     "favok": 0.154,
+     "donusum": 653.7,
+     "capex_am": 0.11,
+     "ay": 6,
+     "fcf_ttm": 0.801,
+     "yaklasik": true
+    },
+    "2024Q3": {
+     "cfo": 0.912,
+     "capex": -0.011,
+     "kira": 0,
+     "fcf": 0.902,
+     "favok": -0.019,
+     "donusum": null,
+     "capex_am": 0.77,
+     "ay": 9,
+     "fcf_ttm": 1.018,
+     "yaklasik": true
+    },
+    "2024Q4": {
+     "cfo": 1.685,
+     "capex": -0.01,
+     "kira": 0,
+     "fcf": 1.675,
+     "favok": 8.746,
+     "donusum": 19.2,
+     "capex_am": 0.31,
+     "ay": 12,
+     "fcf_ttm": 1.675,
+     "favok_ttm": 8.746
+    },
+    "2025Q1": {
+     "cfo": 0.211,
+     "capex": -0.017,
+     "kira": 0,
+     "fcf": 0.194,
+     "favok": 0.168,
+     "donusum": 115.7,
+     "capex_am": 14.64,
+     "ay": 3,
+     "fcf_ttm": 2.295,
+     "yaklasik": true
+    },
+    "2025Q2": {
+     "cfo": 0.229,
+     "capex": -0.015,
+     "kira": 0,
+     "fcf": 0.215,
+     "favok": 0.745,
+     "donusum": 28.8,
+     "capex_am": 0.77,
+     "ay": 6,
+     "fcf_ttm": 0.531,
+     "yaklasik": true
     },
     "2025Q3": {
-     "cfo": 0.095,
-     "capex": -0.005,
+     "cfo": -0.076,
+     "capex": -0.034,
      "kira": 0,
-     "fcf": 0.091,
-     "favok": 0.132,
-     "donusum": 68.5,
-     "capex_am": 0.28,
-     "ay": 9
+     "fcf": -0.11,
+     "favok": 0.877,
+     "donusum": -12.5,
+     "capex_am": 1.08,
+     "ay": 9,
+     "fcf_ttm": 0.365,
+     "yaklasik": true
     },
     "2025Q4": {
-     "cfo": -0.921,
-     "capex": -0.009,
+     "cfo": 0.909,
+     "capex": -0.04,
      "kira": 0,
-     "fcf": -0.93,
-     "favok": 1.578,
-     "donusum": -58.9,
-     "capex_am": 0.24,
+     "fcf": 0.869,
+     "favok": 5.378,
+     "donusum": 16.2,
+     "capex_am": 0.57,
      "ay": 12,
-     "fcf_ttm": -0.93,
-     "favok_ttm": 1.578
+     "fcf_ttm": 0.869,
+     "favok_ttm": 5.378
     },
     "2026Q1": {
-     "cfo": 0.103,
+     "cfo": 0.56,
      "capex": 0,
      "kira": 0,
-     "fcf": 0.107,
-     "favok": 0.767,
-     "donusum": 13.9,
+     "fcf": 0.563,
+     "favok": 0.988,
+     "donusum": 57,
      "capex_am": 0.01,
      "ay": 3,
-     "fcf_ttm": -1.309,
+     "fcf_ttm": 1.178,
      "yaklasik": true
     },
     "2026Q2": {
-     "cfo": 1.34,
-     "capex": -0.004,
+     "cfo": 1.653,
+     "capex": -0.032,
      "kira": 0,
-     "fcf": 1.347,
-     "favok": 1.143,
-     "donusum": 117.9,
-     "capex_am": 0.19,
+     "fcf": 1.621,
+     "favok": 1.652,
+     "donusum": 98.1,
+     "capex_am": 0.66,
      "ay": 6,
-     "fcf_ttm": 0.839,
+     "fcf_ttm": 2.141,
      "yaklasik": true
     },
     "2026Q3": {
-     "cfo": 1.511,
-     "capex": -0.006,
+     "cfo": 1.314,
+     "capex": -0.04,
      "kira": 0,
-     "fcf": 1.518,
-     "favok": 1.615,
-     "donusum": 94,
-     "capex_am": 0.16,
+     "fcf": 1.288,
+     "favok": 3.751,
+     "donusum": 34.3,
+     "capex_am": 0.49,
      "ay": 9,
-     "fcf_ttm": 0.968,
+     "fcf_ttm": 1.733,
      "yaklasik": true
     }
    }
