@@ -195,6 +195,23 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 .arzTbl td:first-child{text-align:left;font-family:var(--sans)}
 /* §589 (23 Ara): Muhakeme › 'Ne kadarı fiyatlanmış' — EV/FAVÖK tablosu taşıyordu. .arzTbl hücreleri nowrap; uzun 'İleri (…)' etiketi tabloyu 729 px'e açıyor, 271 px'lik sütundan taşıyordu. Yalnız bu kartta ilk/son sütun ve başlık satır kırar. */
 #kararFiyat .arzTbl td:first-child,#kararFiyat .arzTbl td:last-child,#kararFiyat .arzTbl th{white-space:normal}#kararFiyat .arzTbl td,#kararFiyat .arzTbl th{padding-left:5px;padding-right:5px}#kararFiyat .arzTbl td:first-child{min-width:84px}#kararFiyat>div>div{min-width:0;overflow-x:auto}
+/* §644 (30 Ara 2026) PARA POLİTİKASI ALT SEKMESİ — kullanıcı: "kartlar ve bilgiler çok karışık, uzun uzun notlar var; Canlı Makro
+   kartında iki veri var, koca yer kaplıyor". (1) Canlı Makro tam genişlikte dört kutuluk şerit. (2) Satır (.kv) içine yazılmış uzun
+   metinler (karar metni, adım zinciri, anket özeti…) iki satıra katlanır, tıklayınca açılır — hiçbir metin silinmedi; "≡ Notlar"
+   düğmesi bunları da açar. Kural app.js kvKatKur ile yalnız #mk-para içinde uygulanır. (3) Güven Endeksleri ile Yurt İçi Rotasyon yan yana. */
+#cmIzgara{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 6px}
+#cmIzgara .kv{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+#cmIzgara .kv .k{display:block;font-size:var(--f1);letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px}
+#cmIzgara .kv .k .thin{text-transform:none;letter-spacing:0}
+#cmIzgara .kv>span:last-child{display:block;font-size:var(--f4);font-weight:600;line-height:1.25}
+@media(max-width:720px){#cmIzgara{grid-template-columns:repeat(2,1fr)}}
+.kv.kvUzun{display:block}
+.kv.kvUzun>.k{display:block;font-weight:700;color:var(--text);margin-bottom:3px}
+.kv.kvUzun>span:last-child{display:block;position:relative;max-height:3em;overflow:hidden;line-height:1.5;cursor:pointer;font-family:var(--sans);font-size:var(--f3)}
+.kv.kvUzun>span:last-child::after{content:"devamı ▾";position:absolute;right:0;bottom:0;padding:0 2px 0 28px;font:600 var(--f2) var(--sans);color:var(--mm2);background:linear-gradient(90deg,transparent,var(--card) 34%)}
+.kv.kvUzun.acik>span:last-child,body.notAcik .kv.kvUzun>span:last-child,body.sunum .kv.kvUzun>span:last-child,body.yazdir .kv.kvUzun>span:last-child{max-height:none;cursor:auto}
+.kv.kvUzun.acik>span:last-child::after,body.notAcik .kv.kvUzun>span:last-child::after,body.sunum .kv.kvUzun>span:last-child::after,body.yazdir .kv.kvUzun>span:last-child::after{display:none}
+@media print{.kv.kvUzun>span:last-child{max-height:none}.kv.kvUzun>span:last-child::after{display:none}}
 /* §643 (30 Ara 2026) ALT SEKMELER — kullanıcı: "alt sekmeler çok silik duruyor". Gri 11 px yazı + yalnız ince alt çizgi; ana sekmelerin
    (dolu yeşil hap) yanında kayboluyordu. Artık çerçeveli bir şerit içinde: pasif = koyu metin, üstüne gelince açık yeşil, seçili = yeşil
    zeminli + alt çizgili. Ana sekmeden bir kademe hafif kalır (dolu yeşil yalnız ana sekmede). Düğmelerin satır içi stilleri ve tıklama
@@ -543,6 +560,18 @@ html[data-tema="koyu"] nav.tabs#pySubnav button.act{color:var(--mm)!important;bo
 </div>
 <div id="mk-para" class="subtab-panel">
 <h2 style="margin-top:0">Türkiye — Para Politikası &amp; Likidite <span class="thin">(TCMB · efektif fonlama · rezervler · 10 Ara PPK sonrası · sıradaki 21 Oca 2027)</span></h2>
+<div class="card" id="cmKart">
+  <div class="lbl">CANLI MAKRO <span class="tag">EVDS3 · otomatik</span></div>
+  <!-- §644 (30 Ara 2026): dört veri iki sütunlu ızgarada 958 px yüksekliğinde bir kart kaplıyordu (yanındaki uzun karta eşitlendiği için).
+       Artık tam genişlikte dört kutuluk şerit. Kimlikler (#tufeLive #tufeAylik #rekLive #rezervLive) ve .kv sınıfı aynı — yazan kod değişmedi. -->
+  <div id="cmIzgara">
+    <div class="kv"><span class="k">TÜFE — yıllık enflasyon</span><span id="tufeLive">—</span></div>
+    <div class="kv"><span class="k">TÜFE — aylık</span><span id="tufeAylik">—</span></div>
+    <div class="kv"><span class="k">Reel efektif kur <span class="thin">(TÜFE bazlı · 2025=100)</span></span><span id="rekLive">—</span></div>
+    <div class="kv"><span class="k">Brüt uluslararası rezerv (mlr $)</span><span id="rezervLive">—</span></div>
+  </div>
+  <div class="note">TCMB EVDS3 API'sinden panel açılışında otomatik çekilir. TÜFE her ayın ~3'ünde, rezerv haftalık (Perşembe), REK aylık güncellenir — yeni veri EVDS'ye düştüğü an panelde. Değer "—" kalırsa o serinin kodu erişilemiyor demektir (köprü sağlam, seri kodu düzeltilir). REK yeni bazda (2025=100): <b>100 = 2025 ortalaması</b>. 100 üstü = TL 2025'e göre reel <em>değerlenmiş</em> (ithal enflasyonda rahatlama, ihracatçıda rekabet baskısı); 100 altı = reel ucuzlama. Eski 2003=100 serisinin 55-75 bandıyla kıyaslanmaz — diller farklı. TÜİK'in 2025 baz yenilemesiyle TÜFE ve REK aynı anda yeni seriye geçti; panel her ikisini de yeni bazdan çeker.</div>
+</div>
 <div class="grid g2">
   <div class="card">
     <div class="lbl">FONLAMA REJİMİ <span class="tag">SIKI DURUŞ</span> <span class="tag snap" id="polTag">10 ARA: SABİT %36 · SON DEĞİŞİM 22 EKİ −100BP · SIRADAKİ 21 OCA</span></div>
@@ -561,14 +590,6 @@ html[data-tema="koyu"] nav.tabs#pySubnav button.act{color:var(--mm)!important;bo
     <b>Neden önemli:</b> Mart'taki adım kur oynaklığına karşı alınmıştı (aynı gün TL uzlaşmalı vadeli döviz satımı da başlatıldı). Geri alınması, TCMB'nin <b>kur tarafında rahatladığını</b> düşündüğünü söyler. Beş buçuk aylık olağanüstü duruş kapanıyor.<br><br>
     <b>İzlenecekler:</b> TLREF'in politika faizine yakınsaması (kartta canlı) · getiri eğrisinin kısa ucunun düşmesi ve eğrinin dikleşmesi · para piyasası fonu getirilerinin gerilemesi (MKK verisinde Para Piyasası Şemsiye Fonu 1.839 mlr ₺ ile ikinci büyük kalem) · kredi faizlerinde gecikmeli düşüş.<br><br>
     <b>Arka plan:</b> Mart'ta TCMB haftalık repoyu durdurup tüm fonlamayı koridorun üst bandına taşımıştı — faiz artırmadan sıkılaşmanın ders kitabı örneği. <b>23 Tem ve 10 Eyl:</b> %37'de iki sabit; <b>22 Eki:</b> 9 ay sonra ilk indirim, −100 bp → %36, koridor simetrik kaydı (%34,50–%39,00). Sonraki PPK <b>10 Aralık</b>; Kasım Piyasa Katılımcıları Anketi'nde yıl sonu politika faizi beklentisi %35,0 (Ekim %35,0 · Eylül %35,07) — yani 10 Aralık için beklenen adım yine −100 bp; 12 ay sonrası %28,9. Aynı ankette 12 ay sonrası TÜFE beklentisi %24,04'e YÜKSELDİ (Ekim %23,89): indirim sürerken beklenti çıpası gevşiyor — ex-ante reel faiz daralıyor. AOFM ve fonlama tutarı EVDS3 köprüsünden <b>canlı</b> çekilir; köprü erişemezse son bilinen statik değer görünür.</div>
-  </div>
-  <div class="card">
-    <div class="lbl">CANLI MAKRO <span class="tag">EVDS3 · otomatik</span></div>
-    <div class="kv"><span class="k">TÜFE — yıllık enflasyon</span><span id="tufeLive">—</span></div>
-    <div class="kv"><span class="k">TÜFE — aylık</span><span id="tufeAylik">—</span></div>
-    <div class="kv"><span class="k">Reel efektif kur <span class="thin">(TÜFE bazlı · 2025=100)</span></span><span id="rekLive">—</span></div>
-    <div class="kv"><span class="k">Brüt uluslararası rezerv (mlr $)</span><span id="rezervLive">—</span></div>
-    <div class="note">TCMB EVDS3 API'sinden panel açılışında otomatik çekilir. TÜFE her ayın ~3'ünde, rezerv haftalık (Perşembe), REK aylık güncellenir — yeni veri EVDS'ye düştüğü an panelde. Değer "—" kalırsa o serinin kodu erişilemiyor demektir (köprü sağlam, seri kodu düzeltilir). REK yeni bazda (2025=100): <b>100 = 2025 ortalaması</b>. 100 üstü = TL 2025'e göre reel <em>değerlenmiş</em> (ithal enflasyonda rahatlama, ihracatçıda rekabet baskısı); 100 altı = reel ucuzlama. Eski 2003=100 serisinin 55-75 bandıyla kıyaslanmaz — diller farklı. TÜİK'in 2025 baz yenilemesiyle TÜFE ve REK aynı anda yeni seriye geçti; panel her ikisini de yeni bazdan çeker.</div>
   </div>
   <div class="card">
     <div class="lbl">REZERV KARNESİ <span class="tag" id="karneTag">mlr $ · EVDS bekleniyor</span></div>
@@ -593,7 +614,7 @@ html[data-tema="koyu"] nav.tabs#pySubnav button.act{color:var(--mm)!important;bo
     <div class="note">Okuma sırası hep aynı: brüt → net → <em>swap hariç net</em>. İlk ikisi ödünç/emanet dövizle şişebilir; swap hariç kalem TCMB'nin <em>kendi</em> cephanesidir ve kur savunma kapasitesinin gerçek ölçüsüdür. İran şokunda ~55 mlr $ eridi (85,7→18), Ağustos sonunda 55,9'a kadar toparlandı; <b>fon krizi haftasından itibaren yeniden eriyor</b>: 2 Eki haftasında brüt 167,4 (6. hafta üst üste düşüş, 28 Ağu'dan beri −20,8 mlr), net 53,8, swap hariç net <b>37,9</b> — beş haftada −18 mlr $ ve 40 mlr $ eşiğinin yeniden altında. Swap stoku 10,7'den 15,9'a çıktı: Katar hattı yeniden çekiliyor, yani net rakam swapla destekleniyor. Brüt/net/swap hariç net üç satır da <b>canlı</b>: brüt EVDS haftalık, net analitik bilanço (A02−A10) EVDS günlük kuruyla, swap hariç net = net − swap stoku (stok yavaş değişir, ayda bir güncellenir). Kur yükseldikçe USD karşılığı erir — panel bunu anında yansıtır.</div>
   </div>
 </div>
-<div class="card" style="margin-top:10px">
+<div class="card">
   <div class="lbl">ÜLKE KREDİ NOTU <span class="tag" id="knTag">16 EKİ · S&amp;P TEYİT</span> <span class="tag snap" id="knSnap">HMB TABLOSU</span></div>
   <div id="knSatirlar">
   <div class="kv"><span class="k">Fitch</span><span><b>BB−</b> · Durağan <span class="sub">(teyit · 17 Tem)</span></span></div>
@@ -602,7 +623,7 @@ html[data-tema="koyu"] nav.tabs#pySubnav button.act{color:var(--mm)!important;bo
   </div>
   <div class="note" data-yorum>Fitch 17 Tem 2026'da BB− notunu <b>teyit etti</b>, görünümü <b>durağan</b> korudu. Görünüm yolculuğu dikkat çekici: 23 Oca'da durağan→<em>pozitif</em>e çıkmıştı, 10 Nis ara değerlendirmesinde pozitif→durağana <em>geri revize</em> edildi, şimdi durağan teyit — yani son 6 ayda not artışı beklentisi bir miktar temkinli tarafa kaydı. Fitch beklentileri: brüt rezerv 2026 sonu ~167 mlr$, enflasyon %29,5 (Haziran %32'den geriler), büyüme %2,8. <b>Not artışı için</b>: dış finansman ihtiyacının kalıcı azalması + enflasyon düşüşünün sürmesi + sıkı politikanın korunması. <b>Riskler</b>: enflasyon (Fitch evreninin en yükseği), enerji-kaynaklı cari açık, 2027 seçim öncesi olası politika gevşemesi. Sonraki planlı değerlendirme ~Ocak 2027. Portföy çevirisi: not teyidi kısa vadede nötr-olumlu (belirsizlik kalktı), ama pozitiften durağana dönüş, "yükseliş hikâyesi"nin enflasyona bağlı olduğunu hatırlatıyor. <b>Moody's 24 Tem'de teyit etti:</b> Ba3/durağan korundu ("pas geçti") — metin TCMB politikasını övdü, 2026 enflasyon tahminini %29'a yükseltti (enerji etkisi) ve not artışı kapısını açık bıraktı. Üç kuruluşun ikisi Temmuz'da teyit etti. <b>16 Eki S&amp;P:</b> takvimli değerlendirmede not ve görünüm değişmedi (BB−/durağan — HMB tablosu); 16 analistin 16'sının beklentisiyle uyumlu, portföy açısından nötr. Kartın üstündeki satırlar artık HMB tablosundan otomatik gelir (§515).</div>
 </div>
-<div class="card" style="margin-top:10px">
+<div class="card">
   <div class="lbl">MAKROİHTİYATİ &amp; KREDİ KOŞULLARI <span class="tag snap">8 ARA TARAMA · SON ADIM 26 KAS (SIKILAŞMA)</span></div>
   <div class="kv"><span class="k">KKM stok bakiyesi <span class="thin" id="kkmTag"></span></span><span id="kkmVal">—</span></div>
   <div class="kv"><span class="k">Toplam YP mevduat <span class="thin" id="ypmevTag"></span></span><span id="ypmevVal">—</span></div>
@@ -611,17 +632,12 @@ html[data-tema="koyu"] nav.tabs#pySubnav button.act{color:var(--mm)!important;bo
   <div class="kv"><span class="k">Kredi Eğilim Anketi — 3Ç26 (2 Eki)</span><span>İşletme kredisi standartlarında sıkılaşma <b>zayıfladı</b>, KOBİ'de sınırlı gevşeme · TL kredi standartları gevşemeye döndü, YP sıkı · konut sıkılaşması güçlendi, taşıt talebi düşüşte · yurt içi fonlama koşulları gevşemeye döndü · <b>4Ç beklentisi:</b> işletme kredilerinde gevşeme sürecek</span></div>
   <div class="kv"><span class="k">Ağu–Eyl 2026</span><span>Yeni makroihtiyati adım yok. OVP (8 Eyl): TL mevduat payını artıran politikalar sürecek. Takibe dönüşüm %2,9 (Tem; geçen yıl %2,2 — tarihsel ortalamanın altında).</span></div><div class="kv"><span class="k">Okuma</span><span>Sıra bozulmadı: ZK sadeleşmesi (1 Tem) → repoya dönüş (23 Ağu) → ZK bloke tesis indirimi + KOBİ sınırı (1 Eki) → politika faizi (22 Eki: −100 bp ✓) → kredi büyüme sınırları (11 Kas ✓). Sıra: önce likidite, sonra fiyat, şimdi hacim. Portföy çevirisi: bankalar için kredi büyümesi + ZK faiz geliri (marj desteği), tüketim/dayanıklı için talep; bedeli iç talep üzerinden enflasyon ve cari denge — Kasım anketinde 12 ay sonrası TÜFE beklentisinin yükselmesi (%24,04) bu yüzden izlenmeli.</span></div>
 </div>
-<div class="card" style="margin-top:10px">
-  <div class="lbl">GÜVEN ENDEKSLERİ <span class="tag">EVDS3 · otomatik</span></div>
-  <div class="kv"><span class="k">Tüketici güven endeksi <span class="thin" id="tukGuvenTag"></span></span><span id="tukGuvenVal">—</span></div>
-  <div class="kv"><span class="k">Reel kesim güven endeksi <span class="thin" id="reelGuvenTag"></span></span><span id="reelGuvenVal">—</span></div>
-  <div class="note">Öncü göstergeler: 100 eşiği ayrım çizgisi (tüketici tarafında ~seviye okuması, reel kesimde 100 üstü iyimserlik). Tüketici güveni harcama eğiliminin, reel kesim güveni sanayi/yatırım iştahının habercisidir — ikisi birlikte yükseliyorsa büyüme ivmesi, ayrışıyorsa dengesiz toparlanma sinyali. TÜİK/TCMB her ayın ~son haftası açıklar; EVDS'den canlı.</div>
-</div>
-<div class="card" style="margin-top:10px">
+<div class="card">
   <div class="lbl">MAKROİHTİYATİ İZLEME NOTU</div>
   <div class="note" data-yorum>Bütün parçalar aynı yönü gösteriyor: TCMB şok sonrası sıkı duruştan <em>kademeli normalleşmeye</em> hazırlanıyor — önce ZK sadeleşmesi, sonra repoya dönüş (örtülü indirim), en son politika faizi (Temmuz ve Eylül'de sabit; 22 Eki'de −100 bp ile ilk indirim geldi). Portföy çevirisi: bu sıralama tahvil ve bankacılık hisseleri için destekleyici, aşırı sıkılıktan beslenen para piyasası fonu getirileri için aşındırıcıdır. KKM stok bakiyesi EVDS'den canlı. <b>Seri sıfıra oturmuştur</b> — kur korumalı mevduat programı fiilen kapanmıştır; bu satır artık trend değil <em>tamamlanmış geçişin</em> teyididir. Dedolarizasyonun canlı göstergesi için üstteki Toplam YP mevduat ve alttaki Yurt İçi Yatırımcı Rotasyonu kartına bakılır.</div>
 </div>
-<div class="card" style="margin-top:10px">
+<div class="grid g2" id="mkParaAlt">
+<div class="card">
   <div class="lbl">YURT İÇİ YATIRIMCI ROTASYONU <span class="tag">EVDS3 · haftalık · canlı</span></div>
   <div class="kv" style="border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px"><span class="k" style="font-weight:700;color:var(--mm2)">Yön sinyali</span><span id="rotSinyal" style="font-weight:700">—</span></div>
   <div class="kv"><span class="k">TL mevduat (yerleşik) <span class="thin" id="rotTLTag"></span></span><span id="rotTL">—</span></div>
@@ -643,6 +659,13 @@ html[data-tema="koyu"] nav.tabs#pySubnav button.act{color:var(--mm)!important;bo
      zaten YP akimini rotYP/rotSeri/rotParite/rotAltin ile veriyor.
      Geri getirmek icin: dogru stok serisinin EVDS adi tespit edilmeli. -->
   <div class="note">Yabancı akış kartının <b>yerli ikizi</b>: büyük para yurt içi yerleşikte, tercihi (TL mi, döviz mi, altın mı) hem kur baskısının hem TCMB'nin TL'leşme hedefinin gerçek termometresi. <b>Okuma:</b> TL mevduat artarken YP <em>gerçek</em> değişim negatifse TL'leşme sürüyor (%37 faiz yerliyi tutuyor) — indirim döngüsü için TCMB'nin aradığı güven. YP artışı parite etkisinden geliyorsa gerçek dolarizasyon değildir; "gerçek değişim" satırı bu ayrımı yapar (EVDS bunu ayrıştırıp yayınlar). Altın hesabı artışı dolarizasyonun gizli bacağıdır. KKM düşüşü + TL mevduat artışı = çözülen paranın TL'de kaldığının kanıtı (en sağlıklı kombinasyon).</div>
+</div>
+<div class="card">
+  <div class="lbl">GÜVEN ENDEKSLERİ <span class="tag">EVDS3 · otomatik</span></div>
+  <div class="kv"><span class="k">Tüketici güven endeksi <span class="thin" id="tukGuvenTag"></span></span><span id="tukGuvenVal">—</span></div>
+  <div class="kv"><span class="k">Reel kesim güven endeksi <span class="thin" id="reelGuvenTag"></span></span><span id="reelGuvenVal">—</span></div>
+  <div class="note">Öncü göstergeler: 100 eşiği ayrım çizgisi (tüketici tarafında ~seviye okuması, reel kesimde 100 üstü iyimserlik). Tüketici güveni harcama eğiliminin, reel kesim güveni sanayi/yatırım iştahının habercisidir — ikisi birlikte yükseliyorsa büyüme ivmesi, ayrışıyorsa dengesiz toparlanma sinyali. TÜİK/TCMB her ayın ~son haftası açıklar; EVDS'den canlı.</div>
+</div>
 </div>
 </div>
 <div id="mk-faiz" class="subtab-panel" style="display:none">
@@ -2166,8 +2189,8 @@ html[data-tema="koyu"] nav.tabs#pySubnav button.act{color:var(--mm)!important;bo
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261231a"></script>
-<script src="/ajan.js?v=20261231a"></script>
+<script src="/app.js?v=20261231b"></script>
+<script src="/ajan.js?v=20261231b"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden
      erişim; bot hangi sekmede olduğunu ve seçili tickerı bağlam olarak görür. -->

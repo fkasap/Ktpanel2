@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261231a';
+const KTP_SURUM = '20261231b';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -16485,7 +16485,18 @@ async function varlikSinif(){
     ' "Kendi parası" sütunu kur etkisini ayırır: TL getirisi ondan yüksekse fark kurdan gelmiştir. Oynaklık son 60 işlem gününden yıllıklandırılmış. Sabit getiri satırları endeks değil, katılım fonlarının ücret sonrası gerçekleşen getirilerinin medyanıdır (oynaklık ve aralık hesaplanamaz); Devlet tahvili ve Hazine kira sertifikası satırları TCMB günlük gösterge fiyatından hesaplanır: bugünün gösterge kıymetini dönem boyunca elde tutmanın getirisi, kuponlar aynı kıymete yeniden yatırılmış; kıymet dönem başında ihraç edilmemişse hücre boştur. Katılım endekslerinin günlük kaydı Haziran 2026 ile başlıyor: 12 aylık aralık çubuğu yeterli veri birikince çizilir. Temettü ve stopaj hesaba katılmaz; fiyatlar '+esc(String(tarih||''))+' kapanışı. Geçmiş getiri gelecek için gösterge değildir — bu tablo neyin olduğunu söyler, ne olacağını değil.</div>';
   const tg=document.getElementById('vsTag'); if(tg) tg.textContent=dolu.length+' SINIF · TL CİNSİNDEN';
 }
-function grafikInit10(){ const f=()=>{ varlikSinif().catch(()=>{ const el=document.getElementById('vsBody'); if(el) el.dataset.dolu=''; }); }; f(); }
+/* §644 UZUN SATIR KATLAMA — bir .kv satırının değeri 150 karakterden uzunsa satır "başlık üstte, metin altta" biçimine geçer ve iki satıra
+   katlanır; tıklayınca açılır/kapanır. Yalnız verilen kapsayıcıda (şimdilik #mk-para). Değeri sonradan yazılan satırlar için alt sekme
+   tıklamasında yeniden taranır; işaretli satır yeniden işlenmez. SÖKME: bu işlev + grafikInit10'daki çağrı + index.html §644 CSS. */
+function kvKatKur(sel){
+  const kok=document.querySelector(sel); if(!kok) return;
+  kok.querySelectorAll('.kv').forEach(k=>{ if(k.dataset.kvk||k.closest('#cmIzgara')) return; const d=k.lastElementChild; if(!d||d===k.firstElementChild) return;
+    if(d.querySelector('input,select,button,svg,table')) return; const n=(d.textContent||'').replace(/\s+/g,' ').trim().length; if(n<150) return;
+    k.dataset.kvk='1'; k.classList.add('kvUzun'); d.title='Tıkla: aç / kat';
+    d.addEventListener('click',e=>{ if(e.target.closest('a')) return; if(String(window.getSelection&&window.getSelection())) return; k.classList.toggle('acik'); }); });
+}
+function grafikInit10(){ try{ kvKatKur('#mk-para'); setTimeout(()=>kvKatKur('#mk-para'),9000); document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button.subtab-btn[data-subtab="mk-para"],button[data-tab="t2"]'); if(b) setTimeout(()=>kvKatKur('#mk-para'),600); },true); }catch(e){}
+   const f=()=>{ varlikSinif().catch(()=>{ const el=document.getElementById('vsBody'); if(el) el.dataset.dolu=''; }); }; f(); }
 function grafikInit9(){
   const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} };
   let acik=false; try{ acik=localStorage.getItem('ktp_sinyal')==='1'; }catch(e){}
