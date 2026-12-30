@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230u';
+const KTP_SURUM = '20261230v';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -16366,7 +16366,7 @@ function araclarKur(){
   const b=document.createElement('button'); b.dataset.tab='t28'; b.textContent='ARAÇLAR'; nav.appendChild(b);
   const d=document.createElement('div'); d.className='tab'; d.id='t28'; tabs[tabs.length-1].insertAdjacentElement('afterend',d);
   d.innerHTML='<h2 style="margin-top:0">Araçlar <span class="thin">(girdi verirsin, hesap yapar · izleme ekranlarından ayrı tek giriş)</span></h2>'+
-    ARACLAR.map((G,g)=>'<div class="lbl" style="font:700 var(--f1) var(--sans);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:14px 0 6px">'+esc(G[0])+'</div><div class="arcG">'+
+    ARACLAR.map((G,g)=>'<div class="lbl">'+esc(G[0])+'</div><div class="arcG">'+
       G[1].map((x,i)=>'<div class="card arcK" data-arc="'+g+','+i+'" role="button" tabindex="0"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span><small>'+esc(x[5])+' →</small></div>').join('')+'</div>').join('')+
     '<div class="note" data-ebu="hayir" style="margin-top:12px">Araçların yeri değişmedi; bu sayfa hepsine tek yerden ulaşmak için. Her yerde çalışan yardımcılar: <b>Ctrl/⌘+K</b> ya da <b>/</b> ile arama · <b>◉ Sinyal</b> yalnız uçtaki göstergeleri bırakır · <b>≡ Notlar</b> uzun açıklamaları açar/katlar · <b>⎙</b> Karar Ekranı\'nı PDF yapar.</div>';
   const ac=()=>{ document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.remove('act')); document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act')); d.classList.add('act'); b.classList.add('act'); const s=document.getElementById('pySubnav'); if(s) s.style.display='none'; window.scrollTo(0,0); };
