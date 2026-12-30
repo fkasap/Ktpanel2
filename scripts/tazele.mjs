@@ -4818,7 +4818,11 @@ const KN_TOHUM_GECMIS = [   /* yalnız dosya YOKKEN kullanılır — panelin ön
 const KN_TOHUM_TAKVIM = [ { ajans: 'S&P', tarih: '2026-10-16' },
   /* §620: Fitch'in 18 Ara 2026'da yayımladığı 2027 ülke takvimi (Türkiye: 15 Oca · 9 Tem · 17 Ara). S&P ikişer tarih açıkladı ama
      günleri doğrulayamadım — YAZILMADI. Moody's 2027 takvimini henüz açıklamadı. */
-  { ajans: 'Fitch', tarih: '2027-01-15' }, { ajans: 'Fitch', tarih: '2027-07-09' }, { ajans: 'Fitch', tarih: '2027-12-17' } ];
+  { ajans: 'Fitch', tarih: '2027-01-15' }, { ajans: 'Fitch', tarih: '2027-07-09' }, { ajans: 'Fitch', tarih: '2027-12-17' },
+  /* §634 (30 Ara): S&P 16 Nis · 15 Eki 2027; Moody's 15 Oca · 16 Tem 2027 — kuruluşların düzenleyici takvimleri, AA aktarımıyla
+     (birden çok yayında aynı günler). Takvim tarihi karar açıklanacağı anlamına gelmez. */
+  { ajans: 'S&P', tarih: '2027-04-16' }, { ajans: 'S&P', tarih: '2027-10-15' },
+  { ajans: "Moody's", tarih: '2027-01-15' }, { ajans: "Moody's", tarih: '2027-07-16' } ];
 async function krediNotu() {
   const dosya = 'kredi-notu.json';
   const U = 'https://en.hmb.gov.tr/portal/v2/pages?slug=credit-ratings';

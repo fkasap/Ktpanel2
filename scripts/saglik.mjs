@@ -375,6 +375,31 @@ async function mailAt(rapor, yeniKritik, duzelen) {
    (5) aynı varlığın iki kaynağı makul aralıkta mı (WTI spot ↔ vadeli),
    (6) XKTUM: canlı endeks ↔ sicil dosyası aynı gün aynı düzeyi mi veriyor.
    Yeni kural eklemek = buraya bir blok. Hiçbir kural veri YAZMAZ. */
+/* §634 KAP ARŞİVİ DENETİMİ (30 Ara 2026). 29 Ara'da elle bulunan iki hata türü için kural:
+   (1) KARIŞMA — bir şirketin arşivinde BAŞKA şirketin bilançosu (ALKA←ALKIM, KGYO←EKGYO, SMART←SMRTG, SOKE←Batıçim): KAP arama ucu
+       kod değil metin eşleştirir. Parmak izi = aynı dönemde toplam varlık + özkaynak; iki ayrı kodda birebir aynıysa KRİTİK.
+   (2) SOLO RAPOR — şirketin diğer dönemleri konsolide iken bir dönemi "Konsolide Olmayan": çeyrekler arası kıyas ve TTM bozulur. UYARI.
+   Yalnız yerel dosya okur; ağ isteği yok. */
+async function katmanArsiv() {
+  const kl = path.join(DIZIN, 'kap-arsiv'); let ds = []; try { ds = (await fs.readdir(kl)).filter(f => /^[A-Z0-9]+\.json$/.test(f)); } catch (e) { return; }
+  const iz = new Map(), solo = []; let okunan = 0;
+  for (const f of ds) { let A; try { A = JSON.parse(await fs.readFile(path.join(kl, f), 'utf8')); } catch (e) { continue; } okunan++;
+    const kod = f.replace('.json', ''), dn = A.donemler || {}, ks = Object.keys(dn).filter(x => /^\d{4}\/[1-4]$/.test(x));
+    const nit = ks.map(k => dn[k] && dn[k].nitelik).filter(Boolean), kons = nit.filter(x => x === 'Konsolide').length;
+    for (const k of ks) { const D0 = dn[k]; if (!D0) continue;
+      if ((D0.nitelik === 'Konsolide Olmayan' && kons > 0) || D0._tekAday) solo.push(kod + ' ' + k);
+      let akt = null, ozk = null; (D0.tablolar || []).forEach(tb => (tb.satirlar || []).forEach(sr => { const v = sr.degerler && sr.degerler[0]; if (!Number.isFinite(v)) return;
+        if (sr.xbrl === 'ifrs-full_Assets' && akt == null) akt = v; if (sr.xbrl === 'ifrs-full_Equity' && ozk == null) ozk = v; }));
+      if (Number.isFinite(akt) && Number.isFinite(ozk) && Math.abs(akt) > 1000) { const key = k + '|' + akt + '|' + ozk; if (!iz.has(key)) iz.set(key, []); iz.get(key).push(kod); } } }
+  /* aynı şirketin pay grupları (tazele.mjs KARDES_KODLAR ile aynı liste) bilerek aynı bilançoyu taşır — karışma değildir */
+  const KARDES = [['KRDMA', 'KRDMB', 'KRDMD']], grupAd = (k) => { const g = KARDES.find(x => x.includes(k)); return g ? g[0] : k; };
+  const cift = new Map(); for (const [key, kodlar] of iz) { const u = [...new Set(kodlar)]; if (new Set(u.map(grupAd)).size > 1) { const ad = u.sort().join(' = '); if (!cift.has(ad)) cift.set(ad, []); cift.get(ad).push(key.split('|')[0]); } }
+  if (cift.size) ekle('kritik', 'dogruluk', 'arsiv-karisma', 'KAP arşivinde ' + cift.size + ' şirket çifti AYNI bilançoyu taşıyor: ' + [...cift.keys()].slice(0, 6).join(' · '),
+    'Aynı dönemde toplam varlık ve özkaynak birebir aynı — biri diğerinin raporunu almış. Dönemler: ' + [...cift].slice(0, 6).map(([a, d]) => a + ' (' + d.sort().join(', ') + ')').join(' · ') + '. Çözüm: yanlış olan dosya silinir, arşiv katmanı yeniden doldurur.');
+  if (solo.length) ekle('uyari', 'dogruluk', 'arsiv-solo', 'KAP arşivinde ' + solo.length + ' dönem konsolide olmayan (solo) raporla tutuluyor: ' + solo.slice(0, 8).join(' · ') + (solo.length > 8 ? ' …' : ''),
+    'Şirketin diğer dönemleri konsolide; bu dönemde yalnız solo rapor bulundu. Çeyrekler arası kıyas ve yıllıklandırılmış rakam bu şirkette güvenilmez.');
+  return { okunan, cift: cift.size, solo: solo.length };
+}
 async function katmanDogruluk(appSrc, ekran) {
   const t = Date.now(); let n = 0; const yuz = (a, b) => Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1e-9) * 100;
   /* (1) çift seri */
@@ -444,6 +469,7 @@ async function alarmMail(fark, yeni) {
   await guvenli('tutarlilik', () => katmanTutarlilik(appSrc, seriler));
   const ekran = await guvenli('ekran', () => katmanEkran(onceki, seriler));
   await guvenli('dogruluk', () => katmanDogruluk(appSrc, ekran));   /* §610 */
+  await guvenli('arsiv', () => katmanArsiv());   /* §634 */
 
   /* Koşmayan katmanın (seçilmedi/atlandı/çöktü) önceki bulguları TAŞINIR — yoksa bir sonraki turda hepsi "yeni" ve
      "düzeldi" diye sahte bildirim üretirdi (ör. Playwright kurulamayan turda ekran bulguları). */

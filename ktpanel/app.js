@@ -10824,8 +10824,13 @@ const FOMC_2026 = [   /* Fed'in yayımladığı resmî takvim · karar 2. gün 2
   ['2026-04-28','2026-04-29',false],['2026-06-16','2026-06-17',true],
   ['2026-07-28','2026-07-29',false],['2026-09-15','2026-09-16',true],
   ['2026-10-27','2026-10-28',false],['2026-12-08','2026-12-09',true],
-  /* 2027 Fed'in ÖN takvimi — bir önceki toplantıda kesinleşir */
-  ['2027-01-26','2027-01-27',false],['2027-03-16','2027-03-17',true]
+  /* 2027 — Fed'in 12 Kas 2026'da yayımladığı GÖZDEN GEÇİRİLMİŞ ön takvim (federalreserve.gov · monetary20261112a). Yedi karar toplantısı:
+     26–27 Ekim toplantısı strateji tartışmasına ayrıldı, KARAR AÇIKLANMAYACAK → listede yok; Aralık toplantısı takvimden çıktı, yerine
+     16–17 Kasım geldi. Projeksiyon (3. alan) işaretleri ikincil kaynaktan — Fed sayfasında teyit edilmedi. Her tarih bir önceki toplantıda kesinleşir. */
+  ['2027-01-26','2027-01-27',false],['2027-03-16','2027-03-17',true],
+  ['2027-04-27','2027-04-28',false],['2027-06-08','2027-06-09',true],
+  ['2027-07-27','2027-07-28',false],['2027-09-14','2027-09-15',true],
+  ['2027-11-16','2027-11-17',true]
 ];
 function takvimSatirlari(){
   const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
