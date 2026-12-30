@@ -378,13 +378,40 @@ async function bojModu(req, res){
       return seri.length?seri:null;
     }catch(e){ return null; }
   };
+  /* §635 (30 Ara 2026) — kullanıcı: "Japonya API'sinden bunları çıkaramaz mıyız?" (karşılaştırma tablosunda Japonya enflasyonu ve reel
+     faizi boştu, 10 yıllık aylıktı). BoJ veri tabanında TÜFE ve JGB getirisi YOK (TÜFE'yi İstatistik Bürosu, getiriyi Maliye Bakanlığı
+     yayımlar). İkisi de resmî ve anahtarsız:
+       TÜFE  → Japonya İstatistik Panosu API (dashboard.e-stat.go.jp) · 2020 bazlı, yıllık % · ülke geneli (RegionalRank=2)
+       JGB   → Maliye Bakanlığı günlük getiri dosyası (jgbcme.csv, içinde bulunulan ay) — ay başında boşsa alan gelmez, istemci aylığa düşer */
+  const estat = async (kod)=>{
+    try{
+      const d=new Date(simdi.getFullYear(),simdi.getMonth()-27,1), tf=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+'00';
+      const r=await fetch('https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode='+kod+'&Cycle=1&RegionalRank=2&TimeFrom='+tf,{signal:AbortSignal.timeout(9000)});
+      if(!r.ok) return null; const j=await r.json(); const O=(((j.GET_STATS||{}).STATISTICAL_DATA||{}).DATA_INF||{}).DATA_OBJ||[];
+      const G=O.map(o=>o.VALUE).filter(v=>v&&v['@regionCode']==='00000'&&/^\d{6}00$/.test(String(v['@time']))&&isFinite(parseFloat(v['$']))).map(v=>[String(v['@time']).slice(0,4)+'-'+String(v['@time']).slice(4,6), parseFloat(v['$'])]).sort((x,y)=>x[0]<y[0]?-1:1);
+      return G.length>=2?G:null;
+    }catch(e){ return null; }
+  };
+  const mofJgb = async ()=>{
+    try{
+      const r=await fetch('https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv',{headers:{'User-Agent':'Mozilla/5.0 (KTPanel)'},signal:AbortSignal.timeout(9000)});
+      if(!r.ok) return null; const L=(await r.text()).split(/\r?\n/).map(x=>x.split(',')); const bi=L.findIndex(x=>/^Date$/i.test((x[0]||'').trim())); if(bi<0) return null;
+      const i10=L[bi].findIndex(x=>/^10Y$/i.test((x||'').trim())), i2=L[bi].findIndex(x=>/^2Y$/i.test((x||'').trim())); if(i10<0) return null;
+      const G=L.slice(bi+1).map(x=>{ const m=(x[0]||'').trim().match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/); const v=parseFloat(x[i10]); return (m&&isFinite(v))?[m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'), v, i2>=0?parseFloat(x[i2]):null]:null; }).filter(Boolean);
+      return G.length?G:null;
+    }catch(e){ return null; }
+  };
   try{
-    const [call, tankan, cgpi] = await Promise.all([
+    const [call, tankan, cgpi, cpiG, cpiC, jgb] = await Promise.all([
       cek('FM01','STRDCLUCON', ay(2)),                 // günlük call rate, son ~2 ay (YYYYMM)
       cek('CO','TK99F1000601GCQ01000', ceyrek(7)), // çeyreklik: YYYYQQ formatı (7 çeyrek geri)
-      cek('PR01','PRCG20_2200000000', ay(16))          // aylık CGPI, yıllık hesap için 14+ ay
+      cek('PR01','PRCG20_2200000000', ay(16)),         // aylık CGPI, yıllık hesap için 14+ ay
+      estat('0703010501010030000'), estat('0703010501010030010'), mofJgb()   /* §635 */
     ]);
     const seriler={};
+    const cpiYaz=(ad,G,et)=>{ if(!G) return; const n=G.length; seriler[ad]={ deger:G[n-1][1], tarih:G[n-1][0], fark:+(G[n-1][1]-G[n-2][1]).toFixed(2), tip:'yillik', gecmis:G.slice(-25).map(x=>x[1]), etiket:et, kaynak:'Japonya İstatistik Bürosu (e-Stat pano API)' }; };
+    cpiYaz('cpi',cpiG,'TÜFE manşet'); cpiYaz('cpiCekirdek',cpiC,'TÜFE taze gıda hariç (BoJ çekirdeği)');
+    if(jgb){ const n=jgb.length, son=jgb[n-1]; seriler.jgb10={ deger:son[1], tarih:son[0], fark:n>=2?+(son[1]-jgb[n-2][1]).toFixed(3):null, kaynak:'Japonya Maliye Bakanlığı (günlük)' }; if(isFinite(son[2])) seriler.jgb2={ deger:son[2], tarih:son[0] }; }
     if(call && call.length>=2){
       const son=call[call.length-1], once=call[call.length-2];
       seriler.callRate={ deger:son[1], tarih:son[0], fark:+(son[1]-once[1]).toFixed(3) };
@@ -400,7 +427,7 @@ async function bojModu(req, res){
       seriler.cgpi={ deger:simdiki, tarih:cgpi[n-1][0], fark:+(simdiki-onceki).toFixed(2), tip:'yillik' };
     }
     const ok=Object.keys(seriler).length>0;
-    return res.status(200).json({ ok, kaynak:'BoJ Time-Series', alinma:new Date().toISOString(), seriler,
+    return res.status(200).json({ ok, kaynak:'BoJ Time-Series · e-Stat (TÜFE) · MoF (JGB)', alinma:new Date().toISOString(), seriler,
       err: ok?undefined:'BoJ serileri alınamadı' });
   }catch(e){
     return res.status(200).json({ ok:false, err:'BoJ: '+String((e&&e.message)||e).slice(0,100), seriler:{} });

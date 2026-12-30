@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230o';
+const KTP_SURUM = '20261230p';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -1193,6 +1193,13 @@ async function jpMakro(){
         (f!=null?' <span style="font-size:var(--f2);color:var(--muted)">('+(f>=0?'+':'')+trN(f,3)+')</span>':'')+
         ' <span style="color:var(--muted);font-size:var(--f1)">'+t.slice(0,4)+'-'+t.slice(4,6)+'-'+t.slice(6,8)+'</span></span></div>';
     }
+    /* §635: TÜFE (manşet + taze gıda hariç) ve günlük 10Y JGB — reel faiz artık hesaplanabilir */
+    ['cpi','cpiCekirdek'].forEach(k=>{ const c=S[k]; if(!c||!isFinite(c.deger)) return;
+      hh+='<div class="kv"><span class="k">'+esc(c.etiket||k)+' — yıllık</span><span style="font-weight:600">%'+trN(c.deger,1)+(isFinite(c.fark)?' <span style="font-size:var(--f2);color:var(--muted)">('+(c.fark>=0?'+':'')+trN(c.fark,1)+' puan)</span>':'')+' <span style="color:var(--muted);font-size:var(--f1)">'+esc(String(c.tarih))+'</span></span></div>'; });
+    if(S.cpi&&S.callRate&&isFinite(S.cpi.deger)){ const rr=S.callRate.deger-S.cpi.deger;
+      hh+='<div class="kv"><span class="k">Reel politika faizi <span class="thin">(çağrı − manşet TÜFE)</span></span><span class="'+(rr>=0?'up':'down')+'" style="font-weight:600">'+(rr>=0?'+':'−')+trN(Math.abs(rr),1)+' puan</span></div>'; }
+    if(S.jgb10&&isFinite(S.jgb10.deger)){
+      hh+='<div class="kv"><span class="k">10Y JGB <span class="thin">(Maliye Bakanlığı · günlük)</span></span><span style="font-weight:600">%'+trN(S.jgb10.deger,3)+(isFinite(S.jgb10.fark)?' <span style="font-size:var(--f2);color:var(--muted)">('+(S.jgb10.fark>=0?'+':'')+trN(S.jgb10.fark,3)+')</span>':'')+(S.jgb2?' <span class="thin">· 2Y %'+trN(S.jgb2.deger,3)+'</span>':'')+' <span style="color:var(--muted);font-size:var(--f1)">'+esc(String(S.jgb10.tarih))+'</span></span></div>'; }
     if(S.cgpi){
       const f=S.cgpi.fark, t=String(S.cgpi.tarih);
       hh+='<div class="kv"><span class="k">ÜFE (CGPI) yıllık — Brent geçişkenliği</span><span class="'+(f>0?'down':'up')+'" style="font-weight:600">%'+trN(S.cgpi.deger,1)+
@@ -16219,8 +16226,8 @@ async function dunyaMatris(){
   const usU=g(fs,'DFEDTARU'), usL=g(fs,'DFEDTARL'), usPol=usU?(usL?(usU.deger+usL.deger)/2:usU.deger):null;
   const C={   /* [değer, alt yazı, geçmiş dizisi] */
     pol:{tr:[trPol,'1 hafta repo',trPolH], us:[usU?usU.deger:null, usL&&usU?'aralık %'+trN(usL.deger,2)+'–'+trN(usU.deger,2):'', hv('DFEDTARU')], ez:[g(es,'dfr')?es.dfr.deger:null,'mevduat faizi',hv('ECBDFR')], jp:[g(bs,'callRate')?bs.callRate.deger:null,'gecelik çağrı (fiilî)',hv('IRSTCI01JPM156N')]},
-    enf:{tr:[trEnf,(window.ENF_CANLI&&window.ENF_CANLI.ay)||'',null], us:[g(fs,'CPIAUCNS')?fs.CPIAUCNS.deger:null,(g(fs,'CPIAUCNS')||{}).tarih?String(fs.CPIAUCNS.tarih).slice(0,7):'',hv('CPIAUCNS')], ez:[g(es,'hicpManset')?es.hicpManset.deger:null,(g(es,'hicpManset')||{}).tarih||'',hv('CP0000EZ19M086NEST')], jp:[null,'panelde kaynak yok',null]},
-    t10:{tr:[tr10,'eğriden',null], us:[g(fs,'DGS10')?fs.DGS10.deger:null,'',hv('DGS10')], ez:[g(fs,'IRLTLT01DEM156N')?fs.IRLTLT01DEM156N.deger:null,'Almanya · aylık',hv('IRLTLT01DEM156N')], jp:[g(fs,'IRLTLT01JPM156N')?fs.IRLTLT01JPM156N.deger:null,'aylık',hv('IRLTLT01JPM156N')]}
+    enf:{tr:[trEnf,(window.ENF_CANLI&&window.ENF_CANLI.ay)||'',null], us:[g(fs,'CPIAUCNS')?fs.CPIAUCNS.deger:null,(g(fs,'CPIAUCNS')||{}).tarih?String(fs.CPIAUCNS.tarih).slice(0,7):'',hv('CPIAUCNS')], ez:[g(es,'hicpManset')?es.hicpManset.deger:null,(g(es,'hicpManset')||{}).tarih||'',hv('CP0000EZ19M086NEST')], jp:[g(bs,'cpi')?bs.cpi.deger:null, g(bs,'cpi')?String(bs.cpi.tarih):'kaynak yanıt vermedi', (g(bs,'cpi')&&bs.cpi.gecmis)||null]},   /* §635: resmî e-Stat pano API */
+    t10:{tr:[tr10,'eğriden',null], us:[g(fs,'DGS10')?fs.DGS10.deger:null,'',hv('DGS10')], ez:[g(fs,'IRLTLT01DEM156N')?fs.IRLTLT01DEM156N.deger:null,'Almanya · aylık',hv('IRLTLT01DEM156N')], jp:(g(bs,'jgb10')?[bs.jgb10.deger,'günlük · '+String(bs.jgb10.tarih).slice(5),hv('IRLTLT01JPM156N')]:[g(fs,'IRLTLT01JPM156N')?fs.IRLTLT01JPM156N.deger:null,'aylık',hv('IRLTLT01JPM156N')])}
   };
   const reel=k=>{ const p=k==='us'?usPol:C.pol[k][0], e=C.enf[k][0]; return (isFinite(p)&&p!=null&&isFinite(e)&&e!=null)?p-e:null; };
   const B4=[['tr','Türkiye','xu100'],['us','ABD','sp500'],['ez','Euro Bölgesi','eustoxx'],['jp','Japonya','nikkei']];
@@ -16234,7 +16241,7 @@ async function dunyaMatris(){
     '<tr><td class="ad">10 yıllık tahvil<small>uzun vade ne diyor</small></td>'+B4.map(b=>huc(C.t10[b[0]],b[1]+' 10Y')).join('')+'</tr>'+
     '<tr><td class="ad">Hisse endeksi · 1 ay<small>XU100 · S&amp;P 500 · Euro Stoxx 50 · Nikkei</small></td>'+B4.map(b=>yon(md[b[2]]&&md[b[2]].a1)).join('')+'</tr>'+
     '<tr><td class="ad">Hisse endeksi · 3 ay</td>'+B4.map(b=>yon(md[b[2]]&&md[b[2]].q3)).join('')+'</tr></tbody></table>'+
-    '<div class="grfAlt" style="margin-top:6px"><b>Okuma:</b> ince çubuk her göstergenin kendi iki yıllık aralığı, üstündeki çizgi bugün — sağ uca yakınsa iki yılın yükseğinde. Türkiye\'nin enflasyon ve 10 yıllık hücrelerinde, Japonya\'nın enflasyon hücresinde geçmiş ya da kaynak yok; çubuk çizilmez, değer uydurulmaz.</div>';
+    '<div class="grfAlt" style="margin-top:6px"><b>Okuma:</b> ince çubuk her göstergenin kendi iki yıllık aralığı, üstündeki çizgi bugün — sağ uca yakınsa iki yılın yükseğinde. Türkiye\'nin enflasyon ve 10 yıllık hücrelerinde geçmiş yok; çubuk çizilmez, değer uydurulmaz. Japonya: politika faizi BoJ, enflasyon İstatistik Bürosu, 10 yıllık Maliye Bakanlığı (günlük; dosya boşsa aylık ortalamaya düşer).</div>';
   const tg=document.getElementById('dunyaMatrisTag'); if(tg) tg.textContent=say+' HÜCRE · CANLI';
 }
 /* ABD sekmesi satırlarına (rSatir → data-fred) mini aralık çubuğu. Seviyesi nominal büyüyen seriler (istihdam, bilanço) dışarıda. */
