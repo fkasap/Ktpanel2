@@ -1,6 +1,6 @@
 {
  "fiyat_tarihi": "2026-12-30",
- "guncelleme": "2026-12-30 — otomatik (GitHub Actions · vercel-köprüsü (1903 fon fiyat + 1078 getiri): fiyat+AUM+yatırımcı+akış)",
+ "guncelleme": "2026-12-30 — otomatik (GitHub Actions · vercel-köprüsü (1973 fon fiyat + 1078 getiri): fiyat+AUM+yatırımcı+akış)",
  "kaynak": "Fintables MCP (getiri · AUM · akış · yatırımcı) · TEFAS (ünvan/ücret)",
  "kategoriler": [
   {
@@ -137,16 +137,16 @@
      "k": "HPH",
      "u": "Hedef",
      "t": "K",
-     "yu": 0.008338,
+     "yu": 0.008506,
      "g": [
       4.2641,
       null,
-      0,
-      0,
-      0,
+      -99.6532,
+      -99.5473,
+      -99.5459,
       null
      ],
-     "b": 13762435,
+     "b": 14040239,
      "ys": 6593,
      "a": 0
     },
@@ -592,7 +592,7 @@
      "k": "PKL",
      "u": "Pusula",
      "t": "S",
-     "yu": 2.351167,
+     "yu": 2.351511,
      "g": [
       0.0091,
       -5.8626,
@@ -601,7 +601,7 @@
       19.8132,
       null
      ],
-     "b": 3649447932,
+     "b": 3649981756,
      "ys": 14,
      "a": 0
     },
