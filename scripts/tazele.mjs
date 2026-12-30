@@ -7072,7 +7072,15 @@ async function kapArsiv() {
   for (const x of durum) { try { const d = JSON.parse(await fs.readFile(path.join(KOK, KLASOR, x.kod + '.json'), 'utf8'));
     const ks = Object.keys(d.donemler || {}).filter(k => /^\d{4}\/[1-4]$/.test(k)).sort((a, b) => { const [a1, a2] = a.split('/').map(Number), [b1, b2] = b.split('/').map(Number); return (b1 - a1) || (b2 - a2); });
     if (ks.length) { const [y, q] = ks[0].split('/').map(Number); x.enYeni = { y, q }; } } catch (e) {} }
-  const yeniBekliyor = (x) => !!(takvimDonem && takvimGercek[x.kod] && (!x.enYeni || x.enYeni.y * 10 + x.enYeni.q < takvimDonem.y * 10 + takvimDonem.q));
+  /* §634 (30 Ara 2026) TAKVİMİN GÖRMEDİĞİ ŞİRKETLER. Yeni dönem önceliği yalnız bist-takvim `gerceklesen` listesindeki şirketlere
+     veriliyordu; takvim kaynağının hiç listelemediği 11 şirket (ALFAS, ALKLC, ALVES, CANTE, GRTHO, IDGYO, MOBTL, OZGYO, RALYH, RNPOL,
+     SUNTK) 3Ç26'yı Kasım'da açıkladığı halde arşivde 2026/2'de kaldı → modelden düştü. Kural: üyelerin %80'i açıkladıysa sezon
+     fiilen bitmiştir; arşivi geride kalan HER üye yeni dönem bekliyor sayılır (takvim onu bilmese de). */
+  const _gercekSay = uyeler.filter(k => takvimGercek[k]).length, sezonBitti = !!(takvimDonem && uyeler.length && _gercekSay / uyeler.length >= 0.8);
+  const yeniBekliyor = (x) => !!(takvimDonem && (takvimGercek[x.kod] || sezonBitti) && (!x.enYeni || x.enYeni.y * 10 + x.enYeni.q < takvimDonem.y * 10 + takvimDonem.q));
+  /* §634b MODEL DIŞI ÖNCELİĞİ: faktör kaydı 'eksik' olan ve arşivi kısa şirketler (yıllık bacak yok → TTM kurulamıyor) eski çeyrek
+     kuyruğunda en sona düşüyordu (öncelik 3). Modele girmelerini engelleyen tek şey o eski çeyrek → kuyruğun önüne. */
+  let modelDisi = new Set(); try { const fe = await oku('faktor-evren.json'); modelDisi = new Set(uyeler.filter(k => { const r = (fe.sirketler || {})[k]; return !r || r.eksik; })); } catch (e) {}
   /* §381b ÖNCELİK SIRASI: tüm evren ~69 koşu-günü sürüyor. Alfabetik ya da
      salt "en eksik" sırası, en çok bakılan şirketleri en sona atabilir.
      Öncelik: (1) bilanço tetiğindekiler — yeni bildirim geldi, taze veri
@@ -7087,7 +7095,7 @@ async function kapArsiv() {
      şeyin önünde (0), yavaş yolda bile ilk 2 slotu alır. Kullanıcı "ASELS arşivde yok" dedi;
      dosyaya yazar, sıradaki koşu getirir. Dosya yoksa/bozuksa sessizce boş. */
   let elleOncelik = []; try { const eo = await oku('kap-arsiv-oncelik.json'); elleOncelik = (Array.isArray(eo) ? eo : (eo.kodlar || [])).map(x => String(x).toUpperCase()); } catch (e) {}
-  const oncelik = (k) => (yeniSet.has(k) ? -2 : (elleOncelik.includes(k) ? -1 : (tetik.includes(k) ? 0 : (xk030.includes(k) ? 1 : (xk100.includes(k) ? 2 : 3)))));
+  const oncelik = (k) => (yeniSet.has(k) ? -2 : (elleOncelik.includes(k) ? -1 : (modelDisi.has(k) ? -0.5 : tetik.includes(k) ? 0 : (xk030.includes(k) ? 1 : (xk100.includes(k) ? 2 : 3)))));
   /* §382b BELLEKTE OLANI TERCİH ET: faktör evreni (§361) bu koşuda zaten
      bazı şirketlerin dönem listesini çekti. Arşiv onları seçerse liste
      BEDAVA gelir — yeni KAP isteği yok. Aynı öncelik grubunda, listesi
