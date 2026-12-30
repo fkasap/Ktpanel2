@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230t';
+const KTP_SURUM = '20261230u';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -16454,7 +16454,7 @@ async function varlikSinif(){
          (ücret sonrası, yatırılabilir araç). Oynaklık/aralık hesaplanamaz (fon günlük serisi tutulmuyor). Konvansiyonel DİBS satırı yok. */
   try{ await endArsivYukle(); const G=(ENDARS&&ENDARS.gunler)||null;
     if(G){ const gk=Object.keys(G).sort(); [['XK100','Katılım 100'],['XKTUM','Katılım Tüm']].forEach(([kod,ad])=>{ const S=gk.filter(g=>isFinite(G[g][kod])).map(g=>[g,G[g][kod]]); if(S.length<40) return;
-        const son=S[S.length-1], gr=gun=>{ const hedef=new Date(Date.parse(son[0])-gun*864e5).toISOString().slice(0,10); let x=null; for(let i=S.length-1;i>=0;i--){ if(S[i][0]<=hedef){ x=S[i]; break; } } if(!x||(Date.parse(hedef)-Date.parse(x[0]))/864e5>20) return null; return (son[1]/x[1]-1)*100; };
+        const son=S[S.length-1], gr=gun=>{ const hedef=new Date(Date.parse(son[0])-gun*864e5).toISOString().slice(0,10); let x=null, enAz=1e9; S.forEach(z=>{ const f=Math.abs(Date.parse(z[0])-Date.parse(hedef))/864e5; if(f<enAz){ enAz=f; x=z; } }); if(!x||enAz>7||x===son) return null; return (son[1]/x[1]-1)*100; };   /* hedef güne en yakın kapanış, ±7 gün */
         const gunluk=S.filter((x,i)=>i>0&&(Date.parse(x[0])-Date.parse(S[i-1][0]))/864e5<=5).length>=60 ? S.slice(-61) : null;   /* son 60 adım gerçekten günlükse */
         const yil=S.filter(x=>x[0]>=new Date(Date.parse(son[0])-365*864e5).toISOString().slice(0,10)), w=yil.map(z=>z[1]);
         R.push({ad,tur:'hisse · katılım',t:son[0],a1:gr(30),a3:gr(91),a12:gr(365),y3:null,oy:gunluk?oyn(gunluk):null,yer:(w.length>=200)?(son[1]-Math.min.apply(null,w))/((Math.max.apply(null,w)-Math.min.apply(null,w))||1)*100:null,yabanci:false}); }); } }catch(e){}

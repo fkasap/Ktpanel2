@@ -195,6 +195,20 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 .arzTbl td:first-child{text-align:left;font-family:var(--sans)}
 /* §589 (23 Ara): Muhakeme › 'Ne kadarı fiyatlanmış' — EV/FAVÖK tablosu taşıyordu. .arzTbl hücreleri nowrap; uzun 'İleri (…)' etiketi tabloyu 729 px'e açıyor, 271 px'lik sütundan taşıyordu. Yalnız bu kartta ilk/son sütun ve başlık satır kırar. */
 #kararFiyat .arzTbl td:first-child,#kararFiyat .arzTbl td:last-child,#kararFiyat .arzTbl th{white-space:normal}#kararFiyat .arzTbl td,#kararFiyat .arzTbl th{padding-left:5px;padding-right:5px}#kararFiyat .arzTbl td:first-child{min-width:84px}#kararFiyat>div>div{min-width:0;overflow-x:auto}
+/* §640 (30 Ara 2026) BAŞLIK DÜZENİ — kullanıcı: "başlık altbaşlıklar tek düze değil; birinde rakam var birinde yok; şekil, font, renk aynı
+   olsun; peş peşe olmasın, biraz boşluk olsun". Ölçüm: 78 bölüm başlığının 24'ü numaralıydı (02, 03, 04, 07… — sıra da kopuktu), 5'i
+   15 px (diğerleri 11), üst boşluk 0/14/18/20/22/24 px arası dağınık; kart dışındaki 20 ara başlık (.lbl) HİÇ stil almıyordu (16 px düz
+   metin). Üç kademe, tek kural:
+     1) BÖLÜM  (h2)            11 px · kalın · büyük harf · yeşil · yanında çizgi · üstünde 30 px
+     2) ARA BAŞLIK (.lbl, kart dışı) 10 px · kalın · büyük harf · koyu · üstünde 20 px
+     3) KART ETİKETİ (.card .lbl)    9 px · büyük harf · gri (değişmedi)
+   Numaralar kaynaktan silindi. Satır içi margin/font ayarları !important ile ezilir. SÖKME: bu blok. */
+.tab h2{font-size:var(--f3)!important;font-weight:700!important;letter-spacing:1.8px!important;text-transform:uppercase!important;color:var(--mm2)!important;margin:30px 0 12px!important}
+.tab>h2:first-child,.subtab-panel>h2:first-child,.tab>h2:first-of-type,.subtab-panel>h2:first-of-type{margin-top:6px!important}
+.tab .lbl:not(.card .lbl){font-size:var(--f2);font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text);margin:20px 0 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tab .lbl:not(.card .lbl) .thin,.tab .lbl:not(.card .lbl) small{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
+.tab>.card,.subtab-panel>.card,.tab>.grid,.subtab-panel>.grid{margin-bottom:14px}
+.tab>.note,.subtab-panel>.note{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -317,7 +331,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
   <button data-tab="t4">Muhakeme</button>
   <button data-tab="t23">Finansal Tablolar</button>
   </nav>
-<div class="tab act" id="t1"><h2>02 Borsa İstanbul Endeksleri <span class="thin">(canlı Yahoo · damgalı yedek)</span> <span class="tag" id="endDamga" style="font-weight:400">yükleniyor…</span></h2>
+<div class="tab act" id="t1"><h2>Borsa İstanbul Endeksleri <span class="thin">(canlı Yahoo · damgalı yedek)</span> <span class="tag" id="endDamga" style="font-weight:400">yükleniyor…</span></h2>
 <div class="card" id="vsKart"><div class="lbl">VARLIK SINIFLARI YAN YANA — "TL'de hangisi nakdi yendi?" <span class="tag snap" id="vsTag">yükleniyor</span></div><div id="vsBody" class="sub" style="margin-top:4px">Fiyat serileri yükleniyor…</div></div>
 <div class="card" style="padding:6px 10px">
   <div style="overflow-x:auto"><table aria-label="BIST endeksleri"><thead><tr><th>Kod</th><th>Endeks</th><th class="num">Puan</th><th class="num">Günlük %</th><th style="width:14px"></th><th>Kod</th><th>Endeks</th><th class="num">Puan</th><th class="num">Günlük %</th></tr></thead><tbody id="endeksBody"></tbody></table></div>
@@ -400,7 +414,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
   <div class="note">Nasıl okunur: bu altı satır tek bir soruya cevap verir — "risk primi hangi yönde?" <b>VIX</b> hisse oynaklığının fiyatı (25 üstü stres), <b>DXY</b> dolar likiditesinin fiyatı (yükseliş EM fonlamasını daraltır), <b>Brent</b> Türkiye için hem TÜFE hem cari kanal, <b>ABD 10Y/30Y</b> küresel iskonto oranı (uzun uç yükselirse büyüme hisseleri ve EM tahvili baskılanır), <b>TR CDS</b> ülke risk primi. Zincir: düşük CDS → ucuz dış borçlanma → rezerv → kur istikrarı → BIST'e yabancı girişi; tersine döndüğünde aynı zincir geriye çalışır. Rakamlar satırlarda canlıdır; bu metin rakam taşımaz (yorum notu Ebu tarafından yazılır, yaşı etiketinde görünür).</div>
 </div>
 
-<h2>03 Küresel Hisse Endeksleri <span class="thin">(CANLI · Yahoo Finance)</span> <span class="tag" id="sekDamga" style="font-weight:400">yükleniyor…</span></h2>
+<h2>Küresel Hisse Endeksleri <span class="thin">(CANLI · Yahoo Finance)</span> <span class="tag" id="sekDamga" style="font-weight:400">yükleniyor…</span></h2>
 <div class="grid g2">
   <div class="card" style="padding:6px 10px">
     <div class="lbl">AMERİKA &amp; AVRUPA</div>
@@ -419,7 +433,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
   <div class="note" style="font-size:var(--f2)">Kripto, küresel risk iştahının en yüksek-beta ucu — endekslerden önce döner çoğu zaman. BTC düşerken hisse endeksleri hâlâ yataysa "risk-off başlıyor" erken sinyali olabilir; tersi de likidite iştahının döndüğünü gösterir.</div>
 </div>
 
-<h2>04 Merkez Bankaları &amp; Beklentiler</h2>
+<h2>Merkez Bankaları &amp; Beklentiler</h2>
 <div class="grid g2">
   <div class="card">
     <!-- §540 (25 Eki veri denetimi): tablo tamamen elle yazılmıştı; TCMB satırı 22 Eki −100bp'ten sonra hâlâ "%37 · Sabit (10 Eyl) ·
@@ -476,7 +490,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 
 
 
-<h2>07 Kritik Takvim</h2>
+<h2>Kritik Takvim</h2>
 <!-- SS321: align-items:start -> stretch. Takvim karti SS319 otomatik bolumle
      uzayinca GORUS karti yarida kaliyordu. Artik ikisi ayni yuksekligi paylasir;
      GORUS notu kart icinde kaydirilir (sabit 460px tavani kalkti). -->
@@ -503,7 +517,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
   </div>
 </div>
 
-<h2>08 Bilanço Takvimi</h2>
+<h2>Bilanço Takvimi</h2>
 <!-- §162: t11'deki kopya takvim kaldırıldı, CANLI ABD kazanç beslemesi buraya taşındı.
      Üstteki tablo damgalı (elle yazılır); aşağısı Finnhub'dan canlı gelir. İkisi ayrı kutuda
      ki hangisinin canlı olduğu görünsün — karışık bir tabloda bu ayrım kaybolurdu. -->
@@ -531,7 +545,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
   <button class="subtab-btn" data-subtab="mk-patika" style="background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-weight:600;font-size:var(--f3);padding:6px 14px;cursor:pointer;font-family:inherit">Enflasyon Patikası</button>
 </div>
 <div id="mk-para" class="subtab-panel">
-<h2 style="margin-top:0">03 Türkiye — Para Politikası &amp; Likidite <span class="thin">(TCMB · efektif fonlama · rezervler · 10 Ara PPK sonrası · sıradaki 21 Oca 2027)</span></h2>
+<h2 style="margin-top:0">Türkiye — Para Politikası &amp; Likidite <span class="thin">(TCMB · efektif fonlama · rezervler · 10 Ara PPK sonrası · sıradaki 21 Oca 2027)</span></h2>
 <div class="grid g2">
   <div class="card">
     <div class="lbl">FONLAMA REJİMİ <span class="tag">SIKI DURUŞ</span> <span class="tag snap" id="polTag">10 ARA: SABİT %36 · SON DEĞİŞİM 22 EKİ −100BP · SIRADAKİ 21 OCA</span></div>
@@ -648,7 +662,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
   </div>
 </div>
 
-<h2 style="margin-top:0">04 Türkiye — Faiz Eğrisi &amp; Tahvil <span class="thin">(EVDS canlı · karşılaştırma görseli 27 Tem damgalı)</span></h2>
+<h2 style="margin-top:0">Türkiye — Faiz Eğrisi &amp; Tahvil <span class="thin">(EVDS canlı · karşılaştırma görseli 27 Tem damgalı)</span></h2>
 <div class="grid g2">
   <div class="card">
     <div class="lbl">GETİRİ EĞRİSİ <span class="tag">TERS · DEZENFLASYON</span> <span class="tag" id="egriDamga" style="font-weight:400">yükleniyor…</span></div>
@@ -757,7 +771,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 
 
 
-<h2 style="margin-top:0">05 Türkiye — Makro Göstergeler <span class="thin">(TÜİK · TCMB)</span></h2>
+<h2 style="margin-top:0">Türkiye — Makro Göstergeler <span class="thin">(TÜİK · TCMB)</span></h2>
 <div class="grid mac">
   <div class="card"><div class="lbl">Büyüme <span class="tag snap" id="buyumeTag">Ç1'26</span></div><div class="val up" id="buyumeVal">+%2,5</div><div class="sub" id="buyumeSub">sanayi −0,8 / hizmet +3,4 / tarım +4,6</div></div>
   <div class="card"><div class="lbl">İşsizlik <span class="tag snap" id="issizlikTag">May</span></div><div class="val" id="issizlikVal">%8,2</div><div class="sub" id="issizlikSub">istihdam 32,46 mn · genç %14,8</div></div>
@@ -829,7 +843,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 <div class="note" style="margin-top:8px">Kaynak: BDDK Aylık Bülten (bankacılık sektörü konsolide olmayan veriler), her ay yayımlanır; panel son yayımlanmış dönemi kendisi bulur. Tutarlar <b>milyon TL</b>. <b>K/M</b> = krediler / mevduat (fon kullandırma yoğunluğu), <b>Takip %</b> = takipteki alacaklar / brüt krediler, <b>Kaldıraç</b> = aktif / özkaynak, <b>YP %</b> = yabancı para aktiflerin payı, <b>Özk. kârlılık</b> = dönem kârı / özkaynak (yılbaşından bugüne, yıllıklandırılmamış).</div>
 </div>
 <div id="mk-yorum" class="subtab-panel" style="display:none"><!-- ==== Haftalık Yorum ==== -->
-<h2>01 Haftalık Piyasa Yorumu <span class="thin" id="yorumTarih">(panel verilerinden yarı-otomatik sentez)</span></h2>
+<h2>Haftalık Piyasa Yorumu <span class="thin" id="yorumTarih">(panel verilerinden yarı-otomatik sentez)</span></h2>
 <div class="card" style="margin-bottom:10px;padding:8px 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="lbl" style="margin:0">PAYLAŞ</span><button class="btn" id="hyMail" style="font-size:var(--f2);padding:4px 10px">✉ Mail At</button><button class="btn" id="hyKopya" style="font-size:var(--f2);padding:4px 10px">⧉ Kopyala</button><button class="btn" id="hyYazdir" style="font-size:var(--f2);padding:4px 10px">🖨 Yazdır / PDF</button><span class="sub" id="hyDurum" style="font-size:var(--f2);color:var(--mm2);margin-left:auto"></span></div>
 <div class="card">
   <div class="lbl">HAFTANIN CANLI PANOSU <span class="tag">otomatik · EVDS + BIST</span></div>
@@ -908,17 +922,17 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 <div id="mk-tahmin" class="subtab-panel" style="display:none" data-ebu="hayir">
 <div class="note" style="margin-bottom:12px;border-left:3px solid var(--mm2)">Panelin geri kalanı <b>gerçekleşmiş</b> veridir; bu sekme <b>ileriye</b> bakar. Kural: <em>aritmetiği varsayımdan ayır.</em> Baz etkisi ve forward oranlar KİMLİKTİR — model riski yoktur. Aylık enflasyon ve PPK olasılıkları ise SENİN VARSAYIMINDIR, değiştirilebilir. Hiçbir satır veri gibi okunmamalıdır.</div>
 
-<h2 style="margin-top:0">01 Politika Faizi &amp; Ex-Ante Reel <span class="thin">(TCMB · BIS derlemesi · piyasa katılımcıları anketi)</span></h2>
+<h2 style="margin-top:0">Politika Faizi &amp; Ex-Ante Reel <span class="thin">(TCMB · BIS derlemesi · piyasa katılımcıları anketi)</span></h2>
 <div id="thPolitika" style="margin:6px 0 16px"></div>
 
-<h2>02 Fonlama Zinciri</h2>
+<h2>Fonlama Zinciri</h2>
 <div id="thZincir" style="margin:6px 0 8px"></div>
 <div class="note" style="margin-bottom:16px">Dört halka ayrı şeylerdir ve <b>karıştırılmaları en sık yapılan hatalardan biridir.</b> Politika faizi PPK’nın ilan ettiği orandır; AOFM TCMB’nin fonlamayı hangi kanaldan yaptığına göre <em>PPK karar vermeden de</em> değişir; TLREF gecelik referanstır; piyasa repo ise fonun <em>fiilen</em> kazandığı şeye en yakın orandır. Rozetlerdeki bp farkı politika faizine göredir. Fark açıldığında sebep neredeyse her zaman TL likidite pozisyonudur — alttaki satır onu ölçer.</div>
 
-<h2>03 PPK Olasılık Ağacı</h2>
+<h2>PPK Olasılık Ağacı</h2>
 <div id="thPPK" style="margin:6px 0 8px"></div>
 <div class="note">Her toplantı bir düğüm; olasılıkları sen girersin, beklenen hareket ve belirsizlik (std) hesaplanır, faiz patikası bileşiklenir. <b>Neden nokta tahmini değil:</b> nokta tahmini seni “haklı/haksız” ikilemine düşürür; dağılım ise pozisyon boyutlandırmaya çevrilebilir — belirsizlik büyükse pozisyon küçülür. <b>Uyarı:</b> faiz tek araç değildir. TCMB politika faizini sabit tutup zorunlu karşılık, kredi büyüme sınırı ya da koridor genişliğiyle sıkılaştırabilir — bu yüzden PPK’yı doğru tahmin edip fonun getirisini yine de yanlış hesaplayabilirsin. Zincir: <em>PPK → AOFM → TLREF → fon getirisi</em>; sapmanın ana kaynağı TL likidite pozisyonudur.</div>
-<h2>04 Repo Tahmini</h2>
+<h2>Repo Tahmini</h2>
 <div class="card" style="padding:9px 12px;margin:6px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
   <label class="arzLb" style="margin:0">YÖNETİM ÜCRETİ %</label>
   <input id="thYonetim" class="arzIn" type="text" inputmode="decimal" value="1,5" style="width:64px;text-align:right">
@@ -927,11 +941,11 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 <div id="thRepo" style="margin-bottom:8px"></div>
 <div class="note" style="margin-bottom:16px"><b>Zincir neden buradan kuruluyor:</b> üstteki ölçüm AOFM’nin koridor <em>tavanına</em> yapışık olduğunu gösteriyorsa politika faizi fiilen bağlayıcı değildir — fonlama gecelik pencereden yapılıyor demektir. O rejimde doğru çıpa <b>koridor</b>dır, politika faizi değil; tablo TCMB’nin koridoru politika faiziyle birlikte oynatacağı varsayımına dayanır (tarihsel davranış budur, garanti değildir). Getiri <b>ACT/365 günlük bileşik</b> hesaplanır; basit yıllık ortalama dönem uzadıkça sapar. <b>Marjlar varsayılmamış, bugünkü veriden ölçülmüştür</b> — rejim değişirse marjlar da değişir ve kart bunu ayrıca uyarır.</div>
 
-<h2>05 Alfa — Senin Patikan vs Piyasa</h2>
+<h2>Alfa — Senin Patikan vs Piyasa</h2>
 <div id="thAlfa" style="margin:6px 0 8px"></div>
 <div class="note" style="margin-bottom:16px"><b>Bir para piyasası fonu yöneticisinin fiilen verdiği karar iki seçenek arasındadır:</b> gecelikte dönüp patikayı takip etmek, ya da bugünden vadeyi kilitlemek. Hangisinin kazanacağı senin faiz görüşünün piyasanınkinden <em>farklı</em> olup olmadığına bağlıdır. Aynıysa iki seçenek de aynı getiriyi verir — <b>alfa tam olarak bu farktır</b>, tahminin kendisi değil. Kendi patikanı üretmenin tek amacı piyasadan nerede ayrıştığını görmektir; ayrışmadığını görmek de en az onun kadar değerlidir çünkü yanlış bir bahisten alıkoyar.</div>
 
-<h2>06 Enflasyon Patikası</h2>
+<h2>Enflasyon Patikası</h2>
 <div class="card" style="padding:9px 12px;margin:6px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
   <label class="arzLb" style="margin:0">MOD</label>
   <select id="thMod" class="arzIn" style="width:auto"><option value="sabit">Sabit aylık</option><option value="mevsim">Mevsimsel profil</option></select>
@@ -953,22 +967,22 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 <div id="mk-patika" class="subtab-panel" style="display:none" data-ebu="hayir">
 <div class="note" style="margin-bottom:12px;border-left:3px solid var(--mm2)"><b>TCMB faiz tahmin modeli</b> — reaksiyon fonksiyonu + yumuşatma + senaryo. Üç katman: <b>(1) kimlik</b> (yıllık TÜFE = aylıkların çarpımı, reel faiz, 2Y getirinin ima ettiği gecelik oran — aritmetik, model riski yok), <b>(2) reaksiyon fonksiyonu</b> <em>i* = (1 + r<sub>hedef</sub>)(1 + E<sub>12</sub>) − 1</em>: TCMB ileriye dönük reel faizi hedefte tutar, beklenti düştükçe nominal faizi indirir; adımlar 50 bp katlarında, toplantı başına tavanlı, küçük pozitif açıkta artırmaz (ölü bölge), <b>(3) varsayımlar</b>: aylık TÜFE patikaları, reel hedefin ufuk boyunca inişi, beklentinin 0,85 ileri + 0,15 geriye karışımı, senaryo olasılıkları. Bütün girdiler aşağıda düzenlenebilir ve tarayıcında saklanır; <em>hesapla</em> ile model yeniden çalışır. Çıktı senin varsayımının sonucudur, tahmin değil.</div>
 
-<h2 style="margin-top:0">01 Girdiler <span class="thin">(veri.py + model.py parametreleri · düzenlenebilir · bu tarayıcıda saklanır)</span></h2>
+<h2 style="margin-top:0">Girdiler <span class="thin">(veri.py + model.py parametreleri · düzenlenebilir · bu tarayıcıda saklanır)</span></h2>
 <div class="card" id="epGirdi" style="padding:10px 12px"><div class="sub">Form yükleniyor…</div></div>
 
-<h2>02 Ortak Göstergeler</h2>
+<h2>Ortak Göstergeler</h2>
 <div id="epOzet"><div class="sub">Hesaplanıyor…</div></div>
 
-<h2>03 İlk Toplantı Kararı</h2>
+<h2>İlk Toplantı Kararı</h2>
 <div id="epKarar"></div>
 
-<h2>04 Faiz Patikası</h2>
+<h2>Faiz Patikası</h2>
 <div id="epGrafik"></div>
 <div id="epTablo" style="margin-top:8px"></div>
 <div class="note" style="margin-top:8px;font-size:var(--f3)"><b>Nasıl okunur:</b> Toplantı ayında model kural-ima hedef ile mevcut faiz arasındaki farka bakar; fark −0,5 puanın altındaysa (hedef daha düşükse) 50 bp katlarıyla, senaryonun maksimum adımını aşmadan indirir; +1,5 puanı aşarsa sıkılaştırır; aradaysa bekler. İlk toplantı kuraldan değil senaryoyla tutarlı "ilk karar" girdisinden gelir. <b>Ağırlıklı patika</b> senaryoların olasılıkla ortalamasıdır — 50 bp katı olmayan sayılar üretir, bu bir "beklenen değer"dir, tek bir toplantı sonucu değil. <b>Senaryo TÜFE dizileri</b> ufuk + 12 ay uzunluğundadır çünkü her ayın beklentisi o aydan sonraki 12 ayın gerçekleşmesine bakar. <b>Skor kartı</b> dağılımı nitel olarak iter; py'de sayısal bağ yoktu, burada κ katsayılı açık formülle gösterilir. Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</div>
 </div>
 </div><div class="tab" id="t3"><!-- ==== 00 COMMAND CENTER ==== -->
-<h2>00 Portfolio Command Center</h2>
+<h2>Portfolio Command Center</h2>
 <div class="grid cc" id="ccStrip">
   <div class="card"><div class="lbl">Toplam Değer</div><div class="val" id="ccVal">—</div></div>
   <div class="card"><div class="lbl">Getiri (maliyete göre)</div><div class="val" id="ccRet">—</div></div>
@@ -1093,7 +1107,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
   <div id="ayrGrafik" style="margin-top:8px"></div>
 </details>
 </div><div class="tab" id="t4"><!-- ==== 01 Journal ==== -->
-<h2>01 Muhakeme — Karar Motoru &amp; Tez Defteri</h2>
+<h2>Muhakeme — Karar Motoru &amp; Tez Defteri</h2>
 <!-- §462/§463 Çeyrek Karar Motoru (XK030): pano + seçili hisse detayı. Ebu dışı (data-ebu="hayir"): kart kendi verisini kendi çeker. -->
 <div class="card" id="kararCard" data-ebu="hayir" style="border-color:var(--mm2);margin-bottom:12px">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
@@ -1133,7 +1147,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 
 
 
-</div><div class="tab" id="t6"><h2>09 Faktör Model <span class="thin">(Faktor_Basit v3.4 · evren: XKTUM · veri: <span id="fmKaynak">—</span> · <span id="fmDamga">—</span>)</span></h2>
+</div><div class="tab" id="t6"><h2>Faktör Model <span class="thin">(Faktor_Basit v3.4 · evren: XKTUM · veri: <span id="fmKaynak">—</span> · <span id="fmDamga">—</span>)</span></h2>
 <div class="card" style="margin-bottom:10px">
   <div class="lbl">MODEL KARNESİ <span class="thin">(nokta-zaman skor → sonraki getiri)</span> <span class="tag" id="fmKarneTag">—</span></div>
   <div id="fmKarneBody"><div class="sub">hesaplanıyor…</div></div>
@@ -1218,7 +1232,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
   <div class="kv"><span class="k">Panel izleri</span><span>TEFAS 18 Eyl'de üç yolu da reddetti (köprü/doğrudan/Playwright) — kriz günü · CDS 233 → 252 (2 Eki) → 247,8 bp (9 Eki) · katılım fon akışı: 24-25 Eyl net çıkış, 9→12 Eki yine −7,1 mlr ₺ (KPR Kuveyt Türk Serbest −4,3 mlr tek başına) · MKK Eylül: toplam fon büyüklüğü −1.757 mlr ₺ (serbest fonlar 6.444→5.458) · rezerv altı hafta düşüşte (swap hariç 37,9) — aynı pencere · Eylül ödemeler dengesi (EVDS): portföy hesabından <b>7,7 mlr $ net çıkış</b> — krizin dış ayağı; swap hariç net rezerv 30 Eki'de 24,2 mlr $ ile dip, 6 Kas 27,4</span></div>
   <div class="note" data-yorum style="font-size:var(--f2);margin-top:6px"><b>Fon yöneticisi için okuma:</b> (1) Zorunlu satış, fiyatı değil <em>zamanlamayı</em> belirsiz bırakır — tasfiye bankaları parça parça satar; düşük derinlikli isimlerde (GUNDG, PASEU, KTLEV, GENIL) aylarca tavan baskısı olabilir, likit büyüklerde (BIMAS, TUPRS, ASELS) etki gürültü seviyesinde. (2) Güven kanalı daha önemli: TEFAS'ta "fonum güvende mi" sorusu para piyasası fonlarından çıkış ve mevduata dönüşü tetikler — katılım PP fonlarının akışını haftalık izle. (3) 22 Eki PPK için karşı ağırlık: indirim beklentisi vardı; fon krizi + rezerv erimesi + CDS 252 "sabit" ihtimalini büyütür. (4) Ödemeler 1 mn ₺ tavanla ve küçük gruptan (A1/Bulls/Pardus, 43 bin yatırımcı) başladı; asıl kütle (Tera 389 bin + Ziraat grubu 151 bin) hâlâ tarih bekliyor — perakende paniği şimdilik sınırlı, ama "ne zaman" sorusu cevapsız kaldıkça para piyasası fonlarından mevduata kayış sürer (Ekim akışı negatif). Kurumsal/büyük hesaplar 1 mn tavanın üstünde kalan kısmı için 5–6 aylık tasfiye takvimine bakıyor.</div>
 </div>
-<h2>06 Katılım Fonları</h2>
+<h2>Katılım Fonları</h2>
 <div id="katfonOzet" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px"></div>
 <!-- §263 GÜNLÜK FON AKIŞI. Formül: (pay_t − pay_t−1) × fiyat_t. Ham ΔAUM
      KULLANILMAZ — o hem akıştan hem GETİRİDEN değişir ve 12 Ağu ölçümünde
@@ -1839,7 +1853,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
     <div class="kv"><span class="k">Mevduat faizi · son hamle</span><span style="font-weight:600" id="ecbSonHamle">—</span></div>
     <div class="kv"><span class="k">Sıradaki toplantı</span><span><span id="ecbSonraki">—</span> <span class="thin">(takvimden)</span></span></div>
     <div class="kv"><span class="k">Enflasyon (HICP)</span><span id="ecbHicpCanli">—</span></div>
-    <div class="kv"><span class="k">Diğer merkez bankaları</span><span class="sub">Piyasa › 04 Merkez Bankaları &amp; Beklentiler (canlı)</span></div>
+    <div class="kv"><span class="k">Diğer merkez bankaları</span><span class="sub">Piyasa › Merkez Bankaları &amp; Beklentiler (canlı)</span></div>
 <div class="kv"><span class="k">Bağlam</span><span>Enerji fiyatı şoku → enerji ithalatçısı Avrupa'da enflasyon baskısı <span class="thin" id="ecbBrentTag"></span></span></div>
     <div class="kv"><span class="k">EUR/USD</span><span class="sub">üst şeritte canlı</span></div>
     <div class="note" style="font-size:var(--f2)">Oran, son değişim günü ve HICP canlı (ECB veri portalı); aşağıdaki metin çerçevedir, rakam taşımaz. Türkiye bağı üç kanaldan: (1) <b>Ticaret:</b> AB, Türkiye'nin en büyük ihracat pazarı — Avrupa büyümesi (DAX/PMI) TR ihracatçı ciro tezinin dış ayağı. (2) <b>Kur:</b> EUR/USD yükselirse döviz sepeti (0,5$+0,5€) TL aleyhine genişler; ihracatçı gelirde €, maliyette $ ağırlıklıysa parite lehine çalışır. (3) <b>Faiz:</b> ECB artırımı küresel sıkılaşma korosuna katılırsa EM fonlama koşulları üç merkezden birden sıkılaşır — TL carry'nin göreli cazibesi artar ama risk iştahı kanalı daralır. Faiz/enflasyon/bilanço aşağıdaki kartlarda ECB Data Portal'dan CANLI akar.</div>
@@ -1990,10 +2004,10 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 <h2 style="margin-top:18px">Sekme Rehberi <span class="thin">(güncel harita · 17 Kas 2026 · ana sekme › alt sekme › kartlar)</span></h2>
 <div class="note" style="margin-bottom:8px"><b>Harita.</b> Üst sıra on ana sekme: Piyasa · Makro Veriler · EQUITY · FIX INCOME · COMMODITY · Asya-Pasifik · Avrupa · ABD · Haberler · Sektörel Veriler. <b>EQUITY</b>'ye basınca ikinci sıra açılır: Yönetim · Portföy · Değerleme · Teknik · Muhakeme · Faktör Model · Guidance · Earnings AI · Halka Arzlar · Finansal Tablolar · GYO NAV. Her sayfanın üstünde kur çipleri ve <b>BUGÜN</b> şeridi, sağ üstte 🤖 Ebu panosu ve ⊙ Veri Durumu durur.</div>
 <div class="card"><div class="lbl">HER SAYFANIN ÜSTÜ — "Dün ne değişti?"</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>BUGÜN:</b> beş satır: eşik geçenler, takvim (bugün+yarın), tezler (bozan kuralı tetiklenen/yaklaşan), taktik duruş değişimi, bekçi. Ayrıntısı yukarıdaki "Panel Nasıl Okunur" 1. maddede.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>🤖 Ebu panosu:</b> veri turu ve not motorunun günlüğü, nöbet listeleri (kart bekleyen bilanço · tazelenmeli katman).</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>⊙ Veri Durumu:</b> Sağlık Bekçisi bulguları, düzelenler, süregelen ekran notları, otomasyon borcu (elle güncellenen dosyalar), veri tazeliği, bulut depo.</div></div>
-<div class="card"><div class="lbl">PİYASA — "Risk iştahı ve genişlik ne durumda?"</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>02 Borsa İstanbul Endeksleri:</b> endeks kutuları; <b>Sektör Isı Haritası &amp; Rotasyon</b> (kaç sektör artıda, para nereye akıyor); <b>Risk İştahı Barometresi</b>; <b>Global Risk Barometresi</b> (VIX, DXY, Brent, ABD 10Y/30Y, TR 5Y CDS).</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Toparlanma Monitörü:</b> düşüşten dönüş üç aşamada izlenir: (1) baskı tükeniyor mu (kapitülasyon günü, 6 aylık dip yapanların oranı, fon satış baskısı listesi), (2) oynaklık sakinleşiyor mu (RV20, CDS), (3) katılım geldi mi (Zweig genişlik itkisi, 50 günlük ortalama üstü hisse oranı). Altındaki <b>dönüş sepeti</b> bir alım listesi değil hazırlık listesidir. "FON SATIŞ BASKISI" rozeti: hisse tasfiyede değildir, tasfiye sürecindeki fonların portföyündedir.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>03 Küresel Hisse Endeksleri:</b> Amerika &amp; Avrupa · Asya-Pasifik · Kripto.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>04 Merkez Bankaları &amp; Beklentiler:</b> politika faizleri ve sıradaki toplantı tarihleri.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>07 Kritik Takvim · 08 Bilanço Takvimi:</b> takvim + görüş; bilanço takvimi BİST (yerel) ve global ayrı.</div></div>
+<div class="card"><div class="lbl">PİYASA — "Risk iştahı ve genişlik ne durumda?"</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Borsa İstanbul Endeksleri:</b> endeks kutuları; <b>Sektör Isı Haritası &amp; Rotasyon</b> (kaç sektör artıda, para nereye akıyor); <b>Risk İştahı Barometresi</b>; <b>Global Risk Barometresi</b> (VIX, DXY, Brent, ABD 10Y/30Y, TR 5Y CDS).</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Toparlanma Monitörü:</b> düşüşten dönüş üç aşamada izlenir: (1) baskı tükeniyor mu (kapitülasyon günü, 6 aylık dip yapanların oranı, fon satış baskısı listesi), (2) oynaklık sakinleşiyor mu (RV20, CDS), (3) katılım geldi mi (Zweig genişlik itkisi, 50 günlük ortalama üstü hisse oranı). Altındaki <b>dönüş sepeti</b> bir alım listesi değil hazırlık listesidir. "FON SATIŞ BASKISI" rozeti: hisse tasfiyede değildir, tasfiye sürecindeki fonların portföyündedir.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Küresel Hisse Endeksleri:</b> Amerika &amp; Avrupa · Asya-Pasifik · Kripto.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Merkez Bankaları &amp; Beklentiler:</b> politika faizleri ve sıradaki toplantı tarihleri.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Kritik Takvim · Bilanço Takvimi:</b> takvim + görüş; bilanço takvimi BİST (yerel) ve global ayrı.</div></div>
 <div class="card"><div class="lbl">MAKRO VERİLER — "Çerçeve değişti mi?"</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Para Politikası:</b> Fonlama Rejimi, Canlı Makro, <b>Rezerv Karnesi</b> (brüt ve net EVDS'den canlı; swap hariç net = net − elle tutulan swap stoku), Ülke Kredi Notu, Makroihtiyati &amp; Kredi Koşulları, Güven Endeksleri, Yurt İçi Yatırımcı Rotasyonu, TL Kredi &amp; Mevduat Faizleri ve faiz makası okuması.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Faiz &amp; Piyasa:</b> Getiri Eğrisi (tablo + görsel), okuma &amp; reel faiz, Yabancı Para Akışı, Reel Sektör Döviz Pozisyonu, Kapasite Kullanım Oranı.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Enflasyon &amp; Reel Ekonomi:</b> makro gösterge kutuları (büyüme, işsizlik, TÜFE, Yİ-ÜFE, cari denge, dış ticaret, rezerv, sanayi üretimi); Enflasyon: gerçekleşen vs beklenti; TÜFE ana harcama grupları; özel kapsamlı göstergeler; Yİ-ÜFE detayı; sektörel kart harcamaları.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Bankacılık:</b> BDDK verisi: grup karşılaştırması, sahiplik kırılımı, sektörel kredi stresi, katılım bankaları bilanço detayı.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Haftalık Yorum:</b> Haftanın Canlı Panosu, <b>Haftalık Araştırma Notu</b> (Ebu yazar; pazartesi otomatik), <b>Ebu Karnesi</b> (geçen haftanın yön çağrıları gerçekleşenle karşılaştırılır), <b>Varlık Sınıfı Taktiksel Duruş</b> (kurallı model: her varlık sınıfı için sinyaller sayılır; dayanak lehte, risk aleyhte sinyallerdir; ölçülemeyen sinyal "ölçülemedi" diye yazılır).</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Tahminler:</b> Politika Faizi &amp; Ex-Ante Reel, Fonlama Zinciri, PPK Olasılık Ağacı, Repo Tahmini, Alfa — senin patikan vs piyasa.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Enflasyon Patikası:</b> girdiler → ortak göstergeler → ilk toplantı kararı → faiz patikası.</div></div>
 <div class="card"><div class="lbl">EQUITY › YÖNETİM — "Portföyüm ne kazandırdı, riski ne?"</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Analist Konsensüsü</b> (kod yaz → kurum sayısı, hedef fiyat, potansiyel) · <b>Portföy Performansı &amp; Getiri Atfı</b> (+ reel getiri) · <b>Risk Metrikleri</b> (beta, oynaklık, VaR, Sharpe; risk bütçesi ve parametreleri) · <b>Likidite Analizi</b> (çıkış süresi). Hepsi Portföy sekmesinde girilen pozisyonlardan türer.</div></div>
-<div class="card"><div class="lbl">EQUITY › PORTFÖY — "Ne kadar hisse taşımalıyım, hangisini?"</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>00 Portfolio Command Center:</b> pozisyon girişi (kod, adet, maliyet), özet kutuları, kayıtlı portföyler.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Varlık Dağılımı — Hedef vs Gerçek:</b> <b>alokasyon</b> kartı: stratejik ağırlığın (SAA) × taktik duruş → hedef bant → gerçek ağırlık → eylem. Yöntem kartın altında açılır.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Seçim Hunisi — Yerli Hisse:</b> <b>selection</b> kartı: XKTUM evreninde faktör puanı, PD/DD z, FAVÖK büyümesi, analist potansiyeli (en az iki kurum), toparlanma sepeti tek puanda birleşir; aday olmak için dört çekirdek bileşenden en az üçü gerekir. Hacim ve fon satış baskısı süzgeci vardır; adaylar ve portföydekiler aynı ölçekle sıralanır.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Portföy Risk Lensi:</b> sektör konsantrasyonu, faktör kimliği.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Çeşitlendirme Lensi:</b> dağılım skoru, en benzer çiftler, <b>getiri korelasyonu</b> (60 günlük), <b>tez disiplini</b> (tezi ya da bozan kuralı olmayan pozisyon işaretlenir).</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Senaryo &amp; Stres Testi:</b> şok senaryosu; endeksten ayrışma ve kümülatif ayrışma.</div></div>
+<div class="card"><div class="lbl">EQUITY › PORTFÖY — "Ne kadar hisse taşımalıyım, hangisini?"</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Portfolio Command Center:</b> pozisyon girişi (kod, adet, maliyet), özet kutuları, kayıtlı portföyler.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Varlık Dağılımı — Hedef vs Gerçek:</b> <b>alokasyon</b> kartı: stratejik ağırlığın (SAA) × taktik duruş → hedef bant → gerçek ağırlık → eylem. Yöntem kartın altında açılır.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Seçim Hunisi — Yerli Hisse:</b> <b>selection</b> kartı: XKTUM evreninde faktör puanı, PD/DD z, FAVÖK büyümesi, analist potansiyeli (en az iki kurum), toparlanma sepeti tek puanda birleşir; aday olmak için dört çekirdek bileşenden en az üçü gerekir. Hacim ve fon satış baskısı süzgeci vardır; adaylar ve portföydekiler aynı ölçekle sıralanır.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Portföy Risk Lensi:</b> sektör konsantrasyonu, faktör kimliği.</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Çeşitlendirme Lensi:</b> dağılım skoru, en benzer çiftler, <b>getiri korelasyonu</b> (60 günlük), <b>tez disiplini</b> (tezi ya da bozan kuralı olmayan pozisyon işaretlenir).</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Senaryo &amp; Stres Testi:</b> şok senaryosu; endeksten ayrışma ve kümülatif ayrışma.</div></div>
 <div class="card"><div class="lbl">EQUITY › DEĞERLEME — "Fiyat makul mü?"</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>DCF</b> (şirket &amp; bilanço, nakit akışı &amp; iskonto, hızlı özet; detaylı modda yıl-yıl projeksiyon, değer köprüsü, duyarlılık matrisi) · <b>EV/EBITDA Çarpan Analizi</b> (çarpan erimesi) · <b>Finansal Emniyet Katsayısı</b> (rejim varsayımları).</div></div>
 <div class="card"><div class="lbl">EQUITY › TEKNİK — "Fiyat ne söylüyor?"</div><div class="sub" style="margin-top:5px;line-height:1.6">hisse seç ya da kod yaz; fiyat grafiği üstünde hareketli ortalamalar ve Bollinger, alt panelde RSI ya da MACD. Göstergeler panelde hesaplanır.</div></div>
 <div class="card"><div class="lbl">EQUITY › MUHAKEME — "Tezlerim hâlâ geçerli mi?"</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Çeyrek Karar Motoru:</b> sürücü → model FAVÖK → konsensüs farkı → sinyal. <b>Gerçekleşen</b> bölümü hasılat, FAVÖK ve net kârı konsensüsle karşılaştırır; <b>serbest nakit akışı</b> satırları (işletme nakdi − yatırım harcaması − kira) ve "nakde dönüşüm" puanı vardır. Çarpan: net borç verisi yeterliyse <b>EV/FAVÖK</b>, değilse PD/FAVÖK (hangisinin kullanıldığı kartta yazar).</div><div class="sub" style="margin-top:5px;line-height:1.6"><b>Tez Defteri:</b> her tez = tez + katalizör + bozan. <b>Bozan kural</b> ölçülebilir yazılır (seri · yön · eşik); panel her açılışta kuralı piyasaya karşı okur. Kapanan tez <b>Tez Karnesi</b>'ne düşer.</div></div>
@@ -2091,7 +2105,7 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 </div>
 
 <div class="note" style="margin-top:12px;border-left:3px solid var(--mm2)">Panelin tasarım ilkesi: <b>sessiz başarısızlık yok</b>. Bir kaynak düşerse yedeğe geçilir ama bu <em>söylenir</em>; bir denetim eşiği tutmazsa veri yazılmaz ve rapora düşer; bir yorum eskirse yaşı görünür. Ekranda gördüğün sayı ya canlıdır ya da ne zamandan kaldığını sana söyler.</div>
-</div><div class="tab" id="t7"><h2>10 Haber Akışı <span class="thin">(KAP · portföy + Top-40 · otomatik yorumlu)</span> <span class="tag" id="haberDamga" style="font-weight:400">damgalı</span></h2>
+</div><div class="tab" id="t7"><h2>Haber Akışı <span class="thin">(KAP · portföy + Top-40 · otomatik yorumlu)</span> <span class="tag" id="haberDamga" style="font-weight:400">damgalı</span></h2>
 <div class="card" style="margin-bottom:10px">
   <div class="lbl">CANLI KAP AKIŞI <span class="tag" id="kapDurum">başlatılıyor…</span></div>
   <div class="fonbar" style="margin:4px 0 6px">
@@ -2136,8 +2150,8 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261230t"></script>
-<script src="/ajan.js?v=20261230t"></script>
+<script src="/app.js?v=20261230u"></script>
+<script src="/ajan.js?v=20261230u"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden
      erişim; bot hangi sekmede olduğunu ve seçili tickerı bağlam olarak görür. -->
