@@ -204,6 +204,12 @@ button.subtab-btn{font-family:var(--sans);font-size:var(--f3)!important;font-wei
 button.subtab-btn:hover{background:rgba(48,186,143,.10)!important;color:var(--mm2)!important}
 button.subtab-btn.act{background:rgba(48,186,143,.16)!important;color:var(--mm2)!important;font-weight:700!important;box-shadow:inset 0 -2px 0 var(--mm2)}
 html[data-tema="koyu"] button.subtab-btn.act{color:var(--mm)!important;box-shadow:inset 0 -2px 0 var(--mm)}
+/* §643b: Equity alt menüsü (#pySubnav) ayrı bir öğe — aynı görünüm */
+nav.tabs#pySubnav{gap:4px!important;margin:2px 0 16px!important;padding:4px!important;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:10px;flex-wrap:wrap}
+nav.tabs#pySubnav button{background:transparent!important;border:0!important;border-radius:7px!important;color:var(--text)!important;font-size:var(--f3)!important;font-weight:600!important;padding:7px 14px!important;box-shadow:none!important;transition:background .15s,color .15s,box-shadow .15s}
+nav.tabs#pySubnav button:hover{background:rgba(48,186,143,.10)!important;color:var(--mm2)!important}
+nav.tabs#pySubnav button.act{background:rgba(48,186,143,.16)!important;color:var(--mm2)!important;font-weight:700!important;box-shadow:inset 0 -2px 0 var(--mm2)!important}
+html[data-tema="koyu"] nav.tabs#pySubnav button.act{color:var(--mm)!important;box-shadow:inset 0 -2px 0 var(--mm)!important}
 /* §640 (30 Ara 2026) BAŞLIK DÜZENİ — kullanıcı: "başlık altbaşlıklar tek düze değil; birinde rakam var birinde yok; şekil, font, renk aynı
    olsun; peş peşe olmasın, biraz boşluk olsun". Ölçüm: 78 bölüm başlığının 24'ü numaralıydı (02, 03, 04, 07… — sıra da kopuktu), 5'i
    15 px (diğerleri 11), üst boşluk 0/14/18/20/22/24 px arası dağınık; kart dışındaki 20 ara başlık (.lbl) HİÇ stil almıyordu (16 px düz
@@ -2160,8 +2166,8 @@ html[data-tema="koyu"] button.subtab-btn.act{color:var(--mm)!important;box-shado
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261230z"></script>
-<script src="/ajan.js?v=20261230z"></script>
+<script src="/app.js?v=20261231a"></script>
+<script src="/ajan.js?v=20261231a"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden
      erişim; bot hangi sekmede olduğunu ve seçili tickerı bağlam olarak görür. -->
