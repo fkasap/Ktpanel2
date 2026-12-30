@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230n';
+const KTP_SURUM = '20261230o';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -4137,12 +4137,12 @@ function yabanciRender(){
       '<span class="num '+(up?'up':'down')+'" style="font-size:var(--f1);font-weight:600;margin-top:2px">'+(up?'+':'')+a.portfoy.toFixed(1)+'</span>'+
       '<span class="sub" style="font-size:var(--f1)">'+a.ay+(a.kismi?'*':'')+'</span></div>';
   }).join('');
-  const kum=d.aylik.reduce((s,a)=>s+a.portfoy,0);
+  const kum=d.aylik.filter(a=>!a.onceki).reduce((s,a)=>s+a.portfoy,0);   /* §633: önceki yıldan taşınan aylar kümülatife girmez */
   $('yabanciBody').innerHTML=
     '<div style="margin-bottom:8px"><span style="font-family:var(--mono);font-size:var(--f5);font-weight:700;color:'+e[1]+'">'+skor+'</span> <span style="font-weight:700;font-size:var(--f4);letter-spacing:.5px;color:'+e[1]+'">'+e[0]+'</span> <span class="sub" style="display:inline">/100 · yabancı para yön skoru <span class="thin">(aylık ödemeler dengesi)</span>'+(carryEksik?' · <b style="color:var(--down)">⚠ carry ölçülemedi, nötr alındı</b>':'')+'</span></div>'+
     '<div class="lbl">AYLIK NET PORTFÖY AKIŞI</div><div class="sub">(mlr $ · yeşil giriş / kırmızı çıkış · soluk = tahmini)</div>'+
     '<div style="display:flex;align-items:stretch;gap:3px;margin:6px 0 10px">'+bars+'</div>'+
-    '<div class="kv"><span class="k">2026 kümülatif</span><span class="'+(kum>=0?'up':'down')+'" style="font-weight:600">'+(kum>=0?'+':'')+kum.toFixed(1)+' mlr $</span></div>'+
+    '<div class="kv"><span class="k">'+(d.aylik_yil||2026)+' kümülatif'+(d.aylik_son?' <span class="sub" style="display:inline">(son veri '+esc(String(d.aylik_son))+' · EVDS)</span>':'')+'</span><span class="'+(kum>=0?'up':'down')+'" style="font-weight:600">'+(kum>=0?'+':'')+kum.toFixed(1)+' mlr $</span></div>'+
     '<div class="kv"><span class="k">Son hafta <span id="yabHaftaTag">('+d.hafta_son.etiket+')</span></span><span id="yabHaftaVal">hisse '+(d.hafta_son.hisse>=0?'+':'')+d.hafta_son.hisse+'mn · DİBS +'+d.hafta_son.tahvil+'mn'+(d.hafta_son.ost!=null?' · ÖST +'+d.hafta_son.ost+'mn':'')+' <span class="sub" style="display:inline">'+(d.hafta_son.not||'')+'</span></span></div>'+
     (d.hafta_seri?('<div class="kv"><span class="k">5 haftalık seri <span class="sub" style="display:inline">(hisse/tahvil mn$)</span></span><span id="yabSeriVal" style="font-size:var(--f2)">'+
       d.hafta_seri.map(w=>{const t=w.tahvil+(w.ost||0);const rekor=t>2000;return w.h.replace(' ','\u00A0')+' <b>'+Math.round(w.hisse)+'</b>/<b'+(rekor?' class="up"':'')+'>'+Math.round(t)+(rekor?'★':'')+'</b>';}).join(' → ')+'</span></div>'):'')+

@@ -74,14 +74,16 @@
    "ad": "Yabancı akışı — AYLIK ödemeler dengesi",
    "dosya": "yabanci.json",
    "siklik": "aylik",
-   "son": "2026-11-26",
-   "kaynak": "TCMB ödemeler dengesi (aylık, elle) — haftalık kısım CANLI",
+   "son": "2026-12-30",
+   "kaynak": "§633: aylık ödemeler dengesi Actions yabAylik() ile EVDS bie_odana6 (Q17 − Q16) — OTOMATİK; haftalık kısım CANLI",
    "_245": "DAMGA §B: Perşembe ritüeli, ELLE (hafta_seri'ye ekleme). siklik=\"canli\" idi → muaftı.",
    "_245k": "KISMEN canlı: stok + SON hafta EVDS CANLI (yabCanli → mod=yab, damgalıyı ezer). hafta_seri GEÇMİŞİ ve aylık ödemeler dengesi ELLE — dosya damgası onları izler. Yani bu katman damgalı KALIR ama bayatlama riski yalnız seri geçmişinde.",
    "_245p": "§245p: TCMB Perşembe yayınlar, veri bir önceki CUMA'ya ait → bu katman doğası gereği 6–12 gün salınır. Genel 7 günlük limit haftanın çoğunda boşuna turuncu yakıyordu. 13 gün = \"bir yayın kaçtı\" eşiği.",
    "_261": "11 Agu: HAFTALIK KISIM CANLIYA GECTI (§259). /api/evds2?mod=yab alti haftalik seriyi ve stoku EVDS bie_mknethar M7/M8/M12 den veriyor; app.js yabHaftaCanliYaz() ile basiyor ve yeniden cizimden sonra geri koyuyor. Dosyadaki hafta_son/hafta_seri bloklari ARTIK OKUNMUYOR — panel onlara dusmez. GERIYE ELLE KALAN: aylik `aylik` blogu (odemeler dengesi, ayda bir yayin) ve `rezerv` blogu (o da OLU — app.js canli hesapliyor, bkz asagi). BU YUZDEN siklik haftalik -> AYLIK. limit_gun:13 KALDIRILDI: o esik TCMB nin Persembe haftalik yayin ritmi icindi (§245p), aylik veride anlamsiz.",
    "borc": "a",
-   "_573": "26 Kas taraması (§573)"
+   "_573": "26 Kas taraması (§573)",
+   "limit_gun": 45,
+   "_633": "30 Ara: aylık blok otomatiğe bağlandı. TCMB ödemeler dengesini ~6 hafta gecikmeyle, ayda bir yayımlar → iki yayın arası 28–35 gün; 30 günlük genel limit her ay boşuna yanardı, 45 gün = \"bir yayın kaçtı\"."
   },
   {
    "ad": "Net rezerv (Rezerv Karnesi)",
@@ -229,11 +231,12 @@
    "ad": "Analist konsensüsü (hedef fiyat)",
    "dosya": "analist.json",
    "siklik": "aylik",
-   "son": "2026-11-26",
+   "son": "2026-12-30",
    "kaynak": "analist.json — Fintables hisse_senedi_araci_kurum_hedef_fiyatlari. Son 6 ayin hedef fiyat ORTALAMASI (yayin_tarihi >= bugun-180g). Sorgu: GROUP BY hisse, COUNT(DISTINCT araci_kurum_kodu) + AVG(hedef_fiyat). Son 6 ayda raporu olmayan hisse \"bayat\":true isaretlenir — hedefi eskidir, guncel fiyatla kiyaslanmamalidir.",
    "sezon": true,
    "borc": "c",
-   "_573": "26 Kas taraması (§573)"
+   "_573": "26 Kas taraması (§573)",
+   "_633": "30 Ara taraması"
   },
   {
    "ad": "Swap stoku (rezerv bileşeni)",
@@ -381,11 +384,12 @@
    "ad": "Piyasa Global Risk Barometresi (damgalı bağlam)",
    "dosya": "index.html",
    "siklik": "olay",
-   "son": "2026-11-26",
-   "limit_gun": 30,
+   "son": "2026-12-30",
+   "limit_gun": 180,
    "kaynak": "Satırlar canlı (§421); yalnız etiket/okuma metni damgalı",
    "borc": "metin",
-   "_573": "26 Kas taraması (§573)"
+   "_573": "26 Kas taraması (§573)",
+   "_633": "30 Ara: metin okundu — altı satırın nasıl okunacağını anlatan yöntem notu, rakam taşımıyor, geçerli. Rakamsız yöntem metni 30 günde eskimez; limit 180 güne çekildi (ayda bir boş alarm veriyordu)."
   },
   {
    "ad": "ECB & Politika kartı (damgalı)",
@@ -433,13 +437,14 @@
   },
   {
    "ad": "Enflasyon Patikası modeli — girdiler (PKA · TÜFE · DİBS)",
-   "dosya": "app.js",
+   "dosya": "ep-veri.json",
    "siklik": "aylik",
-   "son": "2026-10-13",
-   "kaynak": "Kullanıcının model.py/veri.py (13 Eki) → app.js EP_VARSAYILAN; kullanıcı girdileri tarayıcıda (ktp_ep_v1). Aylık: TÜİK TÜFE (ayın ~3ü) dizinin sonuna eklenir, PKA (ayın ~16sı) E12/pf12/pf24 güncellenir; PPK sonrası politika faizi. \"canlıdan doldur\" düğmesi TÜFE y/y, PKA 12a, politika ve 2Y DİBSi üst kartlardan alır.",
+   "son": "2026-12-29",
+   "kaynak": "§631: Actions patikaVeri() → ep-veri.json (EVDS: TÜFE, çekirdek B, PKA, AOFM, politika). Tarih dosyadan okunur; dosya yalnız yeni TÜFE/anket/karar gelince değişir (ayda en az iki olay). ELLE kalan: senaryo olasılıkları, reel faiz hedefleri, yıllık PPK takvimi.",
    "_461": "13 Eki: §461 kuruldu. Varsayılanlar py ile birebir doğrulandı (225 hücre, fark 0).",
-   "borc": "a",
-   "_573": "26 Kas: BİLİNÇLİ güncellenmedi — model 22 Eki toplantısına çapalı; 10 Ara devri kullanıcının model.py senaryolarını bekliyor. Hazır veriler app.js EP_VARSAYILAN üstündeki notta."
+   "_573": "26 Kas: BİLİNÇLİ güncellenmedi — model 22 Eki toplantısına çapalı; 10 Ara devri kullanıcının model.py senaryolarını bekliyor. Hazır veriler app.js EP_VARSAYILAN üstündeki notta.",
+   "limit_gun": 40,
+   "_631": "30 Ara: katman app.js damgasına bağlıydı (13 Eki → 78 gün \"tazelenmeli\"); veri artık otomatik, damga ep-veri.json.guncelleme."
   },
   {
    "ad": "Sektör sürücüleri — Neste crack · Brent · USDTRY + sürücü serileri kaydı (Yahoo emtia/kur · LME hurda · Dünya Bankası Pink Sheet) + TCMB EVDS endeks/faiz + EPİAŞ PTF (§466) + Kardemir açık API (§472)",

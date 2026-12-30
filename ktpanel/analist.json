@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-11-26",
+ "guncelleme": "2026-12-30",
  "hisseler": [
   {
    "k": "AHGAZ",
@@ -9,21 +9,21 @@
   },
   {
    "k": "AKCNS",
-   "kurum": 10,
-   "hedef": 287.37,
-   "son": "2026-10-28"
+   "kurum": 9,
+   "hedef": 283.21,
+   "son": "2026-12-30"
   },
   {
    "k": "AKFYE",
    "kurum": 2,
-   "hedef": 4.58,
-   "son": "2026-11-06"
+   "hedef": 4.1,
+   "son": "2026-12-17"
   },
   {
    "k": "ALBRK",
    "kurum": 9,
-   "hedef": 12.18,
-   "son": "2026-11-06"
+   "hedef": 11.86,
+   "son": "2026-12-29"
   },
   {
    "k": "ARASE",
@@ -40,15 +40,14 @@
   {
    "k": "ASELS",
    "kurum": 25,
-   "hedef": 491.67,
-   "son": "2026-11-02"
+   "hedef": 508.01,
+   "son": "2026-12-30"
   },
   {
    "k": "ATAKP",
    "kurum": 1,
-   "hedef": 69.05,
-   "son": "2026-04-24",
-   "bayat": true
+   "hedef": 40.23,
+   "son": "2026-12-17"
   },
   {
    "k": "ATATP",
@@ -59,20 +58,20 @@
   {
    "k": "AVPGY",
    "kurum": 5,
-   "hedef": 92.12,
-   "son": "2026-11-02"
+   "hedef": 92.01,
+   "son": "2026-12-17"
   },
   {
    "k": "AYDEM",
    "kurum": 4,
-   "hedef": 42.48,
-   "son": "2026-11-06"
+   "hedef": 34.11,
+   "son": "2026-12-30"
   },
   {
    "k": "BIMAS",
-   "kurum": 27,
-   "hedef": 507.31,
-   "son": "2026-11-18"
+   "kurum": 26,
+   "hedef": 539.83,
+   "son": "2026-12-30"
   },
   {
    "k": "BINHO",
@@ -82,9 +81,9 @@
   },
   {
    "k": "CIMSA",
-   "kurum": 20,
-   "hedef": 71.48,
-   "son": "2026-11-02"
+   "kurum": 19,
+   "hedef": 69.99,
+   "son": "2026-12-30"
   },
   {
    "k": "CWENE",
@@ -95,8 +94,8 @@
   {
    "k": "EKGYO",
    "kurum": 14,
-   "hedef": 33.07,
-   "son": "2026-11-10"
+   "hedef": 32.37,
+   "son": "2026-12-30"
   },
   {
    "k": "ENERY",
@@ -106,15 +105,15 @@
   },
   {
    "k": "ENJSA",
-   "kurum": 11,
-   "hedef": 153.02,
-   "son": "2026-11-04"
+   "kurum": 12,
+   "hedef": 157.52,
+   "son": "2026-12-30"
   },
   {
    "k": "EREGL",
    "kurum": 21,
-   "hedef": 46.76,
-   "son": "2026-11-04"
+   "hedef": 46.71,
+   "son": "2026-12-30"
   },
   {
    "k": "FORTE",
@@ -124,21 +123,22 @@
   },
   {
    "k": "GLRMK",
-   "kurum": 6,
-   "hedef": 284.62,
+   "kurum": 5,
+   "hedef": 276.26,
    "son": "2026-09-29"
   },
   {
    "k": "GRSEL",
    "kurum": 3,
-   "hedef": 461.78,
-   "son": "2026-11-24"
+   "hedef": 464.44,
+   "son": "2026-12-21"
   },
   {
    "k": "HRKET",
    "kurum": 1,
    "hedef": 10.19,
-   "son": "2026-05-26"
+   "son": "2026-05-26",
+   "bayat": true
   },
   {
    "k": "ISDMR",
@@ -161,44 +161,50 @@
   {
    "k": "KCAER",
    "kurum": 5,
-   "hedef": 20.94,
-   "son": "2026-11-05"
+   "hedef": 20.18,
+   "son": "2026-12-22"
   },
   {
    "k": "KRDMD",
    "kurum": 17,
-   "hedef": 51.63,
-   "son": "2026-11-06"
+   "hedef": 50.51,
+   "son": "2026-12-30"
   },
   {
    "k": "LMKDC",
-   "kurum": 2,
-   "hedef": 42.75,
-   "son": "2026-11-02"
+   "kurum": 3,
+   "hedef": 39.23,
+   "son": "2026-12-22"
   },
   {
    "k": "LOGO",
    "kurum": 8,
-   "hedef": 229.8,
-   "son": "2026-11-10"
+   "hedef": 220.22,
+   "son": "2026-12-22"
   },
   {
    "k": "MAVI",
    "kurum": 21,
-   "hedef": 61.12,
-   "son": "2026-10-13"
+   "hedef": 57.95,
+   "son": "2026-12-30"
   },
   {
    "k": "MOGAN",
    "kurum": 1,
-   "hedef": 16.6,
-   "son": "2026-11-09"
+   "hedef": 10.96,
+   "son": "2026-12-17"
   },
   {
    "k": "MPARK",
    "kurum": 17,
-   "hedef": 650.92,
-   "son": "2026-11-05"
+   "hedef": 665.52,
+   "son": "2026-12-30"
+  },
+  {
+   "k": "NETCD",
+   "kurum": 1,
+   "hedef": 127.42,
+   "son": "2026-12-16"
   },
   {
    "k": "NTGAZ",
@@ -210,27 +216,27 @@
   {
    "k": "ONCSM",
    "kurum": 1,
-   "hedef": 379.6,
+   "hedef": 29.2,
    "son": "2026-02-27",
    "bayat": true
   },
   {
    "k": "ORGE",
    "kurum": 1,
-   "hedef": 39.78,
-   "son": "2026-11-10"
+   "hedef": 38.0,
+   "son": "2026-12-22"
   },
   {
    "k": "PETKM",
    "kurum": 13,
-   "hedef": 20.31,
-   "son": "2026-11-05"
+   "hedef": 20.0,
+   "son": "2026-12-30"
   },
   {
    "k": "SELEC",
-   "kurum": 7,
-   "hedef": 157.22,
-   "son": "2026-11-10"
+   "kurum": 6,
+   "hedef": 172.61,
+   "son": "2026-12-30"
   },
   {
    "k": "SMRTG",
@@ -248,20 +254,20 @@
   {
    "k": "TKFEN",
    "kurum": 2,
-   "hedef": 190.7,
-   "son": "2026-10-13"
+   "hedef": 185.7,
+   "son": "2026-12-22"
   },
   {
    "k": "TKNSA",
-   "kurum": 3,
-   "hedef": 38.64,
+   "kurum": 2,
+   "hedef": 38.96,
    "son": "2026-08-06"
   },
   {
    "k": "TUPRS",
    "kurum": 23,
-   "hedef": 412.23,
-   "son": "2026-11-11"
+   "hedef": 427.83,
+   "son": "2026-12-30"
   },
   {
    "k": "YEOTK",
@@ -271,10 +277,11 @@
    "bayat": true
   }
  ],
- "_kaynak": "Fintables hisse_senedi_araci_kurum_hedef_fiyatlari · pencere SON 1 YIL (2025-11-26..) · hedef = kurum başına EN GÜNCEL hedefin ortalaması, kurum = DISTINCT aracı kurum sayısı · evren: Kasım 2026 XK100 üyeleri (44 hissede hedef var)",
+ "_kaynak": "Fintables hisse_senedi_araci_kurum_hedef_fiyatlari · pencere SON 1 YIL (2025-12-30..) · hedef = kurum başına EN GÜNCEL hedefin ortalaması, kurum = DISTINCT aracı kurum sayısı · evren: Aralık 2026 XK100 üyeleri (45 hissede hedef var)",
  "_pencere_notu": "§252v: pencere 1 YIL olarak KORUNDU. 6 aylik pencere daha taze gorunur ama kurum sayilarini dusurur (ASELS 23->18, THYAO 30->22) — bu TAZELEME degil METODOLOJI DARALTMASI olurdu. Panelin kurum sayilariyla Fintables 1-yil sorgusu BIREBIR tuttu, pencere dogrulandi.",
  "_duzeltme": "2026-08-25: 55/55 hisse tazelendi (onceki 10 Agu). Pencere 1 YIL (>= 2025-08-25) — §252v geregi KORUNDU. 28 hissede hedef/kurum degisti. 4 hisse son 6 ayda raporsuz -> bayat:true (hedefi eskidir, guncel fiyatla kiyaslanmamalidir). Kaynak: Fintables hisse_senedi_araci_kurum_hedef_fiyatlari, COUNT(DISTINCT araci_kurum_kodu) + AVG(hedef_fiyat).",
  "_ekim_turu": "5 Eki: 55 -> 46 hisse (XK100 Ekim revizyonu; çıkan üyeler düştü, girenlerin çoğunda hedef yok). Değişen hedef: 14 · örnek: AKFYE 27.5->4.59 · ASELS 442.66->466.72 · BIMAS 492.88->499.87 · CIMSA 71.15->71.55 · ENJSA 143.15->152.41 · EREGL 46.11->46.79",
  "_ekim26_turu": "26 Eki: 46/46 hisse tazelendi (önceki 5 Eki, 21 gün; 3Ç26 sezonu başı). Değişen hedef/kurum: 11 · ALBRK 12.21->12.24 (10->9 kurum) · ASELS 466.72->478.17 (25->26 kurum) · BIMAS 499.87->508.03 (27->27 kurum) · ENJSA 152.41->154.16 (11->11 kurum) · EREGL 46.79->47.11 (21->21 kurum) · KRDMD 51.05->51.1 (17->17 kurum) · MAVI 61.04->61.12 (21->21 kurum) · PETKM 20.53->20.58 (14->14 kurum) · TKFEN 130.7->190.7 (2->2 kurum) · TKNSA 37.63->38.64 (4->3 kurum) · TUPRS 389.8->392.5 (23->23 kurum). 6 ayda raporsuz → bayat:true: ATAKP, GOKNR, NTGAZ, ONCSM, SNGYO. Elle tur (otomasyon borcu sürüyor: analist hedefleri için KAP/açık kaynak yok).",
- "_kasim26_turu": "26 Kas: 44 hisse tazelendi (önceki 26 Eki; 3Ç26 sezonu sonrası). Değişen hedef/kurum: 18 · AKCNS 280.76->287.37 (11->10 kurum) · AKFYE 4.59->4.58 (2->2 kurum) · ALBRK 12.24->12.18 (9->9 kurum) · ASELS 478.17->491.67 (26->25 kurum) · AVPGY 93.32->92.12 (6->5 kurum) · BIMAS 508.03->507.31 (27->27 kurum) · CIMSA 71.55->71.48 (21->20 kurum) · EKGYO 32.54->33.07 (16->14 kurum) · ENJSA 154.16->153.02 (11->11 kurum) · EREGL 47.11->46.76 (21->21 kurum) · GRSEL 493.0->461.78 (2->3 kurum) · KCAER 21.04->20.94 (6->5 kurum) · KRDMD 51.1->51.63 (17->17 kurum) · LOGO 226.18->229.8 (8->8 kurum) · MPARK 651.85->650.92 (16->17 kurum) · PETKM 20.58->20.31 (14->13 kurum) · SELEC 154.02->157.22 (8->7 kurum) · TUPRS 392.5->412.23 (23->23 kurum). Listeden düşen: GOKNR, SNGYO (XK100 dışı ya da 1 yılda rapor yok). 6 ayda raporsuz → bayat:true: ATAKP, NTGAZ, ONCSM, SMRTG, YEOTK. Elle tur (Fintables MCP) — otomasyon borcu sürüyor."
+ "_kasim26_turu": "26 Kas: 44 hisse tazelendi (önceki 26 Eki; 3Ç26 sezonu sonrası). Değişen hedef/kurum: 18 · AKCNS 280.76->287.37 (11->10 kurum) · AKFYE 4.59->4.58 (2->2 kurum) · ALBRK 12.24->12.18 (9->9 kurum) · ASELS 478.17->491.67 (26->25 kurum) · AVPGY 93.32->92.12 (6->5 kurum) · BIMAS 508.03->507.31 (27->27 kurum) · CIMSA 71.55->71.48 (21->20 kurum) · EKGYO 32.54->33.07 (16->14 kurum) · ENJSA 154.16->153.02 (11->11 kurum) · EREGL 47.11->46.76 (21->21 kurum) · GRSEL 493.0->461.78 (2->3 kurum) · KCAER 21.04->20.94 (6->5 kurum) · KRDMD 51.1->51.63 (17->17 kurum) · LOGO 226.18->229.8 (8->8 kurum) · MPARK 651.85->650.92 (16->17 kurum) · PETKM 20.58->20.31 (14->13 kurum) · SELEC 154.02->157.22 (8->7 kurum) · TUPRS 392.5->412.23 (23->23 kurum). Listeden düşen: GOKNR, SNGYO (XK100 dışı ya da 1 yılda rapor yok). 6 ayda raporsuz → bayat:true: ATAKP, NTGAZ, ONCSM, SMRTG, YEOTK. Elle tur (Fintables MCP) — otomasyon borcu sürüyor.",
+ "_aralik26_turu": "30 Ara: 45 hisse tazelendi (önceki 26 Kas). Değişen hedef/kurum: 28 · AKCNS 287.37->283.21 (10->9 kurum) · AKFYE 4.58->4.1 (2->2 kurum) · ALBRK 12.18->11.86 (9->9 kurum) · ASELS 491.67->508.01 (25->25 kurum) · ATAKP 69.05->40.23 (1->1 kurum) · AVPGY 92.12->92.01 (5->5 kurum) · AYDEM 42.48->34.11 (4->4 kurum) · BIMAS 507.31->539.83 (27->26 kurum) · CIMSA 71.48->69.99 (20->19 kurum) · EKGYO 33.07->32.37 (14->14 kurum) · ENJSA 153.02->157.52 (11->12 kurum) · EREGL 46.76->46.71 (21->21 kurum) · GLRMK 284.62->276.26 (6->5 kurum) · GRSEL 461.78->464.44 (3->3 kurum) · KCAER 20.94->20.18 (5->5 kurum) · KRDMD 51.63->50.51 (17->17 kurum) · LMKDC 42.75->39.23 (2->3 kurum) · LOGO 229.8->220.22 (8->8 kurum) · MAVI 61.12->57.95 (21->21 kurum) · MOGAN 16.6->10.96 (1->1 kurum) · MPARK 650.92->665.52 (17->17 kurum) · ONCSM 379.6->29.2 (1->1 kurum) · ORGE 39.78->38.0 (1->1 kurum) · PETKM 20.31->20.0 (13->13 kurum) · SELEC 157.22->172.61 (7->6 kurum) · TKFEN 190.7->185.7 (2->2 kurum) · TKNSA 38.64->38.96 (3->2 kurum) · TUPRS 412.23->427.83 (23->23 kurum). Yeni giren: NETCD. ATAKP hedefi 69,05 -> 40,23: tek kurumun 17 Ara tarihli yeni raporu (eski kayıt Nisan'dandı; aradaki fark kaynakta açıklanmıyor — bölünme/bedelsiz olasılığı kontrol edilmedi). 6 ayda raporsuz → bayat:true: HRKET, NTGAZ, ONCSM, SMRTG, YEOTK. Elle tur (Fintables MCP) — otomasyon borcu sürüyor."
 }
