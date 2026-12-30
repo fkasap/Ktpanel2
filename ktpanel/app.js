@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261231b';
+const KTP_SURUM = '20261231c';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -16495,7 +16495,12 @@ function kvKatKur(sel){
     k.dataset.kvk='1'; k.classList.add('kvUzun'); d.title='Tıkla: aç / kat';
     d.addEventListener('click',e=>{ if(e.target.closest('a')) return; if(String(window.getSelection&&window.getSelection())) return; k.classList.toggle('acik'); }); });
 }
-function grafikInit10(){ try{ kvKatKur('#mk-para'); setTimeout(()=>kvKatKur('#mk-para'),9000); document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button.subtab-btn[data-subtab="mk-para"],button[data-tab="t2"]'); if(b) setTimeout(()=>kvKatKur('#mk-para'),600); },true); }catch(e){}
+/* §645: katlama Para Politikası'ndan izleme sekmelerinin tamamına yayıldı. Dışarıda kalanlar: Karar Ekranı (t0 — ayna), Kullanım
+   Kılavuzu (t12 — okuma metni), Earnings AI (t14 — kartlar §627 ile zaten kapalı gelir) ve araç sekmeleri (girdi alanları). İçerik
+   sekme açılınca yazıldığı için her sekme / alt sekme tıklamasından sonra yeniden taranır. */
+const KVK_KAPSAM=['#t1','#t2','#t10','#t15','#t16','#t17','#t18','#t27','#t7'];
+function kvKatHepsi(){ KVK_KAPSAM.forEach(q=>{ try{ kvKatKur(q); }catch(e){} }); }
+function grafikInit10(){ try{ kvKatHepsi(); setTimeout(kvKatHepsi,9000); document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button[data-subtab],button[data-tab]'); if(b){ setTimeout(kvKatHepsi,700); setTimeout(kvKatHepsi,6000); } },true); }catch(e){}
    const f=()=>{ varlikSinif().catch(()=>{ const el=document.getElementById('vsBody'); if(el) el.dataset.dolu=''; }); }; f(); }
 function grafikInit9(){
   const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} };
