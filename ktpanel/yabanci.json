@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-11-26",
+ "guncelleme": "2026-12-30",
  "kaynak": "TCMB Ödemeler Dengesi (aylık portföy) + Haftalık Menkul Kıymet İst. + swap hariç net rezerv",
  "aylik": [
   {
@@ -47,6 +47,11 @@
    "portfoy": -7.73,
    "kesin": true,
    "_not": "TCMB Ödemeler Dengesi Eyl 2026 (EVDS bie_odana6, 26 Kas okuması): portföy net = yükümlülük oluşumu (TP.ODANA6.Q17) − varlık edinimi (Q16) = −5.761 − 1.972 = −7.733 mn $. Fon krizi ayı."
+  },
+  {
+   "ay": "Eki",
+   "portfoy": -2.24,
+   "kesin": true
   }
  ],
  "hafta_son": {
@@ -63,7 +68,7 @@
   {
    "h": "19 Haz",
    "hisse": 465.7,
-   "tahvil": 343.0
+   "tahvil": 343
   },
   {
    "h": "26 Haz",
@@ -73,7 +78,7 @@
   {
    "h": "3 Tem",
    "hisse": 11.5,
-   "tahvil": 572.0
+   "tahvil": 572
   },
   {
    "h": "10 Tem",
@@ -102,6 +107,8 @@
   "sahip": "app.js — §127 window.EXANTE (ex-ante) ve §128 canli Fisher (ex-post). Bu dosya SAHIP DEGIL."
  },
  "_haftalik_not": "§261 (11 Ağu): hafta_son + hafta_seri blokları CANLI UÇTAN geliyor (/api/evds2?mod=yab · EVDS bie_mknethar M7/M8/M12). app.js yabHaftaCanliYaz() ile basar ve yeniden çizimden sonra geri koyar. Buradaki değerler yalnız İLK ÇİZİM yedeğidir ve elle tazelenmesi GEREKMEZ. Elle kalan tek blok: aylik (ödemeler dengesi, ayda bir).",
- "_aylik_not": "§425 (28 Agu): Haz KESIN 2,54 (odemeler dengesi). SIRADAKI: Tem verisi 11 Eyl Per. Bu blok ELLE; hafta_son/hafta_seri canli uctan (§259/261).",
- "_aylik_yontem": "26 Kas 2026: Oca–Eyl tamamı EVDS bie_odana6 serilerinden yeniden kuruldu (portföy net = Q17 − Q16, mlr $). Önceki Oca/Şub/Mar (1,4 / 0,9 / −4,2) ve Tem (1,2) TAHMİNDİ (kesin:false); resmî değerler 8,69 / 1,46 / −14,70 ve 5,84. Nis 4,05 → 3,97 revizyon. Haz 2,54 ve May −3,07 birebir tuttu (yöntem doğrulaması)."
+ "_aylik_not": "§633: bu blok OTOMATİK (Actions yabAylik · EVDS bie_odana6 Q17 − Q16). Son veri ayı 2026-10. Elle dokunma.",
+ "_aylik_yontem": "26 Kas 2026: Oca–Eyl tamamı EVDS bie_odana6 serilerinden yeniden kuruldu (portföy net = Q17 − Q16, mlr $). Önceki Oca/Şub/Mar (1,4 / 0,9 / −4,2) ve Tem (1,2) TAHMİNDİ (kesin:false); resmî değerler 8,69 / 1,46 / −14,70 ve 5,84. Nis 4,05 → 3,97 revizyon. Haz 2,54 ve May −3,07 birebir tuttu (yöntem doğrulaması).",
+ "aylik_yil": 2026,
+ "aylik_son": "2026-10"
 }
