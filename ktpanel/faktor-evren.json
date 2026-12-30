@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-29T21:51:33Z",
+ "guncelleme": "2026-12-30T07:29:56Z",
  "evren": "XKTUM",
  "_yontem": "§620 TTM = son_yıllık × enfK + cari_kümülatif − geçen_yıl_aynı_kümülatif. enfK = yıllık bacağı ara raporun satın alma gücüne taşıyan katsayı (şirketin kendi bilanço karşılaştırma sütunundan; uzlaşmazsa TÜFE oranı; TMS 29 uygulamayanda 1) — her kayıtta enfK/enfKaynak yazılı. (Önceki \"çeyrek sütunlarını topla\" yöntemi, o sütunu vermeyen şablonlarda KISMİ TOPLAM üretiyordu — ALKIM/AKHAN'da yakalandı, terk edildi.) Enflasyon: yıllık rapor kendi parasıyla, ara dönem bugünkü parayla — fark kalır, göreli sıralama için kabul edilebilir. Eksik bacak varsa değer NULL, kısmi toplam YOK. Stok kalemler son dönem sonu. Pay adedi ödenmiş sermayeden (nominal 1₺ varsayımı) — kesin değil. Banka/GYO şablonlarında kalemler boş kalabilir, o kayıtlar eksik:true.",
  "sirketler": {
@@ -407,7 +407,7 @@
    "kaynak": "arşiv"
   },
   "BINHO": {
-   "ts": "2026-12-29T21:51:33Z",
+   "ts": "2026-12-30T07:29:56Z",
    "y": "622b",
    "donem": "2026/3",
    "ceyrek": 5,
@@ -5270,7 +5270,7 @@
    "kaynak": "arşiv"
   },
   "KTLEV": {
-   "ts": "2026-12-29T21:51:33Z",
+   "ts": "2026-12-30T07:29:56Z",
    "y": "622b",
    "donem": "2026/2",
    "ceyrek": 5,
@@ -5712,7 +5712,7 @@
    "kaynak": "arşiv"
   },
   "ALBRK": {
-   "ts": "2026-12-29T21:51:33Z",
+   "ts": "2026-12-30T07:29:56Z",
    "y": "622b",
    "donem": "2026/3",
    "ceyrek": 5,
@@ -8034,7 +8034,7 @@
    "kaynak": "arşiv"
   },
   "SURGY": {
-   "ts": "2026-12-29T21:51:33Z",
+   "ts": "2026-12-30T07:29:56Z",
    "y": "622b",
    "donem": "2026/3",
    "ceyrek": 4,
@@ -9277,7 +9277,7 @@
    "kaynak": "arşiv"
   },
   "SAMAT": {
-   "ts": "2026-12-29T21:51:33Z",
+   "ts": "2026-12-30T07:29:56Z",
    "y": "622b",
    "donem": "2026/3",
    "ceyrek": 4,

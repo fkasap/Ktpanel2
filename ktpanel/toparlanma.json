@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-29",
+ "guncelleme": "2026-12-30",
  "kaynak": "Yahoo adjclose + hacim (XKTUM üyeleri) · endeks-arsiv.json XKTUM · cds.json · fon-portfoy.json tasfiye · fm.json kalite · xktum.json ağırlık",
  "_yontem": "§530 aşamalar: 1 baskı (kapitülasyon | dip daralması, tasfiye listesi göreli ≥0) · 2 oynaklık (RV20 ≤ 60g tepe ×0,75, CDS 2h ≤0) · 3 katılım (Zweig itkisi | %>50g ≤%20 → ≥%50). Sepet: likidite ≥%0,05 XKTUM, z(−3A)+z(beta), kalite z ≥ −0,25.",
  "son": "2026-12-28",
@@ -1185,13 +1185,13 @@
   {
    "k": "EUPWR",
    "s": "Industrials",
-   "w": 0.36,
+   "w": 0.37,
    "r3": -52.1,
    "dd": -74.8,
    "dipten": 0.5,
    "beta": 1.47,
    "kalite": 0.01,
-   "skor": 4.08,
+   "skor": 4.1,
    "baski": false
   },
   {
@@ -1203,19 +1203,19 @@
    "dipten": 0.5,
    "beta": 1.48,
    "kalite": 0.81,
-   "skor": 3.18,
+   "skor": 3.19,
    "baski": false
   },
   {
    "k": "GESAN",
    "s": "Industrials",
-   "w": 0.23,
+   "w": 0.24,
    "r3": -41.9,
    "dd": -73,
    "dipten": 3.5,
    "beta": 1.34,
    "kalite": -0.16,
-   "skor": 3.05,
+   "skor": 3.07,
    "baski": true
   },
   {
@@ -1227,19 +1227,19 @@
    "dipten": 0.8,
    "beta": 1.26,
    "kalite": 1.14,
-   "skor": 2.48,
+   "skor": 2.5,
    "baski": true
   },
   {
    "k": "CWENE",
    "s": "Industrials",
-   "w": 0.23,
+   "w": 0.24,
    "r3": -28,
    "dd": -69.1,
    "dipten": 3.8,
    "beta": 1.32,
    "kalite": -0.03,
-   "skor": 2.19,
+   "skor": 2.21,
    "baski": false
   },
   {
@@ -1251,7 +1251,7 @@
    "dipten": 18.7,
    "beta": 1.33,
    "kalite": 1.12,
-   "skor": 1.99,
+   "skor": 2,
    "baski": false
   },
   {
@@ -1263,19 +1263,19 @@
    "dipten": 2.1,
    "beta": 1.15,
    "kalite": 3,
-   "skor": 1.78,
+   "skor": 1.8,
    "baski": false
   },
   {
    "k": "KRDMA",
    "s": "Materials",
-   "w": 1.48,
+   "w": 1.49,
    "r3": -37.3,
    "dd": -62.2,
    "dipten": 0,
    "beta": 1.06,
    "kalite": -0.06,
-   "skor": 1.74,
+   "skor": 1.76,
    "baski": false
   },
   {
@@ -1287,7 +1287,7 @@
    "dipten": 0.2,
    "beta": 0.78,
    "kalite": 1.36,
-   "skor": 1.69,
+   "skor": 1.71,
    "baski": false
   },
   {
@@ -1299,7 +1299,7 @@
    "dipten": 1.4,
    "beta": 0.95,
    "kalite": -0.05,
-   "skor": 1.68,
+   "skor": 1.7,
    "baski": false
   },
   {
@@ -1311,7 +1311,7 @@
    "dipten": 14.2,
    "beta": 1.11,
    "kalite": 0.14,
-   "skor": 1.65,
+   "skor": 1.67,
    "baski": true
   },
   {
@@ -1323,7 +1323,7 @@
    "dipten": 5.9,
    "beta": 1,
    "kalite": 0.97,
-   "skor": 1.64,
+   "skor": 1.66,
    "baski": false
   }
  ],
