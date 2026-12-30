@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230v';
+const KTP_SURUM = '20261230y';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -16464,6 +16464,11 @@ async function varlikSinif(){
       const K=(KF.kategoriler||[]).find(k=>k.ad===kat); if(!K) return; const F=(K.fonlar||[]).filter(f=>f.g&&!f.dagitim);   /* kâr payı dağıtan fonun dönem getirisi fiyat serisinden bozuk okunur → medyana girmez */
       if(F.length<2) return; const g=i=>i<0?null:med(F.map(f=>f.g[i]));
       R.push({ad,tur:'sabit getiri · katılım · '+F.length+' fonun medyanı',t:String(KF.fiyat_tarihi||''),a1:g(i1),a3:g(i3),a12:g(i12),y3:null,oy:null,yer:null,yabanci:false,fon:true}); }); }catch(e){}
+  /* §641 GÖSTERGE TAHVİL VE HAZİNE KİRA SERTİFİKASI — EVDS günlük gösterge fiyatından toplam getiri (/api/evds2?mod=egri&getiri=1) */
+  try{ const [GD,GS]=await Promise.all(['','&tur=sukuk'].map(q=>fetch('/api/evds2?mod=egri'+q+'&getiri=1',{signal:AbortSignal.timeout(40000)}).then(r=>r.json()).catch(()=>null)));
+    const ekle=(J,vadeler,adOn,tur)=>{ if(!J||!J.ok||!J.vadeler) return; vadeler.forEach(v=>{ const x=J.vadeler[v]; if(!x||(x.a1==null&&x.a3==null)) return;
+      R.push({ad:adOn+' · '+v.replace('Y',' yıl'),tur:tur+' · '+x.isin+' · kalan '+trN(x.kalanYil,1)+' yıl',t:String(x.tarih||'').split('-').reverse().join('-'),a1:x.a1,a3:x.a3,a12:x.a12,y3:null,oy:x.oyn,yer:null,yabanci:false}); }); };
+    ekle(GD,['2Y','10Y'],'Devlet tahvili (gösterge)','sabit getiri · konvansiyonel'); ekle(GS,['2Y','5Y'],'Hazine kira sertifikası','sabit getiri · katılım'); }catch(e){}
   const dolu=R.filter(r=>!r.yok); if(dolu.length<4){ el.dataset.dolu=''; el.textContent='Varlık sınıfı karşılaştırması için yeterli fiyat serisi gelmedi (Yahoo yanıt vermedi).'; return; }
   R.sort((a,b)=>(b.a3==null?-1e9:b.a3)-(a.a3==null?-1e9:a.a3));
   const yz=(v,ref)=>{ if(v==null||!isFinite(v)) return '<td class="bos">—</td>'; const cl=(ref!=null&&isFinite(ref))?(v>=ref?'up':'down'):(v>=0?'up':'down'); return '<td><b class="'+cl+'">'+(v>=0?'+':'−')+'%'+trN(Math.abs(v),1)+'</b></td>'; };
@@ -16477,7 +16482,7 @@ async function varlikSinif(){
   el.innerHTML='<div style="overflow-x:auto"><table class="dmT"><thead><tr><th></th><th>1 ay</th><th>3 ay</th><th>12 ay</th><th>Nakde göre 3 ay</th><th>3 ay · kendi parası</th><th>Oynaklık</th><th>12 ay aralığı</th></tr></thead><tbody>'+nk+R.map(satir).join('')+'</tbody></table></div>'+
     '<div class="grfAlt" style="margin-top:6px"><b>Okuma:</b> ilk üç sütun TL cinsinden getiri; yeşil = aynı dönemde TL nakdi yendi, kırmızı = yenemedi. '+
     (nakit[91]!=null?(yenen.length?'Son üç ayda nakdi yenen: <b>'+esc(yenen.join(', '))+'</b>.':'Son üç ayda listedeki hiçbir sınıf TL nakdi yenemedi.'):'Nakit çıtası (AOFM) okunamadı; renkler yalnız artı/eksiyi gösterir.')+
-    ' "Kendi parası" sütunu kur etkisini ayırır: TL getirisi ondan yüksekse fark kurdan gelmiştir. Oynaklık son 60 işlem gününden yıllıklandırılmış. Sabit getiri satırları endeks değil, katılım fonlarının ücret sonrası gerçekleşen getirilerinin medyanıdır (oynaklık ve aralık hesaplanamaz); konvansiyonel tahvil satırı yok (kaynak yok). Katılım endekslerinin günlük kaydı Haziran 2026 ile başlıyor: 12 aylık aralık çubuğu yeterli veri birikince çizilir. Temettü ve stopaj hesaba katılmaz; fiyatlar '+esc(String(tarih||''))+' kapanışı. Geçmiş getiri gelecek için gösterge değildir — bu tablo neyin olduğunu söyler, ne olacağını değil.</div>';
+    ' "Kendi parası" sütunu kur etkisini ayırır: TL getirisi ondan yüksekse fark kurdan gelmiştir. Oynaklık son 60 işlem gününden yıllıklandırılmış. Sabit getiri satırları endeks değil, katılım fonlarının ücret sonrası gerçekleşen getirilerinin medyanıdır (oynaklık ve aralık hesaplanamaz); Devlet tahvili ve Hazine kira sertifikası satırları TCMB günlük gösterge fiyatından hesaplanır: bugünün gösterge kıymetini dönem boyunca elde tutmanın getirisi, kuponlar aynı kıymete yeniden yatırılmış; kıymet dönem başında ihraç edilmemişse hücre boştur. Katılım endekslerinin günlük kaydı Haziran 2026 ile başlıyor: 12 aylık aralık çubuğu yeterli veri birikince çizilir. Temettü ve stopaj hesaba katılmaz; fiyatlar '+esc(String(tarih||''))+' kapanışı. Geçmiş getiri gelecek için gösterge değildir — bu tablo neyin olduğunu söyler, ne olacağını değil.</div>';
   const tg=document.getElementById('vsTag'); if(tg) tg.textContent=dolu.length+' SINIF · TL CİNSİNDEN';
 }
 function grafikInit10(){ const f=()=>{ varlikSinif().catch(()=>{ const el=document.getElementById('vsBody'); if(el) el.dataset.dolu=''; }); }; f(); }

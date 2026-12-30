@@ -1551,7 +1551,7 @@ async function ozelGorevler(){
    Dar ve güvenli: yeni satır/tarih/şirket EKLEYEMEZ-DEĞİŞTİREMEZ; yalnız geçmiş
    satırları "AÇIKLANDI/✓" işler, göreli zaman ifadelerini ("bu gece") temizler.
    Satır sayısı doğrulaması: dönen tablo tr sayısı tutmazsa BASILMAZ. */
-const GUNLUK_BOLUMLER=['07 K','08 B'];   // Kritik Takvim + Bilanço Takvimi
+const GUNLUK_BOLUMLER=['Kritik Takvim','Bilanço Takvimi'];   /* §640/§642: başlık numaraları kalktı ('07 K','08 B' artık hiçbir başlıkla eşleşmiyordu → günlük takvim bakımı sessizce dururdu) */
 
 function bolumTablolari(prefix){
   const sonuc=[]; let aktif=false;

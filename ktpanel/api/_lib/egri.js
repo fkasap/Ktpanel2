@@ -206,6 +206,38 @@ module.exports = async (req, res) => {
     const secilen=Object.entries(secim);
     if(!secilen.length) return res.status(200).json({ ok:false, err:'Vadelere gösterge eşleşmedi', aday:adaylar.length });
 
+    /* §641 (30 Ara 2026) TOPLAM GETİRİ MODU (?getiri=1) — kullanıcı: "EVDS'de vardır ya". Doğru: bie_pydibs her kıymetin GÜNLÜK gösterge
+       fiyatını 2012'den beri tutuyor; panel yalnız son iki günü okuyordu. Bugünün gösterge kıymetini geriye doğru elde tutmanın getirisi:
+       kirli fiyat değişimi + dönem içinde ödenen kuponlar (kupon, ödeme günündeki fiyattan AYNI kıymete yeniden yatırılır).
+       Konvansiyon §584 kilidiyle aynı: fiyat kirli, ORAN dönemsel kupon (100 nominal başına). Kıymet dönem başında ihraç edilmemişse
+       ya da hedef güne 7 günden yakın fiyat yoksa o dönem BOŞ döner (uydurma yok). */
+    if(req.query.getiri){
+      const ISTE = (tur==='sukuk') ? ['1Y','2Y','3Y','5Y'] : ['2Y','5Y','10Y'];
+      const sec = ISTE.map(a=>[a,secim[a]]).filter(x=>x[1]);
+      if(!sec.length) return res.status(200).json({ ok:false, tur, err:'İstenen vadelerde gösterge yok' });
+      const kd=[]; sec.forEach(([,k])=>{ kd.push(k.kod); kd.push(k.kod+'.ORAN'); });
+      const vr = await jget(B+'series='+kd.join('-')+'&startDate='+fmt(new Date(Date.now()-390*86400000))+'&endDate='+fmt(bugun)+'&type=json');
+      const its=(vr&&vr.items)?vr.items:[];
+      const seri=(kod)=>{ const alan=kod.replace(/\./g,'_'); const o=[]; its.forEach(it=>{ const v=it[alan]; if(v===null||v===undefined||v==='') return; const n=parseFloat(String(v).replace(',','.')), d=trTar(it.Tarih); if(isFinite(n)&&n>0&&d) o.push({d,v:n}); }); return o; };
+      const vadeler={};
+      sec.forEach(([ad,k])=>{
+        const P=seri(k.kod), O=seri(k.kod+'.ORAN'); if(P.length<15||!O.length) return;
+        const oran=O[O.length-1].v, son=P[P.length-1], kup=takvim(k.ihrac,k.itfa,k.sik);
+        /* kupon günlerinde birim çarpanı: [fiyat dizini → çarpan] */
+        const carp=new Array(P.length).fill(1); kup.forEach(t=>{ const j=P.findIndex(p=>p.d>=t); if(j>0&&j<P.length&&P[j].d-t<8*86400000) carp[j]*=1+oran/P[j].v; });
+        const hesap=(g)=>{ const hedef=new Date(son.d.getTime()-g*86400000); let i0=-1; for(let i=P.length-1;i>=0;i--){ if(P[i].d<=hedef){ i0=i; break; } }
+          if(i0<0||(hedef-P[i0].d)/86400000>7) return null; let birim=1; for(let i=i0+1;i<P.length;i++) birim*=carp[i]; return +(((birim*son.v)/P[i0].v-1)*100).toFixed(2); };
+        /* oynaklık: son 60 gözlemin kupon-düzeltilmiş günlük log getirisi, yıllık */
+        let oyn=null; { const r=[]; for(let i=Math.max(1,P.length-60);i<P.length;i++){ if((P[i].d-P[i-1].d)/86400000>5) continue; r.push(Math.log(P[i].v*carp[i]/P[i-1].v)); }
+          if(r.length>=30){ const m=r.reduce((a,b)=>a+b,0)/r.length; oyn=+(Math.sqrt(r.reduce((a,b)=>a+(b-m)*(b-m),0)/(r.length-1))*Math.sqrt(252)*100).toFixed(1); } }
+        const w=P.filter(p=>son.d-p.d<=365*86400000);
+        vadeler[ad]={ isin:k.isin, itfa:fmt(k.itfa), ihrac:fmt(k.ihrac), kalanYil:+(gun(bugun,k.itfa)/365).toFixed(2), kupon:oran, sik:k.sik, fiyat:son.v, tarih:fmt(son.d), gozlem:P.length,
+          a1:hesap(30), a3:hesap(91), a12:hesap(365), oyn, kuponSay:carp.filter(x=>x!==1).length, ilkFiyat:fmt(P[0].d), gunSay12:w.length };
+      });
+      res.setHeader('Cache-Control','s-maxage=3600, stale-while-revalidate=7200');
+      return res.status(200).json({ ok:Object.keys(vadeler).length>0, tur, mod:'getiri', kaynak:'TCMB EVDS · bie_pydibs (günlük gösterge fiyat) · kirli fiyat + kupon yeniden yatırımı', vadeler });
+    }
+
     // 3) Fiyat + kupon oranı serileri (tek istekte)
     const kodlar=[]; secilen.forEach(([,k])=>{kodlar.push(k.kod); kodlar.push(k.kod+'.ORAN');});
     const veri = await jget(B+'series='+kodlar.join('-')+'&startDate='+fmt(new Date(Date.now()-20*86400000))+'&endDate='+fmt(bugun)+'&type=json');
