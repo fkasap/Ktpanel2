@@ -195,6 +195,15 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 .arzTbl td:first-child{text-align:left;font-family:var(--sans)}
 /* §589 (23 Ara): Muhakeme › 'Ne kadarı fiyatlanmış' — EV/FAVÖK tablosu taşıyordu. .arzTbl hücreleri nowrap; uzun 'İleri (…)' etiketi tabloyu 729 px'e açıyor, 271 px'lik sütundan taşıyordu. Yalnız bu kartta ilk/son sütun ve başlık satır kırar. */
 #kararFiyat .arzTbl td:first-child,#kararFiyat .arzTbl td:last-child,#kararFiyat .arzTbl th{white-space:normal}#kararFiyat .arzTbl td,#kararFiyat .arzTbl th{padding-left:5px;padding-right:5px}#kararFiyat .arzTbl td:first-child{min-width:84px}#kararFiyat>div>div{min-width:0;overflow-x:auto}
+/* §643 (30 Ara 2026) ALT SEKMELER — kullanıcı: "alt sekmeler çok silik duruyor". Gri 11 px yazı + yalnız ince alt çizgi; ana sekmelerin
+   (dolu yeşil hap) yanında kayboluyordu. Artık çerçeveli bir şerit içinde: pasif = koyu metin, üstüne gelince açık yeşil, seçili = yeşil
+   zeminli + alt çizgili. Ana sekmeden bir kademe hafif kalır (dolu yeşil yalnız ana sekmede). Düğmelerin satır içi stilleri ve tıklama
+   kodunun yazdığı renkler !important ile ezilir; seçim .act sınıfından okunur. SÖKME: bu blok. */
+div:has(> button.subtab-btn){background:var(--card);border:1px solid var(--line)!important;border-radius:10px;padding:4px!important;gap:4px!important;margin-bottom:16px!important}
+button.subtab-btn{font-family:var(--sans);font-size:var(--f3)!important;font-weight:600!important;color:var(--text)!important;padding:7px 14px!important;border:0!important;border-radius:7px!important;background:transparent!important;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+button.subtab-btn:hover{background:rgba(48,186,143,.10)!important;color:var(--mm2)!important}
+button.subtab-btn.act{background:rgba(48,186,143,.16)!important;color:var(--mm2)!important;font-weight:700!important;box-shadow:inset 0 -2px 0 var(--mm2)}
+html[data-tema="koyu"] button.subtab-btn.act{color:var(--mm)!important;box-shadow:inset 0 -2px 0 var(--mm)}
 /* §640 (30 Ara 2026) BAŞLIK DÜZENİ — kullanıcı: "başlık altbaşlıklar tek düze değil; birinde rakam var birinde yok; şekil, font, renk aynı
    olsun; peş peşe olmasın, biraz boşluk olsun". Ölçüm: 78 bölüm başlığının 24'ü numaralıydı (02, 03, 04, 07… — sıra da kopuktu), 5'i
    15 px (diğerleri 11), üst boşluk 0/14/18/20/22/24 px arası dağınık; kart dışındaki 20 ara başlık (.lbl) HİÇ stil almıyordu (16 px düz
@@ -2151,8 +2160,8 @@ footer{font-size:var(--f2);color:var(--muted);line-height:1.8;border-top:1px sol
 </div>
 </div><footer>Canlı: Yahoo (endeks·sektör·sicil), KAP (haber akışı), TEFAS (katılım fonları), TCMB EVDS (makro·getiri eğrisi·TLREF), BDDK (bankacılık), Alpha Vantage (ABD haberleri), open.er-api.com, CoinGecko, frankfurter.app. Damgalı yedek (canlı kaynak yanıt vermezse): BIST endeksleri, fon getirileri, bilanço takvimi, para politikası, faktör modeli (Faktor_Basit v3.4 · kullanıcı verisi · /fm.json · <span class="fmDamgaKisa">14 Tem</span>), TÜİK, TCMB verileri. Pozisyonlar ve journal yalnızca kendi tarayıcında saklanır. Bilgilendirme amaçlıdır; yatırım danışmanlığı değildir.</footer>
 </div>
-<script src="/app.js?v=20261230y"></script>
-<script src="/ajan.js?v=20261230y"></script>
+<script src="/app.js?v=20261230z"></script>
+<script src="/ajan.js?v=20261230z"></script>
 
 <!-- §385 SOHBET — sağ altta yüzen düğme + kayan panel. Sekme değiştirmeden
      erişim; bot hangi sekmede olduğunu ve seçili tickerı bağlam olarak görür. -->
