@@ -241,6 +241,21 @@ async function katmanEkran(onceki, seriler) {
         }
       } catch (e) { sonuc.sekmeler[s.tab + '·' + s.ad] = ['(bekçi: sekme açılamadı — ' + String(e.message || e).slice(0, 60) + ')']; }
     }
+    /* ── §637 SATIR TARİHÇESİ (30 Ara 2026). Sinyal modu yalnız geçmişi olan ~24 satırı ölçebiliyordu (FRED/EVDS serisi bağlı olanlar);
+       kalan ~470 satırın geçmişi hiç tutulmuyordu. Bekçi zaten her sekmeyi açıyor: bütün gezinti bittikten sonra DOM'daki her .kv
+       satırının (etiket → ilk sayı) değeri okunur, ana akışta satir-tarihce.json'a GÜNDE BİR eklenir. Anahtar = sekme kimliği + etiket
+       (parantez içi ve tarih kalıpları atılır — etiket günden güne değişmesin). Aynı sekmede aynı etiketi taşıyan iki satır belirsizdir,
+       ikisi de atılır. İstemci (app.js satirAnahtar) AYNI kuralı kullanır — biri değişirse diğeri de değişmeli. */
+    try { sonuc.satirlar = await sayfa.evaluate(() => { const out = {};
+        document.querySelectorAll('.kv').forEach(k => { const tab = k.closest('.tab'); if (!tab || tab.id === 't0' || k.closest('#sinyalBody')) return;
+          const a = k.firstElementChild, d = k.lastElementChild; if (!a || !d || a === d) return;
+          const ad = (a.textContent || '').replace(/\([^)]*\)/g, ' ').replace(/\b\d{1,4}[-./]\d{1,2}(?:[-./]\d{1,4})?\b/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+          if (ad.replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ]/g, '').length < 4) return;
+          const c = d.cloneNode(true); c.querySelectorAll('svg,.arC,.arU,title,small').forEach(x => x.remove());
+          const m = (c.textContent || '').replace(/−/g, '-').match(/-?\d{1,3}(?:\.\d{3})+(?:,\d+)?|-?\d+(?:,\d+)?/); if (!m) return;
+          const v = parseFloat(m[0].replace(/\./g, '').replace(',', '.')); if (!isFinite(v)) return;
+          const key = tab.id + '|' + ad; if (key in out) { out[key] = null; return; } out[key] = v; });
+        Object.keys(out).forEach(k => { if (out[k] === null) delete out[k]; }); return out; }); } catch (e) { sonuc.satirlar = null; }
     /* ── §610 DOĞRULUK ÇİFTLERİ: aynı büyüklüğü gösteren iki kart aynı rakamı yazmalı. Liste genişletilebilir: {ad, a, b, tol}. */
     try { sonuc.ciftler = await sayfa.evaluate(() => {
         const sayi = sel => { const e = document.querySelector(sel); if (!e) return null; const m = (e.textContent || '').replace(/\s+/g, ' ').match(/-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\d+(?:,\d+)?/); return m ? parseFloat(m[0].replace(/\./g, '').replace(',', '.')) : null; };
@@ -468,6 +483,18 @@ async function alarmMail(fark, yeni) {
   const kopru = (await guvenli('kopruler', () => katmanKopruler(onceki))) || [];
   await guvenli('tutarlilik', () => katmanTutarlilik(appSrc, seriler));
   const ekran = await guvenli('ekran', () => katmanEkran(onceki, seriler));
+  /* §637: satır tarihçesi — günde bir sütun, en çok 260 gün (≈1 yıl iş günü). Tarama yarım kaldıysa yazılmaz (eksik gün, yanlış günden iyidir). */
+  try { if (ekran && ekran.satirlar && !ekran.yarim && Object.keys(ekran.satirlar).length > 50) {
+      const TD = path.join(DIZIN, 'satir-tarihce.json'); let T = { gunler: [], s: {} }; try { T = JSON.parse(await fs.readFile(TD, 'utf8')); } catch (e) {}
+      const gun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); let i = T.gunler.indexOf(gun); if (i < 0) { T.gunler.push(gun); i = T.gunler.length - 1; }
+      const N = T.gunler.length; Object.keys(ekran.satirlar).forEach(k => { if (!T.s[k]) T.s[k] = []; });
+      Object.keys(T.s).forEach(k => { const a = T.s[k]; while (a.length < N) a.push(null); if (k in ekran.satirlar) a[i] = ekran.satirlar[k]; });
+      if (N > 260) { const at = N - 260; T.gunler = T.gunler.slice(at); Object.keys(T.s).forEach(k => { T.s[k] = T.s[k].slice(at); }); }
+      Object.keys(T.s).forEach(k => { if (T.s[k].every(v => v == null)) delete T.s[k]; });   /* etiketi değişip ölen anahtar */
+      T.guncelleme = gun; T._not = '§637: bekçinin ekran taramasından günlük satır değerleri. Sinyal modu bunu okur. Elle dokunma.';
+      await fs.writeFile(TD, JSON.stringify(T));
+      katmanDurum.tarihce = { sure: 0, not: Object.keys(ekran.satirlar).length + ' satır · ' + T.gunler.length + ' gün' };
+    } delete ekran.satirlar; } catch (e) { try { delete ekran.satirlar; } catch (e2) {} }
   await guvenli('dogruluk', () => katmanDogruluk(appSrc, ekran));   /* §610 */
   await guvenli('arsiv', () => katmanArsiv());   /* §634 */
 

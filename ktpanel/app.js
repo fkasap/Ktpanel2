@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230p';
+const KTP_SURUM = '20261230r';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -660,6 +660,12 @@ async function avrupaSekme(){
             (v.fark!=null?' <span class="'+(v.fark>0?'down':'up')+'" style="font-size:var(--f2)">('+(v.fark>=0?'+':'')+trN(v.fark,2)+' ay)</span>':'')+
             ' <span style="color:var(--muted);font-size:var(--f1)">'+v.tarih+'</span></span></div>';
         };
+        /* §636: ECB'nin GÜNLÜK getiri eğrisi — ülke satırları (altta) aylık ortalamadır, ~1 ay geriden gelir */
+        const gSatir=(v,ad,vurgu)=>{ if(!v||!isFinite(v.deger)) return ''; return '<div class="kv"><span class="k">'+ad+'</span><span'+(vurgu?' style="font-weight:600"':'')+'>%'+trN(v.deger,2)+(v.fark!=null?' <span class="'+(v.fark>0?'down':'up')+'" style="font-size:var(--f2)">('+(v.fark>=0?'+':'')+trN(v.fark,2)+' gün)</span>':'')+' <span style="color:var(--muted);font-size:var(--f1)">'+esc(String(v.tarih))+'</span></span></div>'; };
+        th+=gSatir(S.aaa10,'Euro bölgesi AAA 10Y <span class="thin">(ECB eğrisi · günlük)</span>',true);
+        th+=gSatir(S.tum10,'Euro bölgesi tüm ihraççılar 10Y <span class="thin">(günlük)</span>',false);
+        if(S.cevreFark!=null) th+='<div class="kv"><span class="k">Tüm ihraççılar − AAA <span class="thin">(çevre ülke primi · günlük)</span></span><span style="font-weight:600">'+S.cevreFark+' bp</span></div>';
+        if(S.aaa10||S.tum10) th+='<div class="sub" style="margin:4px 0 2px">Ülke bazında (aylık ortalama):</div>';
         th+=tSatir(S.bund10,'Bund 10Y — Avrupa risksiz çıpası',true);
         th+=tSatir(S.btp10,'İtalya (BTP) 10Y',false);
         th+=tSatir(S.oat10,'Fransa (OAT) 10Y',false);
@@ -9493,6 +9499,7 @@ async function boot(){
     ['Karar defteri', ()=>setTimeout(()=>{ kdKur(); try{ kdYedekNot(); if(kdOku().length&&typeof cloudSaveDebounced==='function') cloudSaveDebounced(); }catch(e){} },7400)],   /* §604 · §612 · §613: yerelde kayıt varsa ilk açılışta buluta gönder */
     ['İsabet karnesi + Bugün', ()=>setTimeout(grafikInit7,7800)],   /* §605 */
     ['Görsel katman 9', ()=>setTimeout(grafikInit9,10500)],   /* §624 sinyal modu */
+    ['Görsel katman 10', ()=>setTimeout(grafikInit10,13000)],   /* §638 varlık sınıfları */
     ['Araçlar', ()=>setTimeout(araclarKur,8400)],   /* §626 */
     ['Cetvel', ()=>setTimeout(()=>{ cetvelCiz().catch(()=>{}); },9200)],   /* §628 */
     ['Dünya matrisi', ()=>setTimeout(grafikInit8,9000)],   /* §615 · §616: matris +15 sn'de, ana FRED çağrısından sonra */   /* §578 */
@@ -16227,7 +16234,7 @@ async function dunyaMatris(){
   const C={   /* [değer, alt yazı, geçmiş dizisi] */
     pol:{tr:[trPol,'1 hafta repo',trPolH], us:[usU?usU.deger:null, usL&&usU?'aralık %'+trN(usL.deger,2)+'–'+trN(usU.deger,2):'', hv('DFEDTARU')], ez:[g(es,'dfr')?es.dfr.deger:null,'mevduat faizi',hv('ECBDFR')], jp:[g(bs,'callRate')?bs.callRate.deger:null,'gecelik çağrı (fiilî)',hv('IRSTCI01JPM156N')]},
     enf:{tr:[trEnf,(window.ENF_CANLI&&window.ENF_CANLI.ay)||'',null], us:[g(fs,'CPIAUCNS')?fs.CPIAUCNS.deger:null,(g(fs,'CPIAUCNS')||{}).tarih?String(fs.CPIAUCNS.tarih).slice(0,7):'',hv('CPIAUCNS')], ez:[g(es,'hicpManset')?es.hicpManset.deger:null,(g(es,'hicpManset')||{}).tarih||'',hv('CP0000EZ19M086NEST')], jp:[g(bs,'cpi')?bs.cpi.deger:null, g(bs,'cpi')?String(bs.cpi.tarih):'kaynak yanıt vermedi', (g(bs,'cpi')&&bs.cpi.gecmis)||null]},   /* §635: resmî e-Stat pano API */
-    t10:{tr:[tr10,'eğriden',null], us:[g(fs,'DGS10')?fs.DGS10.deger:null,'',hv('DGS10')], ez:[g(fs,'IRLTLT01DEM156N')?fs.IRLTLT01DEM156N.deger:null,'Almanya · aylık',hv('IRLTLT01DEM156N')], jp:(g(bs,'jgb10')?[bs.jgb10.deger,'günlük · '+String(bs.jgb10.tarih).slice(5),hv('IRLTLT01JPM156N')]:[g(fs,'IRLTLT01JPM156N')?fs.IRLTLT01JPM156N.deger:null,'aylık',hv('IRLTLT01JPM156N')])}
+    t10:{tr:[tr10,'eğriden',null], us:[g(fs,'DGS10')?fs.DGS10.deger:null,'',hv('DGS10')], ez:(g(es,'aaa10')?[es.aaa10.deger,'AAA eğrisi · günlük · '+String(es.aaa10.tarih).slice(5),hv('IRLTLT01DEM156N')]:[g(fs,'IRLTLT01DEM156N')?fs.IRLTLT01DEM156N.deger:null,'Almanya · aylık',hv('IRLTLT01DEM156N')]), jp:(g(bs,'jgb10')?[bs.jgb10.deger,'günlük · '+String(bs.jgb10.tarih).slice(5),hv('IRLTLT01JPM156N')]:[g(fs,'IRLTLT01JPM156N')?fs.IRLTLT01JPM156N.deger:null,'aylık',hv('IRLTLT01JPM156N')])}
   };
   const reel=k=>{ const p=k==='us'?usPol:C.pol[k][0], e=C.enf[k][0]; return (isFinite(p)&&p!=null&&isFinite(e)&&e!=null)?p-e:null; };
   const B4=[['tr','Türkiye','xu100'],['us','ABD','sp500'],['ez','Euro Bölgesi','eustoxx'],['jp','Japonya','nikkei']];
@@ -16285,7 +16292,25 @@ async function bolgeAralik(){
     d.insertAdjacentHTML('beforeend',' '+arCubukHtml(h.v,son,ad+' · geçmiş FRED aylık')); });
 }
 function sinyalGit(n){ const e=(window.__SINYAL||[])[n]; if(!e) return; if(!e.id) e.id='sg'+n+'_'+Date.now().toString(36); const acik=document.body.classList.contains('sinyal'); bugunGit(e.id); setTimeout(()=>{ try{ e.classList.add('araYan'); setTimeout(()=>e.classList.remove('araYan'),2600); }catch(x){} },900); }
+/* §637 (30 Ara 2026) KENDİ TARİHÇEMİZ. Geçmişi dış seriden gelmeyen satırlar için bekçinin günlük kaydı (satir-tarihce.json) okunur;
+   en az 40 gözlemi olan satıra kendi aralığındaki yeri (data-yuzde) yazılır → sinyal modu onu da ölçer. Anahtar kuralı
+   scripts/saglik.mjs §637 ile AYNI olmalı. Dış serisi olan satıra dokunulmaz. Tarihçe 30 Ara 2026'da başladı: ilk sinyaller ~2 ay sonra. */
+let SATIR_TARIHCE=null, _satirIst=false; const SATIR_ASGARI=40;
+function satirAnahtar(k){ const tab=k.closest('.tab'); if(!tab||tab.id==='t0'||k.closest('#sinyalBody')) return null; const a=k.firstElementChild, d=k.lastElementChild; if(!a||!d||a===d) return null;
+  const ad=(a.textContent||'').replace(/\([^)]*\)/g,' ').replace(/\b\d{1,4}[-./]\d{1,2}(?:[-./]\d{1,4})?\b/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
+  if(ad.replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ]/g,'').length<4) return null;
+  const c=d.cloneNode(true); c.querySelectorAll('svg,.arC,.arU,title,small').forEach(x=>x.remove());
+  const m=(c.textContent||'').replace(/−/g,'-').match(/-?\d{1,3}(?:\.\d{3})+(?:,\d+)?|-?\d+(?:,\d+)?/); if(!m) return null; const v=parseFloat(m[0].replace(/\./g,'').replace(',','.')); if(!isFinite(v)) return null;
+  return {key:tab.id+'|'+ad, v}; }
+function satirTarihceUygula(){
+  if(!SATIR_TARIHCE){ if(!_satirIst){ _satirIst=true; fetch('/satir-tarihce.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ SATIR_TARIHCE=j||{gunler:[],s:{}}; try{ sinyalGuncel(); }catch(e){} }).catch(()=>{ SATIR_TARIHCE={gunler:[],s:{}}; }); } return; }
+  const S=SATIR_TARIHCE.s||{}; if(!Object.keys(S).length) return; const say={};
+  document.querySelectorAll('.kv').forEach(k=>{ if(k.dataset.yuzde!=null&&k.dataset.tarihce!=='1') return; const A=satirAnahtar(k); if(!A) return; say[A.key]=(say[A.key]||0)+1; k.__sa=A; });
+  document.querySelectorAll('.kv').forEach(k=>{ const A=k.__sa; if(!A) return; k.__sa=null; if(say[A.key]!==1) return; const h=(S[A.key]||[]).filter(x=>x!=null&&isFinite(x)); if(h.length<SATIR_ASGARI) return;
+    const mn=Math.min.apply(null,h.concat([A.v])), mx=Math.max.apply(null,h.concat([A.v])); if(mx===mn) return; k.dataset.yuzde=(((A.v-mn)/(mx-mn))*100).toFixed(0); k.dataset.tarihce='1'; k.dataset.tarihceN=h.length; });
+}
 function sinyalGuncel(){
+  try{ satirTarihceUygula(); }catch(e){}
   const T=[...document.querySelectorAll('.kv[data-yuzde]')].filter(k=>!k.closest('#t0')&&!k.closest('#sinyalBody'));
   T.forEach(k=>{ const y=parseFloat(k.dataset.yuzde); k.dataset.sinyal=!isFinite(y)?'normal':(y>=90?'ust':(y<=10?'alt':'normal')); });
   const U=T.filter(k=>k.dataset.sinyal!=='normal'); window.__SINYAL=U;
@@ -16296,10 +16321,10 @@ function sinyalGuncel(){
   const G={}; U.forEach((k,i)=>{ const s=sekmeAd(k)||'Diğer'; (G[s]=G[s]||[]).push([k,i]); });
   const satir=([k,i])=>{ const a=k.firstElementChild, d=k.lastElementChild; const ad=(a?a.textContent:'').replace(/\s+/g,' ').trim().slice(0,70); let deg='';
     if(d){ const c=d.cloneNode(true); c.querySelectorAll('svg,.arC,.arU,title').forEach(x=>x.remove()); deg=(c.textContent||'').replace(/\s+/g,' ').trim().slice(0,34); }
-    const y=parseFloat(k.dataset.yuzde); return '<div class="kv" onclick="sinyalGit('+i+')" title="Satıra git"><span class="k">'+esc(ad)+'</span><span style="white-space:nowrap">'+esc(deg)+' <span class="arC"><i style="left:'+Math.max(0,Math.min(100,y)).toFixed(0)+'%"></i></span> <span class="arU">'+(k.dataset.sinyal==='ust'?'2 yılın zirvesine yakın':'2 yılın dibine yakın')+'</span></span></div>'; };
+    const y=parseFloat(k.dataset.yuzde); return '<div class="kv" onclick="sinyalGit('+i+')" title="Satıra git"><span class="k">'+esc(ad)+'</span><span style="white-space:nowrap">'+esc(deg)+' <span class="arC"><i style="left:'+Math.max(0,Math.min(100,y)).toFixed(0)+'%"></i></span> <span class="arU">'+(k.dataset.tarihce==='1'?(k.dataset.sinyal==='ust'?'kayıt aralığının zirvesinde':'kayıt aralığının dibinde')+' ('+k.dataset.tarihceN+' gün)':(k.dataset.sinyal==='ust'?'2 yılın zirvesine yakın':'2 yılın dibine yakın'))+'</span></span></div>'; };
   const imza=U.map(k=>k.dataset.yuzde+(k.firstElementChild?k.firstElementChild.textContent.slice(0,12):'')).join('|')+'#'+T.length; if(el.dataset.imza===imza) return; el.dataset.imza=imza;
   el.innerHTML=(U.length? Object.keys(G).map(s=>'<div class="sgB">'+esc(s)+'</div>'+G[s].map(satir).join('')).join('') : '<div class="thin" style="font-size:var(--f3)">Ölçülen göstergelerin hiçbiri şu an aralığının ucunda değil.</div>')+
-    '<div class="grfAlt" style="margin-top:8px"><b>Okuma:</b> bir gösterge kendi son iki yılının en yüksek ya da en düşük %10\'luk dilimindeyse burada görünür. Uçta olmak iyi ya da kötü demek değildir; "olağan dışı, bak" demektir. Panelde ölçülen '+T.length+' satır var (geçmişi olanlar); sekmeleri açtıkça sayı artar. Diğer satırların geçmişi tutulmadığı için bu listeye giremez.</div>';
+    '<div class="grfAlt" style="margin-top:8px"><b>Okuma:</b> bir gösterge kendi son iki yılının en yüksek ya da en düşük %10\'luk dilimindeyse burada görünür. Uçta olmak iyi ya da kötü demek değildir; "olağan dışı, bak" demektir. Panelde ölçülen '+T.length+' satır var (geçmişi olanlar); sekmeleri açtıkça sayı artar. Geri kalan satırların geçmişi 30 Aralık 2026 tarihinden beri günde bir kez kaydediliyor'+((SATIR_TARIHCE&&SATIR_TARIHCE.gunler)?' (şu an '+SATIR_TARIHCE.gunler.length+' gün · '+Object.keys(SATIR_TARIHCE.s||{}).length+' satır)':'')+'; bir satır '+SATIR_ASGARI+' gözleme ulaşınca kendiliğinden ölçülmeye başlar ve aralığı "iki yıl" değil kendi kayıt süresidir.</div>';
   if(tg) tg.textContent=U.length+' UÇTA · '+T.length+' ÖLÇÜLEN';
 }
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -16397,6 +16422,46 @@ async function cetvelCiz(){
     const sel=[...document.querySelectorAll('#t9 select')].find(s=>[...s.options].some(o=>o.value===k||o.textContent.trim()===k)); if(sel){ const o=[...sel.options].find(o=>o.value===k||o.textContent.trim()===k); sel.value=o.value; sel.dispatchEvent(new Event('change',{bubbles:true})); }
     const d=document.getElementById('fekDurum'); if(d) d.textContent=k+' yazıldı — "skor kartı"na bas'; });
 }
+/* §638 (30 Ara 2026) VARLIK SINIFLARI YAN YANA — kullanıcı: "hem selection'da hem de varlık alokasyonda yardımcı olsun".
+   Tek soru: "TL'de oturan bir fon için hangi sınıf nakdi yendi, ne kadar oynaklıkla?" Hepsi TL'ye çevrilir (yabancı varlık × kendi kuru),
+   nakit çıtası = gerçekleşen fonlama maliyeti (AOFM, EVDS günlük, bileşik). Değerleme sütunu YOK: sınıflar arası ortak bir değerleme
+   ölçüsü yok, uydurulmaz (hisse içi değerleme için Equity › Değerleme cetveli). Veri: /api/market?mod=seri (Yahoo günlük) + EVDS.
+   SÖKME: index.html #vsKart + bu blok + liste satırı 'Görsel katman 10'. */
+const VS_LISTE=[['XU100','BIST 100',null,'hisse'],['^GSPC','S&P 500','TRY=X','hisse'],['^STOXX50E','Euro Stoxx 50','EURTRY=X','hisse'],['^N225','Nikkei 225','JPYTRY=X','hisse'],
+  ['GC=F','Altın (ons)','TRY=X','emtia'],['BZ=F','Brent petrol','TRY=X','emtia'],['TRY=X','ABD doları (nakit, faizsiz)',null,'döviz'],['EURTRY=X','Euro (nakit, faizsiz)',null,'döviz']];
+async function varlikSinif(){
+  const el=document.getElementById('vsBody'); if(!el||el.dataset.dolu==='1') return; el.dataset.dolu='1';
+  const al=async kod=>{ try{ const j=await fetch('/api/market?mod=seri&kod='+encodeURIComponent(kod)+'&gun=420',{signal:AbortSignal.timeout(30000)}).then(r=>r.json()); return (j&&j.ok&&j.bar&&j.bar.length>200)?j.bar.map(b=>[b.t,b.c]):null; }catch(e){ return null; } };
+  const kodlar=[...new Set(VS_LISTE.flatMap(x=>[x[0],x[2]]).filter(Boolean))], B={};
+  for(let i=0;i<kodlar.length;i+=3){ const p=kodlar.slice(i,i+3); const r=await Promise.all(p.map(al)); p.forEach((k,j)=>{ B[k]=r[j]; }); await new Promise(r=>setTimeout(r,250)); }
+  /* TL serisi: varlığın her günü, o günün (yoksa önceki son) kuruyla çarpılır */
+  const tlSeri=(v,fx)=>{ if(!v) return null; if(!fx) return v; const F=B[fx]; if(!F) return null; let j=0, son=null; const out=[]; v.forEach(([t,c])=>{ while(j<F.length&&F[j][0]<=t){ son=F[j][1]; j++; } if(son!=null) out.push([t,c*son]); }); return out.length>200?out:null; };
+  const geri=(S,gun)=>{ const son=S[S.length-1], hedef=new Date(Date.parse(son[0])-gun*864e5).toISOString().slice(0,10); let x=null; for(let i=S.length-1;i>=0;i--){ if(S[i][0]<=hedef){ x=S[i]; break; } } return x?(son[1]/x[1]-1)*100:null; };
+  const oyn=S=>{ const r=[]; for(let i=Math.max(1,S.length-60);i<S.length;i++) r.push(Math.log(S[i][1]/S[i-1][1])); if(r.length<30) return null; const m=r.reduce((a,b)=>a+b,0)/r.length; return Math.sqrt(r.reduce((a,b)=>a+(b-m)*(b-m),0)/(r.length-1))*Math.sqrt(252)*100; };
+  /* nakit çıtası: AOFM günlük, takvim günü bileşik */
+  let nakit={}, nakitNot='';
+  try{ const s=await mkSeriKod('TP.APIFON4',420); const A=((s&&s.items)||[]).filter(x=>isFinite(x.v)).map(x=>{ const t=String(x.t||''), m=t.match(/^(\d{2})-(\d{2})-(\d{4})/); return [m?m[3]+'-'+m[2]+'-'+m[1]:t.slice(0,10),x.v]; }).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x[0])).sort((p,q)=>p[0]<q[0]?-1:1);
+    if(A.length>150){ const bit=Date.parse(A[A.length-1][0]); [30,91,365].forEach(g=>{ const bas=bit-g*864e5; let c=1, onc=null; for(let d=bas;d<bit;d+=864e5){ const t=new Date(d).toISOString().slice(0,10); let r=null; for(let i=A.length-1;i>=0;i--){ if(A[i][0]<=t){ r=A[i][1]; break; } } if(r==null) r=onc; if(r==null){ c=null; break; } onc=r; c*=1+r/36500; } nakit[g]=c==null?null:(c-1)*100; }); nakitNot='AOFM · '+A[A.length-1][0]; } }catch(e){}
+  const R=VS_LISTE.map(x=>{ const tl=tlSeri(B[x[0]],x[2]); if(!tl) return {ad:x[1],tur:x[3],yok:true}; const yerel=B[x[0]];
+    const w=tl.slice(-252).map(z=>z[1]), mn=Math.min.apply(null,w), mx=Math.max.apply(null,w), son=tl[tl.length-1];
+    return {ad:x[1],tur:x[3],t:son[0],a1:geri(tl,30),a3:geri(tl,91),a12:geri(tl,365),y3:x[2]?geri(yerel,91):null,oy:oyn(tl),yer:(mx>mn)?(son[1]-mn)/(mx-mn)*100:null,yabanci:!!x[2]}; });
+  const dolu=R.filter(r=>!r.yok); if(dolu.length<4){ el.dataset.dolu=''; el.textContent='Varlık sınıfı karşılaştırması için yeterli fiyat serisi gelmedi (Yahoo yanıt vermedi).'; return; }
+  R.sort((a,b)=>(b.a3==null?-1e9:b.a3)-(a.a3==null?-1e9:a.a3));
+  const yz=(v,ref)=>{ if(v==null||!isFinite(v)) return '<td class="bos">—</td>'; const cl=(ref!=null&&isFinite(ref))?(v>=ref?'up':'down'):(v>=0?'up':'down'); return '<td><b class="'+cl+'">'+(v>=0?'+':'−')+'%'+trN(Math.abs(v),1)+'</b></td>'; };
+  const duz=v=>(v==null||!isFinite(v))?'<td class="bos">—</td>':'<td>'+(v>=0?'+':'−')+'%'+trN(Math.abs(v),1)+'</td>';
+  const satir=r=>r.yok?'<tr><td class="ad">'+esc(r.ad)+'<small>'+esc(r.tur)+'</small></td><td class="bos" colspan="7">— fiyat serisi gelmedi</td></tr>':
+    '<tr><td class="ad">'+esc(r.ad)+'<small>'+esc(r.tur)+(r.yabanci?' · TL\'ye çevrildi':'')+'</small></td>'+yz(r.a1,nakit[30])+yz(r.a3,nakit[91])+yz(r.a12,nakit[365])+
+    '<td>'+((r.a3!=null&&nakit[91]!=null)?'<b class="'+(r.a3-nakit[91]>=0?'up':'down')+'">'+(r.a3-nakit[91]>=0?'+':'−')+trN(Math.abs(r.a3-nakit[91]),1)+' puan</b>':'—')+'</td>'+duz(r.y3)+
+    '<td>'+(r.oy!=null?'%'+trN(r.oy,0):'—')+'</td><td>'+(r.yer!=null?'<span class="arC" title="12 aylık TL fiyat aralığının %'+r.yer.toFixed(0)+' noktasında"><i style="left:'+r.yer.toFixed(1)+'%"></i></span>':'—')+'</td></tr>';
+  const nk=(nakit[91]!=null)?'<tr style="background:var(--panel2,rgba(127,127,127,.08))"><td class="ad">TL nakit çıtası<small>gerçekleşen fonlama maliyeti, bileşik · '+esc(nakitNot)+'</small></td><td><b>+%'+trN(nakit[30],1)+'</b></td><td><b>+%'+trN(nakit[91],1)+'</b></td><td><b>'+(nakit[365]!=null?'+%'+trN(nakit[365],1):'—')+'</b></td><td>0</td><td class="bos">—</td><td>≈0</td><td class="bos">—</td></tr>':'';
+  const yenen=dolu.filter(r=>r.a3!=null&&nakit[91]!=null&&r.a3>nakit[91]).map(r=>r.ad), tarih=dolu.map(r=>r.t).sort().pop();
+  el.innerHTML='<div style="overflow-x:auto"><table class="dmT"><thead><tr><th></th><th>1 ay</th><th>3 ay</th><th>12 ay</th><th>Nakde göre 3 ay</th><th>3 ay · kendi parası</th><th>Oynaklık</th><th>12 ay aralığı</th></tr></thead><tbody>'+nk+R.map(satir).join('')+'</tbody></table></div>'+
+    '<div class="grfAlt" style="margin-top:6px"><b>Okuma:</b> ilk üç sütun TL cinsinden getiri; yeşil = aynı dönemde TL nakdi yendi, kırmızı = yenemedi. '+
+    (nakit[91]!=null?(yenen.length?'Son üç ayda nakdi yenen: <b>'+esc(yenen.join(', '))+'</b>.':'Son üç ayda listedeki hiçbir sınıf TL nakdi yenemedi.'):'Nakit çıtası (AOFM) okunamadı; renkler yalnız artı/eksiyi gösterir.')+
+    ' "Kendi parası" sütunu kur etkisini ayırır: TL getirisi ondan yüksekse fark kurdan gelmiştir. Oynaklık son 60 işlem gününden yıllıklandırılmış. Tahvil satırı yok (getiri endeksi kaynağı yok); temettü ve stopaj hesaba katılmaz; fiyatlar '+esc(String(tarih||''))+' kapanışı. Geçmiş getiri gelecek için gösterge değildir — bu tablo neyin olduğunu söyler, ne olacağını değil.</div>';
+  const tg=document.getElementById('vsTag'); if(tg) tg.textContent=dolu.length+' SINIF · TL CİNSİNDEN';
+}
+function grafikInit10(){ const f=()=>{ varlikSinif().catch(()=>{ const el=document.getElementById('vsBody'); if(el) el.dataset.dolu=''; }); }; f(); }
 function grafikInit9(){
   const d=f=>{ try{ const r=f(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} };
   let acik=false; try{ acik=localStorage.getItem('ktp_sinyal')==='1'; }catch(e){}

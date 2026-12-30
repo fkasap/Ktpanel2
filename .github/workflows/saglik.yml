@@ -84,7 +84,7 @@ jobs:
         run: |
           git config user.name  "ktpanel-saglik"
           git config user.email "bot@users.noreply.github.com"
-          git add ktpanel/saglik.json 2>/dev/null || true
+          git add ktpanel/saglik.json ktpanel/satir-tarihce.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "saglik.json değişmedi"; exit 0; fi
           git commit -m "sağlık: ${{ steps.bekci.outputs.ozet }}"
           if ! git push; then git pull --rebase --autostash origin main && git push; fi

@@ -701,12 +701,16 @@ async function ecbModu(req, res){
       ()=>hicpCek('FOOD00'), ()=>hicpCek('SERV00'), ()=>hicpCek('IGXE00'),
       ()=>cekCsv('IRS','M.DE.L.L40.CI.0000.EUR.N.Z',3),  // Almanya 10Y (Maastricht, aylık)
       ()=>cekCsv('IRS','M.IT.L.L40.CI.0000.EUR.N.Z',3),  // İtalya 10Y
-      ()=>cekCsv('IRS','M.FR.L.L40.CI.0000.EUR.N.Z',3)   // Fransa 10Y
+      ()=>cekCsv('IRS','M.FR.L.L40.CI.0000.EUR.N.Z',3),  // Fransa 10Y
+      /* §636 (30 Ara 2026) GÜNLÜK EĞRİ. Ülke 10Y'leri (yukarıdaki üçü) Maastricht yakınsama serisi — AYLIK ORTALAMA, ~1 ay gecikmeli.
+         ECB'nin kendi günlük getiri eğrisi (YC akışı, Svensson, 10 yıl spot): AAA ihraççılar ve TÜM ihraççılar. Fark = çevre ülke primi. */
+      ()=>cekCsv('YC','B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y',3),
+      ()=>cekCsv('YC','B.U2.EUR.4F.G_N_C.SV_C_YM.SR_10Y',3)
     ];
     const SON=new Array(ISLER.length).fill(null);
     const BAS=Date.now();   /* işlev bütçesi 45 sn: 28 sn'yi geçtiyse kalan gruplar denenmez (eksik yanıt, zaman aşımından iyidir) */
     for(let b=0;b<ISLER.length;b+=3){ if(kalan()<3000){ TANI.push({asama:'butce',atlanan:ISLER.length-b}); break; } const dilim=ISLER.slice(b,b+3); const r=await Promise.all(dilim.map(f=>f().catch(()=>null))); r.forEach((x,k)=>{ SON[b+k]=x; }); }
-    let [dfr, bilanco, manset, cekirdek, enerji, gida, hizmet, sanayi, bund, btp, oat] = SON;
+    let [dfr, bilanco, manset, cekirdek, enerji, gida, hizmet, sanayi, bund, btp, oat, ycAAA, ycTum] = SON;
     /* §586 (22 Ara): KARIŞIK DÖNEM YASAK. Yeni 'HICP' akışı bir kalemde zaman aşımına düşünce o kalem 'ICP' arşivine
        (son 2025-12) düşüyor, ötekiler 2026-11 geliyordu: kart "manşet çekirdeğin altında" diye BİR YIL ARAYLA iki rakamı
        kıyaslıyordu. Kural: kalemlerden biri taze akıştan geldiyse arşivden gelenler ATILIR (boş satır, yanlış kıyastan iyidir). */
@@ -734,6 +738,9 @@ async function ecbModu(req, res){
       seriler.btpSpread=+((seriler.btp10.deger-seriler.bund10.deger)*100).toFixed(0);
     if(seriler.bund10&&seriler.oat10)
       seriler.oatSpread=+((seriler.oat10.deger-seriler.bund10.deger)*100).toFixed(0);
+    if(ycAAA){ const b=sonFark(ycAAA); if(b) seriler.aaa10=b; }
+    if(ycTum){ const b=sonFark(ycTum); if(b) seriler.tum10=b; }
+    if(seriler.aaa10&&seriler.tum10&&seriler.aaa10.tarih===seriler.tum10.tarih) seriler.cevreFark=+((seriler.tum10.deger-seriler.aaa10.deger)*100).toFixed(0);
     const ok=Object.keys(seriler).length>0;
     return res.status(200).json({ ok, kaynak:'ECB Data Portal (SDMX)', alinma:new Date().toISOString(), seriler,
       err: ok?undefined:'ECB serileri alınamadı' });
