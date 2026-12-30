@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T07:29:56Z",
+ "guncelleme": "2026-12-30T21:17:33Z",
  "evren": "XKTUM",
  "_yontem": "§620 TTM = son_yıllık × enfK + cari_kümülatif − geçen_yıl_aynı_kümülatif. enfK = yıllık bacağı ara raporun satın alma gücüne taşıyan katsayı (şirketin kendi bilanço karşılaştırma sütunundan; uzlaşmazsa TÜFE oranı; TMS 29 uygulamayanda 1) — her kayıtta enfK/enfKaynak yazılı. (Önceki \"çeyrek sütunlarını topla\" yöntemi, o sütunu vermeyen şablonlarda KISMİ TOPLAM üretiyordu — ALKIM/AKHAN'da yakalandı, terk edildi.) Enflasyon: yıllık rapor kendi parasıyla, ara dönem bugünkü parayla — fark kalır, göreli sıralama için kabul edilebilir. Eksik bacak varsa değer NULL, kısmi toplam YOK. Stok kalemler son dönem sonu. Pay adedi ödenmiş sermayeden (nominal 1₺ varsayımı) — kesin değil. Banka/GYO şablonlarında kalemler boş kalabilir, o kayıtlar eksik:true.",
  "sirketler": {
@@ -407,7 +407,7 @@
    "kaynak": "arşiv"
   },
   "BINHO": {
-   "ts": "2026-12-30T07:29:56Z",
+   "ts": "2026-12-30T21:17:33Z",
    "y": "622b",
    "donem": "2026/3",
    "ceyrek": 5,
@@ -5270,7 +5270,7 @@
    "kaynak": "arşiv"
   },
   "KTLEV": {
-   "ts": "2026-12-30T07:29:56Z",
+   "ts": "2026-12-30T21:17:33Z",
    "y": "622b",
    "donem": "2026/2",
    "ceyrek": 5,
@@ -5712,7 +5712,7 @@
    "kaynak": "arşiv"
   },
   "ALBRK": {
-   "ts": "2026-12-30T07:29:56Z",
+   "ts": "2026-12-30T21:17:33Z",
    "y": "622b",
    "donem": "2026/3",
    "ceyrek": 5,
@@ -8034,7 +8034,7 @@
    "kaynak": "arşiv"
   },
   "SURGY": {
-   "ts": "2026-12-30T07:29:56Z",
+   "ts": "2026-12-30T21:17:33Z",
    "y": "622b",
    "donem": "2026/3",
    "ceyrek": 4,
@@ -9277,7 +9277,7 @@
    "kaynak": "arşiv"
   },
   "SAMAT": {
-   "ts": "2026-12-30T07:29:56Z",
+   "ts": "2026-12-30T21:17:33Z",
    "y": "622b",
    "donem": "2026/3",
    "ceyrek": 4,
@@ -9318,10 +9318,96 @@
    "gecmisKar": -64789728,
    "eksik": true,
    "kaynak": "arşiv"
+  },
+  "ARENA": {
+   "ts": "2026-12-30T21:17:33Z",
+   "y": "622b",
+   "donem": "2026/2",
+   "ceyrek": 5,
+   "enfK": 1,
+   "enfKaynak": "yok",
+   "ciro": 24960150980,
+   "brut": 1221364846,
+   "favok": -546662288,
+   "favokCek": -340295124,
+   "netKar": -1496363013,
+   "ozk": 1174956240,
+   "aktif": 11549241280,
+   "donen": 10691774181,
+   "kvY": 10275711850,
+   "finBorc": 5569577007,
+   "likit": 240228020,
+   "netBorc": 5329348987,
+   "isletmeNA": -370649690,
+   "capex": -140241250,
+   "sna": -510890940,
+   "tahakkuk": -9.75,
+   "odFaiz": -947769921,
+   "odTemettu": null,
+   "stoklar": 1692327384,
+   "ticariAlacak": 7761482529,
+   "ticariBorc": 4247079885,
+   "buyume": {
+    "ciro": -35.1,
+    "netKar": 49.6,
+    "brut": -26.3
+   },
+   "adet": 100000000,
+   "adet_kaynak": "sermaye(nominal 1₺ varsayımı)",
+   "faal": -705947196,
+   "amort": 159284908,
+   "vergiOncesi": -1647913238,
+   "vergi": 151550225,
+   "gecmisKar": 805582454,
+   "eksik": false,
+   "kaynak": "arşiv"
+  },
+  "BORSK": {
+   "ts": "2026-12-30T21:17:33Z",
+   "y": "622b",
+   "donem": "2026/2",
+   "ceyrek": 5,
+   "enfK": 1.1297,
+   "enfKaynak": "bilanço",
+   "ciro": 5517081257.386399,
+   "brut": 751845200.0124999,
+   "favok": 724987103.158,
+   "favokCek": 695540919.5890999,
+   "netKar": -317651692.0207,
+   "ozk": 8127171198,
+   "aktif": 11858173132,
+   "donen": 2830108064,
+   "kvY": 1798824422,
+   "finBorc": 880569639,
+   "likit": 327432679,
+   "netBorc": 553136960,
+   "isletmeNA": 2267368106.4316998,
+   "capex": -2684738148.3856,
+   "sna": -417370041.95390034,
+   "tahakkuk": -21.8,
+   "odFaiz": null,
+   "odTemettu": null,
+   "stoklar": 1053580267,
+   "ticariAlacak": 203693035,
+   "ticariBorc": 641478014,
+   "buyume": {
+    "ciro": -15.2,
+    "netKar": -15.7,
+    "brut": 21.3
+   },
+   "adet": 960000000,
+   "adet_kaynak": "sermaye(nominal 1₺ varsayımı)",
+   "faal": 405014645.7213,
+   "amort": 319972457.4367,
+   "vergiOncesi": 166261965.9728,
+   "vergi": -483913657.9935,
+   "gecmisKar": 4088958209,
+   "eksik": false,
+   "kaynak": "arşiv"
   }
  },
  "uye_sayisi": 236,
- "kapsam": 222,
+ "kapsam": 224,
  "_sutunTers": {
   "CITAS": [
    "2026/3"

@@ -263,12 +263,12 @@
   "2026-12": 38.99
  },
  "politika_faizi": 36,
- "politikaTarih": "2026-12-29",
+ "politikaTarih": "2026-12-30",
  "koridor": [
   34.5,
   39
  ],
  "kaynak": "TCMB EVDS (bie_tukfiy2025 · bie_oktug2025 · bie_pkauo · bie_apifon · bie_pyfaiz · ENFBEK)",
  "surum": "otomatik · TÜFE 2026-11 · anket 2026-12 · politika 36",
- "guncelleme": "2026-12-29"
+ "guncelleme": "2026-12-30"
 }

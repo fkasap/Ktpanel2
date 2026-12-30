@@ -283,11 +283,15 @@
    "k": "BORSK",
    "fiyat": 4.87,
    "adet": 960,
-   "ciro": 5256,
-   "ebitda": 618,
-   "netBorc": 853,
+   "ciro": 5517,
+   "ebitda": 696,
+   "netBorc": 553,
    "hacim": 37,
-   "kaynak": "eski"
+   "kaynak": "kap",
+   "favok_tanim": "çekirdek",
+   "ebitda_genis": 725,
+   "donem": "2026/2",
+   "adet_not": "bilanço sermayesi (2026/2)"
   },
   {
    "k": "BOSSA",
