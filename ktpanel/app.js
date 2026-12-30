@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230s';
+const KTP_SURUM = '20261230t';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -16447,6 +16447,23 @@ async function varlikSinif(){
   const R=VS_LISTE.map(x=>{ const tl=tlSeri(B[x[0]],x[2]); if(!tl) return {ad:x[1],tur:x[3],yok:true}; const yerel=B[x[0]];
     const w=tl.slice(-252).map(z=>z[1]), mn=Math.min.apply(null,w), mx=Math.max.apply(null,w), son=tl[tl.length-1];
     return {ad:x[1],tur:x[3],t:son[0],a1:geri(tl,30),a3:geri(tl,91),a12:geri(tl,365),y3:x[2]?geri(yerel,91):null,oy:oyn(tl),yer:(mx>mn)?(son[1]-mn)/(mx-mn)*100:null,yabanci:!!x[2]}; });
+  /* §639 (30 Ara 2026) KATILIM TARAFI + SABİT GETİRİ. Kullanıcı katılım fonu yönetiyor; kartta yalnız BIST 100 ve döviz vardı.
+     (a) Katılım 100 ve Katılım Tüm: BIST resmî endeks arşivi (endeks-arsiv.json). Günlük kayıt Haz 2026'dan beri; 12 ay getirisi aylık
+         tohum noktasından (hedef tarihe en yakın önceki kapanış, en çok 20 gün eski) — aralık çubuğu 200 günden az veriyle ÇİZİLMEZ.
+     (b) Kira sertifikası ve katılım para piyasası: endeks kaynağı yok → katfon.json'daki fonların GERÇEKLEŞEN getirilerinin medyanı
+         (ücret sonrası, yatırılabilir araç). Oynaklık/aralık hesaplanamaz (fon günlük serisi tutulmuyor). Konvansiyonel DİBS satırı yok. */
+  try{ await endArsivYukle(); const G=(ENDARS&&ENDARS.gunler)||null;
+    if(G){ const gk=Object.keys(G).sort(); [['XK100','Katılım 100'],['XKTUM','Katılım Tüm']].forEach(([kod,ad])=>{ const S=gk.filter(g=>isFinite(G[g][kod])).map(g=>[g,G[g][kod]]); if(S.length<40) return;
+        const son=S[S.length-1], gr=gun=>{ const hedef=new Date(Date.parse(son[0])-gun*864e5).toISOString().slice(0,10); let x=null; for(let i=S.length-1;i>=0;i--){ if(S[i][0]<=hedef){ x=S[i]; break; } } if(!x||(Date.parse(hedef)-Date.parse(x[0]))/864e5>20) return null; return (son[1]/x[1]-1)*100; };
+        const gunluk=S.filter((x,i)=>i>0&&(Date.parse(x[0])-Date.parse(S[i-1][0]))/864e5<=5).length>=60 ? S.slice(-61) : null;   /* son 60 adım gerçekten günlükse */
+        const yil=S.filter(x=>x[0]>=new Date(Date.parse(son[0])-365*864e5).toISOString().slice(0,10)), w=yil.map(z=>z[1]);
+        R.push({ad,tur:'hisse · katılım',t:son[0],a1:gr(30),a3:gr(91),a12:gr(365),y3:null,oy:gunluk?oyn(gunluk):null,yer:(w.length>=200)?(son[1]-Math.min.apply(null,w))/((Math.max.apply(null,w)-Math.min.apply(null,w))||1)*100:null,yabanci:false}); }); } }catch(e){}
+  try{ const KF=await fetch('/katfon.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null); const gd=(KF&&KF.g_donemler)||[], i1=gd.indexOf('1A'), i3=gd.indexOf('3A'), i12=gd.indexOf('1Y');
+    const med=a=>{ const v=a.filter(x=>x!=null&&isFinite(x)).sort((x,y)=>x-y); if(v.length<2) return null; const m=Math.floor(v.length/2); return v.length%2?v[m]:(v[m-1]+v[m])/2; };
+    if(KF&&i1>=0&&i3>=0) [['Kısa Vadeli Kira Sertifikaları Fonları','Kısa vadeli kira sertifikası fonları'],['Kira Sertifikaları Fonları','Kira sertifikası fonları (orta-uzun)'],['Para Piyasası Fonları','Katılım para piyasası fonları']].forEach(([kat,ad])=>{
+      const K=(KF.kategoriler||[]).find(k=>k.ad===kat); if(!K) return; const F=(K.fonlar||[]).filter(f=>f.g&&!f.dagitim);   /* kâr payı dağıtan fonun dönem getirisi fiyat serisinden bozuk okunur → medyana girmez */
+      if(F.length<2) return; const g=i=>i<0?null:med(F.map(f=>f.g[i]));
+      R.push({ad,tur:'sabit getiri · katılım · '+F.length+' fonun medyanı',t:String(KF.fiyat_tarihi||''),a1:g(i1),a3:g(i3),a12:g(i12),y3:null,oy:null,yer:null,yabanci:false,fon:true}); }); }catch(e){}
   const dolu=R.filter(r=>!r.yok); if(dolu.length<4){ el.dataset.dolu=''; el.textContent='Varlık sınıfı karşılaştırması için yeterli fiyat serisi gelmedi (Yahoo yanıt vermedi).'; return; }
   R.sort((a,b)=>(b.a3==null?-1e9:b.a3)-(a.a3==null?-1e9:a.a3));
   const yz=(v,ref)=>{ if(v==null||!isFinite(v)) return '<td class="bos">—</td>'; const cl=(ref!=null&&isFinite(ref))?(v>=ref?'up':'down'):(v>=0?'up':'down'); return '<td><b class="'+cl+'">'+(v>=0?'+':'−')+'%'+trN(Math.abs(v),1)+'</b></td>'; };
@@ -16460,7 +16477,7 @@ async function varlikSinif(){
   el.innerHTML='<div style="overflow-x:auto"><table class="dmT"><thead><tr><th></th><th>1 ay</th><th>3 ay</th><th>12 ay</th><th>Nakde göre 3 ay</th><th>3 ay · kendi parası</th><th>Oynaklık</th><th>12 ay aralığı</th></tr></thead><tbody>'+nk+R.map(satir).join('')+'</tbody></table></div>'+
     '<div class="grfAlt" style="margin-top:6px"><b>Okuma:</b> ilk üç sütun TL cinsinden getiri; yeşil = aynı dönemde TL nakdi yendi, kırmızı = yenemedi. '+
     (nakit[91]!=null?(yenen.length?'Son üç ayda nakdi yenen: <b>'+esc(yenen.join(', '))+'</b>.':'Son üç ayda listedeki hiçbir sınıf TL nakdi yenemedi.'):'Nakit çıtası (AOFM) okunamadı; renkler yalnız artı/eksiyi gösterir.')+
-    ' "Kendi parası" sütunu kur etkisini ayırır: TL getirisi ondan yüksekse fark kurdan gelmiştir. Oynaklık son 60 işlem gününden yıllıklandırılmış. Tahvil satırı yok (getiri endeksi kaynağı yok); temettü ve stopaj hesaba katılmaz; fiyatlar '+esc(String(tarih||''))+' kapanışı. Geçmiş getiri gelecek için gösterge değildir — bu tablo neyin olduğunu söyler, ne olacağını değil.</div>';
+    ' "Kendi parası" sütunu kur etkisini ayırır: TL getirisi ondan yüksekse fark kurdan gelmiştir. Oynaklık son 60 işlem gününden yıllıklandırılmış. Sabit getiri satırları endeks değil, katılım fonlarının ücret sonrası gerçekleşen getirilerinin medyanıdır (oynaklık ve aralık hesaplanamaz); konvansiyonel tahvil satırı yok (kaynak yok). Katılım endekslerinin günlük kaydı Haziran 2026 ile başlıyor: 12 aylık aralık çubuğu yeterli veri birikince çizilir. Temettü ve stopaj hesaba katılmaz; fiyatlar '+esc(String(tarih||''))+' kapanışı. Geçmiş getiri gelecek için gösterge değildir — bu tablo neyin olduğunu söyler, ne olacağını değil.</div>';
   const tg=document.getElementById('vsTag'); if(tg) tg.textContent=dolu.length+' SINIF · TL CİNSİNDEN';
 }
 function grafikInit10(){ const f=()=>{ varlikSinif().catch(()=>{ const el=document.getElementById('vsBody'); if(el) el.dataset.dolu=''; }); }; f(); }
