@@ -7139,7 +7139,10 @@ async function kapArsiv() {
     if (Date.now() - t0 > BUTCE) { butceDoldu++; continue; }
     try {
       const jd = await kapDonemler(kod, 4);            /* §382: koşu-içi önbellek */
-      let donemler = (jd && jd.ok && jd.donemler) ? jd.donemler.slice(0, CEYREK_TAVAN) : [];
+      /* §634c: model dışı şirkette önce YALNIZ son 5 çeyrek (yıllık bacak + karşılaştırma dönemi = TTM için yeten asgari). 15 çeyreğin
+         tamamı bir şirkette süre bütçesinin yarısını yiyordu; 30 Ara'da endekse yeni giren ~25 şirket tek çeyrekle bekliyordu. Kalan
+         eski çeyrekler, şirket modele girdikten sonra olağan sırayla tamamlanır. */
+      let donemler = (jd && jd.ok && jd.donemler) ? jd.donemler.slice(0, (modelDisi.has(kod) && !yeniSet.has(kod)) ? 5 : CEYREK_TAVAN) : [];
       /* §549c: dönem listesi gelmediyse ama bu şirket yeni çeyrek bekliyorsa ve takvim bildirim kimliğini biliyorsa, tek dönemle devam —
          liste için KAP'a gitmeden (ASELS 3Ç26: iki koşu "doğrudan: fetch failed" ile düşmüştü, panelde 2026/2'de kaldı) */
       if (!donemler.length && yeniSet.has(kod) && takvimDonem && takvimBildirim[kod] && takvimBildirim[kod].id) {
