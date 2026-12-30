@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261230r';
+const KTP_SURUM = '20261230s';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -16427,13 +16427,15 @@ async function cetvelCiz(){
    nakit çıtası = gerçekleşen fonlama maliyeti (AOFM, EVDS günlük, bileşik). Değerleme sütunu YOK: sınıflar arası ortak bir değerleme
    ölçüsü yok, uydurulmaz (hisse içi değerleme için Equity › Değerleme cetveli). Veri: /api/market?mod=seri (Yahoo günlük) + EVDS.
    SÖKME: index.html #vsKart + bu blok + liste satırı 'Görsel katman 10'. */
-const VS_LISTE=[['XU100','BIST 100',null,'hisse'],['^GSPC','S&P 500','TRY=X','hisse'],['^STOXX50E','Euro Stoxx 50','EURTRY=X','hisse'],['^N225','Nikkei 225','JPYTRY=X','hisse'],
+const VS_LISTE=[['XU100','BIST 100',null,'hisse'],['^GSPC','S&P 500','TRY=X','hisse'],['^STOXX50E','Euro Stoxx 50','EURTRY=X','hisse'],['^N225','Nikkei 225','TRY=X/JPY=X','hisse'],
   ['GC=F','Altın (ons)','TRY=X','emtia'],['BZ=F','Brent petrol','TRY=X','emtia'],['TRY=X','ABD doları (nakit, faizsiz)',null,'döviz'],['EURTRY=X','Euro (nakit, faizsiz)',null,'döviz']];
 async function varlikSinif(){
   const el=document.getElementById('vsBody'); if(!el||el.dataset.dolu==='1') return; el.dataset.dolu='1';
   const al=async kod=>{ try{ const j=await fetch('/api/market?mod=seri&kod='+encodeURIComponent(kod)+'&gun=420',{signal:AbortSignal.timeout(30000)}).then(r=>r.json()); return (j&&j.ok&&j.bar&&j.bar.length>200)?j.bar.map(b=>[b.t,b.c]):null; }catch(e){ return null; } };
-  const kodlar=[...new Set(VS_LISTE.flatMap(x=>[x[0],x[2]]).filter(Boolean))], B={};
+  const kodlar=[...new Set(VS_LISTE.flatMap(x=>[x[0]].concat(x[2]?x[2].split('/'):[])).filter(Boolean))], B={};
   for(let i=0;i<kodlar.length;i+=3){ const p=kodlar.slice(i,i+3); const r=await Promise.all(p.map(al)); p.forEach((k,j)=>{ B[k]=r[j]; }); await new Promise(r=>setTimeout(r,250)); }
+  /* çapraz kur: Yahoo JPYTRY=X'i vermiyor → USD/TRY ÷ USD/JPY (aynı gün; yoksa önceki son) */
+  VS_LISTE.forEach(x=>{ if(x[2]&&x[2].includes('/')&&!B[x[2]]){ const [p,q]=x[2].split('/'), P=B[p], Q=B[q]; if(P&&Q){ let j=0, son=null; const o=[]; P.forEach(([t,c])=>{ while(j<Q.length&&Q[j][0]<=t){ son=Q[j][1]; j++; } if(son) o.push([t,c/son]); }); B[x[2]]=o.length>200?o:null; } } });
   /* TL serisi: varlığın her günü, o günün (yoksa önceki son) kuruyla çarpılır */
   const tlSeri=(v,fx)=>{ if(!v) return null; if(!fx) return v; const F=B[fx]; if(!F) return null; let j=0, son=null; const out=[]; v.forEach(([t,c])=>{ while(j<F.length&&F[j][0]<=t){ son=F[j][1]; j++; } if(son!=null) out.push([t,c*son]); }); return out.length>200?out:null; };
   const geri=(S,gun)=>{ const son=S[S.length-1], hedef=new Date(Date.parse(son[0])-gun*864e5).toISOString().slice(0,10); let x=null; for(let i=S.length-1;i>=0;i--){ if(S[i][0]<=hedef){ x=S[i]; break; } } return x?(son[1]/x[1]-1)*100:null; };
