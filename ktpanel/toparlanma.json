@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30",
+ "guncelleme": "2026-12-31",
  "kaynak": "Yahoo adjclose + hacim (XKTUM üyeleri) · endeks-arsiv.json XKTUM · cds.json · fon-portfoy.json tasfiye · fm.json kalite · xktum.json ağırlık",
  "_yontem": "§530 aşamalar: 1 baskı (kapitülasyon | dip daralması, tasfiye listesi göreli ≥0) · 2 oynaklık (RV20 ≤ 60g tepe ×0,75, CDS 2h ≤0) · 3 katılım (Zweig itkisi | %>50g ≤%20 → ≥%50). Sepet: likidite ≥%0,05 XKTUM, z(−3A)+z(beta), kalite z ≥ −0,25.",
  "son": "2026-12-29",
@@ -50,11 +50,11 @@
     },
     {
      "ad": "TR CDS 2 hafta değişim",
-     "deger": -14,
+     "deger": -13,
      "esik": "≤ 0 bp (daralma)",
      "tamam": true,
      "birim": "bp",
-     "not": "1 ay +4 bp"
+     "not": "1 ay +12 bp"
     }
    ]
   },
@@ -1185,13 +1185,13 @@
   {
    "k": "EUPWR",
    "s": "Industrials",
-   "w": 0.37,
+   "w": 0.38,
    "r3": -43.4,
    "dd": -73.2,
    "dipten": 6.8,
    "beta": 1.45,
    "kalite": 0.01,
-   "skor": 3.94,
+   "skor": 3.92,
    "baski": false
   },
   {
@@ -1203,19 +1203,19 @@
    "dipten": 8,
    "beta": 1.33,
    "kalite": -0.16,
-   "skor": 2.91,
+   "skor": 2.89,
    "baski": true
   },
   {
    "k": "DAPGM",
    "s": "Real Estate",
-   "w": 0.1,
+   "w": 0.11,
    "r3": -25.3,
    "dd": -77.9,
    "dipten": 4.3,
    "beta": 1.46,
    "kalite": 0.81,
-   "skor": 2.9,
+   "skor": 2.89,
    "baski": false
   },
   {
@@ -1227,7 +1227,7 @@
    "dipten": 7.1,
    "beta": 1.27,
    "kalite": 1.14,
-   "skor": 2.63,
+   "skor": 2.62,
    "baski": true
   },
   {
@@ -1239,7 +1239,7 @@
    "dipten": 3.6,
    "beta": 0.78,
    "kalite": 1.37,
-   "skor": 1.99,
+   "skor": 1.96,
    "baski": false
   },
   {
@@ -1251,19 +1251,7 @@
    "dipten": 16.3,
    "beta": 1.08,
    "kalite": 1.02,
-   "skor": 1.94,
-   "baski": false
-  },
-  {
-   "k": "ESEN",
-   "s": "Utilities",
-   "w": 0.06,
-   "r3": -39.9,
-   "dd": -60.3,
-   "dipten": 6.4,
-   "beta": 0.96,
-   "kalite": -0.04,
-   "skor": 1.91,
+   "skor": 1.92,
    "baski": false
   },
   {
@@ -1275,7 +1263,19 @@
    "dipten": 7.8,
    "beta": 1.32,
    "kalite": -0.03,
-   "skor": 1.91,
+   "skor": 1.89,
+   "baski": false
+  },
+  {
+   "k": "ESEN",
+   "s": "Utilities",
+   "w": 0.06,
+   "r3": -39.9,
+   "dd": -60.3,
+   "dipten": 6.4,
+   "beta": 0.96,
+   "kalite": -0.04,
+   "skor": 1.89,
    "baski": false
   },
   {
@@ -1287,19 +1287,19 @@
    "dipten": 6.4,
    "beta": 1.15,
    "kalite": 3,
-   "skor": 1.89,
+   "skor": 1.88,
    "baski": false
   },
   {
    "k": "KRDMA",
    "s": "Materials",
-   "w": 1.49,
+   "w": 1.47,
    "r3": -35.5,
    "dd": -61.4,
    "dipten": 2.1,
    "beta": 1.01,
    "kalite": -0.06,
-   "skor": 1.84,
+   "skor": 1.82,
    "baski": false
   },
   {
@@ -1311,7 +1311,7 @@
    "dipten": 2.7,
    "beta": 0.96,
    "kalite": -0.22,
-   "skor": 1.54,
+   "skor": 1.52,
    "baski": false
   },
   {
@@ -1323,7 +1323,7 @@
    "dipten": 4.3,
    "beta": 0.91,
    "kalite": 0.41,
-   "skor": 1.34,
+   "skor": 1.32,
    "baski": false
   }
  ],
