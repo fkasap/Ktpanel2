@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261231d';
+const KTP_SURUM = '20261231e';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -213,7 +213,9 @@ function endeksRender(){
     const tekBar=!!(c&&c.kaynak==='meta'&&c.n===1), p=(c&&c.p!=null)?c.p:e[2], tz=!!(c&&c.p!=null);
     let g=(c&&c.chg!=null&&!tekBar)?c.chg:(tz?null:e[3]);
     if(tz&&g==null){ try{ const G=ENDARS&&ENDARS.gunler; if(G){ const ks=Object.keys(G).sort(); let i=ks.length-1; while(i>0&&!isFinite(G[ks[i]][e[0]])) i--; let j=i-1; while(j>=0&&!isFinite(G[ks[j]][e[0]])) j--;
-        if(i>0&&j>=0){ const a1=G[ks[i]][e[0]]; if(Math.abs(a1/p-1)<0.0002) g=(a1/G[ks[j]][e[0]]-1)*100; } } }catch(x){} }
+        if(i>0&&j>=0){ const a1=G[ks[i]][e[0]];
+          if(c.gun&&ks[i]<c.gun) g=(p/a1-1)*100;                       /* seans içi: fiyat bugünün, arşivin son kapanışı dünün → doğrudan dünkü kapanışa göre */
+          else if(Math.abs(a1/p-1)<0.0002) g=(a1/G[ks[j]][e[0]]-1)*100;   /* seans dışı: fiyat = arşivin son kapanışı → son iki kapanış */ } } }catch(x){} }
     if(tz)say++;
     return [e[0],e[1],p,g,tz];
   };
