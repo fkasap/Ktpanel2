@@ -1,6 +1,6 @@
 {
  "fiyat_tarihi": "2026-12-31",
- "guncelleme": "2026-12-31 — otomatik (GitHub Actions · vercel-köprüsü (1762 fon fiyat + 1078 getiri): fiyat+AUM+yatırımcı+akış)",
+ "guncelleme": "2026-12-31 — otomatik (GitHub Actions · vercel-köprüsü (1924 fon fiyat + 1078 getiri): fiyat+AUM+yatırımcı+akış)",
  "kaynak": "Fintables MCP (getiri · AUM · akış · yatırımcı) · TEFAS (ünvan/ücret)",
  "kategoriler": [
   {
@@ -11,18 +11,18 @@
      "k": "GOP",
      "u": "Golden Global",
      "t": "K",
-     "yu": 1.316162,
+     "yu": 1.316982,
      "g": [
       0.0611,
-      0,
-      0,
+      0.9791,
+      2.908,
       null,
       null,
       null
      ],
-     "b": 69904423,
-     "ys": 449,
-     "a": -2779667,
+     "b": 68654171,
+     "ys": 429,
+     "a": -1293831,
      "dagitim": {
       "tarih": "2026-11-12",
       "eski": 1.321131,
@@ -137,16 +137,16 @@
      "k": "HPH",
      "u": "Hedef",
      "t": "K",
-     "yu": 0.008506,
+     "yu": 0.008637,
      "g": [
       2.0149,
       null,
-      0,
-      0,
-      0,
+      -99.6479,
+      -99.5404,
+      -99.5394,
       null
      ],
-     "b": 14040239,
+     "b": 14255809,
      "ys": 6593,
      "a": 0
     },
@@ -592,7 +592,7 @@
      "k": "PKL",
      "u": "Pusula",
      "t": "S",
-     "yu": 2.351511,
+     "yu": 2.351529,
      "g": [
       0.0146,
       -5.8716,
@@ -601,7 +601,7 @@
       19.3262,
       null
      ],
-     "b": 3649981756,
+     "b": 3650009011,
      "ys": 14,
      "a": 0
     },
