@@ -919,6 +919,8 @@ module.exports = async (req, res) => {
       // 15 sektörün 13'ünde damgalı yedekte takılıp kalıyordu. Meta'daki önceki seans
       // kapanışı varsa ona düş; en azından günlük değişim canlı olsun.
       if (chg == null && gunPrev) { chg = (p / gunPrev - 1) * 100; kaynak = 'meta'; }
+      /* §646: tek barlı seride previousClose yoksa chartPreviousClose fiyatın KENDİSİDİR → değişim sahte 0 çıkar. Bilinmiyor de (null). */
+      if (kaynak === 'meta' && L === 1 && typeof m.previousClose !== 'number' && Math.abs(p - gunPrev) <= Math.abs(p) * 1e-9) { chg = null; kaynak = 'tekbar'; }
       let supheli = null;
       if (bayatBar && !yeniSeans) { chg = null; kaynak = 'bayat'; supheli = 'son bar hacimsiz kopya (besleme boşluğu)'; }
       if (chg != null && Math.abs(chg) > 12) {

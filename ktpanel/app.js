@@ -38,7 +38,7 @@ let CDS_CANLI=null;   /* §253b canlı CDS · {deger,tarih,degisim}
    ayristiktan sonra kosuyor. Ama TESADUFI bir guvenlik: biri o cagriyi
    senkron bir yere tasirsa TDZ hatasi verir ve TUM barometre coker.
    Tanim en uste alindi, risk tamamen kalkti. (§247c ve §252m ayni sinif.) */
-const KTP_SURUM = '20261231c';
+const KTP_SURUM = '20261231d';
 /* ---- §542 TEMA DÜĞMESİ (açık/koyu) ---- */
 (function(){
   function temaUygula(t){ if(t==='koyu') document.documentElement.setAttribute('data-tema','koyu'); else document.documentElement.removeAttribute('data-tema');
@@ -206,13 +206,20 @@ function endeksRender(){
   const sat=(e)=>{
     if(!e)return null;
     const c=canli?canli[e[0]]:null;
-    const p=(c&&c.p!=null)?c.p:e[2], g=(c&&c.chg!=null)?c.chg:e[3], tz=!!(c&&c.p!=null);
+    /* §646 (31 Ara 2026) SAHTE %0,00. Yahoo, BIST endekslerinin çoğunda (XU050, XUTUM, XK100, XKTUM, XUGRA… 15'in 11'i) tek bar döndürüyor;
+       köprü günlük değişimi "grafik başı kapanışı"ndan hesaplıyor, o da fiyatın kendisi → her gün ▲ %0,00 yazıyordu (31 Ara taraması:
+       gerçek XK100 +%1,02 · XUTUM +%0,78 · XKTUM +%0,49 · XU050 +%0,25). Tek barlı kayıtta değişim BIST resmî endeks arşivinden
+       (son iki kapanış) alınır — yalnız arşivin son kapanışı gösterilen fiyatla aynıysa; değilse (seans içi) hücre "—". Uydurma yok. */
+    const tekBar=!!(c&&c.kaynak==='meta'&&c.n===1), p=(c&&c.p!=null)?c.p:e[2], tz=!!(c&&c.p!=null);
+    let g=(c&&c.chg!=null&&!tekBar)?c.chg:(tz?null:e[3]);
+    if(tz&&g==null){ try{ const G=ENDARS&&ENDARS.gunler; if(G){ const ks=Object.keys(G).sort(); let i=ks.length-1; while(i>0&&!isFinite(G[ks[i]][e[0]])) i--; let j=i-1; while(j>=0&&!isFinite(G[ks[j]][e[0]])) j--;
+        if(i>0&&j>=0){ const a1=G[ks[i]][e[0]]; if(Math.abs(a1/p-1)<0.0002) g=(a1/G[ks[j]][e[0]]-1)*100; } } }catch(x){} }
     if(tz)say++;
     return [e[0],e[1],p,g,tz];
   };
   for(let i=0;i<ENDEKSLER.length;i+=2){
     const a=sat(ENDEKSLER[i]),b=sat(ENDEKSLER[i+1]);
-    const cell=(e)=>e?'<td><b>'+e[0]+'</b>'+(e[4]?'<span title="canlı" style="color:var(--mm2);font-size:var(--f1)"> ●</span>':'')+'</td><td style="color:var(--muted);font-family:var(--sans);font-size:var(--f2)">'+e[1]+'</td><td class="num">'+trN(e[2])+'</td><td class="num '+(e[3]>=0?'up':'down')+'">'+(e[3]>=0?'▲':'▼')+' %'+trN(Math.abs(e[3]))+'</td>':'<td colspan="4"></td>';
+    const cell=(e)=>e?'<td><b>'+e[0]+'</b>'+(e[4]?'<span title="canlı" style="color:var(--mm2);font-size:var(--f1)"> ●</span>':'')+'</td><td style="color:var(--muted);font-family:var(--sans);font-size:var(--f2)">'+e[1]+'</td><td class="num">'+trN(e[2])+'</td>'+((e[3]==null||!isFinite(e[3]))?'<td class="num" style="color:var(--muted)" title="Günlük değişim hesaplanamadı (kaynak tek fiyat verdi)">—</td>':'<td class="num '+(e[3]>=0?'up':'down')+'">'+(e[3]>=0?'▲':'▼')+' %'+trN(Math.abs(e[3]))+'</td>'):'<td colspan="4"></td>';
     html+='<tr>'+cell(a)+'<td></td>'+cell(b)+'</tr>';
   }
   tb.innerHTML=html;
@@ -1620,6 +1627,7 @@ async function marketCek(){
         if($('ecbBrentTag')) $('ecbBrentTag').textContent=_bt;   /* §270b Avrupa kartı */
       }
     }catch(e){}canliEnjekte();endeksRender();tapeEndeksTazele();   /* §252p */
+    try{ if(typeof endArsivYukle==='function') endArsivYukle().then(()=>{ try{ endeksRender(); }catch(e){} }).catch(()=>{}); }catch(e){}   /* §646 */
       glbCdsYaz(); cdsCek(); ecbGsyhCek(); exAnteAcilis(); haneTercihCek();   /* §281 · §289 · §290 */   /* §253b/d — önce damgalıyı bas, canlı gelince üstüne yaz */
       const d=$('sekDamga');
       if(d){
