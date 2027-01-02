@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01 21:41 UTC — otomatik (§319)",
+ "guncelleme": "2027-01-02 11:15 UTC — otomatik (§319)",
  "kaynak": "ForexFactory/FairEconomy haftalık takvim JSON",
  "olaylar": [
   {
@@ -15,6 +15,14 @@
    "ulke": "USD",
    "olay": "FOMC Meeting Minutes",
    "etki": "High",
+   "beklenti": "",
+   "onceki": ""
+  },
+  {
+   "t": "2027-01-02T14:00:00.000Z",
+   "ulke": "USD",
+   "olay": "President Trump Speaks",
+   "etki": "Medium",
    "beklenti": "",
    "onceki": ""
   }
